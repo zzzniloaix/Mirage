@@ -3043,3 +3043,22 @@ P-088 to P-092 are on a branch not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-11-18
 - **Status**: pending owner confirmation
+
+P-094 to P-097 are on branches not yet merged; whoever merges later puts the entries in number order.
+
+### P-098 The HLS check: an audio-only variant and its audio group are not added up
+
+- **Choice**
+  - `analyze_conformance` (`src/HlsConform.cpp`) measured a variant's peak and average segment bit rates as its own playlist's plus those of the largest audio rendition of its group that has a playlist of its own. For a variant without video that counts too much, in two ways. Where the rendition's playlist is the variant's own, an audio-only variant listed again in its group, the one playlist was counted twice. Where it is another playlist, that rendition plays in place of the variant, not on top of it.
+  - Since `3276558` a rendition whose URI is the variant's own is not added, and for a variant without video the measured value is the larger of the two. A variant has no video when the segments read of its playlist hold audio and no video or, where no segment says, when its CODECS lists audio formats alone. In every other case the two are added as before. The notes of the BANDWIDTH and AVERAGE-BANDWIDTH checks say which was done.
+  - Made under D-095, without asking: a defect of the check, found on the way of other work.
+- **How it was found**: on 2026-12-04 the agent ran the check and Apple's `mediastreamvalidator` over the HLS URLs of five open-source players' test lists, for a paper's survey, and set the two tools' measured rates side by side. They differed on audio-only variants with an audio group: `audio-only-dupe-groups` and `demuxed-ts-with-audio-only-rendition` of video.js http-streaming's list, whose audio-only variants are listed again as the renditions of their groups; the two `alt-audio-no-video` streams of hls.js's list and the audio-only variant of Apple's `bipbop_16x9`, whose groups hold another rendition. The validator's messages give, for such a variant, the rendition's rate alone. The record of that comparison is not committed yet: MEASUREMENT PENDING for its numbers, which this entry does not quote.
+- **Alternatives**
+  - Skip only a rendition whose URI is the variant's own. That leaves the sum for an audio-only variant with another rendition in its group.
+  - Tell an audio-only variant by its CODECS alone. A master without CODECS would keep the sum where the segments read show audio only.
+  - The larger of the two for every variant. A variant with video plays together with a rendition of its group, and RFC 8216 §4.3.4.2 asks for their sum.
+- **Rationale**: RFC 8216 §4.3.4.2 makes BANDWIDTH "the largest sum of peak segment bit rates that is produced by any playable combination of Renditions". An audio-only variant's playlist and an audio rendition of its group are two renditions of the one audio track, of which a player plays one: they are not a combination. Reading what the media holds before what the master declares is the check's rule everywhere else.
+- **Result**: `tests/test_hls_conform.cpp`, "analyze_conformance: an audio-only variant and its audio group are not added up": a variant listed again in its own group, a smaller and a larger rendition beside it, an unread playlist with and without CODECS, and a video variant of the same group, which is unchanged. No record of the unit test suite at `3276558` is committed: MEASUREMENT PENDING.
+- **Who**: agent
+- **Date**: 2026-12-04
+- **Status**: pending owner confirmation

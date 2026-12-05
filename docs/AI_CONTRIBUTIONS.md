@@ -82,6 +82,10 @@ The branches `feat/engineer-tools-poc-on-main` (the panels P, S, X, B and L), `f
   - `8314657`: the HLS check's JSON on the demo package "the same byte for byte" once its code was shared. That run is not committed; `plan/engineer_tools_runs/tests/demos-2026-11-03-44f66cb.txt` shows it at `44f66cb`.
   - `c28bcfe` and `2eb443e`: checked "with this commit's VideoRenderer and Decoder driven headless (an offscreen CGL context, no window)" on the generated bars and the tag-switch clips, and in `2eb443e`'s case also on an untagged clip whose frames change size. The agent's harness and its outputs are scratch files, not committed. The player's own snapshots of the bars and the tag-switch clips are in `plan/engineer_tools_runs/fixes-gui-2026-11-05/`; the untagged clip whose frames change size is not among them.
   - `3b4e646`: "Without this change the test fails: nothing was buffered and the clock stayed at 0." The lead agent's run of the test before the change is not committed.
+- **The audio-only variant's bit rate (2026-12-04)**, on the branch `fix/hlscheck-own-audio-rendition`, from `main`; its commits carry a `Co-Authored-By: Claude Fable 5.2` trailer:
+  - **What the owner asked**: nothing for this change. The owner had asked for evidence on public streams for a paper; the defect was found on the way, and D-095 has such defects fixed without asking.
+  - **What the AI did**: Claude Fable 5.2 (via Claude Code) found the defect by setting the HLS check's measured rates beside those of Apple's `mediastreamvalidator` on public test streams, planned the fix, checked the plan against the code, made it with its test (`3276558`), and recorded it as P-098. It saw the new test fail with the fix taken out, in a build that was not committed.
+  - **What no committed record backs**: the comparison with the validator, whose record is not committed yet; the run of the unit test suite at `3276558`.
 - **Pending owner confirmation**: the owner's review of these commits and of this section.
 
 ## HLS break markers and encrypted segments
