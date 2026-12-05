@@ -12,7 +12,10 @@
 //    the variant's playlist plus its largest audio rendition, against
 //    BANDWIDTH (§4.3.4.2: "the largest sum of peak segment bit rates that is
 //    produced by any playable combination of Renditions"); the average
-//    segment bit rates likewise against AVERAGE-BANDWIDTH;
+//    segment bit rates likewise against AVERAGE-BANDWIDTH; a rendition
+//    whose playlist is the variant's own is not added to it, and for a
+//    variant without video the larger of the two counts, since a rendition
+//    of its group plays in its place;
 //  * codecs — every CODECS format (RFC 6381) against the codec, profile,
 //    tier and level in the stream's decoder configuration; every format in
 //    the media must be listed (§6.2.4); the audio renditions' CHANNELS
@@ -272,7 +275,8 @@ struct Cell {
 
 struct VariantRow {
     std::array<Cell, static_cast<std::size_t>(Check::Count)> cells;
-    double   peak = 0.0, average = 0.0;  // bit/s, the variant's playlist + its largest audio rendition
+    double   peak = 0.0, average = 0.0;  // bit/s, the variant's playlist + its largest other audio rendition;
+                                         // without video, the larger of the two
     bool     rates_complete = false;     // every segment of them has a size
     int      read = 0;                   // segments of its playlist read
     Severity worst = Severity::Ok;

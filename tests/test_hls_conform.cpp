@@ -596,6 +596,85 @@ TEST_CASE("analyze_conformance: target durations, CHANNELS, missing CODECS", "[h
     CHECK(r3.errors == 0);
 }
 
+TEST_CASE("analyze_conformance: an audio-only variant and its audio group are not added up", "[hls_conform]")
+{
+    // The shape of video.js's audio-only test streams: an audio-only variant whose playlist is
+    // listed again as the rendition of the group it names, beside a video variant of that group.
+    const MasterDecl m = parse_master_decl(
+        "#EXTM3U\n"
+        "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"en\",DEFAULT=YES,URI=\"a.m3u8\"\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=140000,CODECS=\"mp4a.40.2\",AUDIO=\"a\"\n"
+        "a.m3u8\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=540000,CODECS=\"avc1.64001f,mp4a.40.2\",AUDIO=\"a\"\n"
+        "v.m3u8\n",
+        "https://example.com/z/master.m3u8");
+    // 96 000 bytes per 6 s segment: 128 kb/s; 300 000 bytes: 400 kb/s.
+    PlaylistRead a = playlist("https://example.com/z/a.m3u8", 3, 6.0, { 96'000, 96'000, 96'000 });
+    a.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    PlaylistRead v = playlist("https://example.com/z/v.m3u8", 3, 6.0, { 300'000, 300'000, 300'000 });
+    v.reads.push_back(video_read(0, "h264", "avc1.64001f", 1280, 720, 25.0, 1, FirstPicture::Idr, 6.0));
+    const ConformReport r = analyze_conformance(m, { a, v });
+    INFO(finding_list(r));
+    // The audio-only variant is its playlist alone, under its BANDWIDTH; counted twice it would be
+    // 256 kb/s and an error.
+    CHECK(r.rows[0].peak == Approx(128'000.0));
+    CHECK(r.rows[0].average == Approx(128'000.0));
+    CHECK(r.rows[0].rates_complete);
+    CHECK(r.rows[0].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r.rows[0].cell(Check::Bandwidth).note.find("audio rendition") == std::string::npos);
+    // The video variant still carries the group's rendition: 400 + 128 kb/s, under 540 kb/s.
+    CHECK(r.rows[1].peak == Approx(400'000.0 + 128'000.0));
+    CHECK(r.rows[1].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r.rows[1].cell(Check::Bandwidth).note.find("+ 128 kb/s its largest audio rendition") != std::string::npos);
+
+    // Another rendition in the group plays in place of an audio-only variant, not on top of it:
+    // the larger of the two counts. A smaller one leaves the variant's own rate, a larger one is it.
+    const auto master_with = [](const char* bandwidth, const char* average) {
+        return parse_master_decl(std::format("#EXTM3U\n"
+                                             "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"en\",DEFAULT=YES\n"
+                                             "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"fr\",URI=\"b.m3u8\"\n"
+                                             "#EXT-X-STREAM-INF:BANDWIDTH={},AVERAGE-BANDWIDTH={},CODECS=\"mp4a.40.2\","
+                                             "AUDIO=\"a\"\n"
+                                             "a.m3u8\n", bandwidth, average),
+                                 "https://example.com/z/master.m3u8");
+    };
+    PlaylistRead small = playlist("https://example.com/z/b.m3u8", 3, 6.0, { 48'000, 48'000, 48'000 });    // 64 kb/s
+    small.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    const ConformReport r2 = analyze_conformance(master_with("140000", "128000"), { a, small });
+    INFO(finding_list(r2));
+    CHECK(r2.rows[0].peak == Approx(128'000.0));
+    CHECK(r2.rows[0].average == Approx(128'000.0));
+    CHECK(r2.rows[0].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r2.rows[0].cell(Check::AverageBandwidth).sev == Severity::Ok);
+    CHECK(r2.rows[0].cell(Check::Bandwidth).note.find("the larger of 128 kb/s the variant's playlist and 64 kb/s its "
+                                                       "largest audio rendition") != std::string::npos);
+
+    PlaylistRead large = playlist("https://example.com/z/b.m3u8", 3, 6.0, { 144'000, 144'000, 144'000 });  // 192 kb/s
+    large.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    const ConformReport r3 = analyze_conformance(master_with("140000", "128000"), { a, large });
+    INFO(finding_list(r3));
+    CHECK(r3.rows[0].peak == Approx(192'000.0));          // not 128 + 192
+    CHECK(r3.rows[0].average == Approx(192'000.0));
+    CHECK(r3.rows[0].cell(Check::Bandwidth).sev == Severity::Error);
+    CHECK(find_finding(r3, Severity::Error, "z/a.m3u8: BANDWIDTH 140 kb/s is 27.1% below the measured peak 192 kb/s"));
+    CHECK(find_finding(r3, Severity::Warning, "z/a.m3u8: AVERAGE-BANDWIDTH -33% off the measured average"));
+
+    // No segment read: a CODECS of audio formats alone says the same; without it the two are
+    // added, as for a variant that may hold video.
+    PlaylistRead a_unread = playlist("https://example.com/z/a.m3u8", 3, 6.0, { 96'000, 96'000, 96'000 });
+    const ConformReport r4 = analyze_conformance(master_with("140000", "128000"), { a_unread, large });
+    INFO(finding_list(r4));
+    CHECK(r4.rows[0].peak == Approx(192'000.0));
+    const MasterDecl bare = parse_master_decl("#EXTM3U\n"
+                                              "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"fr\",URI=\"b.m3u8\"\n"
+                                              "#EXT-X-STREAM-INF:BANDWIDTH=140000,AUDIO=\"a\"\n"
+                                              "a.m3u8\n",
+                                              "https://example.com/z/master.m3u8");
+    const ConformReport r5 = analyze_conformance(bare, { a_unread, large });
+    INFO(finding_list(r5));
+    CHECK(r5.rows[0].peak == Approx(128'000.0 + 192'000.0));
+}
+
 TEST_CASE("analyze_conformance notes BANDWIDTHs a hair under the peak once", "[hls_conform]")
 {
     const MasterDecl m = parse_master_decl("#EXTM3U\n"

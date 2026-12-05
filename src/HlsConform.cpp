@@ -1073,13 +1073,36 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         row.read = pr ? static_cast<int>(pr->reads.size()) : 0;
 
         // The audio renditions of its group that have playlists of their own.
+        // A rendition whose playlist is the variant's own (an audio-only
+        // variant listed again in its group) is that playlist, which a
+        // player loads once: it is not a second stream to add.
         std::vector<const PlaylistRead*> audio_reads;
         bool audio_missing = false;
         for (const auto& md : m.media) {
             if (md.type != "AUDIO" || v.audio.empty() || md.group_id != v.audio || md.uri.empty()) continue;
+            if (md.uri == v.uri) continue;
             const PlaylistRead* ar = read_of(md.uri);
             if (ar && ar->error.empty() && ar->tl.ok) audio_reads.push_back(ar);
             else audio_missing = true;
+        }
+
+        // A variant without video is itself an audio rendition: a rendition of
+        // its group plays in its place, not on top of it, so the two are not
+        // a combination to add up and the larger one counts. Told from the
+        // segments read; where none says, from a CODECS of audio formats alone.
+        bool audio_only = false;
+        if (pr_ok) {
+            bool seen_video = false, seen_audio = false;
+            for (const auto& s : pr->reads) {
+                seen_video = seen_video || s.video.has_value();
+                seen_audio = seen_audio || s.audio.has_value();
+            }
+            if (seen_video || seen_audio) {
+                audio_only = !seen_video;
+            } else if (!v.codecs.empty()) {
+                audio_only = true;
+                for (const auto& c : v.codecs) audio_only = audio_only && parse_codec(c).kind == Track::Audio;
+            }
         }
 
         // ── Bit rates ────────────────────────────────────────────────────────
@@ -1092,12 +1115,16 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
             aavg  = std::max(aavg, ab.average);
             acomplete = acomplete && ab.complete();
         }
-        row.peak = vb.peak + apeak;
-        row.average = vb.average + aavg;
+        row.peak = audio_only ? std::max(vb.peak, apeak) : vb.peak + apeak;
+        row.average = audio_only ? std::max(vb.average, aavg) : vb.average + aavg;
         row.rates_complete = vb.complete() && acomplete && !audio_missing;
-        const std::string split_text = apeak > 0.0 ? std::format(" ({} the variant's playlist + {} its largest audio rendition)",
-                                                                 format_bitrate(vb.peak), format_bitrate(apeak))
-                                                   : std::string();
+        const std::string split_text =
+            apeak <= 0.0 ? std::string()
+            : audio_only ? std::format(" (the larger of {} the variant's playlist and {} its largest audio rendition, which "
+                                       "plays in its place: the variant has no video)",
+                                       format_bitrate(vb.peak), format_bitrate(apeak))
+                         : std::format(" ({} the variant's playlist + {} its largest audio rendition)",
+                                       format_bitrate(vb.peak), format_bitrate(apeak));
         const std::string scope_text = row.rates_complete ? std::string()
             : std::format(" Over the segments whose size is known ({} of {} in its playlist{}): a lower bound.", vb.sized,
                           vb.total, audio_missing ? ", an audio rendition unread" : "");
@@ -1167,8 +1194,11 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
                 const double off = (static_cast<double>(v.avg_bandwidth) - row.average) / row.average;
                 c.note = std::format("AVERAGE-BANDWIDTH {} is {:+.1f}% off the average segment bit rate {}{}.",
                                      c.declared, off * 100.0, format_bitrate(row.average),
-                                     aavg > 0.0 ? std::format(" ({} + {} audio)", format_bitrate(vb.average), format_bitrate(aavg))
-                                                : std::string());
+                                     aavg <= 0.0 ? std::string()
+                                     : audio_only ? std::format(" (the larger of {} and {} audio)", format_bitrate(vb.average),
+                                                                format_bitrate(aavg))
+                                                  : std::format(" ({} + {} audio)", format_bitrate(vb.average),
+                                                                format_bitrate(aavg)));
                 c.sev = std::fabs(off) > kAverageSlack ? Severity::Warning : Severity::Ok;
                 if (c.sev == Severity::Warning)
                     add(Severity::Warning, idx, std::format("{}: AVERAGE-BANDWIDTH {:+.0f}% off the measured average", name,
