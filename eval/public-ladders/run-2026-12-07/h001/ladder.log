@@ -1,0 +1,11 @@
+[WARN]  VMAFAnalyzer: the reference's video starts at 10.033322 s and the distorted input's at 10.000000 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+[INFO]  VMAFAnalyzer: 19037 frames  mean=14.50  min=0.00  p5=0.00  [Analysis]
+mirage_vmaf: pair 2 of 4, https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8: 19037 frame pairs scored
+[WARN]  VMAFAnalyzer: the reference's video starts at 10.033322 s and the distorted input's at 10.000000 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+[INFO]  VMAFAnalyzer: 38074 frames  mean=59.86  min=0.00  p5=6.05  [Analysis]
+mirage_vmaf: pair 1 of 4, https://test-streams.mux.dev/x36xhzz/url_0/193039199_mp4_h264_aac_hd_7.m3u8: 38074 frame pairs scored
+[INFO]  VMAFAnalyzer: 19037 frames  mean=36.56  min=0.00  p5=0.00  [Analysis]
+mirage_vmaf: pair 3 of 4, https://test-streams.mux.dev/x36xhzz/url_4/193039199_mp4_h264_aac_7.m3u8: 19037 frame pairs scored
+[INFO]  VMAFAnalyzer: 38074 frames  mean=44.20  min=0.00  p5=0.00  [Analysis]
+mirage_vmaf: pair 4 of 4, https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8: 38074 frame pairs scored
+mirage_vmaf: 4 of 4 pairs of the ladder scored against https://test-streams.mux.dev/x36xhzz/url_8/193039199_mp4_h264_aac_fhd_7.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

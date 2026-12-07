@@ -1,0 +1,25 @@
+{
+    "programs": [
+        {
+            "streams": [
+                {
+                    "width": 512,
+                    "height": 288,
+                    "r_frame_rate": "30/1",
+                    "start_time": "10.000000"
+                }
+            ]
+        }
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 512,
+            "height": 288,
+            "r_frame_rate": "30/1",
+            "start_time": "10.000000"
+        }
+    ]
+}

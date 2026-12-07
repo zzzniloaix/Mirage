@@ -1,0 +1,5 @@
+started_utc 2026-12-07T19:57:40Z
+ladder	0	2950.0	mirage_vmaf --ladder https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8 --jobs 2 --out report.json
+timeline	0	364.4	mirage_vmaf timeline --report report.json --out timeline.json --threshold 6 --window 50 --min-points 12
+attribute	0	0.5	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --out drops.txt
+attribute-json	0	0.6	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --format json --out drops.json

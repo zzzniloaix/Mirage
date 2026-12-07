@@ -1,0 +1,2 @@
+[INFO]  VMAFAnalyzer: 4080 frames  mean=97.71  min=97.43  p5=97.51  [Analysis]
+mirage_vmaf: 4080 frame pairs scored, report written to mirage_after.json

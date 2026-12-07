@@ -1,0 +1,4 @@
+[INFO]  VMAFAnalyzer: 87 frames  mean=12.30  min=3.36  p5=4.94  [Analysis]
+[WARN]  VMAFAnalyzer: 23.01% of the frames failed to pair by timestamp (26 of 113: 13 unmatched reference, 13 extra distorted), above the threshold of 1% (DECISIONS.md D-028); the scores are those of the 87 frame pairs that paired
+mirage_vmaf: warning: 23.01% of the frames failed to pair by timestamp (26 of 113: 13 unmatched reference, 13 extra distorted), above the threshold of 1% (DECISIONS.md D-028); the scores are those of the 87 frame pairs that paired
+mirage_vmaf: 87 frame pairs scored, report written to mirage_before.json
