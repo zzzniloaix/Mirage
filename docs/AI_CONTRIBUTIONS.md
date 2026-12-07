@@ -86,6 +86,10 @@ The branches `feat/engineer-tools-poc-on-main` (the panels P, S, X, B and L), `f
   - **What the owner asked**: nothing for this change. The owner had asked for evidence on public streams for a paper; the defect was found on the way, and D-095 has such defects fixed without asking.
   - **What the AI did**: Claude Fable 5.2 (via Claude Code) found the defect by setting the HLS check's measured rates beside those of Apple's `mediastreamvalidator` on public test streams, planned the fix, checked the plan against the code, made it with its test (`3276558`), and recorded it as P-098. It saw the new test fail with the fix taken out, in a build that was not committed.
   - **What no committed record backs**: the comparison with the validator, whose record is not committed yet; the run of the unit test suite at `3276558`.
+- **The scorer's time origin and the checks' frame-rate estimate (2026-12-07)**, on the branch `mhv/full-paper`, from the branch above; its commits carry a `Co-Authored-By: Claude Fable 5.2` trailer:
+  - **What the owner asked**: evidence on public streams for a full-length paper. On 2026-12-07 the owner adopted the agent's recommendations on the questions that evidence raised (D-133).
+  - **What the AI did**: Claude Fable 5.2 (via Claude Code) found, on two public test streams, that the scorer paired frames of equal content apart; read the function of the `ffmpeg` program that the alignment plan had missed; measured the alternatives with FFmpeg's libvmaf, and corrected its own first recommendation after the second stream; asked the owner; then wrote the change, its tests and its documents (`3ef0a5d`, `b7bb3a7`, P-099). For the checks it wrote `hls::frame_rate_of()` and its test (`1aae696`), and built another estimate than the one the owner had approved, for the reason P-100 gives, which the owner is asked to confirm.
+  - **What no committed record backs**: the measurements on the public streams and with FFmpeg behind D-133 (a); the runs of the unit test suite at these commits.
 - **Pending owner confirmation**: the owner's review of these commits and of this section.
 
 ## HLS break markers and encrypted segments

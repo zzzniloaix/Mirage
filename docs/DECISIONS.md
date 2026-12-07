@@ -3079,3 +3079,29 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-12-04
 - **Status**: pending owner confirmation
+
+### P-099 The scorer's two time origins as built (D-133 (a))
+
+- **Choice**: what D-133 (a) leaves to the implementation (`3ef0a5d`, documents `b7bb3a7`):
+  - **Each input's own start** (`VMAFTimeOrigin::InputStart`; an explicit pair, a mezzanine). `DecodeCtx::clock()` starts an input at its video stream's start when the format has `AVFMT_TS_DISCONT` and that start is later than the container's, and at the container's start otherwise, as before. This is what `correct_input_start_times()` does when the video stream is the only one a command enables; the analysis reads no other stream. The alignment record's `start_from` then says `video-stream`.
+  - **A common origin** (`VMAFTimeOrigin::Common`; a ladder against its top rung). The origin is timestamp zero for both inputs, not the earlier of the two starts: zero is the one instant that needs neither input's start to be known, and any common instant pairs the same frames (`tests/test_vmaf_align.cpp` has the case with another origin). The record's `timestamp_origin` is `common`, both `start` values are 0 and `start_from` is `zero`; each input's first timestamp is still in its `sequences`.
+  - **Discontinuity sequences with a common origin** keep that origin: a later sequence is not measured from its own first frame, as D-046 has it for each input's own start, so equal timestamps go on pairing after a restart. Two rungs whose sequences restart at timestamps they do not share then pair nothing in that sequence, and the failure rate and its warning say so (D-028); no frame is paired by guessing.
+  - **A warning** in a pair's `warnings` when, with a common origin, the two videos start more than the tolerance apart: the frames before the later start have no partner, and the counts alone do not say why.
+  - **No option** on the command line chooses the origin: the mode does, as D-133 (a) states it.
+- **Alternatives**: the earlier of the two video starts as the common origin, which needs both starts known and changes nothing in the pairs; each sequence's common origin taken anew from the earlier of the two sequences' first frames, which pairs sequences that share no timestamps by their starts, the guess D-133 (a) rules out for a ladder; an information line in place of the warning.
+- **Rationale**: the least that D-133 (a) asks for, with the pairs a reader can check from the timestamps alone.
+- **Result**: `tests/test_vmaf_align.cpp`, "a common origin pairs frames of equal timestamps, in every sequence (D-133)"; `tests/test_vmaf_analyzer.cpp`, "an MPEG-TS input starts at its video, whatever its audio does (D-133)" and "with a common origin, frames of equal timestamps pair (D-133)"; `tests/test_vmaf_ladder.cpp`, the two modes' origins. The first of the analyzer's cases fails with the origin as it was, in a build that was not committed. No record of the unit test suite at these commits is committed, nor a comparison with FFmpeg's libvmaf on the streams that showed the defect: MEASUREMENT PENDING.
+- **Who**: agent
+- **Date**: 2026-12-07
+- **Status**: pending owner confirmation
+
+### P-100 The checks' frame-rate estimate as built: the median of half-segment spans (D-133 (f))
+
+- **Choice**: `hls::frame_rate_of()` (`1aae696`) does not take the median of the intervals between neighbouring frames, which is what the agent recommended and D-133 (f) records. With the timestamps in presentation order and k half the number of intervals, it takes k over the median of the spans of k intervals, one span from each frame that has a frame k places after it. Timestamps that repeat count once. `kRateSlack` is unchanged, and both checks use the function through `conformprobe::read_segment()`.
+- **Why not the decision's letter**: a frame of 59.94 fps is 1501.5 ticks of MPEG-TS's 1/90000 s, written as 1501 and 1502 ticks in turn. The median of single intervals is one of the two, a rate of 59.96 or 59.92, and the check would report the most common frame rate of broadcast-derived streams as wrong. The agent saw this while writing the function, after the owner had answered.
+- **Alternatives**: the median of single intervals with a wider `kRateSlack`, which would no longer tell 30 from 30000/1001; a fit of a line through all timestamps, which one frame far off still moves.
+- **Rationale**: D-133 (f)'s own: an irregular first or last timestamp must not become a frame-rate finding, and 30 must still be told from 30000/1001. An irregular timestamp is the end of two spans at most, so the median does not move; a span of many intervals keeps the rounding small.
+- **Result**: `tests/test_hls_conform.cpp`, "frame_rate_of: the median of half-segment spans": regular cadences in any order, 59.94 fps in ticks of 1/90000 s within `kRateSlack`, 30 told from 30000/1001, a late first frame, leading pictures and an early last frame, one timestamp off in the middle, few frames and repeated timestamps. The manifests of the survey that the old estimate flagged have not all been checked again: MEASUREMENT PENDING.
+- **Who**: agent
+- **Date**: 2026-12-07
+- **Status**: pending owner confirmation; the owner is asked whether the estimate as built stands for D-133 (f)
