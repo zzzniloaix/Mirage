@@ -133,12 +133,18 @@ struct VMAFContextRun {
 // before it stopped.
 struct VMAFAlignment {
     std::string rule             = "reference-timeline";   // D-028's rule A
-    std::string timestamp_origin = "input-start";          // each input's start, as `ffmpeg` without -copyts
+    // "input-start": each input's times from its own start, as `ffmpeg`
+    // without -copyts measures them. "common": both inputs' timestamps as
+    // they are, from timestamp zero, so that frames of equal timestamps pair
+    // (VMAFTimeOrigin, D-133 (a)).
+    std::string timestamp_origin = "input-start";
     std::string grid;             // "reference", or "distorted" when that frame rate is lower
     double      tolerance = std::numeric_limits<double>::quiet_NaN();   // seconds
     // Each input's frame rate ("30000/1001"; "0/1" when unknown), the PTS
     // in seconds its times are measured from (NaN: not known), and where
-    // that came from: "container" (its start time) or "first-frame"; empty
+    // that came from: "container" (its start time), "video-stream" (the
+    // video stream's start, in a format whose timestamps may be
+    // discontinuous), "first-frame", or "zero" (a common origin); empty
     // when not known.
     std::string ref_frame_rate, dis_frame_rate;
     double      ref_start = std::numeric_limits<double>::quiet_NaN();
@@ -168,9 +174,26 @@ struct VMAFAlignment {
 
 // Settings, limits and extra recording for one pair. Default-constructed it
 // is what start() and start_manifest() use.
+// What the two inputs' times are measured from when their frames are paired
+// by timestamp (D-133 (a)).
+enum class VMAFTimeOrigin {
+    // Each input from its own start, the start `ffmpeg` shifts it to zero by
+    // without -copyts when its video stream alone is enabled: the
+    // container's start time, and for a format whose timestamps may be
+    // discontinuous (MPEG-TS, HLS) the video stream's (correct_input_start_times(),
+    // fftools/ffmpeg_opt.c of FFmpeg 8.1.1). For two files that need not
+    // share a clock: an explicit pair, a mezzanine.
+    InputStart,
+    // Both inputs' timestamps as they are, so that frames of equal
+    // timestamps pair. For the rungs of one ladder, whose matching content
+    // has matching timestamps (RFC 8216 section 6.2.4).
+    Common,
+};
+
 struct VMAFOptions {
     unsigned        max_frames = 0;       // stop after this many frame pairs; 0 = until both inputs end
     bool            record_pts = false;   // fill VMAFResult::ref_pts, dis_pts, ref_index, dis_index
+    VMAFTimeOrigin  origin     = VMAFTimeOrigin::InputStart;   // what the inputs' times are measured from
     VMAFScaler      scaler     = VMAFScaler::Bicubic;    // scales the distorted frames (D-024)
     VMAFModelChoice model;
     // Counted up by one for each frame pair scored, for a caller that watches

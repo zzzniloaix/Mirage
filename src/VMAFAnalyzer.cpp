@@ -284,19 +284,40 @@ struct DecodeCtx {
         return static_cast<double>(ts) * tb.num / tb.den;
     }
 
+    // Whether the input's start is its video stream's, not its container's.
+    // `ffmpeg` shifts an input's timestamps by its container's start time,
+    // and for a format whose timestamps may be discontinuous (MPEG-TS, HLS)
+    // by the earliest start of the streams the command enables where that is
+    // later (correct_input_start_times(), fftools/ffmpeg_opt.c of FFmpeg
+    // 8.1.1). The analysis reads the video stream alone, as §5's command
+    // does with -an: audio that starts before the video does not move the
+    // origin (D-133 (a)).
+    bool starts_at_video_stream() const
+    {
+        const AVStream* st = fmt_ctx->streams[vid_idx];
+        if (fmt_ctx->start_time == AV_NOPTS_VALUE || st->start_time == AV_NOPTS_VALUE) return false;
+        if (!(fmt_ctx->iformat->flags & AVFMT_TS_DISCONT)) return false;
+        return av_rescale_q(st->start_time, st->time_base, AV_TIME_BASE_Q) > fmt_ctx->start_time;
+    }
+
+    // The video stream's start in seconds; NaN when it has none.
+    double video_start() const { return seconds(fmt_ctx->streams[vid_idx]->start_time); }
+
     // The video stream's timing for pairing by timestamp (src/VMAFAlign.h):
     // its time base; the frame rate `ffmpeg` gives its filter graph for the
     // stream when the command line names none (av_guess_frame_rate(),
-    // fftools/ffmpeg_demux.c of FFmpeg 8.1.1); and the container's start
-    // time in the stream's time base, rounded as `ffmpeg` rounds the offset
-    // it shifts the input's timestamps by without -copyts.
+    // fftools/ffmpeg_demux.c of FFmpeg 8.1.1); and the input's start in the
+    // stream's time base: the container's start time, rounded as `ffmpeg`
+    // rounds the offset it shifts the input's timestamps by without -copyts,
+    // or the video stream's own (starts_at_video_stream()).
     vmafalign::Clock clock() const
     {
         AVStream* st = fmt_ctx->streams[vid_idx];
         return {
             .time_base  = st->time_base,
             .frame_rate = av_guess_frame_rate(fmt_ctx, st, nullptr),
-            .start      = fmt_ctx->start_time == AV_NOPTS_VALUE
+            .start      = starts_at_video_stream() ? st->start_time
+                          : fmt_ctx->start_time == AV_NOPTS_VALUE
                               ? vmafalign::kNoTimestamp
                               : av_rescale_q(fmt_ctx->start_time, AV_TIME_BASE_Q, st->time_base),
         };
@@ -324,9 +345,11 @@ struct DecodeCtx {
 // What `a` did with the frames of the two inputs, for VMAFResult::alignment.
 void record_alignment(VMAFAlignment& out, const vmafalign::Aligner& a,
                       const DecodeCtx& ref, const vmafalign::Clock& ref_clock,
-                      const DecodeCtx& dis, const vmafalign::Clock& dis_clock)
+                      const DecodeCtx& dis, const vmafalign::Clock& dis_clock, VMAFTimeOrigin origin)
 {
     using vmafalign::Input;
+    const bool common = origin == VMAFTimeOrigin::Common;
+    out.timestamp_origin = common ? "common" : "input-start";
     out.grid      = input_name(a.grid());
     out.tolerance = av_q2d(a.tolerance());
     const auto input = [&](Input in, const DecodeCtx& ctx, const vmafalign::Clock& clock,
@@ -334,7 +357,9 @@ void record_alignment(VMAFAlignment& out, const vmafalign::Aligner& a,
         rate = std::format("{}/{}", clock.frame_rate.num, clock.frame_rate.den);
         if (const std::optional<int64_t> s = a.start(in)) {
             start = ctx.seconds(*s);
-            from  = a.start_from_clock(in) ? "container" : "first-frame";
+            from  = common ? "zero"
+                    : !a.start_from_clock(in) ? "first-frame"
+                    : ctx.starts_at_video_stream() ? "video-stream" : "container";
         }
     };
     input(Input::Reference, ref, ref_clock, out.ref_frame_rate, out.ref_start, out.ref_start_from);
@@ -550,12 +575,28 @@ void VMAFAnalyzer::analyze_pair(VMAFResult& result, std::stop_token st,
 
     // The two inputs' frames are paired by timestamp (src/VMAFAlign.h,
     // DECISIONS.md D-028).
-    const vmafalign::Clock ref_clock = ref_ctx.clock();
-    const vmafalign::Clock dis_clock = dis_ctx.clock();
-    vmafalign::Aligner aligner(ref_clock, dis_clock);
+    // Each input from its own start, or both from timestamp zero, the one
+    // instant that needs neither input's start to be known (D-133 (a)).
+    vmafalign::Clock ref_clock = ref_ctx.clock();
+    vmafalign::Clock dis_clock = dis_ctx.clock();
+    const bool common_origin = opts.origin == VMAFTimeOrigin::Common;
+    if (common_origin) {
+        ref_clock.start = 0;
+        dis_clock.start = 0;
+    }
+    vmafalign::Aligner aligner(ref_clock, dis_clock, common_origin);
     if (!aligner.ok()) {
         cleanup();
         return fail(aligner.error());
+    }
+    if (common_origin) {
+        // Frames before the later of the two starts have no partner: said
+        // once, since the counts alone don't say why.
+        const double rs = ref_ctx.video_start(), ds = dis_ctx.video_start();
+        if (!std::isnan(rs) && !std::isnan(ds) && std::fabs(rs - ds) > av_q2d(aligner.tolerance()))
+            warn(std::format("the reference's video starts at {:.6f} s and the distorted input's at {:.6f} s: "
+                                  "frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and "
+                                  "the frames before the later start have no partner", rs, ds));
     }
 
     unsigned frame_idx = 0;      // frame pairs scored
@@ -779,7 +820,7 @@ void VMAFAnalyzer::analyze_pair(VMAFResult& result, std::stop_token st,
     }
 
     // How the frames paired, with a warning above the threshold (D-028).
-    record_alignment(result.alignment, aligner, ref_ctx, ref_clock, dis_ctx, dis_clock);
+    record_alignment(result.alignment, aligner, ref_ctx, ref_clock, dis_ctx, dis_clock, opts.origin);
     if (result.alignment.exceeded) warn(result.alignment.warning);
 
     // How each input ended (before cleanup() resets the decode contexts).

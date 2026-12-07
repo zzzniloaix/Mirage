@@ -194,7 +194,14 @@ public:
     // ok() is false, and error() says why, when the reference's frame rate
     // is unknown or a time base isn't positive, or when the times can't be
     // compared exactly within kMaxTicksPerSecond.
-    Aligner(const Clock& reference, const Clock& distorted);
+    //
+    // With common_origin both inputs' times are measured from one instant
+    // through every discontinuity sequence (D-133 (a)): the caller gives both
+    // clocks a start that is the same instant, and a later sequence keeps
+    // it, where otherwise each input's sequence is measured from its own
+    // first frame (D-046). Frames of equal timestamps then pair, in every
+    // sequence.
+    Aligner(const Clock& reference, const Clock& distorted, bool common_origin = false);
 
     bool               ok()    const { return error_.empty(); }
     const std::string& error() const { return error_; }
@@ -254,6 +261,7 @@ private:
         return in == Input::Reference ? Input::Distorted : Input::Reference;
     }
     int64_t ticks(const Side& s, int64_t timestamp) const;
+    bool    common_origin_ = false;
     void    fail(Input in, const Entry& e, Reason r);
     void    unpaired_grid_frame(const Entry& g);
     void    close_interval(std::optional<int64_t> left, std::optional<int64_t> right);
