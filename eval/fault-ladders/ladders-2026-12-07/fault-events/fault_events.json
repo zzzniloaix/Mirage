@@ -1,0 +1,167 @@
+{
+ "min_points": 12,
+ "rows": [
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/keyframe": 2,
+    "playlist/segment": 4
+   },
+   "exit": 0,
+   "fault": "starved",
+   "ladder": "starved",
+   "margin_s": 0.0,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/keyframe": 4,
+    "playlist/segment": 6
+   },
+   "exit": 0,
+   "fault": "starved",
+   "ladder": "starved",
+   "margin_s": 0.5,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/keyframe": 1,
+    "playlist/segment": 2
+   },
+   "exit": 0,
+   "fault": "starved",
+   "ladder": "starved",
+   "margin_s": 0.0,
+   "mode": "mezz"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/keyframe": 2,
+    "playlist/segment": 3
+   },
+   "exit": 0,
+   "fault": "starved",
+   "ladder": "starved",
+   "margin_s": 0.5,
+   "mode": "mezz"
+  },
+  {
+   "drops_with_a_fault_frame": 7,
+   "events": {
+    "decoder/keyframe": 16,
+    "playlist/discontinuity": 4,
+    "playlist/segment": 18,
+    "scte35/ad_break": 2,
+    "scte35/cue_in": 2,
+    "scte35/cue_out": 2
+   },
+   "exit": 0,
+   "fault": "ad-low",
+   "ladder": "adlow",
+   "margin_s": 0.0,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 7,
+   "events": {
+    "decoder/keyframe": 18,
+    "playlist/discontinuity": 4,
+    "playlist/segment": 20,
+    "scte35/ad_break": 2,
+    "scte35/cue_in": 2,
+    "scte35/cue_out": 2
+   },
+   "exit": 0,
+   "fault": "ad-low",
+   "ladder": "adlow",
+   "margin_s": 0.5,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 7,
+   "events": {
+    "decoder/keyframe": 11,
+    "playlist/discontinuity": 2,
+    "playlist/segment": 9,
+    "scte35/ad_break": 1,
+    "scte35/cue_in": 1,
+    "scte35/cue_out": 1
+   },
+   "exit": 0,
+   "fault": "ad-low",
+   "ladder": "adlow",
+   "margin_s": 0.0,
+   "mode": "mezz"
+  },
+  {
+   "drops_with_a_fault_frame": 7,
+   "events": {
+    "decoder/keyframe": 12,
+    "playlist/discontinuity": 2,
+    "playlist/segment": 10,
+    "scte35/ad_break": 1,
+    "scte35/cue_in": 1,
+    "scte35/cue_out": 1
+   },
+   "exit": 0,
+   "fault": "ad-low",
+   "ladder": "adlow",
+   "margin_s": 0.5,
+   "mode": "mezz"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "playlist/segment": 2
+   },
+   "exit": 0,
+   "fault": "packet-loss",
+   "ladder": "packetloss",
+   "margin_s": 0.0,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/corrupt_packet": 1,
+    "decoder/keyframe": 2,
+    "playlist/segment": 4
+   },
+   "exit": 0,
+   "fault": "packet-loss",
+   "ladder": "packetloss",
+   "margin_s": 0.5,
+   "mode": "top"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "playlist/segment": 1
+   },
+   "exit": 0,
+   "fault": "packet-loss",
+   "ladder": "packetloss",
+   "margin_s": 0.0,
+   "mode": "mezz"
+  },
+  {
+   "drops_with_a_fault_frame": 1,
+   "events": {
+    "decoder/corrupt_packet": 1,
+    "decoder/keyframe": 1,
+    "playlist/segment": 2
+   },
+   "exit": 0,
+   "fault": "packet-loss",
+   "ladder": "packetloss",
+   "margin_s": 0.5,
+   "mode": "mezz"
+  }
+ ],
+ "threshold": 6.0,
+ "window": 50
+}

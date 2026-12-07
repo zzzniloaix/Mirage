@@ -1,0 +1,9 @@
+[INFO]  VMAFAnalyzer: 7968 frames  mean=92.31  min=76.13  p5=84.93  [Analysis]
+mirage_vmaf: pair 1 of 4, ../v720/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=87.02  min=44.43  p5=76.22  [Analysis]
+mirage_vmaf: pair 2 of 4, ../v540/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=73.17  min=41.88  p5=56.82  [Analysis]
+mirage_vmaf: pair 3 of 4, ../v360/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=35.79  min=5.73  p5=14.56  [Analysis]
+mirage_vmaf: pair 4 of 4, ../v234/out.m3u8: 7968 frame pairs scored
+mirage_vmaf: 4 of 4 pairs of the ladder scored against ../v1080/out.m3u8 (top-rung), 0 entries skipped, 3 at a time; the run is complete; report written to report.json

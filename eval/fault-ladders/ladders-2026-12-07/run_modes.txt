@@ -1,0 +1,27 @@
+started_utc 2026-12-07T19:42:35Z
+mirage_vmaf sha256 003325737c6449723bc6a7d86181b2492c5b11fd67a3b2ffa93c0393363c199c, built from 3ef0a5d95d61a542b9561cdf0a67a300cc47455d
+ladders-2026-12-07/none top ladder exit 0
+ladders-2026-12-07/none top timeline exit 0
+ladders-2026-12-07/none top attribute exit 0
+ladders-2026-12-07/none mezz ladder exit 0
+ladders-2026-12-07/none mezz timeline exit 0
+ladders-2026-12-07/none mezz attribute exit 0
+ladders-2026-12-07/starved top ladder exit 0
+ladders-2026-12-07/starved top timeline exit 0
+ladders-2026-12-07/starved top attribute exit 0
+ladders-2026-12-07/starved mezz ladder exit 0
+ladders-2026-12-07/starved mezz timeline exit 0
+ladders-2026-12-07/starved mezz attribute exit 0
+ladders-2026-12-07/adlow top ladder exit 0
+ladders-2026-12-07/adlow top timeline exit 0
+ladders-2026-12-07/adlow top attribute exit 0
+ladders-2026-12-07/adlow mezz ladder exit 0
+ladders-2026-12-07/adlow mezz timeline exit 0
+ladders-2026-12-07/adlow mezz attribute exit 0
+ladders-2026-12-07/packetloss top ladder exit 0
+ladders-2026-12-07/packetloss top timeline exit 0
+ladders-2026-12-07/packetloss top attribute exit 0
+ladders-2026-12-07/packetloss mezz ladder exit 0
+ladders-2026-12-07/packetloss mezz timeline exit 0
+ladders-2026-12-07/packetloss mezz attribute exit 0
+finished_utc 2026-12-07T20:55:30Z

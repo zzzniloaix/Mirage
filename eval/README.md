@@ -14,6 +14,7 @@ The evaluation's scripts and their committed outputs. The numbers in this reposi
 | `test_runs/` | records of the unit test suites run at a commit, which the PR descriptions quote (`test_runs/README.md`) |
 | `timeline/` | Phase 3's end-to-end results, §3.2's two acceptance tests and the work order's example, reproduced from one command and checked against the generated ladders' layouts, and its records (`timeline/README.md`) |
 | `public-survey/` | `mirage_hlscheck` and `mirage_dashcheck` over the public manifests that five open-source players name in their test and demo lists, and the HLS reports beside those of Apple's `mediastreamvalidator` and `hlsreport` (`public-survey/README.md`; D-133 (d)) |
+| `fault-ladders/` | ladders encoded from openly licensed clips with one fault each at a known place, scored against their top rung and against a mezzanine: what detection finds and what the listing says, a sweep over T, and a scripted session with a held response (`fault-ladders/README.md`; D-133 (b), (c)) |
 
 ## Rerunning every measurement: run_all.sh
 

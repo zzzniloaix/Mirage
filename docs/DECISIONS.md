@@ -3120,3 +3120,20 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-12-07
 - **Status**: pending owner confirmation
+
+### P-102 The fault ladders: how they are made, what is recorded, and how the faults are checked (D-133 (b), (c))
+
+- **Choice**: what D-133 (b) and (c) leave to the implementation (`eval/fault-ladders/README.md`):
+  - **One program in every rung and in the mezzanine**: each rung is three encoder runs, the main content before the ad, the ad, and the main content after it, as a stitched ad is encoded apart from the stream; the timestamps go on through both splices and each PID's continuity counter goes on from one run to the next, so that a splice is a change of content and of nothing else. Every segment is one closed GOP. The rungs are video only.
+  - **Where the faults are**: the starved segment is main segment 50 and the cut packets are in main segment 60, both after the ad; the cut starts halfway into the file. The response held is that of `v540/main_040.ts`. The ad is the trailer's seconds 10 to 42. D-133 (b) names none of these places.
+  - **The mezzanine** is the program encoded once, losslessly, in one file with the timestamps of the rungs; the three fault ladders use the fault-free ladder's.
+  - **Found** means that a drop on the fault rung's curve has a frame of the fault. For the ad, whose 768 frames several drops cover, the record gives how many of its frames lie in such drops. A drop with no frame of the fault is counted as another drop, on the fault rung's curve or on the others; on the fault-free ladder every drop is one.
+  - **The sweep** asks each timeline for the drops of T 6, 8, 10, 12, 15, 20, 25 and 30 with W 50 and N 12, from the document and the report, scoring nothing again.
+  - **The events** listed for a fault's drops are counted without margins and with 0.5 s on either side.
+  - **Committed**: the scripts, each ladder's layout, commands and playlists, each run's report, timeline and answers (xz), the tables; the bytes cut out of the one segment. **Not committed**: the clips, the segments, the mezzanine.
+- **Alternatives**: one encoder run per rung with the ad spliced in before encoding, in which the encoder carries its rate control across the splice; faults before the ad; a mezzanine per ladder; a fault counted as found only when a drop covers a given share of its frames.
+- **Rationale**: a ladder as a packager with an ad stitcher would make it, with one difference from the fault-free ladder at a place the layout records; and counts that say what the detector marked without a threshold of their own.
+- **Result**: `eval/fault-ladders/README.md` quotes `check_faults.tsv`, `sweep/sweep.tsv` and `fault-events/fault_events.tsv`. The encodes are not the same bytes from run to run: the rungs' measured BANDWIDTH differs between the four ladders, so a number of this record is that of these encodes.
+- **Who**: agent
+- **Date**: 2026-12-07
+- **Status**: pending owner confirmation

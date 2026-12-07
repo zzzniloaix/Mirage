@@ -1,0 +1,11 @@
+[INFO]  VMAFAnalyzer: 7968 frames  mean=86.94  min=44.20  p5=76.15  [Analysis]
+mirage_vmaf: pair 3 of 5, ../v540/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=92.38  min=76.45  p5=84.92  [Analysis]
+mirage_vmaf: pair 2 of 5, ../v720/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=97.11  min=86.21  p5=93.79  [Analysis]
+mirage_vmaf: pair 1 of 5, ../v1080/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=72.95  min=41.10  p5=56.22  [Analysis]
+mirage_vmaf: pair 4 of 5, ../v360/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=35.57  min=5.67  p5=14.10  [Analysis]
+mirage_vmaf: pair 5 of 5, ../v234/out.m3u8: 7968 frame pairs scored
+mirage_vmaf: 5 of 5 pairs of the ladder scored against ../mezzanine.mkv (mezzanine), 0 entries skipped, 3 at a time; the run is complete; report written to report.json

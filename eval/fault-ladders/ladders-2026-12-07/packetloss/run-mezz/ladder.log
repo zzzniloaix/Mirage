@@ -1,0 +1,15 @@
+[mpegts @ 0xa4ac80a00] Packet corrupt (stream = 0, dts = 25671000).
+[hls @ 0xa4ac80c80] Packet corrupt (stream = 0, dts = 25667250).
+[h264 @ 0xa4ace4700] Reference 4 >= 4
+[h264 @ 0xa4ace4700] error while decoding MB 50 12, bytestream 102454
+[INFO]  VMAFAnalyzer: 7968 frames  mean=87.00  min=8.23  p5=76.49  [Analysis]
+mirage_vmaf: pair 3 of 5, ../v540/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=92.37  min=76.35  p5=84.88  [Analysis]
+mirage_vmaf: pair 2 of 5, ../v720/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=97.11  min=86.14  p5=93.86  [Analysis]
+mirage_vmaf: pair 1 of 5, ../v1080/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=72.96  min=42.10  p5=56.06  [Analysis]
+mirage_vmaf: pair 4 of 5, ../v360/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=35.54  min=5.32  p5=13.86  [Analysis]
+mirage_vmaf: pair 5 of 5, ../v234/out.m3u8: 7968 frame pairs scored
+mirage_vmaf: 5 of 5 pairs of the ladder scored against ../mezzanine.mkv (mezzanine), 0 entries skipped, 3 at a time; the run is complete; report written to report.json

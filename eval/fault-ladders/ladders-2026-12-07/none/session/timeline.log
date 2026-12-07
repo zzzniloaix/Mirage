@@ -1,0 +1,8 @@
+mirage_vmaf timeline: variant 0 (1 of 5), ../v1080/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 1 (2 of 5), ../v720/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 2 (3 of 5), ../v540/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 3 (4 of 5), ../v360/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 4 (5 of 5), ../v234/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: session 0 of ../session/plan.json: 3 spans over reference frames 0-7967
+mirage_vmaf timeline: session 0's fetch: 87 files from http://127.0.0.1:56407/, 0 failed
+mirage_vmaf timeline: 947 events on 7968 reference frames, offsets in seconds on the reference's playlist time; 75 drops on 4 curves and 20 on the session's; 0 warnings; document written to ../session/timeline.json
