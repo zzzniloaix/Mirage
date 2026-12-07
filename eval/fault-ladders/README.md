@@ -17,7 +17,7 @@ Per ladder the directory has `layout.json`, `cmd.txt` (every ffmpeg and ffprobe 
 
 `run_modes.sh` scores a ladder in both reference modes, builds each timeline with detection and asks for its drops (`run_modes.txt`: `mirage_vmaf` built from `3ef0a5d`, its SHA-256, every step's exit status). Each `run-top/` and `run-mezz/` has `report.json`, `timeline.json`, `drops.json` and `drops.txt`, compressed with xz, and the logs. To run a script of this directory on them again, decompress them first (`xz -dk`).
 
-`check_faults.py` compares the drops of `drops.json` with the fault's frames (`check_faults.tsv`), at T 6, W 50, N 12:
+`check_faults.py` compares the drops of `drops.json` with the fault's frames (`check_faults.tsv`), at T 6, W 50, N 12. "Found" says that a drop has a frame of the fault and no more: the sweep below has the control, what the detector marks at the same frames without the fault:
 
 | Ladder | Mode | Fault's frames | Found | The drop with the largest magnitude that meets it | Magnitude | Other drops, that curve / the others |
 |---|---|---|---|---|---|---|
@@ -28,18 +28,33 @@ Per ladder the directory has `layout.json`, `cmd.txt` (every ffmpeg and ffprobe 
 | `packetloss` | top | 6528 to 6623 | yes | 6577 to 6614 | 82.371 | 26 / 55 |
 | `packetloss` | mezz | 6528 to 6623 | yes | 6577 to 6614 | 82.302 | 27 / 53 |
 
-`sweep.py` asks each timeline again for the drops other thresholds find, without scoring anything again (`sweep/sweep.tsv`, `sweep/sweep.json`). For `none`, the drops on every curve; for a fault ladder, on the 540p rung's curve: whether a drop has a frame of the fault, how many of the fault's frames lie in such drops, and how many other drops that curve has:
+`sweep.py` asks each timeline again for the drops other thresholds find, without scoring anything again (`sweep/sweep.tsv`, `sweep/sweep.json`). For `none`, the drops on every curve and the frames they cover; for a fault ladder, on the 540p rung's curve: whether a drop has a frame of the fault, how many of the fault's frames lie in such drops, how many of the same frames lie in drops on `none`, the ladder without a fault, in the same mode at the same T, as a control, and how many other drops that curve has:
 
 | Ladder | Mode | T 6 | T 8 | T 10 | T 12 | T 15 | T 20 | T 25 | T 30 |
 |---|---|---|---|---|---|---|---|---|---|
 | `none`, drops on every curve | top | 75 | 67 | 46 | 39 | 26 | 21 | 17 | 10 |
 | `none`, drops on every curve | mezz | 84 | 70 | 48 | 35 | 26 | 22 | 17 | 10 |
-| `starved`, the fault rung | top | found, 87 of 96; 28 other | found, 83 of 96; 13 other | found, 80 of 96; 8 other | found, 77 of 96; 7 other | found, 63 of 96; 1 other | found, 63 of 96; 0 other | found, 62 of 96; 0 other | found, 57 of 96; 0 other |
-| `starved`, the fault rung | mezz | found, 87 of 96; 28 other | found, 84 of 96; 15 other | found, 81 of 96; 8 other | found, 78 of 96; 5 other | found, 75 of 96; 1 other | found, 63 of 96; 0 other | found, 62 of 96; 0 other | missed, 0 of 96; 0 other |
-| `adlow`, the fault rung | top | found, 710 of 768; 25 other | found, 706 of 768; 12 other | found, 701 of 768; 6 other | found, 696 of 768; 7 other | found, 682 of 768; 2 other | found, 616 of 768; 0 other | found, 575 of 768; 0 other | found, 336 of 768; 0 other |
-| `adlow`, the fault rung | mezz | found, 710 of 768; 26 other | found, 706 of 768; 12 other | found, 702 of 768; 6 other | found, 699 of 768; 7 other | found, 683 of 768; 2 other | found, 617 of 768; 0 other | found, 581 of 768; 0 other | found, 338 of 768; 0 other |
-| `packetloss`, the fault rung | top | found, 38 of 96; 26 other | found, 37 of 96; 12 other | found, 35 of 96; 7 other | found, 35 of 96; 7 other | found, 35 of 96; 1 other | found, 35 of 96; 0 other | found, 35 of 96; 0 other | found, 35 of 96; 0 other |
-| `packetloss`, the fault rung | mezz | found, 38 of 96; 27 other | found, 37 of 96; 15 other | found, 35 of 96; 7 other | found, 35 of 96; 6 other | found, 35 of 96; 1 other | found, 35 of 96; 0 other | found, 35 of 96; 0 other | found, 35 of 96; 0 other |
+| `none`, frames in drops by rung, of 7968 | top | 720p 750, 540p 1256, 360p 6910, 234p 7874 | 720p 210, 540p 553, 360p 5103, 234p 7871 | 720p 23, 540p 255, 360p 4013, 234p 7868 | 540p 172, 360p 1476, 234p 7863 | 540p 19, 360p 544, 234p 7849 | 360p 210, 234p 6844 | 360p 75, 234p 6514 | 234p 759 |
+| `none`, frames in drops by rung, of 7968 | mezz | 720p 759, 540p 1303, 360p 6843, 234p 7874 | 720p 372, 540p 564, 360p 5272, 234p 7871 | 720p 23, 540p 255, 360p 3482, 234p 7868 | 540p 153, 360p 1091, 234p 7864 | 540p 15, 360p 606, 234p 7837 | 360p 214, 234p 6800 | 360p 75, 234p 6482 | 234p 760 |
+| `starved`, the fault rung | top | found, 87 of 96, 0 without the fault; 28 other | found, 83 of 96, 0 without the fault; 13 other | found, 80 of 96, 0 without the fault; 8 other | found, 77 of 96, 0 without the fault; 7 other | found, 63 of 96, 0 without the fault; 1 other | found, 63 of 96, 0 without the fault; 0 other | found, 62 of 96, 0 without the fault; 0 other | found, 57 of 96, 0 without the fault; 0 other |
+| `starved`, the fault rung | mezz | found, 87 of 96, 0 without the fault; 28 other | found, 84 of 96, 0 without the fault; 15 other | found, 81 of 96, 0 without the fault; 8 other | found, 78 of 96, 0 without the fault; 5 other | found, 75 of 96, 0 without the fault; 1 other | found, 63 of 96, 0 without the fault; 0 other | found, 62 of 96, 0 without the fault; 0 other | missed, 0 of 96, 0 without the fault; 0 other |
+| `adlow`, the fault rung | top | found, 710 of 768, 412 without the fault; 25 other | found, 706 of 768, 40 without the fault; 12 other | found, 701 of 768, 14 without the fault; 6 other | found, 696 of 768, 0 without the fault; 7 other | found, 682 of 768, 0 without the fault; 2 other | found, 616 of 768, 0 without the fault; 0 other | found, 575 of 768, 0 without the fault; 0 other | found, 336 of 768, 0 without the fault; 0 other |
+| `adlow`, the fault rung | mezz | found, 710 of 768, 464 without the fault; 26 other | found, 706 of 768, 91 without the fault; 12 other | found, 702 of 768, 15 without the fault; 6 other | found, 699 of 768, 0 without the fault; 7 other | found, 683 of 768, 0 without the fault; 2 other | found, 617 of 768, 0 without the fault; 0 other | found, 581 of 768, 0 without the fault; 0 other | found, 338 of 768, 0 without the fault; 0 other |
+| `packetloss`, the fault rung | top | found, 38 of 96, 38 without the fault; 26 other | found, 37 of 96, 35 without the fault; 12 other | found, 35 of 96, 0 without the fault; 7 other | found, 35 of 96, 0 without the fault; 7 other | found, 35 of 96, 0 without the fault; 1 other | found, 35 of 96, 0 without the fault; 0 other | found, 35 of 96, 0 without the fault; 0 other | found, 35 of 96, 0 without the fault; 0 other |
+| `packetloss`, the fault rung | mezz | found, 38 of 96, 38 without the fault; 27 other | found, 37 of 96, 34 without the fault; 15 other | found, 35 of 96, 0 without the fault; 7 other | found, 35 of 96, 0 without the fault; 6 other | found, 35 of 96, 0 without the fault; 1 other | found, 35 of 96, 0 without the fault; 0 other | found, 35 of 96, 0 without the fault; 0 other | found, 35 of 96, 0 without the fault; 0 other |
+
+At T 6 the control is clean for `starved` alone. Inside the ad, and at the frames that the cut packets damage, 6577 to 6611, the detector marks drops with no fault at all: `none` has 412 of the ad's 768 frames in drops (464 against the mezzanine) and a drop over the same frames 6577 to 6614 as the drop of `packetloss`. What the fault adds at T 6 is depth, the drops' `drop_magnitude` in VMAF points:
+
+| Ladder | Mode | Deepest drop with a frame of the fault | The same on `none` |
+|---|---|---|---|
+| `starved` | top | 47.818 | no drop |
+| `starved` | mezz | 48.333 | no drop |
+| `adlow` | top | 89.727 | 16.816 |
+| `adlow` | mezz | 90.030 | 20.241 |
+| `packetloss` | top | 82.371 | 13.123 |
+| `packetloss` | mezz | 82.302 | 13.677 |
+
+From T 12 `none` has no drop at any fault's frames in either mode; at T 20 its 540p rung has no drop at all and each fault ladder's 540p rung has only the fault's. On the two lowest rungs of `none` the drops cover most of the program at T 6, 6910 and 7874 of 7968 frames against the top rung: the baseline is the median of the last W scores that were not low, so a rung that settles below the level of its first frames stays low.
 
 `fault_events.py` counts the events the answers list for the drops that have a frame of the fault, without margins and with 0.5 s on either side (`fault-events/fault_events.tsv`):
 

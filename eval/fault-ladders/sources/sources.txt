@@ -13,5 +13,9 @@ ad: 32 s of the Sintel trailer from its second 10 on, 1920x1080, 24 fps, 4:2:0 8
   fetched_utc   2026-12-05T00:14:28Z
   sha256        5359b4215c4308839d127f46beba972b7458cb03ea507196d6e93fc51b1d5209  (the whole file, 3897338763 bytes)
 
-Big Buck Bunny (c) 2008 Blender Foundation, www.bigbuckbunny.org, and Sintel (c) Blender Foundation,
-durian.blender.org, are licensed under Creative Commons Attribution 3.0.
+Both films are licensed under Creative Commons Attribution 3.0, with these attributions
+(https://peach.blender.org/about/ and https://durian.blender.org/sharing/, read 2026-12-07 UTC):
+  (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+  (c) copyright Blender Foundation | durian.blender.org
+Both files are in Xiph.org Video Test Media [derf's collection], https://media.xiph.org/video/derf/;
+both addresses answered on 2026-12-07 (UTC), the trailer's with the size above.

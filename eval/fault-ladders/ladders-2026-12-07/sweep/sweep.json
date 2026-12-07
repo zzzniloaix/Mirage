@@ -11,8 +11,15 @@
     "v720": 14
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7874,
+    "v360": 6910,
+    "v540": 1256,
+    "v720": 750
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 8,
@@ -24,8 +31,15 @@
     "v720": 7
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7871,
+    "v360": 5103,
+    "v540": 553,
+    "v720": 210
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 10,
@@ -37,8 +51,15 @@
     "v720": 1
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7868,
+    "v360": 4013,
+    "v540": 255,
+    "v720": 23
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 12,
@@ -49,8 +70,14 @@
     "v540": 6
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7863,
+    "v360": 1476,
+    "v540": 172
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 15,
@@ -61,8 +88,14 @@
     "v540": 1
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7849,
+    "v360": 544,
+    "v540": 19
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 20,
@@ -72,8 +105,13 @@
     "v360": 5
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 6844,
+    "v360": 210
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 25,
@@ -83,8 +121,13 @@
     "v360": 3
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 6514,
+    "v360": 75
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 30,
@@ -93,8 +136,12 @@
     "v234": 10
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 759
+   },
    "ladder": "none",
-   "mode": "top"
+   "mode": "top",
+   "program_frames": 7968
   },
   {
    "T": 6,
@@ -107,8 +154,16 @@
     "v720": 15
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v1080": 19,
+    "v234": 7874,
+    "v360": 6843,
+    "v540": 1303,
+    "v720": 759
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 8,
@@ -120,8 +175,15 @@
     "v720": 8
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7871,
+    "v360": 5272,
+    "v540": 564,
+    "v720": 372
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 10,
@@ -133,8 +195,15 @@
     "v720": 1
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7868,
+    "v360": 3482,
+    "v540": 255,
+    "v720": 23
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 12,
@@ -145,8 +214,14 @@
     "v540": 5
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7864,
+    "v360": 1091,
+    "v540": 153
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 15,
@@ -157,8 +232,14 @@
     "v540": 1
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 7837,
+    "v360": 606,
+    "v540": 15
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 20,
@@ -168,8 +249,13 @@
     "v360": 6
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 6800,
+    "v360": 214
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 25,
@@ -179,8 +265,13 @@
     "v360": 3
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 6482,
+    "v360": 75
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 30,
@@ -189,11 +280,18 @@
     "v234": 10
    },
    "exit": 0,
+   "frames_in_drops_by_rung": {
+    "v234": 760
+   },
    "ladder": "none",
-   "mode": "mezz"
+   "mode": "mezz",
+   "program_frames": 7968
   },
   {
    "T": 6,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 47.81811038111006,
    "drops": 81,
    "drops_on_fault_rung": 29,
    "drops_on_other_rungs": 52,
@@ -211,6 +309,9 @@
   },
   {
    "T": 8,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 47.39872448258268,
    "drops": 63,
    "drops_on_fault_rung": 14,
    "drops_on_other_rungs": 49,
@@ -228,6 +329,9 @@
   },
   {
    "T": 10,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 47.034399516165706,
    "drops": 51,
    "drops_on_fault_rung": 9,
    "drops_on_other_rungs": 42,
@@ -245,6 +349,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 46.73307638216221,
    "drops": 39,
    "drops_on_fault_rung": 8,
    "drops_on_other_rungs": 31,
@@ -262,6 +369,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 46.568936952017694,
    "drops": 25,
    "drops_on_fault_rung": 2,
    "drops_on_other_rungs": 23,
@@ -279,6 +389,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 46.16963960237899,
    "drops": 22,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 21,
@@ -296,6 +409,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 43.06076783227242,
    "drops": 16,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 15,
@@ -313,6 +429,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 39.575841731601884,
    "drops": 10,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 9,
@@ -330,6 +449,9 @@
   },
   {
    "T": 6,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 48.33345476528439,
    "drops": 84,
    "drops_on_fault_rung": 29,
    "drops_on_other_rungs": 55,
@@ -347,6 +469,9 @@
   },
   {
    "T": 8,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 48.0308470724182,
    "drops": 66,
    "drops_on_fault_rung": 16,
    "drops_on_other_rungs": 50,
@@ -364,6 +489,9 @@
   },
   {
    "T": 10,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 47.45248301200148,
    "drops": 50,
    "drops_on_fault_rung": 9,
    "drops_on_other_rungs": 41,
@@ -381,6 +509,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 47.07552101059986,
    "drops": 39,
    "drops_on_fault_rung": 6,
    "drops_on_other_rungs": 33,
@@ -398,6 +529,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 46.90452654858686,
    "drops": 25,
    "drops_on_fault_rung": 2,
    "drops_on_other_rungs": 23,
@@ -415,6 +549,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 46.42929605049268,
    "drops": 23,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 22,
@@ -432,6 +569,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 43.023232801998844,
    "drops": 17,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 16,
@@ -449,6 +589,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": null,
    "drops": 9,
    "drops_on_fault_rung": 0,
    "drops_on_other_rungs": 9,
@@ -466,6 +609,9 @@
   },
   {
    "T": 6,
+   "control_deepest": 16.81589195534619,
+   "control_frames_covered": 412,
+   "deepest": 89.72695754642821,
    "drops": 86,
    "drops_on_fault_rung": 32,
    "drops_on_other_rungs": 54,
@@ -483,6 +629,9 @@
   },
   {
    "T": 8,
+   "control_deepest": 13.373911226739168,
+   "control_frames_covered": 40,
+   "deepest": 89.72695754642821,
    "drops": 71,
    "drops_on_fault_rung": 19,
    "drops_on_other_rungs": 52,
@@ -500,6 +649,9 @@
   },
   {
    "T": 10,
+   "control_deepest": 13.02516776709686,
+   "control_frames_covered": 14,
+   "deepest": 89.72695754642821,
    "drops": 53,
    "drops_on_fault_rung": 13,
    "drops_on_other_rungs": 40,
@@ -517,6 +669,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 89.72695754642821,
    "drops": 44,
    "drops_on_fault_rung": 14,
    "drops_on_other_rungs": 30,
@@ -534,6 +689,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 89.72695754642821,
    "drops": 34,
    "drops_on_fault_rung": 9,
    "drops_on_other_rungs": 25,
@@ -551,6 +709,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 89.72695754642821,
    "drops": 28,
    "drops_on_fault_rung": 6,
    "drops_on_other_rungs": 22,
@@ -568,6 +729,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 89.72695754642821,
    "drops": 21,
    "drops_on_fault_rung": 5,
    "drops_on_other_rungs": 16,
@@ -585,6 +749,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 84.21126222401402,
    "drops": 15,
    "drops_on_fault_rung": 4,
    "drops_on_other_rungs": 11,
@@ -602,6 +769,9 @@
   },
   {
    "T": 6,
+   "control_deepest": 20.240781538495,
+   "control_frames_covered": 464,
+   "deepest": 90.0299958209795,
    "drops": 87,
    "drops_on_fault_rung": 33,
    "drops_on_other_rungs": 54,
@@ -619,6 +789,9 @@
   },
   {
    "T": 8,
+   "control_deepest": 16.72326575013676,
+   "control_frames_covered": 91,
+   "deepest": 90.0299958209795,
    "drops": 74,
    "drops_on_fault_rung": 19,
    "drops_on_other_rungs": 55,
@@ -636,6 +809,9 @@
   },
   {
    "T": 10,
+   "control_deepest": 13.614154435979714,
+   "control_frames_covered": 15,
+   "deepest": 90.0299958209795,
    "drops": 54,
    "drops_on_fault_rung": 13,
    "drops_on_other_rungs": 41,
@@ -653,6 +829,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 90.0299958209795,
    "drops": 44,
    "drops_on_fault_rung": 14,
    "drops_on_other_rungs": 30,
@@ -670,6 +849,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 90.0299958209795,
    "drops": 35,
    "drops_on_fault_rung": 9,
    "drops_on_other_rungs": 26,
@@ -687,6 +869,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 90.0299958209795,
    "drops": 29,
    "drops_on_fault_rung": 6,
    "drops_on_other_rungs": 23,
@@ -704,6 +889,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 90.0299958209795,
    "drops": 22,
    "drops_on_fault_rung": 5,
    "drops_on_other_rungs": 17,
@@ -721,6 +909,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 84.21398649603992,
    "drops": 17,
    "drops_on_fault_rung": 4,
    "drops_on_other_rungs": 13,
@@ -738,6 +929,9 @@
   },
   {
    "T": 6,
+   "control_deepest": 13.122978029472335,
+   "control_frames_covered": 38,
+   "deepest": 82.37056762349002,
    "drops": 82,
    "drops_on_fault_rung": 27,
    "drops_on_other_rungs": 55,
@@ -755,6 +949,9 @@
   },
   {
    "T": 8,
+   "control_deepest": 13.122978029472335,
+   "control_frames_covered": 35,
+   "deepest": 82.37056762349002,
    "drops": 62,
    "drops_on_fault_rung": 13,
    "drops_on_other_rungs": 49,
@@ -772,6 +969,9 @@
   },
   {
    "T": 10,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 46,
    "drops_on_fault_rung": 8,
    "drops_on_other_rungs": 38,
@@ -789,6 +989,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 40,
    "drops_on_fault_rung": 8,
    "drops_on_other_rungs": 32,
@@ -806,6 +1009,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 25,
    "drops_on_fault_rung": 2,
    "drops_on_other_rungs": 23,
@@ -823,6 +1029,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 22,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 21,
@@ -840,6 +1049,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 17,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 16,
@@ -857,6 +1069,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.37056762349002,
    "drops": 12,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 11,
@@ -874,6 +1089,9 @@
   },
   {
    "T": 6,
+   "control_deepest": 13.676809152336133,
+   "control_frames_covered": 38,
+   "deepest": 82.30236693849608,
    "drops": 81,
    "drops_on_fault_rung": 28,
    "drops_on_other_rungs": 53,
@@ -891,6 +1109,9 @@
   },
   {
    "T": 8,
+   "control_deepest": 13.676809152336133,
+   "control_frames_covered": 34,
+   "deepest": 82.30236693849608,
    "drops": 65,
    "drops_on_fault_rung": 16,
    "drops_on_other_rungs": 49,
@@ -908,6 +1129,9 @@
   },
   {
    "T": 10,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 48,
    "drops_on_fault_rung": 8,
    "drops_on_other_rungs": 40,
@@ -925,6 +1149,9 @@
   },
   {
    "T": 12,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 38,
    "drops_on_fault_rung": 7,
    "drops_on_other_rungs": 31,
@@ -942,6 +1169,9 @@
   },
   {
    "T": 15,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 27,
    "drops_on_fault_rung": 2,
    "drops_on_other_rungs": 25,
@@ -959,6 +1189,9 @@
   },
   {
    "T": 20,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 22,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 21,
@@ -976,6 +1209,9 @@
   },
   {
    "T": 25,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 18,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 17,
@@ -993,6 +1229,9 @@
   },
   {
    "T": 30,
+   "control_deepest": null,
+   "control_frames_covered": 0,
+   "deepest": 82.30236693849608,
    "drops": 15,
    "drops_on_fault_rung": 1,
    "drops_on_other_rungs": 14,
