@@ -213,7 +213,17 @@ Bitrates segment_bitrates(const std::vector<SegmentBits>& segs, double target);
 // rounding of a coarse time base small, where the median of single intervals
 // would take 1501 or 1502 ticks of 1/90000 s for a frame of 59.94 fps.
 // Timestamps that repeat count once. 0 when fewer than two differ.
-double frame_rate_of(std::vector<std::int64_t> pts, double tick);
+//
+// `resolution` is what the time base lets that rate be known to: one tick on
+// the median span, in frames per second. At 1/90000 s it is far below
+// kRateSlack; at 1/600 s over a second and a half it is a tenth of a frame
+// per second, and a declared rate that far from the measured one is not
+// shown to differ from it.
+struct FrameRate {
+    double rate       = 0.0;
+    double resolution = 0.0;
+};
+FrameRate frame_rate_of(std::vector<std::int64_t> pts, double tick);
 
 // ── What the media holds (HlsConformProbe fills these) ───────────────────────
 
@@ -253,6 +263,7 @@ struct SegmentRead {                     // one media segment read in full
     double       media_duration = kNaN;  // video: max(pts + duration) − min(pts), seconds
     double       audio_duration = kNaN;  // the same for the audio stream
     double       frame_rate = 0.0;       // frame_rate_of() its video packets' timestamps; 0 = unknown
+    double       frame_rate_resolution = 0.0;   // what their time base lets it be known to
     bool         encrypted = false;      // read without its key (SAMPLE-AES, CENC): the container,
                                          // timestamps, keyframe flags and clear NAL headers only —
                                          // nothing decoded, size and transfer from the container
@@ -305,8 +316,9 @@ struct ConformReport {
 
 // Thresholds. A FRAME-RATE is right when it rounds the measured rate to
 // three decimals (RFC 8216 §4.3.4.2); kRateSlack allows the measured
-// rate's own error. A segment's media may run kDurationSlack past EXTINF
-// before it is reported.
+// rate's own error, and where the timestamps' time base makes that error
+// larger, its resolution is allowed as well (FrameRate::resolution). A
+// segment's media may run kDurationSlack past EXTINF before it is reported.
 inline constexpr double kRateSlack     = 0.002;
 inline constexpr double kDurationSlack = 0.050;
 // A BANDWIDTH below the measured peak is an error when it is short by more

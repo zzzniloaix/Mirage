@@ -890,11 +890,11 @@ bool hevc_rasl(const std::uint8_t* au, std::size_t n, int nal_length)
 
 // ── Frame rate ───────────────────────────────────────────────────────────────
 
-double frame_rate_of(std::vector<std::int64_t> pts, double tick)
+FrameRate frame_rate_of(std::vector<std::int64_t> pts, double tick)
 {
     std::sort(pts.begin(), pts.end());
     pts.erase(std::unique(pts.begin(), pts.end()), pts.end());
-    if (pts.size() < 2 || !(tick > 0.0)) return 0.0;
+    if (pts.size() < 2 || !(tick > 0.0)) return {};
     const std::size_t k = std::max<std::size_t>(1, (pts.size() - 1) / 2);
     std::vector<std::int64_t> spans;
     spans.reserve(pts.size() - k);
@@ -903,7 +903,9 @@ double frame_rate_of(std::vector<std::int64_t> pts, double tick)
     const std::size_t mid = spans.size() / 2;
     const double median = spans.size() % 2 ? static_cast<double>(spans[mid])
                                            : (static_cast<double>(spans[mid - 1]) + static_cast<double>(spans[mid])) / 2.0;
-    return median > 0.0 ? static_cast<double>(k) / (median * tick) : 0.0;
+    if (!(median > 0.0)) return {};
+    const double rate = static_cast<double>(k) / (median * tick);
+    return { .rate = rate, .resolution = rate / median };   // one tick on a span of `median` ticks
 }
 
 // ── Bit rates ────────────────────────────────────────────────────────────────
@@ -1412,8 +1414,12 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         {
             Cell& c = row.cell(Check::FrameRate);
             c.declared = v.frame_rate > 0.0 ? std::format("{:.3f}", v.frame_rate) : "absent";
-            double fps = 0.0;
-            for (const SegmentRead* s : vreads) fps = std::max(fps, s->frame_rate);
+            double fps = 0.0, resolution = 0.0;
+            for (const SegmentRead* s : vreads)
+                if (s->frame_rate > fps) {
+                    fps        = s->frame_rate;
+                    resolution = s->frame_rate_resolution;
+                }
             if (fps > 0.0) c.measured = std::format("{:.3f}", fps);
             if (fps <= 0.0) {
                 c.note = "No frame rate was measured.";
@@ -1428,9 +1434,12 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
             } else {
                 c.checked = true;
                 const double off = v.frame_rate - fps;
-                const bool ok = std::fabs(off) <= 0.0005 + kRateSlack;
+                const bool ok = std::fabs(off) <= 0.0005 + kRateSlack + resolution;
                 c.sev = ok ? Severity::Ok : Severity::Warning;
-                c.note = std::format("FRAME-RATE {:.3f}; the segments read run at up to {:.3f} fps.", v.frame_rate, fps);
+                c.note = std::format("FRAME-RATE {:.3f}; the segments read run at up to {:.3f} fps{}.", v.frame_rate, fps,
+                                     resolution > kRateSlack
+                                         ? std::format(", which their timestamps' time base gives to {:.3f} fps", resolution)
+                                         : std::string());
                 if (!ok) add(Severity::Warning, idx, std::format("{}: FRAME-RATE {:.3f}, the video is {:.3f} fps", name,
                                                                  v.frame_rate, fps),
                              c.note + " FRAME-RATE is the maximum frame rate, rounded to three decimal places "

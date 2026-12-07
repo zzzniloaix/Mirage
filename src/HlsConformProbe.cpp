@@ -411,7 +411,9 @@ hls::SegmentRead read_segment(const std::uint8_t* data, std::size_t n, int index
         }
 
     if (vi >= 0) {
-        r.frame_rate = hls::frame_rate_of(std::move(video_pts), tb);
+        const hls::FrameRate fr = hls::frame_rate_of(std::move(video_pts), tb);
+        r.frame_rate            = fr.rate;
+        r.frame_rate_resolution = fr.resolution;
         if (std::isfinite(min_pts)) {
             const double end = max_end > max_pts ? max_end
                              : max_pts + (r.frame_rate > 0.0 ? 1.0 / r.frame_rate : 0.0);
