@@ -38,7 +38,7 @@ A manifest's line in a later scan replaces its line in an earlier one.
 - `dash_recheck.txt`: the second implementation agrees with the reports' `need_bps` within 0.1% on 2560 of 2560 Representations, and finds `@bandwidth` more than 1% below it in 130 manifests.
 - `fix_effect.txt`: what P-098's correction changed in the six manifests run again: the measured peak of 8 variants in 6 manifests.
 
-The frame-rate findings of these scans are those of the estimate before D-133 (f) and are not to be quoted (P-100).
+The frame-rate findings of these scans are those of the estimate before D-133 (f) and are not to be quoted (P-100). `scan-2026-12-07-framerate/` (checkers of `1aae696`) and `scan-2026-12-07-framerate-b/` (of `ab05bcb`) are the 7 manifests those scans gave a frame-rate finding, run again, and `framerate_effect.py` sets their frame-rate findings side by side (`table-2026-12-07/framerate_effect.txt`): 22 findings in 7 manifests before, 19 of them with a measured rate within 0.25% of the declared one; 4 in 2 manifests after. These two scans are not among those of the tables above.
 
 ## The comparison with Apple's tools: validator/
 

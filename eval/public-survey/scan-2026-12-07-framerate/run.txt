@@ -1,0 +1,13 @@
+started_utc 2026-12-07T19:25:08Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-fix/build/macos-release/mirage_hlscheck sha256 e68047ae46f1e7021df12eb8d304f3cce113975c0ba51de2b8f93d45235a5cbe
+tool dash wt-fix/build/macos-release/mirage_dashcheck sha256 2ff3323704c221bd68dfee3c2fe76a63eb12bfb309394d8edcbef948a7f1de7d
+timeout_s 1800.0 jobs 2 extra '' manifests 7 todo 7
+finished_utc 2026-12-07T20:00:42Z
+note 2026-12-07: both checkers were built from 1aae696 (the frame-rate estimate of D-133 (f)), whose checker sources the branch's later commits leave as they are. The lines of h142, d234 and d239, which failed within a second with a local Input/output error when this machine's network dropped at about 19:35Z, were taken out of index.tsv and those manifests run again.
+started_utc 2026-12-07T20:58:04Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-fix/build/macos-release/mirage_hlscheck sha256 e68047ae46f1e7021df12eb8d304f3cce113975c0ba51de2b8f93d45235a5cbe
+tool dash wt-fix/build/macos-release/mirage_dashcheck sha256 2ff3323704c221bd68dfee3c2fe76a63eb12bfb309394d8edcbef948a7f1de7d
+timeout_s 1800.0 jobs 2 extra '' manifests 3 todo 3
+finished_utc 2026-12-07T21:11:13Z
