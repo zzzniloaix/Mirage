@@ -3140,3 +3140,17 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-12-07
 - **Status**: pending owner confirmation
+
+### P-103 The public ladders: which are scored, and what of their runs is committed (D-133 (d))
+
+- **Choice**
+  - **Which**: of the HLS manifests of the survey's scans with more than one video size, those the scorer and the timeline take: MPEG-TS segments alone, not encrypted, on demand (`eval/public-ladders/candidates-2026-12-07.tsv`: 19 of 58). Of the 19, a ladder that is a copy of another is left out (3), and so is one in which each rung shows its own name (3), since a score between two such rungs measures the label. The other 13 are scored and counted (`eval/public-ladders/selection.tsv`).
+  - **One ladder was scored and is not counted**: `h033`, whose rungs are cards with their names. It was among the twelve ladders first chosen on 2026-12-04, from their manifests alone. Its pictures were looked at on 2026-12-07, when one frame of the top and of the bottom rung of every ladder scored was. Its run stays in the record.
+  - **Two ladders were added on 2026-12-07**: `h037` and `h136`, Apple's test pattern in forms whose rungs show the same picture. They were not among the twelve first chosen, which had none of the pattern's six packagings.
+  - **Committed**: per ladder its steps, its logs (compressed when large), and its report, timeline and answers, compressed with xz; the totals. A failed attempt of a ladder is not committed: it records this machine's network, as P-101 has it for the survey.
+- **Alternatives**: every one of the 19, in which the copies count twice and the labelled patterns add 30-minute ladders whose scores measure a label; the twelve first chosen as they were, in which one label card is counted and two ladders that show the same pictures in every rung are not.
+- **Rationale**: a rule that a reader can check from the record without the results, in place of a list of ladders.
+- **Result**: `eval/public-ladders/README.md`.
+- **Who**: agent
+- **Date**: 2026-12-07
+- **Status**: pending owner confirmation

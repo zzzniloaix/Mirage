@@ -1,0 +1,4 @@
+mirage_vmaf timeline: variant 0 (1 of 3), https://mtoczko.github.io/hls-test-streams/test-group/video-1080/playlist.m3u8: 1440 frames in 10 segments
+mirage_vmaf timeline: variant 1 (2 of 3), https://mtoczko.github.io/hls-test-streams/test-group/video-540/playlist.m3u8: 1440 frames in 10 segments
+mirage_vmaf timeline: variant 2 (3 of 3), https://mtoczko.github.io/hls-test-streams/test-group/video-720/playlist.m3u8: 1440 frames in 10 segments
+mirage_vmaf timeline: 174 events on 1440 reference frames, offsets in seconds on the reference's playlist time; 2 drops on 2 curves; 0 warnings; document written to timeline.json

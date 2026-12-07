@@ -1,0 +1,7 @@
+[INFO]  VMAFAnalyzer: 17620 frames  mean=93.34  min=72.14  p5=84.14  [Analysis]
+mirage_vmaf: pair 2 of 3, https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_4/lcevc_4.m3u8: 17620 frame pairs scored
+[INFO]  VMAFAnalyzer: 17620 frames  mean=98.02  min=81.29  p5=94.00  [Analysis]
+mirage_vmaf: pair 1 of 3, https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_3/lcevc_3.m3u8: 17620 frame pairs scored
+[INFO]  VMAFAnalyzer: 17620 frames  mean=84.98  min=42.03  p5=70.38  [Analysis]
+mirage_vmaf: pair 3 of 3, https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_5/lcevc_5.m3u8: 17620 frame pairs scored
+mirage_vmaf: 3 of 3 pairs of the ladder scored against https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_2/lcevc_2.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

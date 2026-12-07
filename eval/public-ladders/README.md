@@ -2,11 +2,42 @@
 
 Public HLS ladders scored against their top rung with `mirage_vmaf --ladder`, their timelines and the drops detection finds on them; and the measurements behind the scorer's time origin (D-133 (a)). The scripts and their committed outputs.
 
+## Which ladders
+
+`pick_ladders.py` lists the HLS manifests of the survey's scans (`eval/public-survey/`) that have more than one video size, and says which of them the scorer and the timeline take: MPEG-TS segments alone, no key and no encryption in the checker's report and, with `--fetch`, a first video playlist that has `EXT-X-ENDLIST` and no `EXT-X-KEY`. `candidates-2026-12-07.tsv` is its table over the six scans, with the playlists fetched on 2026-12-07: 58 manifests, of which the scorer takes 19.
+
+`selection.tsv` says which of the 19 are scored and counted, 13, and why the other 6 are not:
+
+- **Three are copies of another ladder.** `h034` names the four video playlists of `h024` and a copy of each. `h133` and `h344` have the variants of `h136` and of `h131` on another host, attribute for attribute, and the frames looked at are the same bytes.
+- **In three, each rung shows its own name**, so that a score between two rungs measures the label. `h131` and `h338` are Apple's Bip Bop test pattern in its 16x9 and 4x3 forms, whose title line names the rung (GEAR 5 on the top rung of `h131`, GEAR 1 on its bottom one). `h033` is a black card with the rung's name, 540p, 720p or 1080p, and nothing else.
+
+`h131`, `h338` and the three copies were never scored. `h033` was, on 2026-12-04 and again on 2026-12-07, before its pictures were looked at: its two pairs' means are 0.98 and 1.13. Its run is kept in `run-2026-12-07/h033/` and is not in the totals. One frame of the top and of the bottom rung of every ladder scored was looked at on 2026-12-07; `h028` (a time code on black), `h037` and `h136` (the Bip Bop pattern in forms whose rungs show the same picture) are synthetic and are counted.
+
 ## The runs
 
-`ladders.py` scores a ladder of `eval/public-survey/lists/candidates.tsv`, by its id there, builds its timeline with detection (T 6, W 50, N 12) and asks for its drops; `pick_ladders.py` lists the manifests of a scan that the scorer and the timeline can take (MPEG-TS segments, not encrypted, more than one video size). Each `run-2026-12-07/<id>/` has `steps.tsv` (each step's command, exit status and seconds), the logs, and `report.json`, `timeline.json`, `drops.json` and `drops.txt`, compressed with xz. `run-2026-12-07/build.txt` names the program: `mirage_vmaf` built from `3ef0a5d`.
+`ladders.py` scores a ladder of `eval/public-survey/lists/candidates.tsv`, by its id there, builds its timeline with detection (T 6, W 50, N 12) and asks for its drops. With `--attempts` it runs a ladder again when a step fails, as a read from the network can; no ladder of this record needed a second attempt. Each `run-2026-12-07/<id>/` has `steps.tsv` (when the ladder started, then each step's exit status, seconds and command), the logs, and `report.json`, `timeline.json`, `drops.json` and `drops.txt`, compressed with xz. `run-2026-12-07/build.txt` names the program: `mirage_vmaf` built from `3ef0a5d`.
 
-So far: `h016`, mux's `pts_shift`, and `h001`, mux's `x36xhzz`, the two ladders of the measurements below. The other ladders of the lists follow.
+`ladder_totals.py` adds the runs up, with `selection.tsv` saying which count (`run-2026-12-07/totals.json`); `ladders_table.py` prints it as the table below. A drop's interval is in reference frames, so the last column sets the reference frames that a ladder's drops cover against the reference frames its curves span.
+
+| Ladder | Master playlist | Pairs | Frame pairs | Frames not paired | Drops | Reference frames in drops, of the curves' |
+|---|---|---|---|---|---|---|
+| `h001` | https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8 | 4 | 114222 | 7 | 288 | 127025 of 152294 |
+| `h002` | https://cdn.jwplayer.com/manifests/pZxWPRg4.m3u8 | 5 | 10625 | 0 | 5 | 138 of 10625 |
+| `h004` | https://test-streams.mux.dev/test_001/stream.m3u8 | 5 | 58650 | 0 | 154 | 25078 of 63749 |
+| `h016` | https://test-streams.mux.dev/pts_shift/master.m3u8 | 7 | 28560 | 0 | 2 | 48 of 28560 |
+| `h024` | https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 | 3 | 46656 | 0 | 115 | 35468 of 46656 |
+| `h028` | https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8 | 3 | 5250 | 0 | 0 | 0 of 5250 |
+| `h033` (not in the totals) | https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8 | 2 | 2880 | 0 | 2 | 2774 of 2880 |
+| `h152` | https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8 | 3 | 52860 | 0 | 126 | 9977 of 52860 |
+| `h153` | https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8 | 3 | 14409 | 0 | 50 | 2975 of 14409 |
+| `h167` | https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8 | 3 | 12075 | 0 | 10 | 11241 of 12075 |
+| `h346` | https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8 | 3 | 12879 | 0 | 29 | 1146 of 12879 |
+| `h352` | https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/master.m3u8 | 2 | 7930 | 0 | 0 | 0 of 7930 |
+| 11 ladders | | 41 | 364116 | 7 | 779 | 213096 of 407287 |
+
+`h037` and `h136` are being scored as this is written: `totals.json` names them as not complete, and the totals are those of the 11 ladders that are.
+
+No drop of these ladders is listed with an event other than the segments it lies in and their key frames (779 drops, 779 listed with a segment, 316 with a key frame): the first video playlist of none of them has a marker of an ad break or a discontinuity (`candidates-2026-12-07.tsv`), and no drop meets a corrupt packet. At T 6 the drops cover 213096 of the 407287 reference frames of the curves. A rung that settles below the level of its first frames stays low against a baseline taken from scores that were not low; `eval/fault-ladders/README.md` has the same on a ladder made for the purpose, with a control.
 
 ## The time origin: time-origin-2026-12-07/
 

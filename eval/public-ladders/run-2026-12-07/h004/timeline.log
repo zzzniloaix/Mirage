@@ -1,0 +1,7 @@
+mirage_vmaf timeline: variant 0 (1 of 6), https://test-streams.mux.dev/test_001/stream_1000k_48k_640x360.m3u8: 12750 frames in 51 segments
+mirage_vmaf timeline: variant 1 (2 of 6), https://test-streams.mux.dev/test_001/stream_110k_48k_416x234.m3u8: 7650 frames in 51 segments
+mirage_vmaf timeline: variant 2 (3 of 6), https://test-streams.mux.dev/test_001/stream_200k_48k_416x234.m3u8: 12750 frames in 51 segments
+mirage_vmaf timeline: variant 3 (4 of 6), https://test-streams.mux.dev/test_001/stream_400k_48k_416x234.m3u8: 12750 frames in 51 segments
+mirage_vmaf timeline: variant 4 (5 of 6), https://test-streams.mux.dev/test_001/stream_600k_48k_640x360.m3u8: 12750 frames in 51 segments
+mirage_vmaf timeline: variant 5 (6 of 6), https://test-streams.mux.dev/test_001/stream_800k_48k_640x360.m3u8: 12750 frames in 51 segments
+mirage_vmaf timeline: 618 events on 12750 reference frames, offsets in seconds on the reference's playlist time; 154 drops on 5 curves; 0 warnings; document written to timeline.json

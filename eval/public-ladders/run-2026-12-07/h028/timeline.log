@@ -1,0 +1,9 @@
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 0 (1 of 4), https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8: 1750 frames in 7 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 1 (2 of 4), https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8: 1750 frames in 7 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 2 (3 of 4), https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8: 1750 frames in 7 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 3 (4 of 4), https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8: 1750 frames in 7 segments
+mirage_vmaf timeline: 200 events on 1750 reference frames, offsets in seconds on the reference's playlist time; 0 drops on 3 curves; 0 warnings; document written to timeline.json

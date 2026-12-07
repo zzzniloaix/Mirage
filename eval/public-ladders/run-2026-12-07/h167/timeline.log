@@ -1,0 +1,6 @@
+mirage_vmaf timeline: variant 0 (1 of 4), https://demo.theoplayer.com/hubfs/videos/natgeo/2048p/index.m3u8: 4025 frames in 34 segments
+mirage_vmaf timeline: variant 1 (2 of 4), https://demo.theoplayer.com/hubfs/videos/natgeo/480p/index.m3u8: 4025 frames in 34 segments
+mirage_vmaf timeline: variant 2 (3 of 4), https://demo.theoplayer.com/hubfs/videos/natgeo/720p/index.m3u8: 4025 frames in 34 segments
+mirage_vmaf timeline: variant 3 (4 of 4), https://demo.theoplayer.com/hubfs/videos/natgeo/1080p/index.m3u8: 4025 frames in 34 segments
+mirage_vmaf timeline: warning: the axis: reference frames 149 to 4024 (3876 scored): the frame grid's seconds differ from the playlist time by up to -0.023 s, at frame 3985
+mirage_vmaf timeline: 347 events on 4025 reference frames, offsets in seconds on the reference's playlist time; 10 drops on 3 curves; 1 warning; document written to timeline.json

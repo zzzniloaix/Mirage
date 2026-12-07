@@ -1,0 +1,14 @@
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 15552 frames  mean=87.09  min=32.08  p5=74.87  [Analysis]
+mirage_vmaf: pair 1 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8: 15552 frame pairs scored
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 15552 frames  mean=67.69  min=15.99  p5=46.10  [Analysis]
+mirage_vmaf: pair 2 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8: 15552 frame pairs scored
+mime type is not rfc8216 compliant
+[swscaler @ 0xb0870c000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[INFO]  VMAFAnalyzer: 15552 frames  mean=42.22  min=5.28  p5=9.97  [Analysis]
+mirage_vmaf: pair 3 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8: 15552 frame pairs scored
+mirage_vmaf: 3 of 3 pairs of the ladder scored against https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

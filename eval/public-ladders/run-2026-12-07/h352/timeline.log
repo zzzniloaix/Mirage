@@ -1,0 +1,7 @@
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 0 (1 of 3), https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest0/out.m3u8: 3965 frames in 17 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 1 (2 of 3), https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest1/out.m3u8: 3965 frames in 34 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 2 (3 of 3), https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest2/out.m3u8: 3965 frames in 24 segments
+mirage_vmaf timeline: 489 events on 3965 reference frames, offsets in seconds on the reference's playlist time; 0 drops on 2 curves; 0 warnings; document written to timeline.json

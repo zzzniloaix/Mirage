@@ -1,0 +1,5 @@
+started_utc 2026-12-07T21:45:47Z
+ladder	0	337.1	mirage_vmaf --ladder https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8 --jobs 2 --out report.json
+timeline	0	202.3	mirage_vmaf timeline --report report.json --out timeline.json --threshold 6 --window 50 --min-points 12
+attribute	0	0.2	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --out drops.txt
+attribute-json	0	0.2	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --format json --out drops.json
