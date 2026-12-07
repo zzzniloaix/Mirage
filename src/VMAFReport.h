@@ -42,8 +42,12 @@
 //                                      interpolation
 //   alignment {            how the frames were paired by timestamp (D-028,
 //                          src/VMAFAlign.h; VMAFResult::alignment)
-//     rule, timestamp_origin, grid, tolerance (seconds),
-//     reference / distorted { frame_rate, start (seconds), start_from,
+//     rule, timestamp_origin ("input-start": each input's times from its
+//                          own start; "common": both inputs' timestamps as
+//                          they are, D-133 (a)), grid, tolerance (seconds),
+//     reference / distorted { frame_rate, start (seconds), start_from
+//                             ("container", "video-stream", "first-frame",
+//                             or "zero" with a common origin),
 //                             sequences [ { first_index, first_pts (seconds),
 //                                           frames } ] }   (D-057)
 //     paired, failed, failure_rate, threshold, exceeded,

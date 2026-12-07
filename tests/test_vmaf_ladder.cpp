@@ -712,8 +712,19 @@ TEST_CASE("vmafladder::score: top-rung mode, each pair as it scores on its own",
     }
     CHECK(r.pairs[1].started >= r.pairs[0].ended);   // one after the other
     CHECK(r.pairs[0].result.per_frame.size() == 12);
+    // Against the top rung the rungs pair on a common origin (D-133 (a)): on
+    // rungs that start together, the pairs of each input's own start.
+    VMAFOptions common = opts;
+    common.origin = VMAFTimeOrigin::Common;
+    check_same_pair(r.pairs[0].result, VMAFAnalyzer::analyze(l.top, l.low, common));
+    check_same_pair(r.pairs[1].result, VMAFAnalyzer::analyze(l.top, l.mid, common));
     check_same_pair(r.pairs[0].result, VMAFAnalyzer::analyze(l.top, l.low, opts));
-    check_same_pair(r.pairs[1].result, VMAFAnalyzer::analyze(l.top, l.mid, opts));
+    for (const vmafladder::PairRun& p : r.pairs) {
+        CHECK(p.result.alignment.timestamp_origin == "common");
+        CHECK(p.result.alignment.ref_start == 0.0);
+        CHECK(p.result.alignment.ref_start_from == "zero");
+        CHECK(p.result.alignment.dis_start_from == "zero");
+    }
     CHECK(r.pairs[0].result.per_frame != r.pairs[1].result.per_frame);   // two rungs, two series
 }
 
@@ -735,6 +746,7 @@ TEST_CASE("vmafladder::score: mezzanine mode, the frame limit of each pair", "[l
         INFO(k);
         CHECK(r.pairs[k].result.per_frame.size() == 5);
         CHECK(r.pairs[k].result.settings.scaler == "lanczos");
+        CHECK(r.pairs[k].result.alignment.timestamp_origin == "input-start");   // a file with its own clock
         check_same_pair(r.pairs[k].result, VMAFAnalyzer::analyze(mezzanine, rungs[k], opts));
     }
 }

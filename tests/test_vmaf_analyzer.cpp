@@ -384,6 +384,117 @@ std::string make_ts_restart_clip(const char* name, int w, int h, int frames, int
     return path.string();
 }
 
+// An MPEG-TS clip of `frames` frames of the ramp at 25 fps and w x h, MPEG-2
+// coded with every frame a key frame and BT.601 tags, frame k showing the
+// ramp at 40 k ms whatever its timestamp: the video's first timestamp is
+// video_first_ms, and with audio_first_ms >= 0 an MPEG audio track of silence
+// runs from audio_first_ms to the video's end. As a rung of an HLS ladder
+// whose audio starts before its video (D-133 (a)).
+std::string make_ts_av_clip(const char* name, int w, int h, int frames, int video_first_ms, int audio_first_ms)
+{
+    const fs::path path = testtemp::path(name);
+    AVFormatContext* oc = nullptr;
+    REQUIRE(avformat_alloc_output_context2(&oc, nullptr, "mpegts", path.c_str()) >= 0);
+
+    const AVCodec* vcodec = avcodec_find_encoder(AV_CODEC_ID_MPEG2VIDEO);
+    REQUIRE(vcodec);
+    AVCodecContext* venc = avcodec_alloc_context3(vcodec);
+    venc->width          = w;
+    venc->height         = h;
+    venc->pix_fmt        = AV_PIX_FMT_YUV420P;
+    venc->time_base      = { 1, kFps };
+    venc->framerate      = { kFps, 1 };
+    venc->gop_size       = 1;
+    venc->max_b_frames   = 0;
+    venc->flags         |= AV_CODEC_FLAG_QSCALE;
+    venc->global_quality = FF_QP2LAMBDA * 2;
+    venc->colorspace     = AVCOL_SPC_SMPTE170M;
+    venc->color_range    = AVCOL_RANGE_MPEG;
+    REQUIRE(avcodec_open2(venc, vcodec, nullptr) >= 0);
+    AVStream* vst = avformat_new_stream(oc, nullptr);
+    REQUIRE(avcodec_parameters_from_context(vst->codecpar, venc) >= 0);
+    vst->time_base = { 1, 90000 };
+
+    AVCodecContext* aenc = nullptr;
+    AVStream*       ast  = nullptr;
+    if (audio_first_ms >= 0) {
+        const AVCodec* acodec = avcodec_find_encoder(AV_CODEC_ID_MP2);
+        REQUIRE(acodec);
+        aenc = avcodec_alloc_context3(acodec);
+        aenc->sample_rate = 48000;
+        aenc->sample_fmt  = AV_SAMPLE_FMT_S16;
+        aenc->bit_rate    = 64000;
+        aenc->time_base   = { 1, 48000 };
+        av_channel_layout_default(&aenc->ch_layout, 1);
+        REQUIRE(avcodec_open2(aenc, acodec, nullptr) >= 0);
+        ast = avformat_new_stream(oc, nullptr);
+        REQUIRE(avcodec_parameters_from_context(ast->codecpar, aenc) >= 0);
+        ast->time_base = { 1, 90000 };
+    }
+    REQUIRE(avio_open(&oc->pb, path.c_str(), AVIO_FLAG_WRITE) >= 0);
+    REQUIRE(avformat_write_header(oc, nullptr) >= 0);
+
+    AVPacket* pkt = av_packet_alloc();
+    // The encoder's own delay, which puts an audio encoder's first packet
+    // before 0, is taken out: each stream's first timestamp is first_ms.
+    const auto drain = [&](AVCodecContext* enc, AVStream* st, int64_t first_ms) {
+        while (avcodec_receive_packet(enc, pkt) == 0) {
+            av_packet_rescale_ts(pkt, enc->time_base, st->time_base);
+            const int64_t shift = av_rescale_q(first_ms, { 1, 1000 }, st->time_base)
+                                  + av_rescale_q(enc->initial_padding, enc->time_base, st->time_base);
+            pkt->pts += shift;
+            pkt->dts += shift;
+            pkt->stream_index = st->index;
+            REQUIRE(av_interleaved_write_frame(oc, pkt) >= 0);
+        }
+    };
+    if (aenc) {
+        // Silence, in the encoder's frames, up to the end of the video.
+        const int64_t samples = static_cast<int64_t>(video_first_ms + 40 * frames - audio_first_ms) * 48;
+        AVFrame* af = av_frame_alloc();
+        af->format      = aenc->sample_fmt;
+        af->sample_rate = aenc->sample_rate;
+        af->nb_samples  = aenc->frame_size;
+        REQUIRE(av_channel_layout_copy(&af->ch_layout, &aenc->ch_layout) >= 0);
+        REQUIRE(av_frame_get_buffer(af, 0) >= 0);
+        for (int64_t at = 0; at < samples; at += aenc->frame_size) {
+            REQUIRE(av_frame_make_writable(af) >= 0);
+            std::fill_n(af->data[0], static_cast<std::size_t>(af->nb_samples) * 2, static_cast<uint8_t>(0));
+            af->pts = at;
+            REQUIRE(avcodec_send_frame(aenc, af) >= 0);
+            drain(aenc, ast, audio_first_ms);
+        }
+        REQUIRE(avcodec_send_frame(aenc, nullptr) >= 0);
+        drain(aenc, ast, audio_first_ms);
+        av_frame_free(&af);
+    }
+    AVFrame* f = av_frame_alloc();
+    f->format = AV_PIX_FMT_YUV420P;
+    f->width  = w;
+    f->height = h;
+    REQUIRE(av_frame_get_buffer(f, 0) >= 0);
+    for (int k = 0; k < frames; ++k) {
+        REQUIRE(av_frame_make_writable(f) >= 0);
+        fill_ramp_at(f->data[0], f->linesize[0], w, h, 40 * k);
+        for (int p = 1; p < 3; ++p)
+            for (int row = 0; row < (h + 1) / 2; ++row)
+                std::fill_n(f->data[p] + row * f->linesize[p], (w + 1) / 2, static_cast<uint8_t>(128));
+        f->pts = k;
+        REQUIRE(avcodec_send_frame(venc, f) >= 0);
+        drain(venc, vst, video_first_ms);
+    }
+    REQUIRE(avcodec_send_frame(venc, nullptr) >= 0);
+    drain(venc, vst, video_first_ms);
+    av_frame_free(&f);
+    av_packet_free(&pkt);
+    REQUIRE(av_write_trailer(oc) >= 0);
+    avio_closep(&oc->pb);
+    avformat_free_context(oc);
+    avcodec_free_context(&venc);
+    if (aenc) avcodec_free_context(&aenc);
+    return path.string();
+}
+
 // An MPEG-TS clip of `frames` frames of the ramp at 25 fps in `format`,
 // MPEG-2 coded with every frame a key frame and BT.709 tags, in one stream
 // whose timestamps go on: frames 0 to change - 1 are w x h, the others
@@ -1260,6 +1371,103 @@ TEST_CASE("VMAFAnalyzer::analyze: a later start, measured from each input's star
         // The first pair has no frame before it; the others score as in the full run.
         if (k > 0) CHECK(l.per_frame[k] == full.per_frame[k + 3]);
     }
+}
+
+
+TEST_CASE("VMAFAnalyzer::analyze: an MPEG-TS input starts at its video, whatever its audio does (D-133)", "[vmaf]")
+{
+    // Two rungs whose video starts at the same timestamp and whose audio does
+    // not: the reference's audio leads its video by 200 ms, the distorted
+    // input's by 80 ms. Their containers start 120 ms apart, three frames.
+    // `ffmpeg` with the video stream alone enabled shifts each input by its
+    // video's start, not its container's, in a format whose timestamps may be
+    // discontinuous: so the frames pair first with first, as without audio.
+    const std::string ref = make_ts_av_clip("mirage_test_vmaf_ts_audio_lead_200.ts", 96, 54, 12, 200, 0);
+    const std::string dis = make_ts_av_clip("mirage_test_vmaf_ts_audio_lead_80.ts", 96, 54, 12, 200, 120);
+    const std::string ref_video = make_ts_av_clip("mirage_test_vmaf_ts_video_a.ts", 96, 54, 12, 200, -1);
+    const std::string dis_video = make_ts_av_clip("mirage_test_vmaf_ts_video_b.ts", 96, 54, 12, 200, -1);
+    const VMAFResult plain = VMAFAnalyzer::analyze(ref_video, dis_video, { .record_pts = true });
+    REQUIRE(plain.error.empty());
+    REQUIRE(plain.per_frame.size() == 12);
+    CHECK(plain.alignment.ref_start_from == "container");   // video only: the container starts with it
+
+    const VMAFResult r = VMAFAnalyzer::analyze(ref, dis, { .record_pts = true });
+    REQUIRE(r.error.empty());
+    const VMAFAlignment& a = r.alignment;
+    CHECK(a.timestamp_origin == "input-start");
+    CHECK(a.ref_start_from == "video-stream");
+    CHECK(a.dis_start_from == "video-stream");
+    CHECK(a.ref_start == a.dis_start);
+    CHECK(a.paired == 12);
+    CHECK(a.failed == 0);
+    CHECK(r.warnings.empty());
+    REQUIRE(r.per_frame.size() == 12);
+    for (int k = 0; k < 12; ++k) {
+        INFO(k);
+        CHECK(r.ref_index[k] == k);
+        CHECK(r.dis_index[k] == k);
+        CHECK(r.ref_pts[k] == r.dis_pts[k]);
+    }
+    CHECK(r.ref_pts[0] == a.ref_start);      // each input's times from its video's first frame
+    CHECK(r.per_frame == plain.per_frame);   // the pairs, and so the scores, of the video alone
+
+    // Audio that starts with the video or after it leaves the container's start.
+    const std::string late_audio = make_ts_av_clip("mirage_test_vmaf_ts_audio_late.ts", 96, 54, 12, 200, 280);
+    const VMAFResult l = VMAFAnalyzer::analyze(ref_video, late_audio, { .record_pts = true });
+    REQUIRE(l.error.empty());
+    CHECK(l.alignment.dis_start_from == "container");
+    CHECK(l.alignment.paired == 12);
+    CHECK(l.per_frame == plain.per_frame);
+}
+
+TEST_CASE("VMAFAnalyzer::analyze: with a common origin, frames of equal timestamps pair (D-133)", "[vmaf]")
+{
+    // The distorted input's video starts three frames before the reference's.
+    const std::string ref = make_ts_av_clip("mirage_test_vmaf_ts_common_ref.ts", 96, 54, 12, 200, -1);
+    const std::string dis = make_ts_av_clip("mirage_test_vmaf_ts_common_dis.ts", 96, 54, 12, 80, -1);
+
+    // Each from its own start: first with first.
+    const VMAFResult own = VMAFAnalyzer::analyze(ref, dis, { .record_pts = true });
+    REQUIRE(own.error.empty());
+    CHECK(own.alignment.timestamp_origin == "input-start");
+    CHECK(own.alignment.paired == 12);
+    CHECK(own.dis_index[0] == 0);
+
+    // A common origin: the timestamps as they are. Reference frame k pairs
+    // with the distorted frame of its timestamp, three places on; the
+    // distorted input's first three and the reference's last three have no
+    // partner, and a warning says why.
+    const VMAFResult c = VMAFAnalyzer::analyze(ref, dis, { .record_pts = true, .origin = VMAFTimeOrigin::Common });
+    REQUIRE(c.error.empty());
+    const VMAFAlignment& a = c.alignment;
+    CHECK(a.timestamp_origin == "common");
+    CHECK(a.ref_start == 0.0);
+    CHECK(a.dis_start == 0.0);
+    CHECK(a.ref_start_from == "zero");
+    CHECK(a.dis_start_from == "zero");
+    CHECK(a.paired == 9);
+    CHECK(a.extra_distorted == 3);
+    CHECK(a.unmatched_reference == 3);
+    REQUIRE(c.per_frame.size() == 9);
+    for (int k = 0; k < 9; ++k) {
+        INFO(k);
+        CHECK(c.ref_index[k] == k);
+        CHECK(c.dis_index[k] == k + 3);
+        CHECK(c.ref_pts[k] == c.dis_pts[k]);
+    }
+    CHECK(std::ranges::any_of(c.warnings, [](const std::string& w) {
+        return w.starts_with("the reference's video starts at ") &&
+               w.find("frames of equal timestamps are paired") != std::string::npos;
+    }));
+
+    // Inputs that start together pair the same either way, with no such warning.
+    const std::string same = make_ts_av_clip("mirage_test_vmaf_ts_common_same.ts", 96, 54, 12, 200, -1);
+    const VMAFResult s1 = VMAFAnalyzer::analyze(ref, same, { .record_pts = true });
+    const VMAFResult s2 = VMAFAnalyzer::analyze(ref, same, { .record_pts = true, .origin = VMAFTimeOrigin::Common });
+    REQUIRE(s2.error.empty());
+    CHECK(s2.per_frame == s1.per_frame);
+    CHECK(s2.dis_index == s1.dis_index);
+    CHECK(s2.warnings.empty());
 }
 
 TEST_CASE("VMAFAnalyzer::analyze: MPEG-TS timestamps that restart midway, in one input or both",

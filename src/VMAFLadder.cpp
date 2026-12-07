@@ -504,8 +504,12 @@ Result score(const std::string& ladder, const std::string& mezzanine, const VMAF
             out.pairs[k].started = now_s();
             lk.unlock();
 
+            // The rungs of one ladder share a clock: against the top rung,
+            // frames of equal timestamps pair. A mezzanine is another file
+            // with a clock of its own (D-133 (a)).
             VMAFOptions pair_opts = opts;
             pair_opts.scored      = &scored[k];
+            pair_opts.origin      = mezzanine.empty() ? VMAFTimeOrigin::Common : VMAFTimeOrigin::InputStart;
             VMAFResult r = VMAFAnalyzer::analyze(out.plan.reference_url, out.plan.pairs[k].url,
                                                  pair_opts, stop.get_token());
 

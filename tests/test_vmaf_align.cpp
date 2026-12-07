@@ -64,9 +64,9 @@ struct Run {
 
 Run align(const std::vector<int64_t>& ref, const std::vector<int64_t>& dis,
           const Clock& ref_clock = kMkv25, const Clock& dis_clock = kMkv25,
-          std::size_t max_pairs = 0)
+          std::size_t max_pairs = 0, bool common_origin = false)
 {
-    Aligner a(ref_clock, dis_clock);
+    Aligner a(ref_clock, dis_clock, common_origin);
     REQUIRE(a.ok());
     Run out;
     for (int guard = 0; guard < 1000000 && !out.done; ++guard) {
@@ -400,6 +400,74 @@ TEST_CASE("vmafalign: each discontinuity sequence pairs with the other input's o
                                { 9, 8 }, { 10, 9 }, { 11, 10 } });
     CHECK(dropped.counts.unmatched_reference == 1);
     CHECK(dropped.new_contexts == std::vector<std::size_t>{ 6, 8 });
+}
+
+TEST_CASE("vmafalign: a common origin pairs frames of equal timestamps, in every sequence (D-133)",
+          "[vmafalign]")
+{
+    // The reference starts two frames after the distorted input, as a ladder's
+    // rungs can: both clocks start at 0, the one instant, so frames of equal
+    // timestamps pair and the distorted input's first two have no partner.
+    const Run late = align(frames(10, 40, 80), frames(12), kMkv25, kMkv25, 0, true);
+    CHECK(late.done);
+    CHECK(late.pairs == diagonal(0, 10, 2));
+    CHECK(late.counts.paired == 10);
+    CHECK(late.counts.extra_distorted == 2);
+    CHECK(late.counts.unmatched_reference == 0);
+    REQUIRE(late.failures.size() == 2);
+    CHECK(same(late.failures[0], kDis, 0, 0, Reason::ExtraDistorted));
+    CHECK(same(late.failures[1], kDis, 1, 40, Reason::ExtraDistorted));
+    // Each input from its own first frame pairs them first with first, and
+    // leaves the distorted input's last two.
+    const Clock no_start{ .time_base = { 1, 1000 }, .frame_rate = { 25, 1 } };
+    const Run own = align(frames(10, 40, 80), frames(12), no_start, no_start);
+    CHECK(own.pairs == diagonal(0, 10));
+    CHECK(own.counts.extra_distorted == 2);
+
+    // Both inputs' timestamps restart at their frame 6, the reference's at
+    // 40 and the distorted input's at 0, one frame earlier. With a common
+    // origin the second sequences go on pairing equal timestamps, in a new
+    // libvmaf context, and the distorted input's frame at 0 has no partner.
+    std::vector<int64_t> ref = frames(6), dis = frames(6);
+    for (int64_t t : frames(6, 40, 40)) ref.push_back(t);
+    for (int64_t t : frames(7, 40, 0)) dis.push_back(t);
+    const Run common = align(ref, dis, kMkv25, kMkv25, 0, true);
+    CHECK(common.done);
+    CHECK(common.pairs == diagonal(0, 6) + diagonal(6, 12, 1));
+    CHECK(common.new_contexts == std::vector<std::size_t>{ 6 });
+    CHECK(common.counts.discontinuities == 2);
+    CHECK(common.counts.extra_distorted == 1);
+    REQUIRE(common.failures.size() == 1);
+    CHECK(same(common.failures[0], kDis, 6, 0, Reason::ExtraDistorted));
+    REQUIRE(common.ref_sequences.size() == 2);
+    CHECK(common.ref_sequences[1].first_timestamp == 40);
+    CHECK(common.dis_sequences[1].first_timestamp == 0);
+    // Each sequence from its own first frame (D-046) pairs the second
+    // sequences first with first, a frame apart in their timestamps.
+    const Run each = align(ref, dis);
+    CHECK(each.pairs == diagonal(0, 12));
+    CHECK(each.counts.extra_distorted == 1);
+    REQUIRE(each.failures.size() == 1);
+    CHECK(same(each.failures[0], kDis, 12, 240, Reason::ExtraDistorted));
+
+    // Sequences that restart at timestamps a rung does not share pair with
+    // nothing: a ladder's matching content has matching timestamps, and
+    // where it has not, no frame is paired by guessing.
+    std::vector<int64_t> far_ref = frames(6), far_dis = frames(6);
+    for (int64_t t : frames(6, 40, 200 + 60000)) far_ref.push_back(t);
+    for (int64_t t : frames(6, 40, 200 + 20000)) far_dis.push_back(t);
+    const Run apart = align(far_ref, far_dis, kMkv25, kMkv25, 0, true);
+    CHECK(apart.done);
+    CHECK(apart.pairs == diagonal(0, 6));
+    CHECK(apart.counts.failed() == 12);
+
+    // A common origin other than 0 pairs the same frames: only the instant
+    // both clocks share matters.
+    const Clock from_80{ .time_base = { 1, 1000 }, .frame_rate = { 25, 1 }, .start = 80 };
+    CHECK(align(frames(10, 40, 80), frames(12), from_80, from_80, 0, true).pairs == late.pairs);
+    // Two time bases: 90 kHz and milliseconds, equal instants.
+    const Clock ts25{ .time_base = { 1, 90000 }, .frame_rate = { 25, 1 }, .start = 0 };
+    CHECK(align(frames(10, 3600, 7200), frames(12), ts25, kMkv25, 0, true).pairs == late.pairs);
 }
 
 TEST_CASE("vmafalign: each input's sequences, and an input that ends instead of jumping (D-057)",
