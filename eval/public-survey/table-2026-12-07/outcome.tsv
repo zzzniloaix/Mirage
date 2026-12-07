@@ -1,0 +1,380 @@
+id	kind	host	outcome	scan	errors	warnings	of_them_limits_of_the_check	url
+d039	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths/dash.mpd
+d042	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+d043	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/shaka-demo-assets/angel-one/dash_chaining.mpd
+d044	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd
+d045	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-clearkey/dash.mpd
+d050	dash	storage.googleapis.com	report	scan-2026-12-04	10	2	1	https://storage.googleapis.com/shaka-demo-assets/sintel/dash.mpd
+d051	dash	storage.googleapis.com	report	scan-2026-12-04	8	2	0	https://storage.googleapis.com/shaka-demo-assets/sintel-trickplay/dash.mpd
+d052	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	1	https://storage.googleapis.com/shaka-demo-assets/sintel-webm-only/dash.mpd
+d053	dash	storage.googleapis.com	report	scan-2026-12-04	10	1	0	https://storage.googleapis.com/shaka-demo-assets/sintel-mp4-only/dash.mpd
+d054	dash	storage.googleapis.com	report	scan-2026-12-04	10	2	1	https://storage.googleapis.com/shaka-demo-assets/sintel-widevine/dash.mpd
+d055	dash	storage.googleapis.com	report	scan-2026-12-04	10	1	0	https://storage.googleapis.com/shaka-demo-assets/sintel-mp4-wvtt/dash.mpd
+d056	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/sintel-many-subs/dash.mpd
+d057	dash	storage.googleapis.com	report	scan-2026-12-04	30	4	1	https://storage.googleapis.com/shaka-demo-assets/sintel-mixed-encryption/enc-clear-enc.mpd
+d058	dash	storage.googleapis.com	report	scan-2026-12-04	30	4	1	https://storage.googleapis.com/shaka-demo-assets/sintel-mixed-encryption/clear-enc-clear.mpd
+d059	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	1	https://storage.googleapis.com/shaka-demo-assets/heliocentrism/heliocentrism.mpd
+d060	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	1	https://storage.googleapis.com/shaka-demo-assets/heliocentrism-mixed-codec/heliocentrism.mpd
+d061	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/heliocentrism-xlink/heliocentrism.mpd
+d062	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/dig-the-uke-clear/dash.mpd
+d063	dash	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/dig-the-uke/dash.mpd
+d064	dash	storage.googleapis.com	report	scan-2026-12-04	8	1	1	https://storage.googleapis.com/shaka-demo-assets/tos-ttml/dash.mpd
+d066	dash	storage.googleapis.com	report	scan-2026-12-04	4	2	1	https://storage.googleapis.com/shaka-demo-assets/tos-surround/dash.mpd
+d067	dash	storage.googleapis.com	report	scan-2026-12-04-pass2	0	3	3	https://storage.googleapis.com/shaka-live-assets/player-source.mpd
+d069	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest.mpd
+d070	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest.mpd
+d071	dash	media.axprod.net	report	scan-2026-12-04-pass2	17	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest.mpd
+d072	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	4	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest.mpd
+d073	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	4	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest_MultiPeriod.mpd
+d074	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/MultiKey/Cmaf_h264_1080p_cbcs/manifest.mpd
+d075	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/Dash/protected_dash_1080p_h264_singlekey/manifest.mpd
+d076	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/MultiKey/Dash_h264_1080p_cenc/manifest.mpd
+d081	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	0	https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+d082	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/utc_head/testpic_2s/Manifest.mpd
+d083	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimeline_1/utc_head/testpic_6s/Manifest.mpd
+d084	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimelinenr_1/utc_head/testpic_6s/Manifest.mpd
+d085	dash	livesim2.dashif.org	report	scan-2026-12-04	0	0	0	https://livesim2.dashif.org/livesim2/segtimeline_1/startrel_-20/stoprel_20/timeoffset_0/testpic_2s/Manifest.mpd
+d086	dash	livesim2.dashif.org	report	scan-2026-12-04	0	1	1	https://livesim2.dashif.org/livesim2/startrel_-20/stoprel_20/timeoffset_0/testpic_2s/Manifest.mpd
+d087	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/utc_head/periods_60/testpic_2s/Manifest.mpd
+d088	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/vod/testpic_2s/img_subs.mpd
+d089	dash	livesim2.dashif.org	report	scan-2026-12-04	0	0	0	https://livesim2.dashif.org/livesim2/chunkdur_1/ato_7/testpic4_8s/Manifest300.mpd
+d090	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/drm_EZDRM-1-key-cbcs/testpic_2s/Manifest.mpd
+d091	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/drm_EZDRM-2-keys-cbcs/testpic_2s/Manifest.mpd
+d092	dash	livesim2.dashif.org	report	scan-2026-12-07-retry429	1	0	0	https://livesim2.dashif.org/vod/testpic_2s/cea608.mpd
+d093	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/cea608.mpd
+d094	dash	akamaibroadcasteruseast.akamaized.net	report	scan-2026-12-04	1	1	0	https://akamaibroadcasteruseast.akamaized.net/cmaf/live/657078/akasource/out.mpd
+d095	dash	dash.akamaized.net	report	scan-2026-12-04	1	1	0	https://dash.akamaized.net/akamai/bbb_30fps/bbb_with_tiled_thumbnails.mpd
+d096	dash	dash.akamaized.net	report	scan-2026-12-04	0	2	0	https://dash.akamaized.net/akamai/bbb_30fps/bbb_with_4_tiles_thumbnails.mpd
+d097	dash	dash.akamaized.net	report	scan-2026-12-04	0	2	0	https://dash.akamaized.net/akamai/bbb_30fps/bbb_with_tiled_thumbnails_2.mpd
+d098	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	0	https://dash.akamaized.net/akamai/bbb_30fps/bbb_with_multiple_tiled_thumbnails.mpd
+d099	dash	livesim2.dashif.org	report	scan-2026-12-04	2	1	0	https://livesim2.dashif.org/livesim2/testpic_2s/Manifest_thumbs.mpd
+d100	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/patch_60/testpic_2s/Manifest.mpd
+d101	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/patch_60/periods_60/testpic_2s/Manifest.mpd
+d102	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/patch_60/segtimelinenr_1/testpic_2s/Manifest.mpd
+d103	dash	livesim2.dashif.org	report	scan-2026-12-04	2	0	0	https://livesim2.dashif.org/livesim2/patch_60/segtimelinenr_1/periods_60/testpic_2s/Manifest.mpd
+d104	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/patch_60/segtimeline_1/testpic_2s/Manifest.mpd
+d105	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/patch_60/segtimeline_1/periods_60/testpic_2s/Manifest.mpd
+d106	dash	dash.akamaized.net	report	scan-2026-12-04	0	0	0	https://dash.akamaized.net/dash264/TestCasesIOP33/MPDChaining/regular_chain/1/manifest_regular_MPDChaining_live.mpd
+d107	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/vod/testpic_2s/imsc1_img.mpd
+d108	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/Manifest_trickmode.mpd
+d109	dash	livesim2.dashif.org	report	scan-2026-12-07-retry429	1	0	0	https://livesim2.dashif.org/vod/testpic_2s/Manifest_trickmode.mpd
+d110	dash	livesim2.dashif.org	report	scan-2026-12-04	1	3	3	https://livesim2.dashif.org/livesim2/annexI_a=X,b=Y/testpic_2s/Manifest.mpd?a=X&b=Y
+d111	dash	livesim2.dashif.org	report	scan-2026-12-04	0	1	0	https://livesim2.dashif.org/livesim2/segtimeline_pattern/testpic_2s/Manifest.mpd
+d112	dash	livesim2.dashif.org	report	scan-2026-12-04	0	1	0	https://livesim2.dashif.org/livesim2/segtimelinenr_pattern/testpic_2s/Manifest.mpd
+d113	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/sgai_p60:20/testpic_2s/Manifest.mpd?sessionId=alice&interests=travel,sailing
+d114	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/svta_p60:20;ads=2/testpic_2s/Manifest.mpd?sessionId=shaka
+d115	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/steer_alpha,beta;ttl=20/testpic_2s/Manifest.mpd?sessionId=alice
+d116	dash	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/MI201109210084/mpds/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.mpd
+d119	dash	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/art-of-motion-dash-hls-progressive/mpds/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.mpd
+d121	dash	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/playhouse-vr/mpds/105560.mpd
+d122	dash	cf-sf-video.wmspanel.com	report	scan-2026-12-04	0	1	0	https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/manifest.mpd
+d124	dash	download.tsi.telecom-paristech.fr	report	scan-2026-12-04	6	0	0	https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-live-periods/mp4-live-periods-mpd.mpd
+d125	dash	download.tsi.telecom-paristech.fr	report	scan-2026-12-04	2	3	3	https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-main-single/mp4-main-single-mpd-AV-NBS.mpd
+d126	dash	download.tsi.telecom-paristech.fr	report	scan-2026-12-04	2	0	0	https://download.tsi.telecom-paristech.fr/gpac/DASH_CONFORMANCE/TelecomParisTech/mp4-onDemand/mp4-onDemand-mpd-AV.mpd
+d127	dash	content.uplynk.com	report	scan-2026-12-04	7	0	0	https://content.uplynk.com/847859273a4b4a81959d8fea181672a4.mpd?pr.version=2&pr.playenabler=B621D91F-EDCC-4035-8D4B-DC71760D43E9&pr.securitylevel=150
+d128	dash	content.uplynk.com	report	scan-2026-12-04	6	5	5	https://content.uplynk.com/054225d59be2454fabdca3e96912d847.mpd?ad=cleardash&pr.version=2&pr.playenabler=B621D91F-EDCC-4035-8D4B-DC71760D43E9&pr.securitylevel=150
+d129	dash	content.uplynk.com	report	scan-2026-12-04	0	0	0	https://content.uplynk.com/224ac8717e714b68831997ab6cea4015.mpd
+d130	dash	content.uplynk.com	report	scan-2026-12-04	0	5	5	https://content.uplynk.com/1eb40d8e64234f5c9879db7045c3d48c.mpd?ad=cleardash&rays=cdefg
+d147	dash	test.playready.microsoft.com	report	scan-2026-12-04	5	4	0	https://test.playready.microsoft.com/media/dash/BBBAV1CBC/manifest.mpd
+d148	dash	test.playready.microsoft.com	report	scan-2026-12-04	5	4	0	https://test.playready.microsoft.com/media/dash/BBBAV1/manifest.mpd
+d149	dash	test.playready.microsoft.com	report	scan-2026-12-04	1	2	0	https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p.mpd
+d150	dash	test.playready.microsoft.com	report	scan-2026-12-04-pass2	13	0	0	https://test.playready.microsoft.com/media/profficialsite/tearsofsteel_4k.ism/manifest.mpd
+d151	dash	d3mfda3gpj3dw1.cloudfront.net	report	scan-2026-12-04	1	2	0	https://d3mfda3gpj3dw1.cloudfront.net/vn9s0p86SVbJorX6/master.mpd
+d154	dash	d3mfda3gpj3dw1.cloudfront.net	report	scan-2026-12-04	5	3	0	https://d3mfda3gpj3dw1.cloudfront.net/vnCTVqNpUs9400xP/master.mpd
+d155	dash	s3.eu-west-1.amazonaws.com	report	scan-2026-12-04	2	3	2	https://s3.eu-west-1.amazonaws.com/origin-prod-lon-v-nova.com/lcevcDualTrack/1080p30_4Mbps_no_dR/master.mpd
+d156	dash	s3.eu-west-1.amazonaws.com	report	scan-2026-12-04	2	3	2	https://s3.eu-west-1.amazonaws.com/origin-prod-lon-v-nova.com/lcevcDualTrack/1080p30_4Mbps_with_dR/master.mpd
+d159	dash	d305rncpy6ne2q.cloudfront.net	unreachable: HTTP 4XX	scan-2026-12-04	0	0	0	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-VOD-HLS-DASH/out/v1/b94f3611978f419985a18335bac9d9cb/ddb73bf548a44551a0059c346226445a/eaa5485198bf497284559efb8172425e/index.mpd
+d160	dash	d305rncpy6ne2q.cloudfront.net	unreachable: HTTP 4XX	scan-2026-12-04	0	0	0	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-Live-HLS-DASH/channel/sfp-channel1/dash.mpd
+d163	dash	fastly.content-steering.com	unreachable: HTTP 5XX	scan-2026-12-04	0	0	0	https://fastly.content-steering.com/bbb/playlist_steering_fastly_https_cdn-a_cdn-c_cdn-b.mpd
+d164	dash	explo.broadpeak.tv:8343	report	scan-2026-12-04	0	0	0	https://explo.broadpeak.tv:8343/bpk-tv/spring/lowlat/index.mpd
+d165	dash	explo.broadpeak.tv:8343	report	scan-2026-12-04	0	2	0	https://explo.broadpeak.tv:8343/bpk-tv/spring/lowlat/index_timeline.mpd
+d168	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04-pass2	1	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-ctv-stereo-en-sfdt-woff.mpd
+d169	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04-pass2	1	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-ctv-stereo-en-efdt-woff.mpd
+d170	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04-pass2	1	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-ctv-stereo-en-efdt-woff-bur.mpd
+d171	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	2	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-ctv-stereo-en-sfdt-woff.mpd
+d172	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	2	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-ctv-stereo-en-efdt-woff.mpd
+d173	dash	rdmedia.bbc.co.uk	time limit	scan-2026-12-04-pass2	0	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+d174	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04-pass2	2	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-full.mpd
+d175	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	0	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/hevc-ctv.mpd
+d176	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	0	0	https://rdmedia.bbc.co.uk/testcard/lowlatency/manifests/ll-avc-full.mpd
+d177	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	0	0	0	https://rdmedia.bbc.co.uk/testcard/lowlatency/manifests/ll-hevc-ctv.mpd
+d178	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	0	0	https://rdmedia.bbc.co.uk/elephants_dream/1/client_manifest-all.mpd
+d179	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	0	0	https://rdmedia.bbc.co.uk/elephants_dream/1/client_manifest-snake.mpd
+d180	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	0	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/radio-lc-en.mpd
+d181	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	0	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/radio-he-en.mpd
+d182	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	0	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-surround-en.mpd
+d183	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	0	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.mpd
+d185	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P5_25/dash.mpd
+d186	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_1_25/dash.mpd
+d187	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_4_25/dash.mpd
+d188	dash	ott.dolby.com	report	scan-2026-12-04	3	2	1	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/dash.mpd
+d189	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/dash.mpd
+d190	dash	ott.dolby.com	report	scan-2026-12-04	4	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/dash.mpd
+d191	dash	ott.dolby.com	report	scan-2026-12-04	3	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/dash_ec3.mpd
+d192	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/dash_ec3.mpd
+d193	dash	ott.dolby.com	report	scan-2026-12-04	4	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/dash_ec3.mpd
+d194	dash	ott.dolby.com	report	scan-2026-12-04	3	1	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/dash_ac4.mpd
+d195	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/dash_ac4.mpd
+d196	dash	ott.dolby.com	report	scan-2026-12-04	4	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/dash_ac4.mpd
+d209	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P5_25/dash.mpd
+d210	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P8_1_25/dash.mpd
+d211	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P8_4_25/dash.mpd
+d212	dash	ott.dolby.com	report	scan-2026-12-04	3	1	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P10_25/dash.mpd
+d213	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P10_1_25/dash.mpd
+d214	dash	ott.dolby.com	report	scan-2026-12-04	4	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cenc/P10_4_25/dash.mpd
+d215	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P5_25/dash.mpd
+d216	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/dash.mpd
+d217	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_4_25/dash.mpd
+d218	dash	ott.dolby.com	report	scan-2026-12-04	3	1	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_25/dash.mpd
+d219	dash	ott.dolby.com	report	scan-2026-12-04	2	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/dash.mpd
+d220	dash	ott.dolby.com	report	scan-2026-12-04	4	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_4_25/dash.mpd
+d227	dash	ott.dolby.com	report	scan-2026-12-04	0	0	0	https://ott.dolby.com/webapi/testasset_dashjs/multiAudio.mpd
+d228	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	1	https://dash.akamaized.net/dash264/TestCases/1a/sony/SNE_DASH_SD_CASE1A_REVISED.mpd
+d229	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	1	https://dash.akamaized.net/dashjs/multi-sidx/upfront/manifest.mpd
+d230	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	1	https://dash.akamaized.net/dashjs/multi-sidx/interleaved/manifest.mpd
+d231	dash	dash.akamaized.net	report	scan-2026-12-04	0	0	0	https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd
+d232	dash	dash.akamaized.net	report	scan-2026-12-04	0	0	0	https://dash.akamaized.net/dash264/TestCases/2c/qualcomm/1/MultiResMPEG2.mpd
+d233	dash	dash.akamaized.net	report	scan-2026-12-04	6	0	0	https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+d234	dash	dash.akamaized.net	report	scan-2026-12-04	2	1	0	https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+d235	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/Cmaf/clear_1080p_h264/manifest.mpd
+d236	dash	media.axprod.net	report	scan-2026-12-04	4	0	0	https://media.axprod.net/TestVectors/H265/clear_cmaf_1080p_h265/manifest.mpd
+d237	dash	media.axprod.net	report	scan-2026-12-04-pass2	0	0	0	https://media.axprod.net/TestVectors/Dash/not_protected_dash_1080p_h264/manifest.mpd
+d238	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/clear_dash_1080p_h265/manifest.mpd
+d239	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	4	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest_1080p.mpd
+d240	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	4	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest_MultiPeriod_1080p.mpd
+d241	dash	media.axprod.net	report	scan-2026-12-04-pass2	17	1	0	https://media.axprod.net/TestVectors/v8-MultiContent/Clear/Manifest.mpd
+d242	dash	dash.akamaized.net	report	scan-2026-12-04	0	4	3	https://dash.akamaized.net/akamai/streamroot/050714/Spring_4Ktest.mpd
+d243	dash	refapp.hbbtv.org	report	scan-2026-12-04	0	0	0	http://refapp.hbbtv.org/videos/01_llama_drama_1080p_25f75g6sv3/manifest.mpd
+d244	dash	refapp.hbbtv.org	report	scan-2026-12-04	1	0	0	http://refapp.hbbtv.org/videos/02_gran_dillama_1080p_25f75g6sv5/manifest_subob_evtib.mpd
+d245	dash	refapp.hbbtv.org	report	scan-2026-12-04	3	0	0	http://refapp.hbbtv.org/videos/tears_of_steel_1080p_25f75g6sv3/manifest.mpd
+d246	dash	refapp.hbbtv.org	report	scan-2026-12-04	1	1	0	http://refapp.hbbtv.org/videos/02_gran_dillama_1080p_ma_25f75g6sv4/manifest_subob_evtib.mpd
+d247	dash	refapp.hbbtv.org	report	scan-2026-12-04	0	0	0	http://refapp.hbbtv.org/videos/02_gran_dillama_1080p_ma_25f75g6sv5/manifest.mpd
+d248	dash	refapp.hbbtv.org	report	scan-2026-12-04	3	0	0	http://refapp.hbbtv.org/videos/spring_804p_v1/manifest.mpd
+d249	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+d250	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/mup_30/testpic_2s/Manifest.mpd
+d251	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimeline_1/testpic_2s/Manifest.mpd
+d252	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimelinenr_1/testpic_2s/Manifest.mpd
+d253	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/periods_60/continuous_1/testpic_2s/Manifest.mpd
+d254	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimeline_1/patch_60/testpic_2s/Manifest.mpd
+d255	dash	livesim2.dashif.org	report	scan-2026-12-04	2	0	0	https://livesim2.dashif.org/livesim2/segtimeline_0/patch_60/periods_60/testpic_2s/Manifest.mpd
+d256	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/ato_10/testpic_2s/Manifest.mpd
+d257	dash	livesim2.dashif.org	report	scan-2026-12-04	0	1	1	https://livesim2.dashif.org/livesim2/ato_inf/testpic_2s/Manifest.mpd
+d258	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/scte35_2/testpic_2s/Manifest.mpd
+d259	dash	livesim.dashif.org	report	scan-2026-12-04	1	3	3	https://livesim.dashif.org/livesim2/annexI_dashjs=rocks/testpic_6s/Manifest.mpd?dashjs=rocks
+d260	dash	livesim2.dashif.org	report	scan-2026-12-04	0	0	0	https://livesim2.dashif.org/livesim2/startrel_-20/stoprel_6/testpic_2s/Manifest.mpd
+d261	dash	demo.unified-streaming.com	report	scan-2026-12-04	0	0	0	https://demo.unified-streaming.com/k8s/live/scte35.isml/.mpd
+d262	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	4	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams/4577dca5f8a44756875ab5cc913cd1f1/index.mpd
+d263	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	4	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams/ee565ea510cb4b4d8df5f48918c3d6dc/index.mpd
+d264	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	4	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams/91d37b0389de47e0b5266736d3633077/index.mpd
+d265	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	5	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams/6ba06d17f65b4e1cbd1238eaa05c02c1/index.mpd
+d266	dash	d10gktn8v7end7.cloudfront.net	report	scan-2026-12-04	0	3	0	https://d10gktn8v7end7.cloudfront.net/out/v1/6ee19df3afa24fe190a8ae16c2c88560/index.mpd
+d267	dash	livesim2.dashif.org	report	scan-2026-12-04	2	4	4	https://livesim2.dashif.org/livesim2/segtimelinenr_1/chunkdur_0.5/ssras_2,1/chunkdurssr_2,0.2/testpic_2s_low_delay/Manifest.mpd
+d268	dash	cmafref.akamaized.net	report	scan-2026-12-04	0	4	3	https://cmafref.akamaized.net/cmaf/live-ull/2006350/akambr/out.mpd
+d269	dash	livesim2.dashif.org	report	scan-2026-12-04	0	0	0	https://livesim2.dashif.org/livesim2/chunkdur_1/ato_7/testpic4_8s/Manifest.mpd
+d270	dash	dash.akamaized.net	report	scan-2026-12-04	3	1	0	https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1_https.mpd
+d271	dash	livesim2.dashif.org	report	scan-2026-12-07-retry429	1	3	3	https://livesim2.dashif.org/vod/testpic_2s/multi_subs.mpd
+d272	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/multi_subs.mpd
+d273	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/vod/testpic_2s/ttml_subs.mpd
+d274	dash	livesim2.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim2.dashif.org/livesim2/segtimeline_1/timecc608_CC1-eng/testpic_2s/Manifest.mpd
+d275	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/vod/testpic_2s/cea608_and_segs.mpd
+d276	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/cea608_and_segs.mpd
+d277	dash	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	0	0	https://rdmedia.bbc.co.uk/testcard/simulcast/manifests/avc-ctv.mpd
+d278	dash	dash.akamaized.net	report	scan-2026-12-04	2	0	0	https://dash.akamaized.net/dash264/CTA/imsc1/IT1-20171027_dash.mpd
+d279	dash	arteamd1.akamaized.net	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://arteamd1.akamaized.net/GPU/034000/034700/034755-230-A/221125154117/034755-230-A_8_DA_v20221125.mpd
+d280	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	3	0	https://d24rwxnt7vw9qb.cloudfront.net/out/v1/feb9354da126479386ae8d47ba103cf8/index.mpd
+d281	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	2	0	https://d24rwxnt7vw9qb.cloudfront.net/out/v1/d0409ade052145c5a639d8db3c5ce4b4/index.mpd
+d282	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	4	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams/2fc23947945841b9b1be9768f9c13e75/index.mpd
+d283	dash	d24rwxnt7vw9qb.cloudfront.net	report	scan-2026-12-04	0	4	0	https://d24rwxnt7vw9qb.cloudfront.net/v1/dash/e6d234965645b411ad572802b6c9d5a10799c9c1/All_Reference_Streams//6e16c26536564c2f9dbc5f725a820cff/index.mpd
+d284	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/Cmaf/protected_1080p_h264_cbcs/manifest.mpd
+d285	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/protected_cmaf_1080p_h265_singlekey/manifest.mpd
+d286	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/protected_cmaf_1080p_h265_multikey/manifest.mpd
+d287	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/protected_dash_1080p_h265_singlekey/manifest.mpd
+d288	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest_1080p.mpd
+d289	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest_1080p.mpd
+d290	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest_1080p_ClearKey.mpd
+d291	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest_1080p_ClearKey.mpd
+d292	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest_ClearKey.mpd
+d293	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest_ClearKey.mpd
+d294	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest_AudioOnly.mpd
+d295	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest_AudioOnly.mpd
+d296	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-SingleKey/Manifest_AudioOnly_ClearKey.mpd
+d297	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey/Manifest_AudioOnly_ClearKey.mpd
+d298	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest_1080p.mpd
+d299	dash	media.axprod.net	report	scan-2026-12-04-pass2	10	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest_1080p_ClearKey.mpd
+d300	dash	media.axprod.net	report	scan-2026-12-04-pass2	14	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest_ClearKey.mpd
+d301	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest_AudioOnly.mpd
+d302	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-MultiDRM-MultiKey-MultiPeriod/Manifest_AudioOnly_ClearKey.mpd
+d303	dash	media.axprod.net	report	scan-2026-12-04-pass2	17	1	0	https://media.axprod.net/TestVectors/v8-MultiContent/Encrypted/Manifest.mpd
+d304	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/livesim2/eccp_cbcs/testpic_2s/Manifest.mpd
+d305	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/livesim2/eccp_cenc/testpic_2s/Manifest.mpd
+d306	dash	demo.unified-streaming.com	report	scan-2026-12-04-pass2	5	1	0	https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel-dash-widevine.ism/.mpd
+d307	dash	content.uplynk.com	report	scan-2026-12-04	0	0	0	https://content.uplynk.com/playlist/6c526d97954b41deb90fe64328647a71.mpd?ad=bbbads&delay=25
+d308	dash	content.uplynk.com	report	scan-2026-12-04	1	7	0	https://content.uplynk.com/playlist/4f1a9815a1af43d5ba64465d85bf11cf.mpd?ad=sintelads
+d309	dash	demo.unified-streaming.com	report	scan-2026-12-04-pass2	5	4	2	https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel-tiled-thumbnails-timeline.ism/.mpd
+d310	dash	demo.unified-streaming.com	report	scan-2026-12-04-pass2	5	3	2	https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel-tiled-thumbnails-numbered.ism/.mpd
+d311	dash	livesim2.dashif.org	report	scan-2026-12-07-retry429	1	0	0	https://livesim2.dashif.org/livesim2/testpic_2s/audio.mpd
+d312	dash	livesim2.dashif.org	unreachable: HTTP 429	scan-2026-12-04-pass2	0	0	0	https://livesim2.dashif.org/vod/testpic_2s/audio.mpd
+d313	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest_AudioOnly.mpd
+d314	dash	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/v7-Clear/Manifest_MultiPeriod_AudioOnly.mpd
+d315	dash	storage.googleapis.com	report	scan-2026-12-04	4	1	0	https://storage.googleapis.com/wvmedia/clear/h264/tears/tears.mpd
+d316	dash	storage.googleapis.com	report	scan-2026-12-04	1	1	0	https://storage.googleapis.com/wvmedia/clear/h264/tears/tears_uhd.mpd
+d317	dash	storage.googleapis.com	report	scan-2026-12-04	5	2	0	https://storage.googleapis.com/wvmedia/clear/hevc/tears/tears.mpd
+d318	dash	storage.googleapis.com	report	scan-2026-12-04	1	1	0	https://storage.googleapis.com/wvmedia/clear/hevc/tears/tears_uhd.mpd
+d319	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/clear/vp9/tears/tears.mpd
+d320	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/clear/vp9/tears/tears_uhd.mpd
+d321	dash	storage.googleapis.com	report	scan-2026-12-04	4	0	0	https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears.mpd
+d322	dash	storage.googleapis.com	report	scan-2026-12-04	1	0	0	https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears_uhd.mpd
+d323	dash	storage.googleapis.com	report	scan-2026-12-04	4	0	0	https://storage.googleapis.com/wvmedia/cbcs/h264/tears/tears_aes_cbcs.mpd
+d324	dash	storage.googleapis.com	report	scan-2026-12-04	1	0	0	https://storage.googleapis.com/wvmedia/cbcs/h264/tears/tears_aes_cbcs_uhd.mpd
+d325	dash	storage.googleapis.com	report	scan-2026-12-04	12	1	0	https://storage.googleapis.com/exoplayer-test-media-1/widevine/tears_enc_clear_enc.mpd
+d326	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/cenc/vp9/tears/tears.mpd
+d327	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/cenc/vp9/tears/tears_uhd.mpd
+d328	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/cenc/vp9/subsample/24fps/tears/tears.mpd
+d329	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	2	https://storage.googleapis.com/wvmedia/cenc/vp9/subsample/24fps/tears/tears_uhd.mpd
+d330	dash	storage.googleapis.com	report	scan-2026-12-04	5	1	0	https://storage.googleapis.com/wvmedia/cenc/hevc/tears/tears.mpd
+d331	dash	storage.googleapis.com	report	scan-2026-12-04	1	0	0	https://storage.googleapis.com/wvmedia/cenc/hevc/tears/tears_uhd.mpd
+d332	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/exoplayer-test-media-1/60fps/bbb-clear-1080/manifest.mpd
+d333	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/exoplayer-test-media-1/60fps/bbb-clear-2160/manifest.mpd
+d334	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/exoplayer-test-media-1/60fps/bbb-wv-1080/manifest.mpd
+d335	dash	storage.googleapis.com	report	scan-2026-12-04	0	1	0	https://storage.googleapis.com/exoplayer-test-media-1/60fps/bbb-wv-2160/manifest.mpd
+d336	dash	storage.googleapis.com	report	scan-2026-12-04	1	3	0	https://storage.googleapis.com/exoplayer-test-media-0/dash-multiple-base-urls/manifest.mpd
+d337	dash	storage.googleapis.com	report	scan-2026-12-04	1	2	1	https://storage.googleapis.com/exoplayer-test-media-0/dash-multiple-base-urls/manifest-failover.mpd
+d342	dash	storage.googleapis.com	report	scan-2026-12-04	2	0	0	https://storage.googleapis.com/wvmedia/cenc/h264/tears/tears_sd.mpd
+d343	dash	storage.googleapis.com	report	scan-2026-12-04	0	2	0	https://storage.googleapis.com/exoplayer-test-media-1/widevine/av1/dash_manifest.mpd
+d353	dash	dash.akamaized.net	report	scan-2026-12-04	0	1	0	https://dash.akamaized.net/dash264/TestCases/10a/1/iis_forest_short_poem_multi_lang_480p_single_adapt_aaclc_sidx.mpd
+d354	dash	yt-dash-mse-test.commondatastorage.googleapis.com	report	scan-2026-12-04	6	4	0	https://yt-dash-mse-test.commondatastorage.googleapis.com/media/car-20120827-manifest.mpd
+d355	dash	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	2	2	0	https://d2zihajmogu5jn.cloudfront.net/sintel_dash/sintel_vod.mpd
+d357	dash	akamai-axtest.akamaized.net	unreachable: timed out	scan-2026-12-04	0	0	0	https://akamai-axtest.akamaized.net/routes/lapd-v1-acceptance/www_c4/Manifest.mpd
+d358	dash	livesim.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim.dashif.org/livesim/mup_30/testpic_2s/Manifest.mpd
+d359	dash	livesim.dashif.org	report	scan-2026-12-04	1	0	0	https://livesim.dashif.org/livesim/testpic_2s/Manifest.mpd
+d360	dash	demo.unified-streaming.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://demo.unified-streaming.com/video/tears-of-steel/tears-of-steel-dash-widevine.ism/.mpd
+d361	dash	demo.unified-streaming.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://demo.unified-streaming.com/video/tears-of-steel/tears-of-steel-dash-playready.ism/.mpd
+d362	dash	live.unified-streaming.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://live.unified-streaming.com/scte35/scte35.isml/.mpd
+d364	dash	irtdashreference-i.akamaihd.net	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://irtdashreference-i.akamaihd.net/dash/live/901161/keepixo1/manifestBR2.mpd
+d368	dash	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/sidx-v1-dash/Dog.mpd
+d376	dash	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/audio-only-dash/dash.mpd
+d377	dash	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/video-only-dash/dash.mpd
+h001	hls	test-streams.mux.dev	report	scan-2026-12-04	6	3	0	https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+h002	hls	cdn.jwplayer.com	report	scan-2026-12-04	7	0	0	https://cdn.jwplayer.com/manifests/pZxWPRg4.m3u8
+h003	hls	test-streams.mux.dev	not a master playlist	scan-2026-12-04	0	0	0	https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8
+h004	hls	test-streams.mux.dev	report	scan-2026-12-04	6	6	0	https://test-streams.mux.dev/test_001/stream.m3u8
+h005	hls	test-streams.mux.dev	not a master playlist	scan-2026-12-04	0	0	0	https://test-streams.mux.dev/dai-discontinuity-deltatre/manifest.m3u8
+h006	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/issue666/playlists/cisq0gim60007xzvi505emlxx.m3u8
+h007	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/captions/playlist.m3u8
+h008	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/customIV/prog_index.m3u8
+h009	hls	playertest.longtailvideo.com	report	scan-2026-12-04	7	0	0	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes.m3u8
+h010	hls	playertest.longtailvideo.com	report	scan-2026-12-04	1	0	0	https://playertest.longtailvideo.com/adaptive/aes-with-tracks/master.m3u8
+h011	hls	playertest.longtailvideo.com	report	scan-2026-12-04	1	1	0	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/manifest.m3u8
+h012	hls	pl.streamingvideoprovider.com	report	scan-2026-12-04	0	0	0	https://pl.streamingvideoprovider.com/mp3-playlist/playlist.m3u8
+h013	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8
+h014	hls	bitdash-a.akamaihd.net	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://bitdash-a.akamaihd.net/content/MI201109210084_1/m3u8s-fmp4/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8
+h015	hls	bitmovin-a.akamaihd.net	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://bitmovin-a.akamaihd.net/content/dataset/multi-codec/hevc/stream_fmp4.m3u8
+h016	hls	test-streams.mux.dev	report	scan-2026-12-04	8	8	0	https://test-streams.mux.dev/pts_shift/master.m3u8
+h017	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine-hls/hls.m3u8
+h018	hls	s3.amazonaws.com	report	scan-2026-12-04	0	0	0	https://s3.amazonaws.com/qa.jwplayer.com/~alex/121628/new_master.m3u8
+h019	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/artbeats/manifest.m3u8
+h020	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/boxee/playlist.m3u8
+h021	hls	playertest.longtailvideo.com	report	scan-2026-12-04	0	4	0	https://playertest.longtailvideo.com/adaptive/progdatime/playlist2.m3u8
+h022	hls	playertest.longtailvideo.com	not a master playlist	scan-2026-12-04	0	0	0	https://playertest.longtailvideo.com/adaptive/aviion/manifest.m3u8
+h023	hls	s3.amazonaws.com	report	scan-2026-12-04	0	0	0	https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/new_master.m3u8
+h024	hls	playertest.longtailvideo.com	report	scan-2026-12-04	12	0	0	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8
+h025	hls	playertest.longtailvideo.com	report	scan-2026-12-05-fix	0	0	0	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8
+h026	hls	playertest.longtailvideo.com	report	scan-2026-12-05-fix	0	1	0	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/angel-one.m3u8
+h027	hls	s3.amazonaws.com	not a master playlist	scan-2026-12-04	0	0	0	https://s3.amazonaws.com/qa.jwplayer.com/hlsjs/muxed-fmp4/hls.m3u8
+h028	hls	playertest.longtailvideo.com	report	scan-2026-12-04	1	1	0	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8
+h029	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8
+h030	hls	stream.mux.com	report	scan-2026-12-04	3	5	0	https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8
+h031	hls	ll-hls-test.apple.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://ll-hls-test.apple.com/master.m3u8
+h032	hls	ll-hls-test.apple.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://ll-hls-test.apple.com/cmaf/master.m3u8
+h033	hls	mtoczko.github.io	report	scan-2026-12-04	0	0	0	https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8
+h034	hls	playertest.longtailvideo.com	report	scan-2026-12-04	24	0	0	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/redundant.m3u8
+h035	hls	wistia.github.io	not a master playlist	scan-2026-12-04	0	0	0	https://wistia.github.io/hlsjs-test-streams/assets/start-delimiter.m3u8
+h036	hls	jvaryhlstests.blob.core.windows.net	not a master playlist	scan-2026-12-04	0	0	0	https://jvaryhlstests.blob.core.windows.net/hlstestdata/playlist_encrypted.m3u8
+h037	hls	devoldemar.github.io	report	scan-2026-12-04	0	1	0	https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8
+h038	hls	bitmovin-a.akamaihd.net	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://bitmovin-a.akamaihd.net/content/dataset/multi-codec/hevc/v720p_ts.m3u8
+h040	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8
+h041	hls	storage.googleapis.com	not a master playlist	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/hls-interstitials/interstitial.m3u8
+h046	hls	storage.googleapis.com	not a master playlist	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0480p-1000k-libx264.mp4.m3u8
+h047	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-sample-aes-ctr-multiple-key/manifest.m3u8
+h048	hls	storage.googleapis.com	report	scan-2026-12-04	1	0	0	https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/master.m3u8
+h049	hls	storage.googleapis.com	report	scan-2026-12-04	1	0	0	https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/master.m3u8
+h065	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8
+h068	hls	storage.googleapis.com	report	scan-2026-12-04-pass2	0	2	0	https://storage.googleapis.com/shaka-live-assets/player-source.m3u8
+h077	hls	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/Hls/protected_hls_1080p_h264_singlekey/manifest.m3u8
+h078	hls	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/MultiKey/Hls_h264_1080p_cenc/manifest.m3u8
+h079	hls	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_singlekey/manifest.m3u8
+h080	hls	media.axprod.net	report	scan-2026-12-04	0	0	0	https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/manifest.m3u8
+h117	hls	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/MI201109210084/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8
+h118	hls	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/art-of-motion_drm/m3u8s/11331.m3u8
+h120	hls	cdn.bitmovin.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://cdn.bitmovin.com/content/assets/art-of-motion-dash-hls-progressive/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8
+h123	hls	cf-sf-video.wmspanel.com	report	scan-2026-12-04	1	0	0	https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/playlist.m3u8
+h131	hls	devstreaming-cdn.apple.com	report	scan-2026-12-05-fix	5	1	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+h132	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/apple-advanced-stream-fmp4/master.m3u8
+h133	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/apple-advanced-stream-ts/master.m3u8
+h134	hls	ll-hls-test.cdn-apple.com	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://ll-hls-test.cdn-apple.com/llhls4/ll-hls-test-04/multi.m3u8
+h135	hls	storage.googleapis.com	report	scan-2026-12-04	0	0	0	https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/manifest.m3u8
+h136	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8
+h137	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/adv_dv_atmos/main.m3u8
+h138	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	7	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/av1-sample/av1-sample.m3u8
+h139	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/interstitial-sample/mvp_interstitial_sample.m3u8
+h140	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/historic_planet_content_2023-10-26-3d-video/main.m3u8
+h141	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	4	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/spatialLighthouseFlowersWaves/mvp.m3u8
+h142	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	5	5	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/primary.m3u8
+h143	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/mvp.m3u8
+h144	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/360Lighthouse/mvp.m3u8
+h145	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/mvp.m3u8
+h146	hls	test.playready.microsoft.com	report	scan-2026-12-04	1	0	0	https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8
+h152	hls	d3mfda3gpj3dw1.cloudfront.net	report	scan-2026-12-04	4	7	0	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8
+h153	hls	d3mfda3gpj3dw1.cloudfront.net	report	scan-2026-12-04	4	6	0	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8
+h157	hls	ad391cc0d55b44c6a86d232548adc225.mediatailor.us-east-1.amazonaws.com	unreachable: HTTP 4XX	scan-2026-12-04	0	0	0	https://ad391cc0d55b44c6a86d232548adc225.mediatailor.us-east-1.amazonaws.com/v1/session/d02fedbbc5a68596164208dd24e9b48aa60dadc7/singssai/master.m3u8
+h158	hls	d305rncpy6ne2q.cloudfront.net	unreachable: HTTP 4XX	scan-2026-12-04	0	0	0	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-Live-HLS-DASH/channel/sfp-channel1/hls.m3u8
+h161	hls	d305rncpy6ne2q.cloudfront.net	unreachable: HTTP 4XX	scan-2026-12-04	0	0	0	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-Live-HLS-Overlays/channel/sfp-channel2/hls.m3u8
+h162	hls	fastly.content-steering.com	unreachable: HTTP 5XX	scan-2026-12-04	0	0	0	https://fastly.content-steering.com/bbb_hls/master_steering_fastly_https.m3u8
+h166	hls	na-fps.ezdrm.com	report	scan-2026-12-04	0	0	0	https://na-fps.ezdrm.com/demo/ezdrm/master.m3u8
+h167	hls	demo.theoplayer.com	report	scan-2026-12-04	5	4	0	https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8
+h184	hls	rdmedia.bbc.co.uk	report	scan-2026-12-04	1	1	0	https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8
+h197	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P5_25/master.m3u8
+h198	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_1_25/master.m3u8
+h199	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_4_25/master.m3u8
+h200	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master.m3u8
+h201	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master.m3u8
+h202	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master.m3u8
+h203	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master_ec3.m3u8
+h204	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master_ec3.m3u8
+h205	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master_ec3.m3u8
+h206	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master_ac4.m3u8
+h207	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master_ac4.m3u8
+h208	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master_ac4.m3u8
+h221	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P5_25/master.m3u8
+h222	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/master.m3u8
+h223	hls	ott.dolby.com	report	scan-2026-12-04	1	0	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_4_25/master.m3u8
+h224	hls	ott.dolby.com	report	scan-2026-12-04	1	1	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_25/master.m3u8
+h225	hls	ott.dolby.com	report	scan-2026-12-04	1	4	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_30/master.m3u8
+h226	hls	ott.dolby.com	report	scan-2026-12-04	1	4	0	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_4_25/master.m3u8
+h338	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	4	3	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8
+h339	hls	devstreaming-cdn.apple.com	report	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+h340	hls	devstreaming-cdn.apple.com	not a master playlist	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8
+h341	hls	devstreaming-cdn.apple.com	not a master playlist	scan-2026-12-04	0	0	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear0/prog_index.m3u8
+h344	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-05-fix	7	1	0	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8
+h345	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/ts-fmp4/index.m3u8
+h346	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	5	9	0	https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8
+h347	hls	bitmovin-a.akamaihd.net	unreachable: HTTP 403	scan-2026-12-04	0	0	0	https://bitmovin-a.akamaihd.net/content/sintel/hls/playlist.m3u8
+h348	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/master.m3u8
+h349	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/video-only/out.m3u8
+h350	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/audio-only/out.m3u8
+h351	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/4k-hls/out.m3u8
+h352	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	3	0	0	https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/master.m3u8
+h356	hls	akamai-axtest.akamaized.net	unreachable: timed out	scan-2026-12-04	0	0	0	https://akamai-axtest.akamaized.net/routes/lapd-v1-acceptance/www_c4/Manifest.m3u8
+h363	hls	live.unified-streaming.com	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://live.unified-streaming.com/scte35/scte35.isml/.m3u8
+h365	hls	irtdashreference-i.akamaihd.net	unreachable: HTTP 404	scan-2026-12-04	0	0	0	https://irtdashreference-i.akamaihd.net/dash/live/901161/keepixo1/playlistBR2.m3u8
+h366	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-05-fix	1	0	0	https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/prog_index.m3u8
+h367	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-05-fix	5	7	0	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/master.m3u8
+h369	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	1	2	0	https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/master.m3u8
+h370	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	1	2	0	https://d2zihajmogu5jn.cloudfront.net/fmp4-opus-no-manifest-codecs/master.m3u8
+h371	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/fmp4-muxed-no-playlist-codecs/index.m3u8
+h372	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	2	4	0	https://d2zihajmogu5jn.cloudfront.net/ts-one-valid-many-invalid-codecs/master.m3u8
+h373	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	2	1	0	https://d2zihajmogu5jn.cloudfront.net/legacy-avc-codec/master.m3u8
+h374	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/pdt-test-source/no-endlist.m3u8
+h375	hls	d2zihajmogu5jn.cloudfront.net	not a master playlist	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/pdt-test-source/endlist.m3u8
+h378	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	1	0	0	https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/master.m3u8
+h379	hls	d2zihajmogu5jn.cloudfront.net	report	scan-2026-12-04	0	0	0	https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/index.m3u8

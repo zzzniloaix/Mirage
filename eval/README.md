@@ -13,6 +13,7 @@ The evaluation's scripts and their committed outputs. The numbers in this reposi
 | `run_all/` | the records of `run_all.sh` runs |
 | `test_runs/` | records of the unit test suites run at a commit, which the PR descriptions quote (`test_runs/README.md`) |
 | `timeline/` | Phase 3's end-to-end results, §3.2's two acceptance tests and the work order's example, reproduced from one command and checked against the generated ladders' layouts, and its records (`timeline/README.md`) |
+| `public-survey/` | `mirage_hlscheck` and `mirage_dashcheck` over the public manifests that five open-source players name in their test and demo lists, and the HLS reports beside those of Apple's `mediastreamvalidator` and `hlsreport` (`public-survey/README.md`; D-133 (d)) |
 
 ## Rerunning every measurement: run_all.sh
 

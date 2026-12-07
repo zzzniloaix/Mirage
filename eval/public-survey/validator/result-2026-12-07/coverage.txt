@@ -1,0 +1,16 @@
+HLS manifests: 124 (in a scan: 124, in the validator's run: 124)
+   1  mirage report; validator data file in the layout for interstitials (not read by this script)
+  84  mirage report; validator data file, multivariant
+   1  no mirage report; validator data file in the layout for interstitials (not read by this script)
+   1  no mirage report; validator data file, media playlist, fetched, no segment processed
+  20  no mirage report; validator data file, media playlist, segments processed
+  17  no mirage report; validator data file, the header alone (nothing fetched)
+reported on by both (a mirage report, and a multivariant data file with variants): 84
+
+no mirage report, by the log's last line:
+  22  mirage_hlscheck: a media playlist, not a master playlist: no variant is declared
+   8  mirage_hlscheck: cannot fetch the master playlist: Server returned <n> Forbidden (access denied)
+   4  mirage_hlscheck: cannot fetch the master playlist: Server returned <n> Not Found
+   3  mirage_hlscheck: cannot fetch the master playlist: Server returned <n>XX Client Error, but not one of <n>{<n>,
+   1  mirage_hlscheck: cannot fetch the master playlist: Server returned <n>XX Server Error reply
+   1  mirage_hlscheck: cannot fetch the master playlist: Operation timed out

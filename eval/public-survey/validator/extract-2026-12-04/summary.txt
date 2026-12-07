@@ -1,0 +1,146 @@
+lines in the index: 124
+data files read: 124 ({'multivariant': 84, 'media': 38, None: 2})
+hlsreport pages read: 124
+
+mediastreamvalidator messages: manifests, level, comment
+  85  1  Illegal MIME type
+  42  1  Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+  34  1  Different target durations detected
+  25  1  Unrecognized primary language subtag in language tag
+  19  1  Playlist video resolution doesn't match parsed video resolution
+  12  2  PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+  10  2  #EXT-X-ALLOW-CACHE has been deprecated
+   8  1  Different content duration detected between discontinuities
+   6  1  Playlist video level doesn't match video content level
+   6  1  Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+   5  1  Unrecognized codec
+   5  2  Playlist video level doesn't match video content level
+   4  1  Playlist video profile doesn't match video content profile
+   4  1  Illegally formed region subtag in language tag
+   4  1  Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+   4  1  Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+   4  2  Non-canonical language subtag in language tag
+   3  1  Playlist channel count does not match parsed channel count
+   3  2  Invalid attribute for #EXT-X-STREAM-INF
+   3  2  Unexpected second parameter found in CHANNELS attribute value.
+   2  1  The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+   2  1  The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   1  1  Explicit IV is required for implicit map entry for full segment encryption
+   1  1  Illegally formed primary language subtag in language tag
+   1  1  Missing rendition report
+   1  1  Program date-time tags are too far apart
+   1  1  Unknown rendition report
+   1  2  Autoselected languages SHOULD be distinct
+   1  2  PART-HOLD-BACK SHOULD be at least three times the Part Target Duration
+   1  2  Unrecognized attribute in #EXT-X-KEY
+   1  4  #EXT-X-KEY: missing quotes
+   1  4  #EXT-X-PROGRAM-DATE-TIME: ISO8601 Date parse error
+   1  4  Missing URL in crypt Key
+   1  4  Unrecognized #EXT-X-KEY: METHOD
+
+hlsreport issues: manifests, class, title
+ 122  should  You SHOULD support stream failover
+ 101  must    The server MUST deliver playlists using gzip content-encoding
+  97  should  Target durations SHOULD be 6 seconds.
+  89  should  (Segment) You SHOULD use the recommended MIME types.
+  87  must    Illegal MIME type
+  85  must    TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+  74  must    Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+  67  should  For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+  62  should  Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+  51  should  For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+  51  should  The default video variant(s) SHOULD be the 2000 kb/s variant.
+  43  should  You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+  42  must    I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+  42  must    Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+  39  must    If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+  39  should  Audio data SHOULD be provided as an elementary audio stream or in fMP4
+  39  should  Top-level playlist is not a multivariant playlist.
+  34  must    Different target durations detected
+  34  must    Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+  34  must    If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+  32  should  You SHOULD deliver video and audio as separate streams
+  30  must    You MUST include the AVERAGE-BANDWIDTH attribute
+  29  should  Key frames (IDRs) SHOULD be present every two seconds
+  27  must    You MUST provide multiple bit rates of video
+  25  must    All video variants and renditions MUST have segment boundaries at the same points in time
+  25  must    Unrecognized primary language subtag in language tag
+  25  should  All video variants and renditions SHOULD have segment boundaries at the same points in time
+  24  should  You SHOULD provide a full range of variants for each CODEC type & frame rate
+  19  must    Playlist video resolution doesn't match parsed video resolution
+  19  should  For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+  18  must    The CODECS attribute MUST include every media format present
+  16  must    Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+  15  must    There MUST be no audio-only variants listed in the Multivariant playlist
+  15  should  If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+  14  should  All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+  12  should  PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+  10  should  #EXT-X-ALLOW-CACHE has been deprecated
+  10  should  For backward compatibility some video content SHOULD be encoded with AVC/H.264
+   9  must    Different content duration detected between discontinuities
+   9  must    Video segments MUST start with an IDR frame
+   9  should  Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+   8  must    (Segment) Playlist vs segment duration mismatch
+   8  must    Level for AV1 MUST be less than or equal to Level 6.2
+   8  must    The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+   6  must    Playlist video level doesn't match video content level
+   6  must    Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+   6  must    Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+   6  should  All video variants SHOULD have identical aspect ratios
+   5  must    Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+   5  must    Unrecognized codec
+   5  should  Playlist video level doesn't match video content level
+   5  should  Extraneous codecs
+   4  must    Playlist video profile doesn't match video content profile
+   4  must    Illegally formed region subtag in language tag
+   4  must    Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+   4  must    Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+   4  must    The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+   4  should  Non-canonical language subtag in language tag
+   3  must    Has EXT-X-INDEPENDENT-SEGMENTS tag, but segments are not independent
+   3  must    If Dolby Digital Plus is provided then Dolby Digital MUST be provided also
+   3  must    MP3 is not a recommended audio format
+   3  must    Playlist channel count does not match parsed channel count
+   3  must    Supported multichannel audio formats are: AAC-LC, HE-AAC v1, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+   3  must    The REQ-VIDEO-LAYOUT attribute MUST include every layout present in stream
+   3  must    Unsupported audio track codec: ac-4
+   3  should  Invalid attribute for #EXT-X-STREAM-INF
+   3  should  The REQ-VIDEO-LAYOUT attribute SHOULD NOT declare layouts not present in stream
+   3  should  Unexpected second parameter found in CHANNELS attribute value.
+   3  should  You SHOULD NOT switch codecs at discontinuities.
+   3  should  You SHOULD provide at least 120 minutes of content in a live/linear playlist
+   2  must    Encrypted fMP4 content MUST contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+   2  must    (Segment) HTTP 404 - HTTP/2.0 404 Not Found
+   2  must    (Segment) The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   2  must    The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+   2  must    The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   2  must    Unsupported audio track codec: opus
+   2  should  Encrypted fMP4 content SHOULD contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+   2  should  Playlists with windows longer than two minutes SHOULD offer Playlist Delta Updates
+   2  should  You SHOULD have one frame per second "dense" I-frame renditions.
+   1  must    (Segment) Framerate change without discontinuity tag detected
+   1  must    Explicit IV is required for implicit map entry for full segment encryption
+   1  must    Failed to create data structure from session data
+   1  must    Frame rates above 60 fps MUST NOT be used, except on visionOS
+   1  must    Illegally formed primary language subtag in language tag
+   1  must    Level for H.264 MUST be less than or equal to 5.0
+   1  must    Level for HEVC MUST be less than or equal to 6.0
+   1  must    Missing rendition report
+   1  must    Program date-time tags are too far apart
+   1  must    The EXT-X-PROGRAM-DATE-TIME tag MUST be present in every live/linear media playlist
+   1  must    Unknown rendition report
+   1  must    Unsupported audio track codec: Unknown
+   1  must    You MUST support at least one key format across all encrypted variants.
+   1  should  Autoselected languages SHOULD be distinct
+   1  should  Frame rate changes at discontinuities SHOULD use a similar frame rate (x, 2x, x/2)
+   1  should  Ignoring AVERAGE-BANDWIDTH 1156903 as it exceeds peak BANDWIDTH 1155728
+   1  should  Ignoring AVERAGE-BANDWIDTH 1489073 as it exceeds peak BANDWIDTH 1487900
+   1  should  Ignoring AVERAGE-BANDWIDTH 2148869 as it exceeds peak BANDWIDTH 2147696
+   1  should  Ignoring AVERAGE-BANDWIDTH 697114 as it exceeds peak BANDWIDTH 695941
+   1  should  Missing _HLS_interstitial_id
+   1  should  PART-HOLD-BACK SHOULD be at least three times the Part Target Duration
+   1  should  Unrecognized attribute in #EXT-X-KEY
+   1  should  You SHOULD NOT change channel layout within a stream.
+   1  should  You SHOULD only declare REQ-VIDEO-LAYOUT when its value is not the default
+   1  should  You SHOULD provide at least 15 minutes of content in a live/linear playlist
+   1  should  You SHOULD support the same set of key formats in every encrypted variant.

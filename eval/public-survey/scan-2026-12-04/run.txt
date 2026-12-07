@@ -1,0 +1,6 @@
+started_utc 2026-12-04T21:54:33Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 300.0 jobs 3 extra '' manifests 379 todo 379
+finished_utc 2026-12-04T23:51:10Z

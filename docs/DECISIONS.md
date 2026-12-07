@@ -3105,3 +3105,18 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-12-07
 - **Status**: pending owner confirmation; the owner is asked whether the estimate as built stands for D-133 (f)
+
+### P-101 The survey of public manifests: its population, its records and what of them is committed (D-133 (d))
+
+- **Choice**
+  - **The population** is not chosen stream by stream: it is every `.m3u8` and `.mpd` URL in the test and demo lists of five open-source players, as their repositories had them on 2026-12-04 (`eval/public-survey/lists/sources.tsv` has each list's commit and SHA-256). The lists themselves, other projects' files, are not copied into the repository; the URLs taken from them are (`lists/candidates.tsv`).
+  - **Committed**: the scripts; each scan's `index.tsv` and `run.txt` and every report, compressed with xz as the repository's other large outputs are; the tables made from them. **Not committed**: the checkers' text output; the data files and pages that Apple's tools write, of which `validator/msv_extract.py`'s tables are committed and are all that `validator/compare_hls.py` reads.
+  - **A later scan's line replaces an earlier one's** for a manifest: a second pass with a longer limit, a retry of a request a host refused for its rate, and the six manifests run again with P-098's correction count in place of the first observation.
+  - **A failure of this machine is not an observation of a stream**: where its network dropped during a scan and manifests failed within a second with an input/output error, their lines were taken out of the scan's `index.tsv` and the manifests run again; the scan's `run.txt` says which.
+  - **Findings that state a limit of the check** (a format it does not know, a segment it could not read) are counted apart and make no report one with a defect; `survey_table.py`'s header has the rule and the whole mapping of findings to categories.
+- **Alternatives**: a hand-picked set of streams; the reports uncompressed, which is seven times the size; Apple's tools' output committed, about 80 MB of another party's pages and data files; every manifest run again with the corrected checker, a second observation of streams that change.
+- **Rationale**: a population somebody else chose answers the question which streams were looked at; the records are what a number is traced to (hard rule 2 of the work order), and the tables are reproduced from them by the commands of `eval/public-survey/README.md`.
+- **Result**: `eval/public-survey/table-2026-12-07/survey.txt` and `eval/public-survey/validator/result-2026-12-07/`, as `eval/public-survey/README.md` quotes them. Six manifests of one host are still refused for the rate of requests and are being tried again; the tables are made again when they answer.
+- **Who**: agent
+- **Date**: 2026-12-07
+- **Status**: pending owner confirmation

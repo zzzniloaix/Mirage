@@ -1,0 +1,133 @@
+manifests both tools reported on: 84
+
+category                                              both  mirage only  apple only
+peak bit rate above BANDWIDTH                           20            8           0
+average bit rate off AVERAGE-BANDWIDTH                   4            2           0
+target durations differ between playlists               27            0           7
+RESOLUTION is not the video's                            9            0          10
+CODECS is not the media's formats                       10            0           8
+no CODECS                                                6            0           0
+no FRAME-RATE                                           31            0           2
+FRAME-RATE is not the video's                            0            1           0
+a segment does not start on a key frame                  6            0           1
+a segment's duration is not its EXTINF                   2            1           5
+segment boundaries differ between variants               0            0          24
+content duration differs between discontinuities         0            0           8
+
+mirage_hlscheck errors and warnings in no category: manifests, severity, title
+   1  warning  line <n>: PROGRAM-DATE-TIME "TEST<n>" does not parse
+   1  warning  CODECS hvc<n> but the init segment's sample entry is hev<n>
+
+messages and issues of Apple's tools in no category: manifests, tool, text
+  83  hlsreport must   TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+  82  hlsreport should You SHOULD support stream failover
+  80  hlsreport must   The server MUST deliver playlists using gzip content-encoding
+  74  hlsreport should Target durations SHOULD be 6 seconds.
+  72  hlsreport should (Segment) You SHOULD use the recommended MIME types.
+  72  hlsreport must   Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+  67  validator        Illegal MIME type
+  67  hlsreport must   Illegal MIME type
+  65  hlsreport should For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+  62  hlsreport should Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+  50  hlsreport should The default video variant(s) SHOULD be the 2000 kb/s variant.
+  50  hlsreport should For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+  42  hlsreport must   Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+  42  hlsreport should You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+  40  hlsreport must   I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+  34  hlsreport must   Different target durations detected
+  29  hlsreport must   You MUST include the AVERAGE-BANDWIDTH attribute
+  28  hlsreport should Audio data SHOULD be provided as an elementary audio stream or in fMP4
+  26  hlsreport must   If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+  26  hlsreport must   You MUST provide multiple bit rates of video
+  25  validator        Unrecognized primary language subtag in language tag
+  25  hlsreport must   Unrecognized primary language subtag in language tag
+  23  hlsreport must   If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+  23  hlsreport should You SHOULD provide a full range of variants for each CODEC type & frame rate
+  21  hlsreport should Key frames (IDRs) SHOULD be present every two seconds
+  19  hlsreport must   Playlist video resolution doesn't match parsed video resolution
+  18  hlsreport should You SHOULD deliver video and audio as separate streams
+  16  hlsreport must   Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+  15  hlsreport must   There MUST be no audio-only variants listed in the Multivariant playlist
+  14  hlsreport should All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+  14  hlsreport should If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+  13  hlsreport should For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+  12  validator        PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+  12  hlsreport should PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+  10  hlsreport should For backward compatibility some video content SHOULD be encoded with AVC/H.264
+   8  hlsreport must   Different content duration detected between discontinuities
+   8  hlsreport must   The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+   8  hlsreport must   Level for AV1 MUST be less than or equal to Level 6.2
+   7  hlsreport should Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+   6  hlsreport should All video variants SHOULD have identical aspect ratios
+   6  validator        Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+   6  hlsreport must   Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+   6  hlsreport must   Playlist video level doesn't match video content level
+   5  validator        #EXT-X-ALLOW-CACHE has been deprecated
+   5  hlsreport should #EXT-X-ALLOW-CACHE has been deprecated
+   5  hlsreport should Playlist video level doesn't match video content level
+   5  hlsreport should Extraneous codecs
+   5  validator        Unrecognized codec
+   5  hlsreport must   Unrecognized codec
+   4  hlsreport must   Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, 
+   4  hlsreport must   Playlist video profile doesn't match video content profile
+   4  hlsreport must   Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+   4  validator        Non-canonical language subtag in language tag
+   4  hlsreport should Non-canonical language subtag in language tag
+   4  validator        Illegally formed region subtag in language tag
+   4  hlsreport must   Illegally formed region subtag in language tag
+   4  validator        Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+   4  hlsreport must   Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+   3  validator        Invalid attribute for #EXT-X-STREAM-INF
+   3  hlsreport should Invalid attribute for #EXT-X-STREAM-INF
+   3  hlsreport must   The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+   3  hlsreport must   The REQ-VIDEO-LAYOUT attribute MUST include every layout present in stream
+   3  hlsreport should The REQ-VIDEO-LAYOUT attribute SHOULD NOT declare layouts not present in stream
+   3  hlsreport must   If Dolby Digital Plus is provided then Dolby Digital MUST be provided also
+   3  validator        Unexpected second parameter found in CHANNELS attribute value.
+   3  validator        Playlist channel count does not match parsed channel count
+   3  hlsreport must   Playlist channel count does not match parsed channel count
+   3  hlsreport must   Unsupported audio track codec: ac-4
+   3  hlsreport must   Supported multichannel audio formats are: AAC-LC, HE-AAC v1, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+   3  hlsreport should Unexpected second parameter found in CHANNELS attribute value.
+   3  hlsreport must   Has EXT-X-INDEPENDENT-SEGMENTS tag, but segments are not independent
+   2  hlsreport must   MP3 is not a recommended audio format
+   2  hlsreport should Encrypted fMP4 content SHOULD contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Samp
+   2  hlsreport must   Encrypted fMP4 content MUST contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample
+   2  hlsreport should You SHOULD provide at least 120 minutes of content in a live/linear playlist
+   2  hlsreport must   (Segment) The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   2  hlsreport must   (Segment) HTTP 404 - HTTP/2.0 404 Not Found
+   2  hlsreport must   Unsupported audio track codec: opus
+   2  hlsreport should You SHOULD have one frame per second "dense" I-frame renditions.
+   2  validator        The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   2  hlsreport must   The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+   2  validator        The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+   2  hlsreport must   The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+   1  validator        Explicit IV is required for implicit map entry for full segment encryption
+   1  hlsreport must   Explicit IV is required for implicit map entry for full segment encryption
+   1  hlsreport must   Unsupported audio track codec: Unknown
+   1  validator        Unrecognized attribute in #EXT-X-KEY
+   1  hlsreport should Unrecognized attribute in #EXT-X-KEY
+   1  validator        #EXT-X-PROGRAM-DATE-TIME: ISO8601 Date parse error
+   1  validator        Illegally formed primary language subtag in language tag
+   1  hlsreport must   Illegally formed primary language subtag in language tag
+   1  validator        Autoselected languages SHOULD be distinct
+   1  validator        Program date-time tags are too far apart
+   1  hlsreport must   Program date-time tags are too far apart
+   1  hlsreport should Autoselected languages SHOULD be distinct
+   1  validator        Missing rendition report
+   1  validator        Unknown rendition report
+   1  validator        PART-HOLD-BACK SHOULD be at least three times the Part Target Duration
+   1  hlsreport must   Unknown rendition report
+   1  hlsreport must   Missing rendition report
+   1  hlsreport should PART-HOLD-BACK SHOULD be at least three times the Part Target Duration
+   1  hlsreport should You SHOULD provide at least 15 minutes of content in a live/linear playlist
+   1  validator        #EXT-X-KEY: missing quotes
+   1  validator        Missing URL in crypt Key
+   1  hlsreport must   The EXT-X-PROGRAM-DATE-TIME tag MUST be present in every live/linear media playlist
+   1  hlsreport should Playlists with windows longer than two minutes SHOULD offer Playlist Delta Updates
+   1  hlsreport must   Failed to create data structure from session data
+   1  hlsreport must   Frame rates above 60 fps MUST NOT be used, except on visionOS
+   1  hlsreport must   Level for HEVC MUST be less than or equal to 6.0
+   1  hlsreport should You SHOULD only declare REQ-VIDEO-LAYOUT when its value is not the default
+   1  hlsreport must   You MUST support at least one key format across all encrypted variants.
+   1  hlsreport should You SHOULD support the same set of key formats in every encrypted variant.

@@ -1,0 +1,125 @@
+id	exit	seconds	stopped_at_limit	data_file	page	layout	playlist_kind	url	fetch_count	parsed_segments	processed_segments	variants
+h197	0	5.7	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P5_25/master.m3u8				9
+h344	0	77.7	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8				21
+h006	0	14.1	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/issue666/playlists/cisq0gim60007xzvi505emlxx.m3u8	1	24	24	0
+h013	0	3.9	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8				15
+h001	0	63.5	0	1	1	1	multivariant	https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8				5
+h029	0	165.3	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8				69
+h077	0	60.1	0	1	1	1	multivariant	https://media.axprod.net/TestVectors/Hls/protected_hls_1080p_h264_singlekey/manifest.m3u8				11
+h018	0	4.5	0	1	1	1	multivariant	https://s3.amazonaws.com/qa.jwplayer.com/~alex/121628/new_master.m3u8				4
+h015	0	300.0	0	1	1	1	media	https://bitmovin-a.akamaihd.net/content/dataset/multi-codec/hevc/stream_fmp4.m3u8				0
+h117	0	300.1	0	1	1	1	media	https://cdn.bitmovin.com/content/assets/MI201109210084/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8				0
+h152	0	230.5	0	1	1	1	multivariant	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8				12
+h031	0	300.0	0	1	1	1	media	https://ll-hls-test.apple.com/master.m3u8				0
+h002	0	7.3	0	1	1	1	multivariant	https://cdn.jwplayer.com/manifests/pZxWPRg4.m3u8				7
+h012	0	4.4	0	1	1	1	multivariant	https://pl.streamingvideoprovider.com/mp3-playlist/playlist.m3u8				1
+h158	0	300.0	0	1	1	1	media	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-Live-HLS-DASH/channel/sfp-channel1/hls.m3u8				0
+h014	0	300.1	0	1	1	1	media	https://bitdash-a.akamaihd.net/content/MI201109210084_1/m3u8s-fmp4/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8				0
+h033	0	1.8	0	1	1	1	multivariant	https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8				9
+h035	0	0.8	0	1	1	1	media	https://wistia.github.io/hlsjs-test-streams/assets/start-delimiter.m3u8	1	2	2	0
+h036	0	2.4	0	1	1	1	media	https://jvaryhlstests.blob.core.windows.net/hlstestdata/playlist_encrypted.m3u8	1	5	3	0
+h037	0	7.2	0	1	1	1	multivariant	https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8				2
+h123	0	17.2	0	1	1	1	multivariant	https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/playlist.m3u8				1
+h030	0	300.1	0	1	1	1	multivariant	https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8				6
+h146	0	36.3	0	1	1	1	multivariant	https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8				3
+h134	0	300.1	0	1	1	1	media	https://ll-hls-test.cdn-apple.com/llhls4/ll-hls-test-04/multi.m3u8				0
+h157	0	300.1	0	1	1	1	media	https://ad391cc0d55b44c6a86d232548adc225.mediatailor.us-east-1.amazonaws.com/v1/session/d02fedbbc5a68596164208dd24e9b48aa60dadc7/singssai/master.m3u8				0
+h166	0	20.2	0	1	1	1	multivariant	https://na-fps.ezdrm.com/demo/ezdrm/master.m3u8				2
+h162	0	300.1	0	1	1	1	media	https://fastly.content-steering.com/bbb_hls/master_steering_fastly_https.m3u8				0
+h167	0	69.9	0	1	1	1	multivariant	https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8				4
+h184	0	97.8	0	1	1	1	multivariant	https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8				1
+h356	0	300.1	0	1	1	1	media	https://akamai-axtest.akamaized.net/routes/lapd-v1-acceptance/www_c4/Manifest.m3u8				0
+h363	0	300.0	0	1	1	1	media	https://live.unified-streaming.com/scte35/scte35.isml/.m3u8				0
+h345	0	3.4	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/ts-fmp4/index.m3u8	1	5	5	0
+h198	0	5.5	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_1_25/master.m3u8				9
+h131	0	182.7	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8				21
+h007	0	14.2	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/captions/playlist.m3u8	1	19	19	0
+h017	0	6.2	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine-hls/hls.m3u8				15
+h365	0	300.0	0	1	1	1	media	https://irtdashreference-i.akamaihd.net/dash/live/901161/keepixo1/playlistBR2.m3u8				0
+h003	0	63.1	0	1	1	1	media	https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8	1	64	64	0
+h078	0	189.3	0	1	1	1	multivariant	https://media.axprod.net/TestVectors/MultiKey/Hls_h264_1080p_cenc/manifest.m3u8				11
+h023	0	1.7	0	1	1	1	multivariant	https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/new_master.m3u8				1
+h038	0	300.1	0	1	1	1	media	https://bitmovin-a.akamaihd.net/content/dataset/multi-codec/hevc/v720p_ts.m3u8				0
+h118	0	300.1	0	1	1	1	media	https://cdn.bitmovin.com/content/assets/art-of-motion_drm/m3u8s/11331.m3u8				0
+h153	0	36.8	0	1	1	1	multivariant	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8				12
+h032	0	300.1	0	1	1	1	media	https://ll-hls-test.apple.com/cmaf/master.m3u8				0
+h346	0	51.4	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8				4
+h199	0	21.3	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_4_25/master.m3u8				9
+h136	0	102.8	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8				35
+h008	0	3.1	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/customIV/prog_index.m3u8	1	2	0	0
+h161	0	300.1	0	1	1	1	media	https://d305rncpy6ne2q.cloudfront.net/v1/session/94063eadf7d8c56e9e2edd84fdf897826a70d0df/SFP-MediaTailor-Live-HLS-Overlays/channel/sfp-channel2/hls.m3u8				0
+h040	0	26.6	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8				7
+h004	0	32.2	0	1	1	1	multivariant	https://test-streams.mux.dev/test_001/stream.m3u8				6
+h079	0	99.4	0	1	1	1	multivariant	https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_singlekey/manifest.m3u8				11
+h027	0	3.0	0	1	1	1	media	https://s3.amazonaws.com/qa.jwplayer.com/hlsjs/muxed-fmp4/hls.m3u8	1	7	7	0
+h347	0	300.0	0	1	1	1	media	https://bitmovin-a.akamaihd.net/content/sintel/hls/playlist.m3u8				0
+h348	0	21.4	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/master.m3u8				2
+h200	0	5.3	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master.m3u8				9
+h120	0	300.1	0	1	1	1	media	https://cdn.bitmovin.com/content/assets/art-of-motion-dash-hls-progressive/m3u8s/f08e80da-bf1d-4e3d-8899-f0f6155f6efa.m3u8				0
+h009	0	39.9	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes.m3u8				7
+h137	0	102.5	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/adv_dv_atmos/main.m3u8				141
+h041	0	12.7	0	1	1	interstitials						0
+h005	0	13.0	0	1	1	1	media	https://test-streams.mux.dev/dai-discontinuity-deltatre/manifest.m3u8	1	29	20	0
+h349	0	16.3	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/video-only/out.m3u8	1	17	17	0
+h201	0	5.4	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master.m3u8				9
+h138	0	49.5	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/av1-sample/av1-sample.m3u8				98
+h080	0	94.3	0	1	1	1	multivariant	https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/manifest.m3u8				11
+h010	0	3.1	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/aes-with-tracks/master.m3u8				3
+h046	0	1.4	0	1	1	1	media	https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0480p-1000k-libx264.mp4.m3u8	1	15	15	0
+h016	0	9.3	0	1	1	1	multivariant	https://test-streams.mux.dev/pts_shift/master.m3u8				8
+h350	0	10.8	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/audio-only/out.m3u8	1	17	17	0
+h202	0	5.1	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master.m3u8				9
+h011	0	22.0	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/manifest.m3u8				2
+h047	0	6.8	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/angel-one-sample-aes-ctr-multiple-key/manifest.m3u8				2
+h351	0	45.1	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/4k-hls/out.m3u8	1	17	17	0
+h203	0	3.7	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master_ec3.m3u8				9
+h140	0	23.0	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/historic_planet_content_2023-10-26-3d-video/main.m3u8				26
+h019	0	10.0	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/artbeats/manifest.m3u8	1	15	15	0
+h139	0	167.9	0	1	1	interstitials						0
+h048	0	40.5	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/master.m3u8				7
+h204	0	9.5	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master_ec3.m3u8				9
+h141	0	7.3	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/spatialLighthouseFlowersWaves/mvp.m3u8				9
+h020	0	1.7	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/boxee/playlist.m3u8	1	7	7	0
+h352	0	30.8	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/master.m3u8				3
+h366	0	4.6	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/prog_index.m3u8				6
+h205	0	3.4	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master_ec3.m3u8				9
+h142	0	20.5	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/primary.m3u8				6
+h021	0	6.9	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/progdatime/playlist2.m3u8				1
+h049	0	70.9	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/master.m3u8				7
+h367	0	6.1	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/master.m3u8				7
+h206	0	5.8	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master_ac4.m3u8				9
+h065	0	65.7	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8				9
+h022	0	4.0	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/aviion/manifest.m3u8	1	5	5	0
+h143	0	98.8	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/mvp.m3u8				10
+h369	0	6.5	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/master.m3u8				2
+h207	0	7.0	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master_ac4.m3u8				9
+h144	0	53.2	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/360Lighthouse/mvp.m3u8				8
+h024	0	128.7	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8				9
+h068	0	300.2	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-live-assets/player-source.m3u8				36
+h370	0	6.1	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/fmp4-opus-no-manifest-codecs/master.m3u8				2
+h208	0	3.9	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master_ac4.m3u8				9
+h132	0	109.2	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/apple-advanced-stream-fmp4/master.m3u8				35
+h145	0	141.5	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/mvp.m3u8				10
+h133	0	67.5	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/apple-advanced-stream-ts/master.m3u8				35
+h371	0	4.0	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/fmp4-muxed-no-playlist-codecs/index.m3u8	1	4	4	0
+h221	0	9.4	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P5_25/master.m3u8				9
+h025	0	197.3	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8				3
+h026	0	4.3	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/angel-one.m3u8				10
+h338	0	43.0	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8				5
+h135	0	8.8	0	1	1	1	multivariant	https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/manifest.m3u8				1
+h372	0	5.3	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/ts-one-valid-many-invalid-codecs/master.m3u8				2
+h222	0	7.5	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/master.m3u8				9
+h028	0	18.0	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8				6
+h373	0	5.6	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/legacy-avc-codec/master.m3u8				1
+h223	0	9.6	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_4_25/master.m3u8				9
+h339	0	50.4	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8				35
+h340	0	10.3	0	1	1	1	media	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8	1	181	181	0
+h034	0	83.5	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/redundant.m3u8				18
+h224	0	7.9	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_25/master.m3u8				9
+h341	0	8.3	0	1	1	1	media	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear0/prog_index.m3u8	1	180	180	0
+h374	0	300.0	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/pdt-test-source/no-endlist.m3u8	76	900	381	0
+h225	0	8.0	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_30/master.m3u8				9
+h378	0	13.9	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/master.m3u8				3
+h226	0	7.0	0	1	1	1	multivariant	https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_4_25/master.m3u8				9
+h379	0	23.6	0	1	1	1	multivariant	https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/index.m3u8				1
+h375	0	300.1	0	1	1	1	media	https://d2zihajmogu5jn.cloudfront.net/pdt-test-source/endlist.m3u8	1	900	510	0

@@ -1,0 +1,6 @@
+list	repository	path	last_commit_of_the_path	commit_date_utc	sha256_of_the_file	bytes	file_at_that_commit_is_the_one_fetched
+hls.js	video-dev/hls.js	tests/test-streams.js	209d3a06f6b167974055ba237043caa3cb531fca	2026-05-08T20:05:55Z	956aaae702d27efd78bfcbbbb96a80b021d6e89514253d47830538fa1e5a40f4	10366	True
+shaka	shaka-project/shaka-player	demo/common/assets.js	f99ed2b5429a854a52f6a9460625f39890e79e7c	2026-11-23T09:42:49Z	096f012662b751f613ebceee2f3d5481153ef3a701e0ede14d7cb7fd7c2c5dca	171806	True
+dash.js	Dash-Industry-Forum/dash.js	samples/dash-if-reference-player/app/data/sources.json	aa81a355fd9594fd6ad2446c3a15316f6cd2cc31	2026-11-13T10:40:48Z	0b41b452a5e34783a6e8f6eb076aababb0ee77ec30721d3f2ddd5ee72a8ec94d	137026	True
+media3	androidx/media	demos/main/src/main/assets/media.exolist.json	dad705254f16b5b276bf56929736f461359ca1ee	2026-07-14T18:44:27Z	03b83b151275cb39c3e88a0efdd212652af47bae9bdc7816b97a71fd7e5329f2	40589	True
+vhs	videojs/http-streaming	scripts/sources.json	fc83109eaa6610493cc57395367de9d950791373	2021-10-14T17:08:32Z	537b158a602fdb2d0fb1977e73511cfd607f5af235e416113828440c924cf2e3	28030	True

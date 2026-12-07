@@ -1,0 +1,1009 @@
+id	category	mirage	apple
+h001	peak bit rate above BANDWIDTH	1	1
+h001	average bit rate off AVERAGE-BANDWIDTH	0	0
+h001	target durations differ between playlists	1	1
+h001	RESOLUTION is not the video's	0	0
+h001	CODECS is not the media's formats	0	0
+h001	no CODECS	0	0
+h001	no FRAME-RATE	1	1
+h001	FRAME-RATE is not the video's	0	0
+h001	a segment does not start on a key frame	0	0
+h001	a segment's duration is not its EXTINF	0	0
+h001	segment boundaries differ between variants	0	1
+h001	content duration differs between discontinuities	0	0
+h002	peak bit rate above BANDWIDTH	1	1
+h002	average bit rate off AVERAGE-BANDWIDTH	0	0
+h002	target durations differ between playlists	0	0
+h002	RESOLUTION is not the video's	0	0
+h002	CODECS is not the media's formats	0	0
+h002	no CODECS	0	0
+h002	no FRAME-RATE	0	0
+h002	FRAME-RATE is not the video's	0	0
+h002	a segment does not start on a key frame	0	0
+h002	a segment's duration is not its EXTINF	0	0
+h002	segment boundaries differ between variants	0	0
+h002	content duration differs between discontinuities	0	0
+h004	peak bit rate above BANDWIDTH	1	1
+h004	average bit rate off AVERAGE-BANDWIDTH	0	0
+h004	target durations differ between playlists	0	0
+h004	RESOLUTION is not the video's	0	0
+h004	CODECS is not the media's formats	0	0
+h004	no CODECS	1	1
+h004	no FRAME-RATE	1	1
+h004	FRAME-RATE is not the video's	0	0
+h004	a segment does not start on a key frame	0	0
+h004	a segment's duration is not its EXTINF	0	0
+h004	segment boundaries differ between variants	0	0
+h004	content duration differs between discontinuities	0	0
+h009	peak bit rate above BANDWIDTH	1	1
+h009	average bit rate off AVERAGE-BANDWIDTH	0	0
+h009	target durations differ between playlists	0	0
+h009	RESOLUTION is not the video's	0	0
+h009	CODECS is not the media's formats	0	0
+h009	no CODECS	0	0
+h009	no FRAME-RATE	0	1
+h009	FRAME-RATE is not the video's	0	0
+h009	a segment does not start on a key frame	0	0
+h009	a segment's duration is not its EXTINF	0	0
+h009	segment boundaries differ between variants	0	0
+h009	content duration differs between discontinuities	0	0
+h010	peak bit rate above BANDWIDTH	0	0
+h010	average bit rate off AVERAGE-BANDWIDTH	0	0
+h010	target durations differ between playlists	1	1
+h010	RESOLUTION is not the video's	0	0
+h010	CODECS is not the media's formats	0	0
+h010	no CODECS	0	0
+h010	no FRAME-RATE	0	1
+h010	FRAME-RATE is not the video's	0	0
+h010	a segment does not start on a key frame	0	0
+h010	a segment's duration is not its EXTINF	0	0
+h010	segment boundaries differ between variants	0	0
+h010	content duration differs between discontinuities	0	0
+h011	peak bit rate above BANDWIDTH	1	1
+h011	average bit rate off AVERAGE-BANDWIDTH	0	0
+h011	target durations differ between playlists	0	0
+h011	RESOLUTION is not the video's	0	0
+h011	CODECS is not the media's formats	0	0
+h011	no CODECS	1	1
+h011	no FRAME-RATE	1	1
+h011	FRAME-RATE is not the video's	0	0
+h011	a segment does not start on a key frame	0	0
+h011	a segment's duration is not its EXTINF	0	0
+h011	segment boundaries differ between variants	0	0
+h011	content duration differs between discontinuities	0	0
+h012	peak bit rate above BANDWIDTH	0	0
+h012	average bit rate off AVERAGE-BANDWIDTH	0	0
+h012	target durations differ between playlists	0	0
+h012	RESOLUTION is not the video's	0	0
+h012	CODECS is not the media's formats	0	0
+h012	no CODECS	0	0
+h012	no FRAME-RATE	0	0
+h012	FRAME-RATE is not the video's	0	0
+h012	a segment does not start on a key frame	0	0
+h012	a segment's duration is not its EXTINF	0	0
+h012	segment boundaries differ between variants	0	0
+h012	content duration differs between discontinuities	0	0
+h013	peak bit rate above BANDWIDTH	0	0
+h013	average bit rate off AVERAGE-BANDWIDTH	0	0
+h013	target durations differ between playlists	0	0
+h013	RESOLUTION is not the video's	0	0
+h013	CODECS is not the media's formats	0	0
+h013	no CODECS	0	0
+h013	no FRAME-RATE	1	1
+h013	FRAME-RATE is not the video's	0	0
+h013	a segment does not start on a key frame	0	0
+h013	a segment's duration is not its EXTINF	0	0
+h013	segment boundaries differ between variants	0	0
+h013	content duration differs between discontinuities	0	1
+h016	peak bit rate above BANDWIDTH	1	1
+h016	average bit rate off AVERAGE-BANDWIDTH	0	0
+h016	target durations differ between playlists	0	0
+h016	RESOLUTION is not the video's	0	0
+h016	CODECS is not the media's formats	0	0
+h016	no CODECS	0	0
+h016	no FRAME-RATE	1	1
+h016	FRAME-RATE is not the video's	0	0
+h016	a segment does not start on a key frame	0	0
+h016	a segment's duration is not its EXTINF	1	1
+h016	segment boundaries differ between variants	0	0
+h016	content duration differs between discontinuities	0	0
+h017	peak bit rate above BANDWIDTH	0	0
+h017	average bit rate off AVERAGE-BANDWIDTH	0	0
+h017	target durations differ between playlists	0	0
+h017	RESOLUTION is not the video's	0	0
+h017	CODECS is not the media's formats	0	0
+h017	no CODECS	0	0
+h017	no FRAME-RATE	1	1
+h017	FRAME-RATE is not the video's	0	0
+h017	a segment does not start on a key frame	0	0
+h017	a segment's duration is not its EXTINF	0	0
+h017	segment boundaries differ between variants	0	0
+h017	content duration differs between discontinuities	0	1
+h018	peak bit rate above BANDWIDTH	0	0
+h018	average bit rate off AVERAGE-BANDWIDTH	0	0
+h018	target durations differ between playlists	0	0
+h018	RESOLUTION is not the video's	0	0
+h018	CODECS is not the media's formats	0	0
+h018	no CODECS	0	0
+h018	no FRAME-RATE	0	0
+h018	FRAME-RATE is not the video's	0	0
+h018	a segment does not start on a key frame	0	0
+h018	a segment's duration is not its EXTINF	0	0
+h018	segment boundaries differ between variants	0	0
+h018	content duration differs between discontinuities	0	0
+h021	peak bit rate above BANDWIDTH	0	0
+h021	average bit rate off AVERAGE-BANDWIDTH	0	0
+h021	target durations differ between playlists	0	0
+h021	RESOLUTION is not the video's	0	0
+h021	CODECS is not the media's formats	0	0
+h021	no CODECS	0	0
+h021	no FRAME-RATE	1	1
+h021	FRAME-RATE is not the video's	0	0
+h021	a segment does not start on a key frame	0	0
+h021	a segment's duration is not its EXTINF	1	1
+h021	segment boundaries differ between variants	0	0
+h021	content duration differs between discontinuities	0	0
+h023	peak bit rate above BANDWIDTH	0	0
+h023	average bit rate off AVERAGE-BANDWIDTH	0	0
+h023	target durations differ between playlists	0	0
+h023	RESOLUTION is not the video's	0	0
+h023	CODECS is not the media's formats	0	0
+h023	no CODECS	0	0
+h023	no FRAME-RATE	1	1
+h023	FRAME-RATE is not the video's	0	0
+h023	a segment does not start on a key frame	0	1
+h023	a segment's duration is not its EXTINF	0	0
+h023	segment boundaries differ between variants	0	0
+h023	content duration differs between discontinuities	0	0
+h024	peak bit rate above BANDWIDTH	1	1
+h024	average bit rate off AVERAGE-BANDWIDTH	0	0
+h024	target durations differ between playlists	0	1
+h024	RESOLUTION is not the video's	0	1
+h024	CODECS is not the media's formats	1	1
+h024	no CODECS	0	0
+h024	no FRAME-RATE	1	1
+h024	FRAME-RATE is not the video's	0	0
+h024	a segment does not start on a key frame	0	0
+h024	a segment's duration is not its EXTINF	0	0
+h024	segment boundaries differ between variants	0	0
+h024	content duration differs between discontinuities	0	1
+h025	peak bit rate above BANDWIDTH	0	0
+h025	average bit rate off AVERAGE-BANDWIDTH	0	0
+h025	target durations differ between playlists	0	0
+h025	RESOLUTION is not the video's	0	0
+h025	CODECS is not the media's formats	0	0
+h025	no CODECS	0	0
+h025	no FRAME-RATE	0	0
+h025	FRAME-RATE is not the video's	0	0
+h025	a segment does not start on a key frame	0	0
+h025	a segment's duration is not its EXTINF	0	0
+h025	segment boundaries differ between variants	0	0
+h025	content duration differs between discontinuities	0	0
+h026	peak bit rate above BANDWIDTH	0	0
+h026	average bit rate off AVERAGE-BANDWIDTH	1	1
+h026	target durations differ between playlists	0	0
+h026	RESOLUTION is not the video's	0	0
+h026	CODECS is not the media's formats	0	0
+h026	no CODECS	0	0
+h026	no FRAME-RATE	0	0
+h026	FRAME-RATE is not the video's	0	0
+h026	a segment does not start on a key frame	0	0
+h026	a segment's duration is not its EXTINF	0	0
+h026	segment boundaries differ between variants	0	0
+h026	content duration differs between discontinuities	0	1
+h028	peak bit rate above BANDWIDTH	0	0
+h028	average bit rate off AVERAGE-BANDWIDTH	0	0
+h028	target durations differ between playlists	0	0
+h028	RESOLUTION is not the video's	1	1
+h028	CODECS is not the media's formats	1	1
+h028	no CODECS	0	0
+h028	no FRAME-RATE	1	1
+h028	FRAME-RATE is not the video's	0	0
+h028	a segment does not start on a key frame	0	0
+h028	a segment's duration is not its EXTINF	0	0
+h028	segment boundaries differ between variants	0	0
+h028	content duration differs between discontinuities	0	0
+h029	peak bit rate above BANDWIDTH	0	0
+h029	average bit rate off AVERAGE-BANDWIDTH	0	0
+h029	target durations differ between playlists	0	0
+h029	RESOLUTION is not the video's	0	0
+h029	CODECS is not the media's formats	0	0
+h029	no CODECS	0	0
+h029	no FRAME-RATE	0	0
+h029	FRAME-RATE is not the video's	0	0
+h029	a segment does not start on a key frame	0	0
+h029	a segment's duration is not its EXTINF	0	0
+h029	segment boundaries differ between variants	0	1
+h029	content duration differs between discontinuities	0	0
+h030	peak bit rate above BANDWIDTH	1	0
+h030	average bit rate off AVERAGE-BANDWIDTH	1	0
+h030	target durations differ between playlists	0	0
+h030	RESOLUTION is not the video's	0	0
+h030	CODECS is not the media's formats	0	0
+h030	no CODECS	0	0
+h030	no FRAME-RATE	1	1
+h030	FRAME-RATE is not the video's	0	0
+h030	a segment does not start on a key frame	0	0
+h030	a segment's duration is not its EXTINF	0	0
+h030	segment boundaries differ between variants	0	0
+h030	content duration differs between discontinuities	0	0
+h033	peak bit rate above BANDWIDTH	0	0
+h033	average bit rate off AVERAGE-BANDWIDTH	0	0
+h033	target durations differ between playlists	0	0
+h033	RESOLUTION is not the video's	0	0
+h033	CODECS is not the media's formats	0	0
+h033	no CODECS	0	0
+h033	no FRAME-RATE	1	1
+h033	FRAME-RATE is not the video's	0	0
+h033	a segment does not start on a key frame	0	0
+h033	a segment's duration is not its EXTINF	0	0
+h033	segment boundaries differ between variants	0	0
+h033	content duration differs between discontinuities	0	1
+h034	peak bit rate above BANDWIDTH	1	1
+h034	average bit rate off AVERAGE-BANDWIDTH	0	0
+h034	target durations differ between playlists	0	1
+h034	RESOLUTION is not the video's	0	1
+h034	CODECS is not the media's formats	1	1
+h034	no CODECS	0	0
+h034	no FRAME-RATE	1	1
+h034	FRAME-RATE is not the video's	0	0
+h034	a segment does not start on a key frame	0	0
+h034	a segment's duration is not its EXTINF	0	0
+h034	segment boundaries differ between variants	0	0
+h034	content duration differs between discontinuities	0	1
+h037	peak bit rate above BANDWIDTH	0	0
+h037	average bit rate off AVERAGE-BANDWIDTH	1	1
+h037	target durations differ between playlists	0	0
+h037	RESOLUTION is not the video's	0	0
+h037	CODECS is not the media's formats	0	0
+h037	no CODECS	0	0
+h037	no FRAME-RATE	0	0
+h037	FRAME-RATE is not the video's	0	0
+h037	a segment does not start on a key frame	0	0
+h037	a segment's duration is not its EXTINF	0	0
+h037	segment boundaries differ between variants	0	1
+h037	content duration differs between discontinuities	0	0
+h040	peak bit rate above BANDWIDTH	0	0
+h040	average bit rate off AVERAGE-BANDWIDTH	0	0
+h040	target durations differ between playlists	0	0
+h040	RESOLUTION is not the video's	0	0
+h040	CODECS is not the media's formats	0	0
+h040	no CODECS	0	0
+h040	no FRAME-RATE	1	1
+h040	FRAME-RATE is not the video's	0	0
+h040	a segment does not start on a key frame	0	0
+h040	a segment's duration is not its EXTINF	0	0
+h040	segment boundaries differ between variants	0	0
+h040	content duration differs between discontinuities	0	0
+h047	peak bit rate above BANDWIDTH	0	0
+h047	average bit rate off AVERAGE-BANDWIDTH	0	0
+h047	target durations differ between playlists	0	0
+h047	RESOLUTION is not the video's	0	0
+h047	CODECS is not the media's formats	0	0
+h047	no CODECS	0	0
+h047	no FRAME-RATE	0	0
+h047	FRAME-RATE is not the video's	0	0
+h047	a segment does not start on a key frame	0	0
+h047	a segment's duration is not its EXTINF	0	0
+h047	segment boundaries differ between variants	0	0
+h047	content duration differs between discontinuities	0	0
+h048	peak bit rate above BANDWIDTH	0	0
+h048	average bit rate off AVERAGE-BANDWIDTH	0	0
+h048	target durations differ between playlists	1	1
+h048	RESOLUTION is not the video's	0	1
+h048	CODECS is not the media's formats	0	0
+h048	no CODECS	0	0
+h048	no FRAME-RATE	1	1
+h048	FRAME-RATE is not the video's	0	0
+h048	a segment does not start on a key frame	0	0
+h048	a segment's duration is not its EXTINF	0	0
+h048	segment boundaries differ between variants	0	0
+h048	content duration differs between discontinuities	0	0
+h049	peak bit rate above BANDWIDTH	0	0
+h049	average bit rate off AVERAGE-BANDWIDTH	0	0
+h049	target durations differ between playlists	1	1
+h049	RESOLUTION is not the video's	0	0
+h049	CODECS is not the media's formats	0	0
+h049	no CODECS	0	0
+h049	no FRAME-RATE	0	0
+h049	FRAME-RATE is not the video's	0	0
+h049	a segment does not start on a key frame	0	0
+h049	a segment's duration is not its EXTINF	0	0
+h049	segment boundaries differ between variants	0	0
+h049	content duration differs between discontinuities	0	0
+h065	peak bit rate above BANDWIDTH	0	0
+h065	average bit rate off AVERAGE-BANDWIDTH	0	0
+h065	target durations differ between playlists	0	0
+h065	RESOLUTION is not the video's	0	0
+h065	CODECS is not the media's formats	0	1
+h065	no CODECS	0	0
+h065	no FRAME-RATE	0	0
+h065	FRAME-RATE is not the video's	0	0
+h065	a segment does not start on a key frame	0	0
+h065	a segment's duration is not its EXTINF	0	0
+h065	segment boundaries differ between variants	0	1
+h065	content duration differs between discontinuities	0	1
+h068	peak bit rate above BANDWIDTH	0	0
+h068	average bit rate off AVERAGE-BANDWIDTH	0	0
+h068	target durations differ between playlists	0	0
+h068	RESOLUTION is not the video's	0	0
+h068	CODECS is not the media's formats	0	1
+h068	no CODECS	0	0
+h068	no FRAME-RATE	0	0
+h068	FRAME-RATE is not the video's	0	0
+h068	a segment does not start on a key frame	0	0
+h068	a segment's duration is not its EXTINF	0	0
+h068	segment boundaries differ between variants	0	0
+h068	content duration differs between discontinuities	0	0
+h077	peak bit rate above BANDWIDTH	0	0
+h077	average bit rate off AVERAGE-BANDWIDTH	0	0
+h077	target durations differ between playlists	0	0
+h077	RESOLUTION is not the video's	0	1
+h077	CODECS is not the media's formats	0	0
+h077	no CODECS	0	0
+h077	no FRAME-RATE	1	1
+h077	FRAME-RATE is not the video's	0	0
+h077	a segment does not start on a key frame	0	0
+h077	a segment's duration is not its EXTINF	0	0
+h077	segment boundaries differ between variants	0	0
+h077	content duration differs between discontinuities	0	0
+h078	peak bit rate above BANDWIDTH	0	0
+h078	average bit rate off AVERAGE-BANDWIDTH	0	0
+h078	target durations differ between playlists	0	0
+h078	RESOLUTION is not the video's	0	1
+h078	CODECS is not the media's formats	0	0
+h078	no CODECS	0	0
+h078	no FRAME-RATE	1	1
+h078	FRAME-RATE is not the video's	0	0
+h078	a segment does not start on a key frame	0	0
+h078	a segment's duration is not its EXTINF	0	0
+h078	segment boundaries differ between variants	0	0
+h078	content duration differs between discontinuities	0	0
+h079	peak bit rate above BANDWIDTH	0	0
+h079	average bit rate off AVERAGE-BANDWIDTH	0	0
+h079	target durations differ between playlists	0	0
+h079	RESOLUTION is not the video's	0	1
+h079	CODECS is not the media's formats	0	0
+h079	no CODECS	0	0
+h079	no FRAME-RATE	0	0
+h079	FRAME-RATE is not the video's	0	0
+h079	a segment does not start on a key frame	0	0
+h079	a segment's duration is not its EXTINF	0	0
+h079	segment boundaries differ between variants	0	1
+h079	content duration differs between discontinuities	0	0
+h080	peak bit rate above BANDWIDTH	0	0
+h080	average bit rate off AVERAGE-BANDWIDTH	0	0
+h080	target durations differ between playlists	0	0
+h080	RESOLUTION is not the video's	0	1
+h080	CODECS is not the media's formats	0	0
+h080	no CODECS	0	0
+h080	no FRAME-RATE	0	0
+h080	FRAME-RATE is not the video's	0	0
+h080	a segment does not start on a key frame	0	0
+h080	a segment's duration is not its EXTINF	0	0
+h080	segment boundaries differ between variants	0	1
+h080	content duration differs between discontinuities	0	0
+h123	peak bit rate above BANDWIDTH	1	0
+h123	average bit rate off AVERAGE-BANDWIDTH	0	0
+h123	target durations differ between playlists	0	0
+h123	RESOLUTION is not the video's	0	0
+h123	CODECS is not the media's formats	0	0
+h123	no CODECS	0	0
+h123	no FRAME-RATE	1	1
+h123	FRAME-RATE is not the video's	0	0
+h123	a segment does not start on a key frame	0	0
+h123	a segment's duration is not its EXTINF	0	0
+h123	segment boundaries differ between variants	0	0
+h123	content duration differs between discontinuities	0	0
+h131	peak bit rate above BANDWIDTH	1	1
+h131	average bit rate off AVERAGE-BANDWIDTH	0	0
+h131	target durations differ between playlists	0	0
+h131	RESOLUTION is not the video's	0	1
+h131	CODECS is not the media's formats	1	1
+h131	no CODECS	0	0
+h131	no FRAME-RATE	1	1
+h131	FRAME-RATE is not the video's	0	0
+h131	a segment does not start on a key frame	1	1
+h131	a segment's duration is not its EXTINF	0	0
+h131	segment boundaries differ between variants	0	1
+h131	content duration differs between discontinuities	0	1
+h132	peak bit rate above BANDWIDTH	0	0
+h132	average bit rate off AVERAGE-BANDWIDTH	0	0
+h132	target durations differ between playlists	0	1
+h132	RESOLUTION is not the video's	0	0
+h132	CODECS is not the media's formats	0	0
+h132	no CODECS	0	0
+h132	no FRAME-RATE	0	0
+h132	FRAME-RATE is not the video's	0	0
+h132	a segment does not start on a key frame	0	0
+h132	a segment's duration is not its EXTINF	0	0
+h132	segment boundaries differ between variants	0	1
+h132	content duration differs between discontinuities	0	0
+h133	peak bit rate above BANDWIDTH	0	0
+h133	average bit rate off AVERAGE-BANDWIDTH	0	0
+h133	target durations differ between playlists	0	1
+h133	RESOLUTION is not the video's	0	0
+h133	CODECS is not the media's formats	0	0
+h133	no CODECS	0	0
+h133	no FRAME-RATE	0	0
+h133	FRAME-RATE is not the video's	0	0
+h133	a segment does not start on a key frame	0	0
+h133	a segment's duration is not its EXTINF	0	0
+h133	segment boundaries differ between variants	0	1
+h133	content duration differs between discontinuities	0	0
+h135	peak bit rate above BANDWIDTH	0	0
+h135	average bit rate off AVERAGE-BANDWIDTH	0	0
+h135	target durations differ between playlists	0	0
+h135	RESOLUTION is not the video's	0	0
+h135	CODECS is not the media's formats	0	0
+h135	no CODECS	0	0
+h135	no FRAME-RATE	0	0
+h135	FRAME-RATE is not the video's	0	0
+h135	a segment does not start on a key frame	0	0
+h135	a segment's duration is not its EXTINF	0	0
+h135	segment boundaries differ between variants	0	0
+h135	content duration differs between discontinuities	0	0
+h136	peak bit rate above BANDWIDTH	0	0
+h136	average bit rate off AVERAGE-BANDWIDTH	0	0
+h136	target durations differ between playlists	0	0
+h136	RESOLUTION is not the video's	0	0
+h136	CODECS is not the media's formats	0	0
+h136	no CODECS	0	0
+h136	no FRAME-RATE	0	0
+h136	FRAME-RATE is not the video's	0	0
+h136	a segment does not start on a key frame	0	0
+h136	a segment's duration is not its EXTINF	0	0
+h136	segment boundaries differ between variants	0	1
+h136	content duration differs between discontinuities	0	0
+h137	peak bit rate above BANDWIDTH	0	0
+h137	average bit rate off AVERAGE-BANDWIDTH	0	0
+h137	target durations differ between playlists	0	0
+h137	RESOLUTION is not the video's	0	0
+h137	CODECS is not the media's formats	0	0
+h137	no CODECS	0	0
+h137	no FRAME-RATE	0	0
+h137	FRAME-RATE is not the video's	0	0
+h137	a segment does not start on a key frame	0	0
+h137	a segment's duration is not its EXTINF	0	0
+h137	segment boundaries differ between variants	0	1
+h137	content duration differs between discontinuities	0	0
+h138	peak bit rate above BANDWIDTH	1	0
+h138	average bit rate off AVERAGE-BANDWIDTH	0	0
+h138	target durations differ between playlists	0	0
+h138	RESOLUTION is not the video's	0	0
+h138	CODECS is not the media's formats	0	0
+h138	no CODECS	0	0
+h138	no FRAME-RATE	0	0
+h138	FRAME-RATE is not the video's	0	0
+h138	a segment does not start on a key frame	0	0
+h138	a segment's duration is not its EXTINF	0	0
+h138	segment boundaries differ between variants	0	0
+h138	content duration differs between discontinuities	0	0
+h140	peak bit rate above BANDWIDTH	0	0
+h140	average bit rate off AVERAGE-BANDWIDTH	0	0
+h140	target durations differ between playlists	0	0
+h140	RESOLUTION is not the video's	0	0
+h140	CODECS is not the media's formats	0	0
+h140	no CODECS	0	0
+h140	no FRAME-RATE	0	0
+h140	FRAME-RATE is not the video's	0	0
+h140	a segment does not start on a key frame	0	0
+h140	a segment's duration is not its EXTINF	0	0
+h140	segment boundaries differ between variants	0	0
+h140	content duration differs between discontinuities	0	0
+h141	peak bit rate above BANDWIDTH	1	0
+h141	average bit rate off AVERAGE-BANDWIDTH	0	0
+h141	target durations differ between playlists	0	0
+h141	RESOLUTION is not the video's	0	0
+h141	CODECS is not the media's formats	0	0
+h141	no CODECS	0	0
+h141	no FRAME-RATE	0	0
+h141	FRAME-RATE is not the video's	0	0
+h141	a segment does not start on a key frame	0	0
+h141	a segment's duration is not its EXTINF	0	1
+h141	segment boundaries differ between variants	0	0
+h141	content duration differs between discontinuities	0	0
+h142	peak bit rate above BANDWIDTH	0	0
+h142	average bit rate off AVERAGE-BANDWIDTH	0	0
+h142	target durations differ between playlists	0	0
+h142	RESOLUTION is not the video's	0	0
+h142	CODECS is not the media's formats	1	1
+h142	no CODECS	0	0
+h142	no FRAME-RATE	0	0
+h142	FRAME-RATE is not the video's	1	0
+h142	a segment does not start on a key frame	0	0
+h142	a segment's duration is not its EXTINF	0	0
+h142	segment boundaries differ between variants	0	0
+h142	content duration differs between discontinuities	0	0
+h143	peak bit rate above BANDWIDTH	0	0
+h143	average bit rate off AVERAGE-BANDWIDTH	0	0
+h143	target durations differ between playlists	0	0
+h143	RESOLUTION is not the video's	0	0
+h143	CODECS is not the media's formats	0	0
+h143	no CODECS	0	0
+h143	no FRAME-RATE	0	0
+h143	FRAME-RATE is not the video's	0	0
+h143	a segment does not start on a key frame	0	0
+h143	a segment's duration is not its EXTINF	0	1
+h143	segment boundaries differ between variants	0	0
+h143	content duration differs between discontinuities	0	0
+h144	peak bit rate above BANDWIDTH	0	0
+h144	average bit rate off AVERAGE-BANDWIDTH	0	0
+h144	target durations differ between playlists	0	0
+h144	RESOLUTION is not the video's	0	0
+h144	CODECS is not the media's formats	0	0
+h144	no CODECS	0	0
+h144	no FRAME-RATE	0	0
+h144	FRAME-RATE is not the video's	0	0
+h144	a segment does not start on a key frame	0	0
+h144	a segment's duration is not its EXTINF	0	1
+h144	segment boundaries differ between variants	0	1
+h144	content duration differs between discontinuities	0	0
+h145	peak bit rate above BANDWIDTH	0	0
+h145	average bit rate off AVERAGE-BANDWIDTH	0	0
+h145	target durations differ between playlists	0	0
+h145	RESOLUTION is not the video's	0	0
+h145	CODECS is not the media's formats	0	0
+h145	no CODECS	0	0
+h145	no FRAME-RATE	0	0
+h145	FRAME-RATE is not the video's	0	0
+h145	a segment does not start on a key frame	0	0
+h145	a segment's duration is not its EXTINF	0	0
+h145	segment boundaries differ between variants	0	1
+h145	content duration differs between discontinuities	0	0
+h146	peak bit rate above BANDWIDTH	0	0
+h146	average bit rate off AVERAGE-BANDWIDTH	0	0
+h146	target durations differ between playlists	0	0
+h146	RESOLUTION is not the video's	0	0
+h146	CODECS is not the media's formats	1	1
+h146	no CODECS	0	0
+h146	no FRAME-RATE	0	0
+h146	FRAME-RATE is not the video's	0	0
+h146	a segment does not start on a key frame	0	0
+h146	a segment's duration is not its EXTINF	0	0
+h146	segment boundaries differ between variants	0	0
+h146	content duration differs between discontinuities	0	0
+h152	peak bit rate above BANDWIDTH	1	1
+h152	average bit rate off AVERAGE-BANDWIDTH	1	1
+h152	target durations differ between playlists	0	0
+h152	RESOLUTION is not the video's	1	1
+h152	CODECS is not the media's formats	0	0
+h152	no CODECS	0	0
+h152	no FRAME-RATE	1	1
+h152	FRAME-RATE is not the video's	0	0
+h152	a segment does not start on a key frame	0	0
+h152	a segment's duration is not its EXTINF	0	0
+h152	segment boundaries differ between variants	0	1
+h152	content duration differs between discontinuities	0	0
+h153	peak bit rate above BANDWIDTH	1	1
+h153	average bit rate off AVERAGE-BANDWIDTH	1	1
+h153	target durations differ between playlists	0	0
+h153	RESOLUTION is not the video's	1	1
+h153	CODECS is not the media's formats	0	0
+h153	no CODECS	0	0
+h153	no FRAME-RATE	1	1
+h153	FRAME-RATE is not the video's	0	0
+h153	a segment does not start on a key frame	0	0
+h153	a segment's duration is not its EXTINF	0	0
+h153	segment boundaries differ between variants	0	1
+h153	content duration differs between discontinuities	0	0
+h166	peak bit rate above BANDWIDTH	0	0
+h166	average bit rate off AVERAGE-BANDWIDTH	0	0
+h166	target durations differ between playlists	0	0
+h166	RESOLUTION is not the video's	0	0
+h166	CODECS is not the media's formats	0	0
+h166	no CODECS	0	0
+h166	no FRAME-RATE	0	0
+h166	FRAME-RATE is not the video's	0	0
+h166	a segment does not start on a key frame	0	0
+h166	a segment's duration is not its EXTINF	0	0
+h166	segment boundaries differ between variants	0	0
+h166	content duration differs between discontinuities	0	0
+h167	peak bit rate above BANDWIDTH	1	1
+h167	average bit rate off AVERAGE-BANDWIDTH	0	0
+h167	target durations differ between playlists	1	1
+h167	RESOLUTION is not the video's	0	1
+h167	CODECS is not the media's formats	0	0
+h167	no CODECS	1	1
+h167	no FRAME-RATE	0	0
+h167	FRAME-RATE is not the video's	0	0
+h167	a segment does not start on a key frame	0	0
+h167	a segment's duration is not its EXTINF	0	0
+h167	segment boundaries differ between variants	0	1
+h167	content duration differs between discontinuities	0	0
+h184	peak bit rate above BANDWIDTH	1	1
+h184	average bit rate off AVERAGE-BANDWIDTH	1	0
+h184	target durations differ between playlists	0	0
+h184	RESOLUTION is not the video's	0	0
+h184	CODECS is not the media's formats	0	1
+h184	no CODECS	0	0
+h184	no FRAME-RATE	0	0
+h184	FRAME-RATE is not the video's	0	0
+h184	a segment does not start on a key frame	0	0
+h184	a segment's duration is not its EXTINF	0	0
+h184	segment boundaries differ between variants	0	0
+h184	content duration differs between discontinuities	0	0
+h197	peak bit rate above BANDWIDTH	0	0
+h197	average bit rate off AVERAGE-BANDWIDTH	0	0
+h197	target durations differ between playlists	1	1
+h197	RESOLUTION is not the video's	0	0
+h197	CODECS is not the media's formats	0	0
+h197	no CODECS	0	0
+h197	no FRAME-RATE	0	0
+h197	FRAME-RATE is not the video's	0	0
+h197	a segment does not start on a key frame	0	0
+h197	a segment's duration is not its EXTINF	0	0
+h197	segment boundaries differ between variants	0	0
+h197	content duration differs between discontinuities	0	0
+h198	peak bit rate above BANDWIDTH	0	0
+h198	average bit rate off AVERAGE-BANDWIDTH	0	0
+h198	target durations differ between playlists	1	1
+h198	RESOLUTION is not the video's	0	0
+h198	CODECS is not the media's formats	0	0
+h198	no CODECS	0	0
+h198	no FRAME-RATE	0	0
+h198	FRAME-RATE is not the video's	0	0
+h198	a segment does not start on a key frame	0	0
+h198	a segment's duration is not its EXTINF	0	0
+h198	segment boundaries differ between variants	0	0
+h198	content duration differs between discontinuities	0	0
+h199	peak bit rate above BANDWIDTH	0	0
+h199	average bit rate off AVERAGE-BANDWIDTH	0	0
+h199	target durations differ between playlists	1	1
+h199	RESOLUTION is not the video's	0	0
+h199	CODECS is not the media's formats	0	0
+h199	no CODECS	0	0
+h199	no FRAME-RATE	0	0
+h199	FRAME-RATE is not the video's	0	0
+h199	a segment does not start on a key frame	0	0
+h199	a segment's duration is not its EXTINF	0	0
+h199	segment boundaries differ between variants	0	0
+h199	content duration differs between discontinuities	0	0
+h200	peak bit rate above BANDWIDTH	0	0
+h200	average bit rate off AVERAGE-BANDWIDTH	0	0
+h200	target durations differ between playlists	1	1
+h200	RESOLUTION is not the video's	0	0
+h200	CODECS is not the media's formats	0	0
+h200	no CODECS	0	0
+h200	no FRAME-RATE	0	0
+h200	FRAME-RATE is not the video's	0	0
+h200	a segment does not start on a key frame	0	0
+h200	a segment's duration is not its EXTINF	0	0
+h200	segment boundaries differ between variants	0	0
+h200	content duration differs between discontinuities	0	0
+h201	peak bit rate above BANDWIDTH	0	0
+h201	average bit rate off AVERAGE-BANDWIDTH	0	0
+h201	target durations differ between playlists	1	1
+h201	RESOLUTION is not the video's	0	0
+h201	CODECS is not the media's formats	0	0
+h201	no CODECS	0	0
+h201	no FRAME-RATE	0	0
+h201	FRAME-RATE is not the video's	0	0
+h201	a segment does not start on a key frame	0	0
+h201	a segment's duration is not its EXTINF	0	0
+h201	segment boundaries differ between variants	0	0
+h201	content duration differs between discontinuities	0	0
+h202	peak bit rate above BANDWIDTH	0	0
+h202	average bit rate off AVERAGE-BANDWIDTH	0	0
+h202	target durations differ between playlists	1	1
+h202	RESOLUTION is not the video's	0	0
+h202	CODECS is not the media's formats	0	0
+h202	no CODECS	0	0
+h202	no FRAME-RATE	0	0
+h202	FRAME-RATE is not the video's	0	0
+h202	a segment does not start on a key frame	0	0
+h202	a segment's duration is not its EXTINF	0	0
+h202	segment boundaries differ between variants	0	0
+h202	content duration differs between discontinuities	0	0
+h203	peak bit rate above BANDWIDTH	0	0
+h203	average bit rate off AVERAGE-BANDWIDTH	0	0
+h203	target durations differ between playlists	1	1
+h203	RESOLUTION is not the video's	0	0
+h203	CODECS is not the media's formats	0	0
+h203	no CODECS	0	0
+h203	no FRAME-RATE	0	0
+h203	FRAME-RATE is not the video's	0	0
+h203	a segment does not start on a key frame	0	0
+h203	a segment's duration is not its EXTINF	0	0
+h203	segment boundaries differ between variants	0	0
+h203	content duration differs between discontinuities	0	0
+h204	peak bit rate above BANDWIDTH	0	0
+h204	average bit rate off AVERAGE-BANDWIDTH	0	0
+h204	target durations differ between playlists	1	1
+h204	RESOLUTION is not the video's	0	0
+h204	CODECS is not the media's formats	0	0
+h204	no CODECS	0	0
+h204	no FRAME-RATE	0	0
+h204	FRAME-RATE is not the video's	0	0
+h204	a segment does not start on a key frame	0	0
+h204	a segment's duration is not its EXTINF	0	0
+h204	segment boundaries differ between variants	0	0
+h204	content duration differs between discontinuities	0	0
+h205	peak bit rate above BANDWIDTH	0	0
+h205	average bit rate off AVERAGE-BANDWIDTH	0	0
+h205	target durations differ between playlists	1	1
+h205	RESOLUTION is not the video's	0	0
+h205	CODECS is not the media's formats	0	0
+h205	no CODECS	0	0
+h205	no FRAME-RATE	0	0
+h205	FRAME-RATE is not the video's	0	0
+h205	a segment does not start on a key frame	0	0
+h205	a segment's duration is not its EXTINF	0	0
+h205	segment boundaries differ between variants	0	0
+h205	content duration differs between discontinuities	0	0
+h206	peak bit rate above BANDWIDTH	0	0
+h206	average bit rate off AVERAGE-BANDWIDTH	0	0
+h206	target durations differ between playlists	1	1
+h206	RESOLUTION is not the video's	0	0
+h206	CODECS is not the media's formats	0	1
+h206	no CODECS	0	0
+h206	no FRAME-RATE	0	0
+h206	FRAME-RATE is not the video's	0	0
+h206	a segment does not start on a key frame	0	0
+h206	a segment's duration is not its EXTINF	0	0
+h206	segment boundaries differ between variants	0	0
+h206	content duration differs between discontinuities	0	0
+h207	peak bit rate above BANDWIDTH	0	0
+h207	average bit rate off AVERAGE-BANDWIDTH	0	0
+h207	target durations differ between playlists	1	1
+h207	RESOLUTION is not the video's	0	0
+h207	CODECS is not the media's formats	0	1
+h207	no CODECS	0	0
+h207	no FRAME-RATE	0	0
+h207	FRAME-RATE is not the video's	0	0
+h207	a segment does not start on a key frame	0	0
+h207	a segment's duration is not its EXTINF	0	0
+h207	segment boundaries differ between variants	0	0
+h207	content duration differs between discontinuities	0	0
+h208	peak bit rate above BANDWIDTH	0	0
+h208	average bit rate off AVERAGE-BANDWIDTH	0	0
+h208	target durations differ between playlists	1	1
+h208	RESOLUTION is not the video's	0	0
+h208	CODECS is not the media's formats	0	1
+h208	no CODECS	0	0
+h208	no FRAME-RATE	0	0
+h208	FRAME-RATE is not the video's	0	0
+h208	a segment does not start on a key frame	0	0
+h208	a segment's duration is not its EXTINF	0	0
+h208	segment boundaries differ between variants	0	0
+h208	content duration differs between discontinuities	0	0
+h221	peak bit rate above BANDWIDTH	0	0
+h221	average bit rate off AVERAGE-BANDWIDTH	0	0
+h221	target durations differ between playlists	1	1
+h221	RESOLUTION is not the video's	0	0
+h221	CODECS is not the media's formats	0	0
+h221	no CODECS	0	0
+h221	no FRAME-RATE	0	0
+h221	FRAME-RATE is not the video's	0	0
+h221	a segment does not start on a key frame	0	0
+h221	a segment's duration is not its EXTINF	0	0
+h221	segment boundaries differ between variants	0	0
+h221	content duration differs between discontinuities	0	0
+h222	peak bit rate above BANDWIDTH	0	0
+h222	average bit rate off AVERAGE-BANDWIDTH	0	0
+h222	target durations differ between playlists	1	1
+h222	RESOLUTION is not the video's	0	0
+h222	CODECS is not the media's formats	0	0
+h222	no CODECS	0	0
+h222	no FRAME-RATE	0	0
+h222	FRAME-RATE is not the video's	0	0
+h222	a segment does not start on a key frame	0	0
+h222	a segment's duration is not its EXTINF	0	0
+h222	segment boundaries differ between variants	0	0
+h222	content duration differs between discontinuities	0	0
+h223	peak bit rate above BANDWIDTH	0	0
+h223	average bit rate off AVERAGE-BANDWIDTH	0	0
+h223	target durations differ between playlists	1	1
+h223	RESOLUTION is not the video's	0	0
+h223	CODECS is not the media's formats	0	0
+h223	no CODECS	0	0
+h223	no FRAME-RATE	0	0
+h223	FRAME-RATE is not the video's	0	0
+h223	a segment does not start on a key frame	0	0
+h223	a segment's duration is not its EXTINF	0	0
+h223	segment boundaries differ between variants	0	0
+h223	content duration differs between discontinuities	0	0
+h224	peak bit rate above BANDWIDTH	0	0
+h224	average bit rate off AVERAGE-BANDWIDTH	0	0
+h224	target durations differ between playlists	1	1
+h224	RESOLUTION is not the video's	0	0
+h224	CODECS is not the media's formats	0	0
+h224	no CODECS	0	0
+h224	no FRAME-RATE	0	0
+h224	FRAME-RATE is not the video's	0	0
+h224	a segment does not start on a key frame	1	1
+h224	a segment's duration is not its EXTINF	0	0
+h224	segment boundaries differ between variants	0	1
+h224	content duration differs between discontinuities	0	0
+h225	peak bit rate above BANDWIDTH	0	0
+h225	average bit rate off AVERAGE-BANDWIDTH	0	0
+h225	target durations differ between playlists	1	1
+h225	RESOLUTION is not the video's	0	0
+h225	CODECS is not the media's formats	0	0
+h225	no CODECS	0	0
+h225	no FRAME-RATE	0	0
+h225	FRAME-RATE is not the video's	0	0
+h225	a segment does not start on a key frame	1	1
+h225	a segment's duration is not its EXTINF	0	1
+h225	segment boundaries differ between variants	0	1
+h225	content duration differs between discontinuities	0	0
+h226	peak bit rate above BANDWIDTH	0	0
+h226	average bit rate off AVERAGE-BANDWIDTH	0	0
+h226	target durations differ between playlists	1	1
+h226	RESOLUTION is not the video's	0	0
+h226	CODECS is not the media's formats	0	0
+h226	no CODECS	0	0
+h226	no FRAME-RATE	0	0
+h226	FRAME-RATE is not the video's	0	0
+h226	a segment does not start on a key frame	1	1
+h226	a segment's duration is not its EXTINF	0	1
+h226	segment boundaries differ between variants	0	1
+h226	content duration differs between discontinuities	0	0
+h338	peak bit rate above BANDWIDTH	1	0
+h338	average bit rate off AVERAGE-BANDWIDTH	0	0
+h338	target durations differ between playlists	1	1
+h338	RESOLUTION is not the video's	0	1
+h338	CODECS is not the media's formats	0	1
+h338	no CODECS	0	0
+h338	no FRAME-RATE	1	1
+h338	FRAME-RATE is not the video's	0	0
+h338	a segment does not start on a key frame	1	1
+h338	a segment's duration is not its EXTINF	0	0
+h338	segment boundaries differ between variants	0	1
+h338	content duration differs between discontinuities	0	0
+h339	peak bit rate above BANDWIDTH	0	0
+h339	average bit rate off AVERAGE-BANDWIDTH	0	0
+h339	target durations differ between playlists	0	0
+h339	RESOLUTION is not the video's	0	0
+h339	CODECS is not the media's formats	0	0
+h339	no CODECS	0	0
+h339	no FRAME-RATE	0	0
+h339	FRAME-RATE is not the video's	0	0
+h339	a segment does not start on a key frame	0	0
+h339	a segment's duration is not its EXTINF	0	0
+h339	segment boundaries differ between variants	0	1
+h339	content duration differs between discontinuities	0	0
+h344	peak bit rate above BANDWIDTH	1	1
+h344	average bit rate off AVERAGE-BANDWIDTH	0	0
+h344	target durations differ between playlists	0	1
+h344	RESOLUTION is not the video's	0	0
+h344	CODECS is not the media's formats	1	1
+h344	no CODECS	0	0
+h344	no FRAME-RATE	1	1
+h344	FRAME-RATE is not the video's	0	0
+h344	a segment does not start on a key frame	1	1
+h344	a segment's duration is not its EXTINF	0	0
+h344	segment boundaries differ between variants	0	1
+h344	content duration differs between discontinuities	0	0
+h346	peak bit rate above BANDWIDTH	1	1
+h346	average bit rate off AVERAGE-BANDWIDTH	0	0
+h346	target durations differ between playlists	1	1
+h346	RESOLUTION is not the video's	1	1
+h346	CODECS is not the media's formats	0	0
+h346	no CODECS	1	1
+h346	no FRAME-RATE	1	1
+h346	FRAME-RATE is not the video's	0	0
+h346	a segment does not start on a key frame	0	0
+h346	a segment's duration is not its EXTINF	1	0
+h346	segment boundaries differ between variants	0	1
+h346	content duration differs between discontinuities	0	0
+h348	peak bit rate above BANDWIDTH	0	0
+h348	average bit rate off AVERAGE-BANDWIDTH	0	0
+h348	target durations differ between playlists	0	1
+h348	RESOLUTION is not the video's	0	0
+h348	CODECS is not the media's formats	0	0
+h348	no CODECS	0	0
+h348	no FRAME-RATE	1	1
+h348	FRAME-RATE is not the video's	0	0
+h348	a segment does not start on a key frame	0	0
+h348	a segment's duration is not its EXTINF	0	0
+h348	segment boundaries differ between variants	0	0
+h348	content duration differs between discontinuities	0	0
+h352	peak bit rate above BANDWIDTH	1	0
+h352	average bit rate off AVERAGE-BANDWIDTH	0	0
+h352	target durations differ between playlists	1	1
+h352	RESOLUTION is not the video's	0	0
+h352	CODECS is not the media's formats	0	1
+h352	no CODECS	0	0
+h352	no FRAME-RATE	1	1
+h352	FRAME-RATE is not the video's	0	0
+h352	a segment does not start on a key frame	0	0
+h352	a segment's duration is not its EXTINF	0	0
+h352	segment boundaries differ between variants	0	1
+h352	content duration differs between discontinuities	0	0
+h366	peak bit rate above BANDWIDTH	1	0
+h366	average bit rate off AVERAGE-BANDWIDTH	0	0
+h366	target durations differ between playlists	0	0
+h366	RESOLUTION is not the video's	0	0
+h366	CODECS is not the media's formats	0	0
+h366	no CODECS	0	0
+h366	no FRAME-RATE	0	0
+h366	FRAME-RATE is not the video's	0	0
+h366	a segment does not start on a key frame	0	0
+h366	a segment's duration is not its EXTINF	0	0
+h366	segment boundaries differ between variants	0	0
+h366	content duration differs between discontinuities	0	0
+h367	peak bit rate above BANDWIDTH	1	1
+h367	average bit rate off AVERAGE-BANDWIDTH	0	0
+h367	target durations differ between playlists	0	0
+h367	RESOLUTION is not the video's	1	1
+h367	CODECS is not the media's formats	1	1
+h367	no CODECS	0	0
+h367	no FRAME-RATE	1	1
+h367	FRAME-RATE is not the video's	0	0
+h367	a segment does not start on a key frame	0	0
+h367	a segment's duration is not its EXTINF	0	0
+h367	segment boundaries differ between variants	0	0
+h367	content duration differs between discontinuities	0	0
+h369	peak bit rate above BANDWIDTH	1	1
+h369	average bit rate off AVERAGE-BANDWIDTH	0	0
+h369	target durations differ between playlists	0	0
+h369	RESOLUTION is not the video's	1	1
+h369	CODECS is not the media's formats	0	0
+h369	no CODECS	1	1
+h369	no FRAME-RATE	1	1
+h369	FRAME-RATE is not the video's	0	0
+h369	a segment does not start on a key frame	0	0
+h369	a segment's duration is not its EXTINF	0	0
+h369	segment boundaries differ between variants	0	0
+h369	content duration differs between discontinuities	0	0
+h370	peak bit rate above BANDWIDTH	1	1
+h370	average bit rate off AVERAGE-BANDWIDTH	0	0
+h370	target durations differ between playlists	0	0
+h370	RESOLUTION is not the video's	1	1
+h370	CODECS is not the media's formats	0	0
+h370	no CODECS	1	1
+h370	no FRAME-RATE	1	1
+h370	FRAME-RATE is not the video's	0	0
+h370	a segment does not start on a key frame	0	0
+h370	a segment's duration is not its EXTINF	0	0
+h370	segment boundaries differ between variants	0	0
+h370	content duration differs between discontinuities	0	0
+h372	peak bit rate above BANDWIDTH	1	1
+h372	average bit rate off AVERAGE-BANDWIDTH	0	0
+h372	target durations differ between playlists	1	1
+h372	RESOLUTION is not the video's	1	1
+h372	CODECS is not the media's formats	1	1
+h372	no CODECS	0	0
+h372	no FRAME-RATE	1	1
+h372	FRAME-RATE is not the video's	0	0
+h372	a segment does not start on a key frame	0	0
+h372	a segment's duration is not its EXTINF	0	0
+h372	segment boundaries differ between variants	0	0
+h372	content duration differs between discontinuities	0	0
+h373	peak bit rate above BANDWIDTH	1	1
+h373	average bit rate off AVERAGE-BANDWIDTH	0	0
+h373	target durations differ between playlists	0	0
+h373	RESOLUTION is not the video's	1	1
+h373	CODECS is not the media's formats	1	1
+h373	no CODECS	0	0
+h373	no FRAME-RATE	1	1
+h373	FRAME-RATE is not the video's	0	0
+h373	a segment does not start on a key frame	0	0
+h373	a segment's duration is not its EXTINF	0	0
+h373	segment boundaries differ between variants	0	0
+h373	content duration differs between discontinuities	0	0
+h378	peak bit rate above BANDWIDTH	1	0
+h378	average bit rate off AVERAGE-BANDWIDTH	0	0
+h378	target durations differ between playlists	0	1
+h378	RESOLUTION is not the video's	0	0
+h378	CODECS is not the media's formats	0	0
+h378	no CODECS	0	0
+h378	no FRAME-RATE	0	0
+h378	FRAME-RATE is not the video's	0	0
+h378	a segment does not start on a key frame	0	0
+h378	a segment's duration is not its EXTINF	0	0
+h378	segment boundaries differ between variants	0	0
+h378	content duration differs between discontinuities	0	0
+h379	peak bit rate above BANDWIDTH	0	0
+h379	average bit rate off AVERAGE-BANDWIDTH	0	0
+h379	target durations differ between playlists	0	0
+h379	RESOLUTION is not the video's	0	0
+h379	CODECS is not the media's formats	0	0
+h379	no CODECS	0	0
+h379	no FRAME-RATE	0	0
+h379	FRAME-RATE is not the video's	0	0
+h379	a segment does not start on a key frame	0	0
+h379	a segment's duration is not its EXTINF	0	0
+h379	segment boundaries differ between variants	0	0
+h379	content duration differs between discontinuities	0	0

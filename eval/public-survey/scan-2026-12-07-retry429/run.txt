@@ -1,0 +1,7 @@
+started_utc 2026-12-07T19:04:06Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 10 todo 10
+finished_utc 2026-12-07T19:35:27Z
+note 2026-12-07: the lines of d273, d275, d276, d304 and d305, which failed within a second with a local Input/output error when this machine's network dropped at about 19:35Z, and of d312, refused again with HTTP 429, were taken out of index.tsv and those manifests run again, one at a time, each once the host answered its manifest with 200 (scripts/retry_when_open.sh)

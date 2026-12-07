@@ -1,0 +1,15 @@
+variants both tools measured: 635, of 84 manifests
+of them, with every segment sized by mirage_hlscheck and processed by the validator: 575
+average of a video playlist, every segment in both, the same number of segments: 481 variants; equal to the bit/s: 42; within 0.1%: 481; within 1%: 481; within 5%: 481; median 0.000000; largest 0.000161
+peak, all: 635 variants; equal to the bit/s: 33; within 0.1%: 75; within 1%: 118; within 5%: 313; median 0.051166; largest 4.194830
+average, all: 635 variants; equal to the bit/s: 37; within 0.1%: 76; within 1%: 92; within 5%: 245; median 0.076558; largest 5.346749
+peak, every segment in both: 575 variants; equal to the bit/s: 26; within 0.1%: 61; within 1%: 104; within 5%: 289; median 0.049632; largest 2.162203
+average, every segment in both: 575 variants; equal to the bit/s: 28; within 0.1%: 62; within 1%: 78; within 5%: 230; median 0.065363; largest 3.783802
+peak, every segment in both, no audio group: 54 variants; equal to the bit/s: 20; within 0.1%: 54; within 1%: 54; within 5%: 54; median 0.000000; largest 0.000016
+average, every segment in both, no audio group: 54 variants; equal to the bit/s: 27; within 0.1%: 54; within 1%: 54; within 5%: 54; median 0.000000; largest 0.000161
+peak, every segment in both, with an audio group: 521 variants; equal to the bit/s: 6; within 0.1%: 7; within 1%: 50; within 5%: 235; median 0.061069; largest 2.162203
+average, every segment in both, with an audio group: 521 variants; equal to the bit/s: 1; within 0.1%: 8; within 1%: 24; within 5%: 176; median 0.082292; largest 3.783802
+
+the validator's printed peaks (kb/s to two decimals) against the report's: 85 messages, 6 of them matched by BANDWIDTH alone; left out: {'an I-frame variant': 42}
+  a variant combined with an audio rendition: 42; within 0.1%: 42; within 1%: 42; largest 0.000028
+  a variant's playlist alone: 43; within 0.1%: 43; within 1%: 43; largest 0.000756

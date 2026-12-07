@@ -1,0 +1,1846 @@
+id	class	number	title
+h197	must	1	Unrecognized primary language subtag in language tag
+h197	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h197	must	3	Illegal MIME type
+h197	must	4	The server MUST deliver playlists using gzip content-encoding
+h197	must	5	Different target durations detected
+h197	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h197	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h197	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h197	should	9	You SHOULD support stream failover
+h197	should	10	Target durations SHOULD be 6 seconds.
+h197	should	11	(Segment) You SHOULD use the recommended MIME types.
+h197	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h197	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h197	should	14	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h344	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h344	must	2	Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+h344	must	3	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h344	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h344	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h344	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h344	must	7	The server MUST deliver playlists using gzip content-encoding
+h344	must	8	Different target durations detected
+h344	must	9	Illegal MIME type
+h344	must	10	Playlist video level doesn't match video content level
+h344	must	11	The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+h344	must	12	Video segments MUST start with an IDR frame
+h344	must	13	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h344	must	14	The CODECS attribute MUST include every media format present
+h344	should	15	Non-canonical language subtag in language tag
+h344	should	16	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h344	should	17	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h344	should	18	Key frames (IDRs) SHOULD be present every two seconds
+h344	should	19	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h344	should	20	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h344	should	21	You SHOULD deliver video and audio as separate streams
+h344	should	22	You SHOULD support stream failover
+h344	should	23	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h344	should	24	Target durations SHOULD be 6 seconds.
+h344	should	25	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h344	should	26	(Segment) You SHOULD use the recommended MIME types.
+h344	must	27	There MUST be no audio-only variants listed in the Multivariant playlist
+h344	should	28	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h344	should	29	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h344	must	30	All video variants and renditions MUST have segment boundaries at the same points in time
+h006	must	1	Illegal MIME type
+h006	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h006	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h006	must	4	The server MUST deliver playlists using gzip content-encoding
+h006	should	5	Top-level playlist is not a multivariant playlist.
+h006	should	6	#EXT-X-ALLOW-CACHE has been deprecated
+h006	should	7	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h006	should	8	You SHOULD deliver video and audio as separate streams
+h006	should	9	You SHOULD support stream failover
+h006	should	10	Target durations SHOULD be 6 seconds.
+h013	must	1	Illegal MIME type
+h013	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h013	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h013	must	4	The server MUST deliver playlists using gzip content-encoding
+h013	must	5	Different content duration detected between discontinuities
+h013	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h013	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h013	should	8	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h013	should	9	Key frames (IDRs) SHOULD be present every two seconds
+h013	should	10	You SHOULD support stream failover
+h013	should	11	Target durations SHOULD be 6 seconds.
+h013	should	12	(Segment) You SHOULD use the recommended MIME types.
+h013	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h013	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h001	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h001	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h001	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h001	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h001	must	5	The server MUST deliver playlists using gzip content-encoding
+h001	must	6	Different target durations detected
+h001	must	7	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h001	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h001	should	9	Invalid attribute for #EXT-X-STREAM-INF
+h001	should	10	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h001	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h001	should	12	All video variants SHOULD have identical aspect ratios
+h001	should	13	Key frames (IDRs) SHOULD be present every two seconds
+h001	should	14	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h001	should	15	You SHOULD deliver video and audio as separate streams
+h001	should	16	You SHOULD support stream failover
+h001	should	17	Target durations SHOULD be 6 seconds.
+h001	should	18	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h001	should	19	(Segment) You SHOULD use the recommended MIME types.
+h001	must	20	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h001	should	21	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h001	must	22	All video variants and renditions MUST have segment boundaries at the same points in time
+h029	must	1	Illegal MIME type
+h029	must	2	The server MUST deliver playlists using gzip content-encoding
+h029	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h029	should	4	Key frames (IDRs) SHOULD be present every two seconds
+h029	should	5	You SHOULD support stream failover
+h029	should	6	Target durations SHOULD be 6 seconds.
+h029	should	7	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h029	should	8	(Segment) You SHOULD use the recommended MIME types.
+h029	must	9	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h029	should	10	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h029	must	11	All video variants and renditions MUST have segment boundaries at the same points in time
+h077	must	1	Illegally formed region subtag in language tag
+h077	must	2	Illegal MIME type
+h077	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h077	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h077	must	5	The server MUST deliver playlists using gzip content-encoding
+h077	must	6	Playlist video resolution doesn't match parsed video resolution
+h077	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h077	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h077	should	9	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h077	should	10	You SHOULD support stream failover
+h077	should	11	Target durations SHOULD be 6 seconds.
+h077	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h077	should	13	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h077	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h018	must	1	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h018	must	2	The server MUST deliver playlists using gzip content-encoding
+h018	must	3	You MUST provide multiple bit rates of video
+h018	must	4	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h018	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h018	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h018	should	7	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h018	should	8	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h018	should	9	You SHOULD support stream failover
+h018	should	10	Target durations SHOULD be 6 seconds.
+h018	should	11	(Segment) You SHOULD use the recommended MIME types.
+h018	must	12	There MUST be no audio-only variants listed in the Multivariant playlist
+h015	should	1	Top-level playlist is not a multivariant playlist.
+h015	should	2	You SHOULD support stream failover
+h117	should	1	Top-level playlist is not a multivariant playlist.
+h117	should	2	You SHOULD support stream failover
+h152	must	1	Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+h152	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h152	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h152	must	4	You MUST provide multiple bit rates of video
+h152	must	5	Playlist video resolution doesn't match parsed video resolution
+h152	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h152	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h152	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h152	should	9	All video variants SHOULD have identical aspect ratios
+h152	should	10	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h152	should	11	You SHOULD support stream failover
+h152	should	12	Target durations SHOULD be 6 seconds.
+h152	should	13	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h152	should	14	(Segment) You SHOULD use the recommended MIME types.
+h152	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h152	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h152	must	17	All video variants and renditions MUST have segment boundaries at the same points in time
+h031	should	1	Top-level playlist is not a multivariant playlist.
+h031	should	2	You SHOULD support stream failover
+h002	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h002	must	2	Illegal MIME type
+h002	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h002	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h002	must	5	The server MUST deliver playlists using gzip content-encoding
+h002	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h002	should	7	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h002	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h002	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h002	should	10	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h002	should	11	Key frames (IDRs) SHOULD be present every two seconds
+h002	should	12	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h002	should	13	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h002	should	14	You SHOULD deliver video and audio as separate streams
+h002	should	15	You SHOULD support stream failover
+h002	should	16	Target durations SHOULD be 6 seconds.
+h002	should	17	(Segment) You SHOULD use the recommended MIME types.
+h002	must	18	There MUST be no audio-only variants listed in the Multivariant playlist
+h002	should	19	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h012	must	1	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h012	must	2	You MUST include the AVERAGE-BANDWIDTH attribute
+h012	must	3	The server MUST deliver playlists using gzip content-encoding
+h012	must	4	You MUST provide multiple bit rates of video
+h012	must	5	MP3 is not a recommended audio format
+h012	must	6	Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h012	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h012	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h012	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h012	should	10	You SHOULD support stream failover
+h012	should	11	Target durations SHOULD be 6 seconds.
+h012	must	12	There MUST be no audio-only variants listed in the Multivariant playlist
+h158	should	1	Top-level playlist is not a multivariant playlist.
+h158	should	2	You SHOULD support stream failover
+h014	should	1	Top-level playlist is not a multivariant playlist.
+h014	should	2	You SHOULD support stream failover
+h033	must	1	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h033	must	2	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h033	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h033	must	4	The server MUST deliver playlists using gzip content-encoding
+h033	must	5	You MUST provide multiple bit rates of video
+h033	must	6	Different content duration detected between discontinuities
+h033	must	7	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h033	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h033	should	9	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h033	should	10	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h033	should	11	You SHOULD support stream failover
+h033	should	12	Target durations SHOULD be 6 seconds.
+h033	should	13	(Segment) You SHOULD use the recommended MIME types.
+h033	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h033	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h033	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h033	should	17	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h035	must	1	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h035	must	2	The server MUST deliver playlists using gzip content-encoding
+h035	should	3	Top-level playlist is not a multivariant playlist.
+h035	should	4	#EXT-X-ALLOW-CACHE has been deprecated
+h035	should	5	Key frames (IDRs) SHOULD be present every two seconds
+h035	should	6	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h035	should	7	You SHOULD deliver video and audio as separate streams
+h035	should	8	You SHOULD support stream failover
+h035	should	9	Target durations SHOULD be 6 seconds.
+h036	must	2	(Segment) Playlist vs segment duration mismatch
+h036	must	3	Illegal MIME type
+h036	must	4	MP3 is not a recommended audio format
+h036	must	5	Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h036	must	6	The server MUST deliver playlists using gzip content-encoding
+h036	should	7	Top-level playlist is not a multivariant playlist.
+h036	should	8	You SHOULD support stream failover
+h036	should	9	Target durations SHOULD be 6 seconds.
+h037	must	1	Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+h037	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h037	must	3	The server MUST deliver playlists using gzip content-encoding
+h037	must	4	You MUST provide multiple bit rates of video
+h037	must	5	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h037	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h037	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h037	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h037	should	9	You SHOULD support stream failover
+h037	should	10	Target durations SHOULD be 6 seconds.
+h037	should	11	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h037	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h037	should	13	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h037	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h037	must	15	All video variants and renditions MUST have segment boundaries at the same points in time
+h037	should	16	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h123	must	1	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h123	must	2	You MUST include the AVERAGE-BANDWIDTH attribute
+h123	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h123	must	4	You MUST provide multiple bit rates of video
+h123	must	5	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h123	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h123	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h123	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h123	should	9	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h123	should	10	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h123	should	11	You SHOULD deliver video and audio as separate streams
+h123	should	12	You SHOULD support stream failover
+h123	should	13	Target durations SHOULD be 6 seconds.
+h123	should	14	(Segment) You SHOULD use the recommended MIME types.
+h123	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h123	should	16	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h123	should	17	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h030	must	1	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h030	must	2	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h030	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h030	must	4	Unknown rendition report
+h030	must	5	Missing rendition report
+h030	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h030	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h030	should	8	PART-HOLD-BACK SHOULD be at least three times the Part Target Duration
+h030	should	9	You SHOULD provide at least 15 minutes of content in a live/linear playlist
+h030	should	10	You SHOULD support stream failover
+h030	should	11	Target durations SHOULD be 6 seconds.
+h030	should	12	You SHOULD provide at least 120 minutes of content in a live/linear playlist
+h030	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h030	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h146	must	1	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h146	must	2	The server MUST deliver playlists using gzip content-encoding
+h146	must	3	You MUST provide multiple bit rates of video
+h146	must	4	You MUST support at least one key format across all encrypted variants.
+h146	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h146	must	6	The CODECS attribute MUST include every media format present
+h146	should	7	Non-canonical language subtag in language tag
+h146	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h146	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h146	should	10	Key frames (IDRs) SHOULD be present every two seconds
+h146	should	11	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h146	should	12	You SHOULD have one frame per second "dense" I-frame renditions.
+h146	should	13	You SHOULD support stream failover
+h146	should	14	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h146	should	15	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h146	should	16	Target durations SHOULD be 6 seconds.
+h146	should	17	(Segment) You SHOULD use the recommended MIME types.
+h146	should	18	You SHOULD support the same set of key formats in every encrypted variant.
+h146	must	19	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h146	should	20	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h146	should	21	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h146	should	22	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h134	should	1	Top-level playlist is not a multivariant playlist.
+h134	should	2	You SHOULD support stream failover
+h157	should	1	Top-level playlist is not a multivariant playlist.
+h157	should	2	You SHOULD support stream failover
+h166	must	1	Illegal MIME type
+h166	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h166	must	3	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h166	must	4	The server MUST deliver playlists using gzip content-encoding
+h166	must	5	You MUST provide multiple bit rates of video
+h166	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h166	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h166	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h166	should	9	You SHOULD support stream failover
+h166	should	10	Target durations SHOULD be 6 seconds.
+h166	should	11	Encrypted fMP4 content SHOULD contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+h166	should	12	(Segment) You SHOULD use the recommended MIME types.
+h166	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h166	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h166	must	15	Encrypted fMP4 content MUST contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+h166	should	16	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h162	should	1	Top-level playlist is not a multivariant playlist.
+h162	should	2	You SHOULD support stream failover
+h167	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h167	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h167	must	3	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h167	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h167	must	5	Different target durations detected
+h167	must	6	Playlist video resolution doesn't match parsed video resolution
+h167	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h167	must	8	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h167	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h167	should	10	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h167	should	11	Key frames (IDRs) SHOULD be present every two seconds
+h167	should	12	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h167	should	13	You SHOULD deliver video and audio as separate streams
+h167	should	14	You SHOULD support stream failover
+h167	should	15	Target durations SHOULD be 6 seconds.
+h167	should	16	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h167	should	17	(Segment) You SHOULD use the recommended MIME types.
+h167	must	18	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h167	should	19	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h167	must	20	All video variants and renditions MUST have segment boundaries at the same points in time
+h184	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h184	must	2	Illegal MIME type
+h184	must	3	Unrecognized codec
+h184	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h184	must	5	The server MUST deliver playlists using gzip content-encoding
+h184	must	6	You MUST provide multiple bit rates of video
+h184	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h184	must	8	The CODECS attribute MUST include every media format present
+h184	should	9	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h184	should	10	You SHOULD support stream failover
+h184	should	11	Target durations SHOULD be 6 seconds.
+h184	should	12	(Segment) You SHOULD use the recommended MIME types.
+h184	must	13	There MUST be no audio-only variants listed in the Multivariant playlist
+h184	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h356	should	1	Top-level playlist is not a multivariant playlist.
+h356	should	2	You SHOULD support stream failover
+h363	should	1	Top-level playlist is not a multivariant playlist.
+h363	should	2	You SHOULD support stream failover
+h345	must	1	Illegal MIME type
+h345	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h345	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h345	must	4	The server MUST deliver playlists using gzip content-encoding
+h345	should	5	Top-level playlist is not a multivariant playlist.
+h345	should	6	You SHOULD deliver video and audio as separate streams
+h345	should	7	You SHOULD support stream failover
+h345	should	8	Target durations SHOULD be 6 seconds.
+h345	should	9	(Segment) You SHOULD use the recommended MIME types.
+h345	should	10	You SHOULD NOT change channel layout within a stream.
+h345	should	11	Frame rate changes at discontinuities SHOULD use a similar frame rate (x, 2x, x/2)
+h198	must	1	Unrecognized primary language subtag in language tag
+h198	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h198	must	3	Illegal MIME type
+h198	must	4	The server MUST deliver playlists using gzip content-encoding
+h198	must	5	Different target durations detected
+h198	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h198	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h198	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h198	should	9	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h198	should	10	You SHOULD support stream failover
+h198	should	11	Target durations SHOULD be 6 seconds.
+h198	should	12	(Segment) You SHOULD use the recommended MIME types.
+h198	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h198	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h198	should	15	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h131	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h131	must	2	Illegal MIME type
+h131	must	3	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h131	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h131	must	5	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h131	must	6	The server MUST deliver playlists using gzip content-encoding
+h131	must	7	Different content duration detected between discontinuities
+h131	must	8	Playlist video level doesn't match video content level
+h131	must	9	Playlist video resolution doesn't match parsed video resolution
+h131	must	10	Video segments MUST start with an IDR frame
+h131	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h131	must	12	The CODECS attribute MUST include every media format present
+h131	should	13	Non-canonical language subtag in language tag
+h131	should	14	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h131	should	15	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h131	should	16	Key frames (IDRs) SHOULD be present every two seconds
+h131	should	17	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h131	should	18	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h131	should	19	You SHOULD have one frame per second "dense" I-frame renditions.
+h131	should	20	You SHOULD deliver video and audio as separate streams
+h131	should	21	You SHOULD support stream failover
+h131	should	22	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h131	should	23	Target durations SHOULD be 6 seconds.
+h131	should	24	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h131	should	25	(Segment) You SHOULD use the recommended MIME types.
+h131	must	26	There MUST be no audio-only variants listed in the Multivariant playlist
+h131	should	27	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h131	should	28	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h131	must	29	All video variants and renditions MUST have segment boundaries at the same points in time
+h007	must	1	Illegal MIME type
+h007	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h007	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h007	must	4	The server MUST deliver playlists using gzip content-encoding
+h007	should	5	Top-level playlist is not a multivariant playlist.
+h007	should	6	#EXT-X-ALLOW-CACHE has been deprecated
+h007	should	7	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h007	should	8	Key frames (IDRs) SHOULD be present every two seconds
+h007	should	9	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h007	should	10	You SHOULD deliver video and audio as separate streams
+h007	should	11	You SHOULD support stream failover
+h007	should	12	Target durations SHOULD be 6 seconds.
+h007	should	13	(Segment) You SHOULD use the recommended MIME types.
+h017	must	1	Illegal MIME type
+h017	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h017	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h017	must	4	The server MUST deliver playlists using gzip content-encoding
+h017	must	5	Different content duration detected between discontinuities
+h017	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h017	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h017	should	8	Unrecognized attribute in #EXT-X-KEY
+h017	should	9	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h017	should	10	Key frames (IDRs) SHOULD be present every two seconds
+h017	should	11	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h017	should	12	You SHOULD support stream failover
+h017	should	13	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h017	should	14	Target durations SHOULD be 6 seconds.
+h017	should	15	Encrypted fMP4 content SHOULD contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+h017	should	16	(Segment) You SHOULD use the recommended MIME types.
+h017	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h017	should	18	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h017	must	19	Encrypted fMP4 content MUST contain either a Sample Encryption Box ('senc') and/or both a Sample Auxiliary Information Sizes Box ('saiz') and a Sample Auxiliary Information Offsets Box ('saio')
+h365	should	1	Top-level playlist is not a multivariant playlist.
+h365	should	2	You SHOULD support stream failover
+h003	must	1	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h003	must	2	The server MUST deliver playlists using gzip content-encoding
+h003	should	3	Top-level playlist is not a multivariant playlist.
+h003	should	4	Key frames (IDRs) SHOULD be present every two seconds
+h003	should	5	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h003	should	6	You SHOULD deliver video and audio as separate streams
+h003	should	7	You SHOULD support stream failover
+h003	should	8	Target durations SHOULD be 6 seconds.
+h003	should	9	(Segment) You SHOULD use the recommended MIME types.
+h078	must	1	Illegally formed region subtag in language tag
+h078	must	2	Illegal MIME type
+h078	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h078	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h078	must	5	The server MUST deliver playlists using gzip content-encoding
+h078	must	6	Playlist video resolution doesn't match parsed video resolution
+h078	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h078	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h078	should	9	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h078	should	10	You SHOULD support stream failover
+h078	should	11	Target durations SHOULD be 6 seconds.
+h078	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h078	should	13	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h078	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h023	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h023	must	2	Illegal MIME type
+h023	must	3	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h023	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h023	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h023	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h023	must	7	The server MUST deliver playlists using gzip content-encoding
+h023	must	8	You MUST provide multiple bit rates of video
+h023	must	9	Video segments MUST start with an IDR frame
+h023	must	10	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h023	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h023	should	12	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h023	should	13	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h023	should	14	Key frames (IDRs) SHOULD be present every two seconds
+h023	should	15	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h023	should	16	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h023	should	17	You SHOULD deliver video and audio as separate streams
+h023	should	18	You SHOULD support stream failover
+h023	should	19	Target durations SHOULD be 6 seconds.
+h023	should	20	(Segment) You SHOULD use the recommended MIME types.
+h023	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h023	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h023	should	23	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h023	should	24	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h038	should	1	Top-level playlist is not a multivariant playlist.
+h038	should	2	You SHOULD support stream failover
+h118	should	1	Top-level playlist is not a multivariant playlist.
+h118	should	2	You SHOULD support stream failover
+h153	must	1	Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+h153	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h153	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h153	must	4	You MUST provide multiple bit rates of video
+h153	must	5	Playlist video resolution doesn't match parsed video resolution
+h153	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h153	must	7	The server MUST deliver playlists using gzip content-encoding
+h153	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h153	should	9	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h153	should	10	All video variants SHOULD have identical aspect ratios
+h153	should	11	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h153	should	12	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h153	should	13	You SHOULD support stream failover
+h153	should	14	Target durations SHOULD be 6 seconds.
+h153	should	15	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h153	should	16	(Segment) You SHOULD use the recommended MIME types.
+h153	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h153	should	18	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h153	should	19	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h153	must	20	All video variants and renditions MUST have segment boundaries at the same points in time
+h032	should	1	Top-level playlist is not a multivariant playlist.
+h032	should	2	You SHOULD support stream failover
+h346	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h346	must	2	Illegal MIME type
+h346	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h346	must	4	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h346	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h346	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h346	must	7	The server MUST deliver playlists using gzip content-encoding
+h346	must	8	Different target durations detected
+h346	must	9	Playlist video resolution doesn't match parsed video resolution
+h346	must	10	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h346	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h346	should	12	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h346	should	13	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h346	should	14	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h346	should	15	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h346	should	16	You SHOULD deliver video and audio as separate streams
+h346	should	17	You SHOULD support stream failover
+h346	should	18	Target durations SHOULD be 6 seconds.
+h346	should	19	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h346	should	20	(Segment) You SHOULD use the recommended MIME types.
+h346	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h346	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h346	must	23	All video variants and renditions MUST have segment boundaries at the same points in time
+h199	must	1	Unrecognized primary language subtag in language tag
+h199	must	2	Illegal MIME type
+h199	must	3	The server MUST deliver playlists using gzip content-encoding
+h199	must	4	Different target durations detected
+h199	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h199	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h199	should	7	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h199	should	8	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h199	should	9	You SHOULD support stream failover
+h199	should	10	Target durations SHOULD be 6 seconds.
+h199	should	11	(Segment) You SHOULD use the recommended MIME types.
+h199	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h199	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h136	must	1	Illegal MIME type
+h136	must	2	The server MUST deliver playlists using gzip content-encoding
+h136	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h136	should	4	You SHOULD support stream failover
+h136	should	5	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h136	should	6	(Segment) You SHOULD use the recommended MIME types.
+h136	must	7	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h136	should	8	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h136	must	9	All video variants and renditions MUST have segment boundaries at the same points in time
+h008	must	1	Illegal MIME type
+h008	must	2	The server MUST deliver playlists using gzip content-encoding
+h008	should	3	Top-level playlist is not a multivariant playlist.
+h008	should	4	You SHOULD support stream failover
+h008	should	5	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h008	should	6	Target durations SHOULD be 6 seconds.
+h161	should	1	Top-level playlist is not a multivariant playlist.
+h161	should	2	You SHOULD support stream failover
+h040	must	1	Illegal MIME type
+h040	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h040	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h040	must	4	The server MUST deliver playlists using gzip content-encoding
+h040	must	5	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h040	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h040	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h040	should	8	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h040	should	9	Key frames (IDRs) SHOULD be present every two seconds
+h040	should	10	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h040	should	11	You SHOULD support stream failover
+h040	should	12	Target durations SHOULD be 6 seconds.
+h040	should	13	(Segment) You SHOULD use the recommended MIME types.
+h040	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h040	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h040	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h004	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h004	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h004	must	3	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h004	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h004	must	5	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h004	must	6	The server MUST deliver playlists using gzip content-encoding
+h004	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h004	must	8	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h004	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h004	should	10	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h004	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h004	should	12	#EXT-X-ALLOW-CACHE has been deprecated
+h004	should	13	Key frames (IDRs) SHOULD be present every two seconds
+h004	should	14	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h004	should	15	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h004	should	16	You SHOULD deliver video and audio as separate streams
+h004	should	17	You SHOULD support stream failover
+h004	should	18	Target durations SHOULD be 6 seconds.
+h004	should	19	(Segment) You SHOULD use the recommended MIME types.
+h004	should	20	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h004	should	21	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h079	must	1	Illegally formed region subtag in language tag
+h079	must	2	Illegal MIME type
+h079	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h079	must	4	The server MUST deliver playlists using gzip content-encoding
+h079	must	5	Playlist video resolution doesn't match parsed video resolution
+h079	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h079	should	7	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h079	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h079	should	9	You SHOULD support stream failover
+h079	should	10	Target durations SHOULD be 6 seconds.
+h079	should	11	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h079	should	12	(Segment) You SHOULD use the recommended MIME types.
+h079	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h079	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h079	must	15	All video variants and renditions MUST have segment boundaries at the same points in time
+h027	must	1	Illegal MIME type
+h027	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h027	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h027	must	4	The server MUST deliver playlists using gzip content-encoding
+h027	should	5	Top-level playlist is not a multivariant playlist.
+h027	should	6	You SHOULD deliver video and audio as separate streams
+h027	should	7	You SHOULD support stream failover
+h027	should	8	Target durations SHOULD be 6 seconds.
+h027	should	9	(Segment) You SHOULD use the recommended MIME types.
+h347	should	1	Top-level playlist is not a multivariant playlist.
+h347	should	2	You SHOULD support stream failover
+h348	must	1	Illegal MIME type
+h348	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h348	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h348	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h348	must	5	The server MUST deliver playlists using gzip content-encoding
+h348	must	6	You MUST provide multiple bit rates of video
+h348	must	7	Different target durations detected
+h348	must	8	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h348	must	9	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h348	must	10	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h348	should	11	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h348	should	12	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h348	should	13	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h348	should	14	You SHOULD deliver video and audio as separate streams
+h348	should	15	You SHOULD support stream failover
+h348	should	16	Target durations SHOULD be 6 seconds.
+h348	should	17	(Segment) You SHOULD use the recommended MIME types.
+h348	must	18	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h348	should	19	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h348	should	20	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h348	should	21	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h200	must	1	Unrecognized primary language subtag in language tag
+h200	must	2	Illegal MIME type
+h200	must	3	The server MUST deliver playlists using gzip content-encoding
+h200	must	4	Different target durations detected
+h200	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h200	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h200	should	7	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h200	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h200	should	9	You SHOULD support stream failover
+h200	should	10	Target durations SHOULD be 6 seconds.
+h200	should	11	(Segment) You SHOULD use the recommended MIME types.
+h200	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h200	should	13	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h200	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h200	should	15	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h120	should	1	Top-level playlist is not a multivariant playlist.
+h120	should	2	You SHOULD support stream failover
+h009	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h009	must	2	Illegal MIME type
+h009	must	3	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h009	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h009	must	5	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h009	must	6	The server MUST deliver playlists using gzip content-encoding
+h009	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h009	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h009	should	9	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h009	should	10	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h009	should	11	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h009	should	12	All video variants SHOULD have identical aspect ratios
+h009	should	13	#EXT-X-ALLOW-CACHE has been deprecated
+h009	should	14	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h009	should	15	You SHOULD support stream failover
+h009	should	16	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h009	should	17	Target durations SHOULD be 6 seconds.
+h009	must	18	There MUST be no audio-only variants listed in the Multivariant playlist
+h009	should	19	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h009	should	20	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h137	must	1	Illegal MIME type
+h137	must	2	The server MUST deliver playlists using gzip content-encoding
+h137	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h137	should	4	All video variants SHOULD have identical aspect ratios
+h137	should	5	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h137	should	6	You SHOULD support stream failover
+h137	should	7	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h137	should	8	(Segment) You SHOULD use the recommended MIME types.
+h137	must	9	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h137	should	10	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h137	should	11	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h137	must	12	All video variants and renditions MUST have segment boundaries at the same points in time
+h137	should	13	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h041	must	1	Illegal MIME type
+h041	must	2	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h041	must	3	The server MUST deliver playlists using gzip content-encoding
+h041	should	4	Top-level playlist is not a multivariant playlist.
+h041	should	5	Missing _HLS_interstitial_id
+h041	should	6	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h041	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h041	should	8	You SHOULD support stream failover
+h041	should	9	Target durations SHOULD be 6 seconds.
+h041	must	1	Illegal MIME type
+h041	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h041	must	3	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h041	must	4	The server MUST deliver playlists using gzip content-encoding
+h041	must	5	Different content duration detected between discontinuities
+h041	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h041	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h041	should	8	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h041	should	9	Key frames (IDRs) SHOULD be present every two seconds
+h041	should	10	You SHOULD support stream failover
+h041	should	11	Target durations SHOULD be 6 seconds.
+h041	should	12	(Segment) You SHOULD use the recommended MIME types.
+h041	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h041	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h005	must	1	The server MUST deliver playlists using gzip content-encoding
+h005	should	2	Top-level playlist is not a multivariant playlist.
+h005	should	3	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h005	should	4	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h005	should	5	You SHOULD deliver video and audio as separate streams
+h005	should	6	You SHOULD support stream failover
+h005	should	7	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h005	should	8	Target durations SHOULD be 6 seconds.
+h005	should	9	You SHOULD NOT switch codecs at discontinuities.
+h005	should	10	(Segment) You SHOULD use the recommended MIME types.
+h349	must	1	Illegal MIME type
+h349	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h349	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h349	must	4	The server MUST deliver playlists using gzip content-encoding
+h349	should	5	Top-level playlist is not a multivariant playlist.
+h349	should	6	You SHOULD support stream failover
+h349	should	7	Target durations SHOULD be 6 seconds.
+h349	should	8	(Segment) You SHOULD use the recommended MIME types.
+h201	must	1	Unrecognized primary language subtag in language tag
+h201	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h201	must	3	Illegal MIME type
+h201	must	4	The server MUST deliver playlists using gzip content-encoding
+h201	must	5	Different target durations detected
+h201	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h201	must	7	Level for AV1 MUST be less than or equal to Level 6.2
+h201	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h201	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h201	should	10	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h201	should	11	You SHOULD support stream failover
+h201	should	12	Target durations SHOULD be 6 seconds.
+h201	should	13	(Segment) You SHOULD use the recommended MIME types.
+h201	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h201	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h201	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h201	should	17	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h138	must	1	Illegal MIME type
+h138	must	2	The server MUST deliver playlists using gzip content-encoding
+h138	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h138	should	4	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h138	should	5	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h138	should	6	You SHOULD support stream failover
+h138	should	7	(Segment) You SHOULD use the recommended MIME types.
+h138	must	8	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h138	should	9	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h138	should	10	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h080	must	1	Illegally formed region subtag in language tag
+h080	must	2	Illegal MIME type
+h080	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h080	must	4	The server MUST deliver playlists using gzip content-encoding
+h080	must	5	Playlist video resolution doesn't match parsed video resolution
+h080	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h080	should	7	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h080	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h080	should	9	You SHOULD support stream failover
+h080	should	10	Target durations SHOULD be 6 seconds.
+h080	should	11	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h080	should	12	(Segment) You SHOULD use the recommended MIME types.
+h080	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h080	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h080	should	15	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h080	must	16	All video variants and renditions MUST have segment boundaries at the same points in time
+h010	must	1	Unrecognized primary language subtag in language tag
+h010	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h010	must	3	Illegal MIME type
+h010	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h010	must	5	The server MUST deliver playlists using gzip content-encoding
+h010	must	6	You MUST provide multiple bit rates of video
+h010	must	7	Different target durations detected
+h010	must	8	Explicit IV is required for implicit map entry for full segment encryption
+h010	must	9	Unsupported audio track codec: Unknown
+h010	must	10	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h010	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h010	should	12	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h010	should	13	You SHOULD support stream failover
+h010	should	14	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h010	should	15	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h010	should	16	Target durations SHOULD be 6 seconds.
+h010	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h010	should	18	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h010	should	19	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h046	must	1	Illegal MIME type
+h046	must	2	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h046	must	3	The server MUST deliver playlists using gzip content-encoding
+h046	should	4	Top-level playlist is not a multivariant playlist.
+h046	should	5	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h046	should	6	Key frames (IDRs) SHOULD be present every two seconds
+h046	should	7	You SHOULD support stream failover
+h046	should	8	Target durations SHOULD be 6 seconds.
+h016	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h016	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h016	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h016	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h016	must	5	The server MUST deliver playlists using gzip content-encoding
+h016	must	6	(Segment) Playlist vs segment duration mismatch
+h016	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h016	must	8	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h016	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h016	should	10	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h016	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h016	should	12	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h016	should	13	Key frames (IDRs) SHOULD be present every two seconds
+h016	should	14	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h016	should	15	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h016	should	16	You SHOULD deliver video and audio as separate streams
+h016	should	17	Target durations SHOULD be 6 seconds.
+h016	should	18	(Segment) You SHOULD use the recommended MIME types.
+h016	must	19	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h016	should	20	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h350	must	1	Illegal MIME type
+h350	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h350	must	3	The server MUST deliver playlists using gzip content-encoding
+h350	should	4	Top-level playlist is not a multivariant playlist.
+h350	should	5	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h350	should	6	You SHOULD support stream failover
+h350	should	7	Target durations SHOULD be 6 seconds.
+h350	should	8	(Segment) You SHOULD use the recommended MIME types.
+h202	must	1	Unrecognized primary language subtag in language tag
+h202	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h202	must	3	Illegal MIME type
+h202	must	4	The server MUST deliver playlists using gzip content-encoding
+h202	must	5	Different target durations detected
+h202	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h202	must	7	Level for AV1 MUST be less than or equal to Level 6.2
+h202	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h202	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h202	should	10	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h202	should	11	You SHOULD support stream failover
+h202	should	12	Target durations SHOULD be 6 seconds.
+h202	should	13	(Segment) You SHOULD use the recommended MIME types.
+h202	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h202	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h202	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h011	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h011	must	2	Illegal MIME type
+h011	must	3	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h011	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h011	must	5	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h011	must	6	You MUST include the AVERAGE-BANDWIDTH attribute
+h011	must	7	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h011	must	8	The server MUST deliver playlists using gzip content-encoding
+h011	must	9	You MUST provide multiple bit rates of video
+h011	must	10	MP3 is not a recommended audio format
+h011	must	11	Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h011	must	12	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h011	must	13	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h011	should	14	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h011	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h011	should	16	#EXT-X-ALLOW-CACHE has been deprecated
+h011	should	17	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h011	should	18	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h011	should	19	You SHOULD deliver video and audio as separate streams
+h011	should	20	You SHOULD support stream failover
+h011	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h011	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h047	must	1	Illegal MIME type
+h047	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h047	must	3	The server MUST deliver playlists using gzip content-encoding
+h047	must	4	You MUST provide multiple bit rates of video
+h047	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h047	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h047	should	7	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h047	should	8	Key frames (IDRs) SHOULD be present every two seconds
+h047	should	9	You SHOULD support stream failover
+h047	should	10	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h047	should	11	Target durations SHOULD be 6 seconds.
+h047	should	12	(Segment) You SHOULD use the recommended MIME types.
+h047	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h047	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h047	should	15	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h351	must	1	Illegal MIME type
+h351	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h351	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h351	must	4	The server MUST deliver playlists using gzip content-encoding
+h351	should	5	Top-level playlist is not a multivariant playlist.
+h351	should	6	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h351	should	7	You SHOULD deliver video and audio as separate streams
+h351	should	8	You SHOULD support stream failover
+h351	should	9	Target durations SHOULD be 6 seconds.
+h351	should	10	(Segment) You SHOULD use the recommended MIME types.
+h351	must	11	Level for H.264 MUST be less than or equal to 5.0
+h203	must	1	Unrecognized primary language subtag in language tag
+h203	must	2	Illegal MIME type
+h203	must	3	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h203	must	4	If Dolby Digital Plus is provided then Dolby Digital MUST be provided also
+h203	must	5	The server MUST deliver playlists using gzip content-encoding
+h203	must	6	Different target durations detected
+h203	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h203	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h203	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h203	should	10	You SHOULD support stream failover
+h203	should	11	Target durations SHOULD be 6 seconds.
+h203	should	12	(Segment) You SHOULD use the recommended MIME types.
+h203	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h203	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h203	should	15	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h140	must	1	Illegal MIME type
+h140	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h140	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h140	must	4	The server MUST deliver playlists using gzip content-encoding
+h140	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h140	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h140	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h140	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h140	should	9	You SHOULD support stream failover
+h140	should	10	(Segment) You SHOULD use the recommended MIME types.
+h140	must	11	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h140	should	12	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h140	should	13	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h019	must	1	Illegal MIME type
+h019	must	2	Video segments MUST start with an IDR frame
+h019	must	3	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h019	must	4	The server MUST deliver playlists using gzip content-encoding
+h019	should	5	Top-level playlist is not a multivariant playlist.
+h019	should	6	#EXT-X-ALLOW-CACHE has been deprecated
+h019	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h019	should	8	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h019	should	9	You SHOULD deliver video and audio as separate streams
+h019	should	10	You SHOULD support stream failover
+h019	should	11	Target durations SHOULD be 6 seconds.
+h019	should	12	(Segment) You SHOULD use the recommended MIME types.
+h139	must	1	Illegal MIME type
+h139	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h139	must	3	The server MUST deliver playlists using gzip content-encoding
+h139	must	4	You MUST provide multiple bit rates of video
+h139	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h139	should	6	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h139	should	7	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	8	You SHOULD support stream failover
+h139	should	9	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h139	should	10	(Segment) You SHOULD use the recommended MIME types.
+h139	must	11	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h139	should	12	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h139	must	14	All video variants and renditions MUST have segment boundaries at the same points in time
+h139	should	15	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h139	must	1	Illegal MIME type
+h139	must	2	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h139	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h139	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h139	must	5	The server MUST deliver playlists using gzip content-encoding
+h139	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h139	should	7	Ignoring AVERAGE-BANDWIDTH 1156903 as it exceeds peak BANDWIDTH 1155728
+h139	should	8	Ignoring AVERAGE-BANDWIDTH 1489073 as it exceeds peak BANDWIDTH 1487900
+h139	should	9	Ignoring AVERAGE-BANDWIDTH 2148869 as it exceeds peak BANDWIDTH 2147696
+h139	should	10	Ignoring AVERAGE-BANDWIDTH 697114 as it exceeds peak BANDWIDTH 695941
+h139	should	11	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	12	You SHOULD support stream failover
+h139	should	13	(Segment) You SHOULD use the recommended MIME types.
+h139	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h139	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	16	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h139	should	17	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h139	must	1	Illegal MIME type
+h139	must	2	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h139	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h139	must	4	The server MUST deliver playlists using gzip content-encoding
+h139	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h139	should	6	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	7	You SHOULD support stream failover
+h139	should	8	(Segment) You SHOULD use the recommended MIME types.
+h139	must	9	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h139	should	10	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	11	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h139	should	12	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h139	must	1	Illegal MIME type
+h139	must	2	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h139	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h139	must	4	The server MUST deliver playlists using gzip content-encoding
+h139	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h139	should	6	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	7	You SHOULD support stream failover
+h139	should	8	(Segment) You SHOULD use the recommended MIME types.
+h139	must	9	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h139	should	10	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h139	should	11	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h139	must	1	Illegal MIME type
+h139	must	2	The server MUST deliver playlists using gzip content-encoding
+h139	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h139	should	4	Key frames (IDRs) SHOULD be present every two seconds
+h139	should	5	You SHOULD support stream failover
+h139	should	6	Target durations SHOULD be 6 seconds.
+h139	should	7	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h139	should	8	(Segment) You SHOULD use the recommended MIME types.
+h139	must	9	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h139	should	10	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h139	must	11	All video variants and renditions MUST have segment boundaries at the same points in time
+h048	must	1	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h048	must	2	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h048	must	3	The server MUST deliver playlists using gzip content-encoding
+h048	must	4	Different target durations detected
+h048	must	5	Illegal MIME type
+h048	must	6	Playlist video resolution doesn't match parsed video resolution
+h048	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h048	should	8	Non-canonical language subtag in language tag
+h048	should	9	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h048	should	10	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h048	should	11	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h048	should	12	Key frames (IDRs) SHOULD be present every two seconds
+h048	should	13	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h048	should	14	You SHOULD support stream failover
+h048	should	15	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h048	should	16	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h048	should	17	Target durations SHOULD be 6 seconds.
+h048	should	18	(Segment) You SHOULD use the recommended MIME types.
+h048	must	19	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h048	should	20	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h048	should	21	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h204	must	1	Unrecognized primary language subtag in language tag
+h204	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h204	must	3	Illegal MIME type
+h204	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h204	must	5	If Dolby Digital Plus is provided then Dolby Digital MUST be provided also
+h204	must	6	The server MUST deliver playlists using gzip content-encoding
+h204	must	7	Different target durations detected
+h204	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h204	must	9	Level for AV1 MUST be less than or equal to Level 6.2
+h204	should	10	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h204	should	11	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h204	should	12	You SHOULD support stream failover
+h204	should	13	Target durations SHOULD be 6 seconds.
+h204	should	14	(Segment) You SHOULD use the recommended MIME types.
+h204	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h204	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h204	should	17	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h141	must	1	The server MUST deliver playlists using gzip content-encoding
+h141	must	2	(Segment) Playlist vs segment duration mismatch
+h141	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h141	should	4	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h141	should	5	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h141	should	6	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h141	should	7	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h141	should	8	You SHOULD support stream failover
+h141	should	9	Target durations SHOULD be 6 seconds.
+h141	should	10	(Segment) You SHOULD use the recommended MIME types.
+h141	must	11	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h141	should	12	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h141	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h141	should	14	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h020	must	1	Illegal MIME type
+h020	must	2	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h020	must	3	The server MUST deliver playlists using gzip content-encoding
+h020	should	4	Top-level playlist is not a multivariant playlist.
+h020	should	5	#EXT-X-ALLOW-CACHE has been deprecated
+h020	should	6	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h020	should	7	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h020	should	8	You SHOULD deliver video and audio as separate streams
+h020	should	9	You SHOULD support stream failover
+h020	should	10	Target durations SHOULD be 6 seconds.
+h020	should	11	(Segment) You SHOULD use the recommended MIME types.
+h352	must	1	Illegal MIME type
+h352	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h352	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h352	must	4	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h352	must	5	The server MUST deliver playlists using gzip content-encoding
+h352	must	6	Different target durations detected
+h352	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h352	must	8	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h352	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h352	must	10	The CODECS attribute MUST include every media format present
+h352	should	11	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h352	should	12	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h352	should	13	Playlist video level doesn't match video content level
+h352	should	14	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h352	should	15	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h352	should	16	You SHOULD deliver video and audio as separate streams
+h352	should	17	You SHOULD support stream failover
+h352	should	18	Target durations SHOULD be 6 seconds.
+h352	should	19	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h352	should	20	(Segment) You SHOULD use the recommended MIME types.
+h352	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h352	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h352	should	23	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h352	must	24	All video variants and renditions MUST have segment boundaries at the same points in time
+h352	should	25	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h366	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h366	must	2	Illegal MIME type
+h366	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h366	must	4	The server MUST deliver playlists using gzip content-encoding
+h366	must	5	You MUST provide multiple bit rates of video
+h366	must	6	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h366	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h366	should	8	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h366	should	9	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h366	should	10	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h366	should	11	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h366	should	12	You SHOULD support stream failover
+h366	should	13	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h366	should	14	Target durations SHOULD be 6 seconds.
+h366	should	15	(Segment) You SHOULD use the recommended MIME types.
+h366	must	16	There MUST be no audio-only variants listed in the Multivariant playlist
+h205	must	1	Unrecognized primary language subtag in language tag
+h205	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h205	must	3	Illegal MIME type
+h205	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h205	must	5	If Dolby Digital Plus is provided then Dolby Digital MUST be provided also
+h205	must	6	The server MUST deliver playlists using gzip content-encoding
+h205	must	7	Different target durations detected
+h205	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h205	must	9	Level for AV1 MUST be less than or equal to Level 6.2
+h205	should	10	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h205	should	11	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h205	should	12	You SHOULD support stream failover
+h205	should	13	Target durations SHOULD be 6 seconds.
+h205	should	14	(Segment) You SHOULD use the recommended MIME types.
+h205	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h205	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h142	must	1	Illegal MIME type
+h142	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h142	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h142	must	4	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h142	must	5	The server MUST deliver playlists using gzip content-encoding
+h142	must	6	Playlist video level doesn't match video content level
+h142	must	7	Failed to create data structure from session data
+h142	must	8	Frame rates above 60 fps MUST NOT be used, except on visionOS
+h142	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h142	must	10	The CODECS attribute MUST include every media format present
+h142	must	11	The REQ-VIDEO-LAYOUT attribute MUST include every layout present in stream
+h142	should	12	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h142	should	13	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h142	should	14	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h142	should	15	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h142	should	16	You SHOULD support stream failover
+h142	should	17	Target durations SHOULD be 6 seconds.
+h142	should	18	(Segment) You SHOULD use the recommended MIME types.
+h142	should	19	The REQ-VIDEO-LAYOUT attribute SHOULD NOT declare layouts not present in stream
+h142	must	20	Level for HEVC MUST be less than or equal to 6.0
+h142	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h142	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h142	should	23	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h142	should	24	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h142	should	25	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h021	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h021	must	3	Illegal MIME type
+h021	must	4	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h021	must	5	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h021	must	6	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h021	must	7	You MUST include the AVERAGE-BANDWIDTH attribute
+h021	must	8	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h021	must	9	The server MUST deliver playlists using gzip content-encoding
+h021	must	10	You MUST provide multiple bit rates of video
+h021	must	11	(Segment) Playlist vs segment duration mismatch
+h021	must	12	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h021	must	13	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h021	must	14	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h021	should	15	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h021	should	16	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h021	should	17	#EXT-X-ALLOW-CACHE has been deprecated
+h021	should	18	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h021	should	19	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h021	should	20	You SHOULD deliver video and audio as separate streams
+h021	should	21	You SHOULD support stream failover
+h021	should	22	Target durations SHOULD be 6 seconds.
+h021	should	23	(Segment) You SHOULD use the recommended MIME types.
+h021	must	24	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h021	should	25	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h021	should	26	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h021	should	27	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h049	must	3	The server MUST deliver playlists using gzip content-encoding
+h049	must	4	Different target durations detected
+h049	must	5	Illegal MIME type
+h049	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h049	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h049	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h049	should	9	All video variants SHOULD have identical aspect ratios
+h049	should	10	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h049	should	11	You SHOULD support stream failover
+h049	should	12	Target durations SHOULD be 6 seconds.
+h049	should	13	(Segment) You SHOULD use the recommended MIME types.
+h049	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h049	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h049	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h367	must	1	Unrecognized primary language subtag in language tag
+h367	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h367	must	3	Illegal MIME type
+h367	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h367	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h367	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h367	must	7	The server MUST deliver playlists using gzip content-encoding
+h367	must	8	Playlist video profile doesn't match video content profile
+h367	must	9	Playlist video resolution doesn't match parsed video resolution
+h367	must	10	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h367	must	11	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h367	must	12	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h367	must	13	The CODECS attribute MUST include every media format present
+h367	should	14	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h367	should	15	Playlist video level doesn't match video content level
+h367	should	16	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h367	should	17	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h367	should	18	You SHOULD support stream failover
+h367	should	19	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h367	should	20	Target durations SHOULD be 6 seconds.
+h367	should	21	(Segment) You SHOULD use the recommended MIME types.
+h367	must	22	There MUST be no audio-only variants listed in the Multivariant playlist
+h367	should	23	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h367	should	24	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h206	must	1	Unrecognized primary language subtag in language tag
+h206	must	2	Illegal MIME type
+h206	must	3	Unrecognized codec
+h206	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h206	must	5	The server MUST deliver playlists using gzip content-encoding
+h206	must	6	Different target durations detected
+h206	must	7	Playlist channel count does not match parsed channel count
+h206	must	8	Unsupported audio track codec: ac-4
+h206	must	9	Supported multichannel audio formats are: AAC-LC, HE-AAC v1, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h206	must	10	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h206	must	11	The CODECS attribute MUST include every media format present
+h206	should	12	Unexpected second parameter found in CHANNELS attribute value.
+h206	should	13	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h206	should	14	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h206	should	15	You SHOULD support stream failover
+h206	should	16	Extraneous codecs
+h206	should	17	Target durations SHOULD be 6 seconds.
+h206	should	18	(Segment) You SHOULD use the recommended MIME types.
+h206	must	19	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h206	should	20	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h206	should	21	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h065	must	1	Illegal MIME type
+h065	must	2	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h065	must	3	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h065	must	4	The server MUST deliver playlists using gzip content-encoding
+h065	must	5	Different content duration detected between discontinuities
+h065	must	6	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h065	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h065	must	8	The CODECS attribute MUST include every media format present
+h065	should	9	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h065	should	10	Key frames (IDRs) SHOULD be present every two seconds
+h065	should	11	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h065	should	12	You SHOULD support stream failover
+h065	should	13	Extraneous codecs
+h065	should	14	Target durations SHOULD be 6 seconds.
+h065	should	15	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h065	should	16	(Segment) You SHOULD use the recommended MIME types.
+h065	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h065	should	18	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h065	should	19	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h065	must	20	All video variants and renditions MUST have segment boundaries at the same points in time
+h022	must	1	Illegal MIME type
+h022	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h022	must	3	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h022	must	4	The server MUST deliver playlists using gzip content-encoding
+h022	should	5	Top-level playlist is not a multivariant playlist.
+h022	should	6	You SHOULD support stream failover
+h022	should	7	Target durations SHOULD be 6 seconds.
+h022	should	8	(Segment) You SHOULD use the recommended MIME types.
+h143	must	1	The server MUST deliver playlists using gzip content-encoding
+h143	must	2	(Segment) Playlist vs segment duration mismatch
+h143	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h143	must	4	The REQ-VIDEO-LAYOUT attribute MUST include every layout present in stream
+h143	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h143	should	6	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h143	should	7	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h143	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h143	should	9	You SHOULD deliver video and audio as separate streams
+h143	should	10	You SHOULD support stream failover
+h143	should	11	Target durations SHOULD be 6 seconds.
+h143	should	12	(Segment) You SHOULD use the recommended MIME types.
+h143	should	13	The REQ-VIDEO-LAYOUT attribute SHOULD NOT declare layouts not present in stream
+h143	must	14	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h143	should	15	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h143	should	16	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h143	should	17	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h369	must	1	Unrecognized primary language subtag in language tag
+h369	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h369	must	3	Illegal MIME type
+h369	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h369	must	5	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h369	must	6	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h369	must	7	You MUST include the AVERAGE-BANDWIDTH attribute
+h369	must	8	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h369	must	9	The server MUST deliver playlists using gzip content-encoding
+h369	must	10	You MUST provide multiple bit rates of video
+h369	must	11	Playlist video resolution doesn't match parsed video resolution
+h369	must	12	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h369	must	13	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h369	must	14	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h369	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h369	should	16	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h369	should	17	You SHOULD support stream failover
+h369	should	18	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h369	should	19	Target durations SHOULD be 6 seconds.
+h369	should	20	(Segment) You SHOULD use the recommended MIME types.
+h369	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h369	should	22	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h369	should	23	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h207	must	1	Unrecognized primary language subtag in language tag
+h207	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h207	must	3	Illegal MIME type
+h207	must	4	Unrecognized codec
+h207	must	5	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h207	must	6	The server MUST deliver playlists using gzip content-encoding
+h207	must	7	Different target durations detected
+h207	must	8	Playlist channel count does not match parsed channel count
+h207	must	9	Unsupported audio track codec: ac-4
+h207	must	10	Supported multichannel audio formats are: AAC-LC, HE-AAC v1, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h207	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h207	must	12	The CODECS attribute MUST include every media format present
+h207	must	13	Level for AV1 MUST be less than or equal to Level 6.2
+h207	should	14	Unexpected second parameter found in CHANNELS attribute value.
+h207	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h207	should	16	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h207	should	17	You SHOULD support stream failover
+h207	should	18	Extraneous codecs
+h207	should	19	Target durations SHOULD be 6 seconds.
+h207	should	20	(Segment) You SHOULD use the recommended MIME types.
+h207	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h207	should	22	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h207	should	23	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h144	must	1	The server MUST deliver playlists using gzip content-encoding
+h144	must	2	(Segment) Playlist vs segment duration mismatch
+h144	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h144	must	4	The REQ-VIDEO-LAYOUT attribute MUST include every layout present in stream
+h144	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h144	should	6	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h144	should	7	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h144	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h144	should	9	You SHOULD deliver video and audio as separate streams
+h144	should	10	You SHOULD support stream failover
+h144	should	11	Target durations SHOULD be 6 seconds.
+h144	should	12	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h144	should	13	(Segment) You SHOULD use the recommended MIME types.
+h144	should	14	The REQ-VIDEO-LAYOUT attribute SHOULD NOT declare layouts not present in stream
+h144	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h144	should	16	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h144	should	17	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h144	must	18	All video variants and renditions MUST have segment boundaries at the same points in time
+h144	should	19	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h024	must	1	Unrecognized primary language subtag in language tag
+h024	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h024	must	3	Illegal MIME type
+h024	must	4	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h024	must	5	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h024	must	6	You MUST include the AVERAGE-BANDWIDTH attribute
+h024	must	7	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h024	must	8	The server MUST deliver playlists using gzip content-encoding
+h024	must	9	Different target durations detected
+h024	must	10	Different content duration detected between discontinuities
+h024	must	11	Playlist video level doesn't match video content level
+h024	must	12	Playlist video profile doesn't match video content profile
+h024	must	13	Playlist video resolution doesn't match parsed video resolution
+h024	must	14	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h024	must	15	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h024	must	16	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h024	must	17	The CODECS attribute MUST include every media format present
+h024	should	18	Invalid attribute for #EXT-X-STREAM-INF
+h024	should	19	Playlist video level doesn't match video content level
+h024	should	20	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h024	should	21	You SHOULD support stream failover
+h024	should	22	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h024	should	23	(Segment) You SHOULD use the recommended MIME types.
+h024	must	24	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h024	should	25	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h024	should	26	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h068	must	1	Illegal MIME type
+h068	must	2	Unrecognized codec
+h068	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h068	must	4	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h068	must	5	The server MUST deliver playlists using gzip content-encoding
+h068	must	6	(Segment) The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+h068	must	7	(Segment) HTTP 404 - HTTP/2.0 404 Not Found
+h068	must	8	Unsupported audio track codec: opus
+h068	must	9	Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h068	must	10	The EXT-X-PROGRAM-DATE-TIME tag MUST be present in every live/linear media playlist
+h068	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h068	must	12	The CODECS attribute MUST include every media format present
+h068	should	13	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h068	should	14	Key frames (IDRs) SHOULD be present every two seconds
+h068	should	15	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h068	should	16	You SHOULD support stream failover
+h068	should	17	Extraneous codecs
+h068	should	18	Target durations SHOULD be 6 seconds.
+h068	should	19	(Segment) You SHOULD use the recommended MIME types.
+h068	should	20	Playlists with windows longer than two minutes SHOULD offer Playlist Delta Updates
+h068	must	21	There MUST be no audio-only variants listed in the Multivariant playlist
+h068	should	22	You SHOULD provide at least 120 minutes of content in a live/linear playlist
+h068	must	23	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h068	should	24	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h068	should	25	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h068	should	26	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h370	must	1	Unrecognized primary language subtag in language tag
+h370	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h370	must	3	Illegal MIME type
+h370	must	4	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h370	must	5	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h370	must	6	Your EXT-X-STREAM-INF and EXT-X-I-FRAME-STREAM-INF tags MUST always provide CODECS attribute
+h370	must	7	You MUST include the AVERAGE-BANDWIDTH attribute
+h370	must	8	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h370	must	9	The server MUST deliver playlists using gzip content-encoding
+h370	must	10	You MUST provide multiple bit rates of video
+h370	must	11	Playlist video resolution doesn't match parsed video resolution
+h370	must	12	Unsupported audio track codec: opus
+h370	must	13	Supported stereo audio formats are: AAC-LC, HE-AAC v1, HE-AAC v2, USAC/xHE-AAC, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h370	must	14	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h370	must	15	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h370	must	16	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h370	should	17	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h370	should	18	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h370	should	19	You SHOULD support stream failover
+h370	should	20	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h370	should	21	Target durations SHOULD be 6 seconds.
+h370	should	22	(Segment) You SHOULD use the recommended MIME types.
+h370	must	23	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h370	should	24	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h208	must	1	Unrecognized primary language subtag in language tag
+h208	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h208	must	3	Illegal MIME type
+h208	must	4	Unrecognized codec
+h208	must	5	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h208	must	6	The server MUST deliver playlists using gzip content-encoding
+h208	must	7	Different target durations detected
+h208	must	8	Playlist channel count does not match parsed channel count
+h208	must	9	Unsupported audio track codec: ac-4
+h208	must	10	Supported multichannel audio formats are: AAC-LC, HE-AAC v1, Dolby Digital, Dolby Digital Plus, Dolby Atmos, FLAC, Apple Lossless, and APAC
+h208	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h208	must	12	The CODECS attribute MUST include every media format present
+h208	must	13	Level for AV1 MUST be less than or equal to Level 6.2
+h208	should	14	Unexpected second parameter found in CHANNELS attribute value.
+h208	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h208	should	16	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h208	should	17	You SHOULD support stream failover
+h208	should	18	Extraneous codecs
+h208	should	19	Target durations SHOULD be 6 seconds.
+h208	should	20	(Segment) You SHOULD use the recommended MIME types.
+h208	must	21	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h208	should	22	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h132	must	1	Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+h132	must	2	Illegal MIME type
+h132	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h132	must	4	The server MUST deliver playlists using gzip content-encoding
+h132	must	5	Different target durations detected
+h132	must	6	The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+h132	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h132	should	8	You SHOULD support stream failover
+h132	should	9	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h132	should	10	(Segment) You SHOULD use the recommended MIME types.
+h132	must	11	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h132	should	12	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h132	must	13	All video variants and renditions MUST have segment boundaries at the same points in time
+h145	must	1	The server MUST deliver playlists using gzip content-encoding
+h145	must	2	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h145	should	3	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h145	should	4	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h145	should	5	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h145	should	6	You SHOULD support stream failover
+h145	should	7	Target durations SHOULD be 6 seconds.
+h145	should	8	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h145	should	9	You SHOULD only declare REQ-VIDEO-LAYOUT when its value is not the default
+h145	must	10	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h145	should	11	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h145	should	12	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h145	must	13	All video variants and renditions MUST have segment boundaries at the same points in time
+h145	should	14	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h133	must	1	Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+h133	must	2	Illegal MIME type
+h133	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h133	must	4	The server MUST deliver playlists using gzip content-encoding
+h133	must	5	Different target durations detected
+h133	must	6	(Segment) The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+h133	must	7	The operation couldn’t be completed. (HTTPPumpErrorDomain error -12938 - HTTP 404: File Not Found)
+h133	must	8	(Segment) HTTP 404 - HTTP/2.0 404 Not Found
+h133	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h133	should	10	You SHOULD support stream failover
+h133	should	11	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h133	should	12	(Segment) You SHOULD use the recommended MIME types.
+h133	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h133	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h133	must	15	All video variants and renditions MUST have segment boundaries at the same points in time
+h371	must	1	(Segment) Framerate change without discontinuity tag detected
+h371	must	2	Illegal MIME type
+h371	must	3	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h371	must	4	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h371	must	5	The server MUST deliver playlists using gzip content-encoding
+h371	should	6	Top-level playlist is not a multivariant playlist.
+h371	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h371	should	8	You SHOULD deliver video and audio as separate streams
+h371	should	9	You SHOULD support stream failover
+h371	should	10	Target durations SHOULD be 6 seconds.
+h371	should	11	(Segment) You SHOULD use the recommended MIME types.
+h221	must	1	Unrecognized primary language subtag in language tag
+h221	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h221	must	3	Illegal MIME type
+h221	must	4	The server MUST deliver playlists using gzip content-encoding
+h221	must	5	Different target durations detected
+h221	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h221	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h221	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h221	should	9	You SHOULD support stream failover
+h221	should	10	Target durations SHOULD be 6 seconds.
+h221	should	11	(Segment) You SHOULD use the recommended MIME types.
+h221	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h221	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h221	should	14	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h025	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h025	must	2	Illegally formed primary language subtag in language tag
+h025	must	3	Illegal MIME type
+h025	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h025	must	5	The server MUST deliver playlists using gzip content-encoding
+h025	must	6	You MUST provide multiple bit rates of video
+h025	must	7	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h025	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h025	should	9	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h025	should	10	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h025	should	11	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h025	should	12	You SHOULD support stream failover
+h025	should	13	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h025	should	14	Target durations SHOULD be 6 seconds.
+h025	must	15	There MUST be no audio-only variants listed in the Multivariant playlist
+h025	must	16	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h026	must	1	Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance
+h026	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h026	must	3	Illegal MIME type
+h026	must	4	The server MUST deliver playlists using gzip content-encoding
+h026	must	5	You MUST provide multiple bit rates of video
+h026	must	6	Different content duration detected between discontinuities
+h026	must	7	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h026	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h026	should	9	You SHOULD support stream failover
+h026	should	10	Target durations SHOULD be 6 seconds.
+h026	should	11	(Segment) You SHOULD use the recommended MIME types.
+h026	must	12	There MUST be no audio-only variants listed in the Multivariant playlist
+h026	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h338	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h338	must	2	Illegal MIME type
+h338	must	3	The presence of closed captions MUST be declared via an EXT-X-MEDIA tag that contains a LANGUAGE attribute
+h338	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h338	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h338	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h338	must	7	The server MUST deliver playlists using gzip content-encoding
+h338	must	8	Different target durations detected
+h338	must	9	Playlist video resolution doesn't match parsed video resolution
+h338	must	10	Video segments MUST start with an IDR frame
+h338	must	11	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h338	must	12	The CODECS attribute MUST include every media format present
+h338	should	13	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h338	should	14	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h338	should	15	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h338	should	16	Key frames (IDRs) SHOULD be present every two seconds
+h338	should	17	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h338	should	18	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h338	should	19	You SHOULD deliver video and audio as separate streams
+h338	should	20	You SHOULD support stream failover
+h338	should	21	Target durations SHOULD be 6 seconds.
+h338	should	22	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h338	should	23	(Segment) You SHOULD use the recommended MIME types.
+h338	must	24	There MUST be no audio-only variants listed in the Multivariant playlist
+h338	should	25	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h338	should	26	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h338	must	27	All video variants and renditions MUST have segment boundaries at the same points in time
+h135	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h135	must	2	Illegal MIME type
+h135	must	3	You MUST include the AVERAGE-BANDWIDTH attribute
+h135	must	4	The server MUST deliver playlists using gzip content-encoding
+h135	must	5	You MUST provide multiple bit rates of video
+h135	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h135	should	7	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+h135	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h135	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h135	should	10	You SHOULD support stream failover
+h135	should	11	Target durations SHOULD be 6 seconds.
+h135	must	12	There MUST be no audio-only variants listed in the Multivariant playlist
+h372	must	1	Unrecognized primary language subtag in language tag
+h372	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h372	must	3	Illegal MIME type
+h372	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h372	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h372	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h372	must	7	The server MUST deliver playlists using gzip content-encoding
+h372	must	8	You MUST provide multiple bit rates of video
+h372	must	9	Different target durations detected
+h372	must	10	Playlist video resolution doesn't match parsed video resolution
+h372	must	11	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h372	must	12	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h372	must	13	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h372	must	14	The CODECS attribute MUST include every media format present
+h372	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h372	should	16	Key frames (IDRs) SHOULD be present every two seconds
+h372	should	17	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h372	should	18	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h372	should	19	You SHOULD support stream failover
+h372	should	20	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h372	should	21	Target durations SHOULD be 6 seconds.
+h372	should	22	(Segment) You SHOULD use the recommended MIME types.
+h372	must	23	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h372	should	24	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h372	should	25	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h372	should	26	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h222	must	1	Unrecognized primary language subtag in language tag
+h222	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h222	must	3	Illegal MIME type
+h222	must	4	The server MUST deliver playlists using gzip content-encoding
+h222	must	5	Different target durations detected
+h222	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h222	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h222	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h222	should	9	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h222	should	10	You SHOULD support stream failover
+h222	should	11	Target durations SHOULD be 6 seconds.
+h222	should	12	(Segment) You SHOULD use the recommended MIME types.
+h222	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h222	should	14	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h222	should	15	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h028	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h028	must	2	Illegal MIME type
+h028	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h028	must	4	You MUST include the AVERAGE-BANDWIDTH attribute
+h028	must	5	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h028	must	6	The server MUST deliver playlists using gzip content-encoding
+h028	must	7	Program date-time tags are too far apart
+h028	must	8	Playlist video level doesn't match video content level
+h028	must	9	Playlist video resolution doesn't match parsed video resolution
+h028	must	10	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h028	must	11	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h028	must	12	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h028	must	13	The CODECS attribute MUST include every media format present
+h028	should	14	Autoselected languages SHOULD be distinct
+h028	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h028	should	16	#EXT-X-ALLOW-CACHE has been deprecated
+h028	should	17	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h028	should	18	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h028	should	19	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h028	should	20	You SHOULD support stream failover
+h028	should	21	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h028	should	22	Target durations SHOULD be 6 seconds.
+h028	must	23	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h028	should	24	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h028	should	25	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h373	must	1	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h373	must	2	Illegal MIME type
+h373	must	3	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h373	must	4	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h373	must	5	You MUST include the AVERAGE-BANDWIDTH attribute
+h373	must	6	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h373	must	7	The server MUST deliver playlists using gzip content-encoding
+h373	must	8	You MUST provide multiple bit rates of video
+h373	must	9	Playlist video profile doesn't match video content profile
+h373	must	10	Playlist video resolution doesn't match parsed video resolution
+h373	must	11	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h373	must	12	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h373	must	13	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h373	must	14	The CODECS attribute MUST include every media format present
+h373	should	15	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h373	should	16	Playlist video level doesn't match video content level
+h373	should	17	Key frames (IDRs) SHOULD be present every two seconds
+h373	should	18	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h373	should	19	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h373	should	20	You SHOULD deliver video and audio as separate streams
+h373	should	21	You SHOULD support stream failover
+h373	should	22	Target durations SHOULD be 6 seconds.
+h373	should	23	(Segment) You SHOULD use the recommended MIME types.
+h373	must	24	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h373	should	25	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h373	should	26	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h373	should	27	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h223	must	1	Unrecognized primary language subtag in language tag
+h223	must	2	Illegal MIME type
+h223	must	3	The server MUST deliver playlists using gzip content-encoding
+h223	must	4	Different target durations detected
+h223	must	5	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h223	should	6	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h223	should	7	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h223	should	8	For backward compatibility some video content SHOULD be encoded with AVC/H.264
+h223	should	9	You SHOULD support stream failover
+h223	should	10	Target durations SHOULD be 6 seconds.
+h223	should	11	(Segment) You SHOULD use the recommended MIME types.
+h223	must	12	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h223	should	13	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h339	must	1	Illegal MIME type
+h339	must	2	The server MUST deliver playlists using gzip content-encoding
+h339	must	3	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h339	should	4	You SHOULD support stream failover
+h339	should	5	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h339	should	6	(Segment) You SHOULD use the recommended MIME types.
+h339	must	7	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h339	should	8	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h339	must	9	All video variants and renditions MUST have segment boundaries at the same points in time
+h340	must	1	Illegal MIME type
+h340	must	2	Video segments MUST start with an IDR frame
+h340	must	3	The server MUST deliver playlists using gzip content-encoding
+h340	should	4	Top-level playlist is not a multivariant playlist.
+h340	should	5	For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile
+h340	should	6	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h340	should	7	You SHOULD deliver video and audio as separate streams
+h340	should	8	You SHOULD support stream failover
+h340	should	9	Target durations SHOULD be 6 seconds.
+h340	should	10	(Segment) You SHOULD use the recommended MIME types.
+h034	must	1	Unrecognized primary language subtag in language tag
+h034	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h034	must	3	Illegal MIME type
+h034	must	4	Old codec format (RFC 4281) subelements found. Use format specified by RFC 6381
+h034	must	5	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h034	must	6	You MUST include the AVERAGE-BANDWIDTH attribute
+h034	must	7	Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute
+h034	must	8	The server MUST deliver playlists using gzip content-encoding
+h034	must	9	Different target durations detected
+h034	must	10	Different content duration detected between discontinuities
+h034	must	11	Playlist video level doesn't match video content level
+h034	must	12	Playlist video profile doesn't match video content profile
+h034	must	13	Playlist video resolution doesn't match parsed video resolution
+h034	must	14	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h034	must	15	If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists
+h034	must	16	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h034	must	17	The CODECS attribute MUST include every media format present
+h034	should	18	Invalid attribute for #EXT-X-STREAM-INF
+h034	should	19	Playlist video level doesn't match video content level
+h034	should	20	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h034	should	21	All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute
+h034	should	22	(Segment) You SHOULD use the recommended MIME types.
+h034	must	23	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h034	should	24	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h034	should	25	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h224	must	1	Unrecognized primary language subtag in language tag
+h224	must	2	Illegal MIME type
+h224	must	3	The server MUST deliver playlists using gzip content-encoding
+h224	must	4	Different target durations detected
+h224	must	5	Video segments MUST start with an IDR frame
+h224	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h224	must	7	Has EXT-X-INDEPENDENT-SEGMENTS tag, but segments are not independent
+h224	should	8	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h224	should	9	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h224	should	10	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h224	should	11	You SHOULD support stream failover
+h224	should	12	Target durations SHOULD be 6 seconds.
+h224	should	13	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h224	should	14	(Segment) You SHOULD use the recommended MIME types.
+h224	must	15	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h224	should	16	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h224	should	17	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h224	must	18	All video variants and renditions MUST have segment boundaries at the same points in time
+h224	should	19	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h341	must	1	Illegal MIME type
+h341	must	2	The server MUST deliver playlists using gzip content-encoding
+h341	should	3	Top-level playlist is not a multivariant playlist.
+h341	should	4	You SHOULD support stream failover
+h341	should	5	Target durations SHOULD be 6 seconds.
+h374	must	1	Illegal MIME type
+h374	should	2	Top-level playlist is not a multivariant playlist.
+h374	should	3	You SHOULD deliver video and audio as separate streams
+h374	should	4	You SHOULD support stream failover
+h374	should	5	Target durations SHOULD be 6 seconds.
+h374	should	6	You SHOULD NOT switch codecs at discontinuities.
+h374	should	7	(Segment) You SHOULD use the recommended MIME types.
+h374	should	8	Playlists with windows longer than two minutes SHOULD offer Playlist Delta Updates
+h374	should	9	You SHOULD provide at least 120 minutes of content in a live/linear playlist
+h225	must	1	Unrecognized primary language subtag in language tag
+h225	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h225	must	3	Illegal MIME type
+h225	must	4	The server MUST deliver playlists using gzip content-encoding
+h225	must	5	Different target durations detected
+h225	must	6	(Segment) Playlist vs segment duration mismatch
+h225	must	7	Video segments MUST start with an IDR frame
+h225	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h225	must	9	Has EXT-X-INDEPENDENT-SEGMENTS tag, but segments are not independent
+h225	must	10	Level for AV1 MUST be less than or equal to Level 6.2
+h225	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h225	should	12	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h225	should	13	You SHOULD support stream failover
+h225	should	14	Target durations SHOULD be 6 seconds.
+h225	should	15	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h225	should	16	(Segment) You SHOULD use the recommended MIME types.
+h225	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h225	should	18	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h225	must	19	All video variants and renditions MUST have segment boundaries at the same points in time
+h225	should	20	If you supply HDR content you SHOULD provide both Dolby Vision and HDR10
+h378	must	1	Media playlist declared as EXT-X-I-FRAME-STREAM-INF in multivariant playlist, MUST contain an EXT-X-I-FRAMES-ONLY tag
+h378	must	2	Illegal MIME type
+h378	must	3	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h378	must	4	The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO
+h378	must	5	The server MUST deliver playlists using gzip content-encoding
+h378	must	6	You MUST provide multiple bit rates of video
+h378	must	7	Different target durations detected
+h378	must	8	The operation couldn’t be completed. (HTTPPumpErrorDomain error -12660 - HTTP 403: Forbidden)
+h378	must	9	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h378	should	10	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h378	should	11	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h378	should	12	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h378	should	13	You SHOULD support stream failover
+h378	should	14	Content protection SHOULD follow the FairPlay Streaming (FPS) specification
+h378	should	15	Target durations SHOULD be 6 seconds.
+h378	should	16	(Segment) You SHOULD use the recommended MIME types.
+h378	must	17	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h378	should	18	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h378	should	19	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h378	should	20	You SHOULD provide a full range of variants for each CODEC type & frame rate
+h226	must	1	Unrecognized primary language subtag in language tag
+h226	must	2	Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance
+h226	must	3	Illegal MIME type
+h226	must	4	The server MUST deliver playlists using gzip content-encoding
+h226	must	5	Different target durations detected
+h226	must	6	(Segment) Playlist vs segment duration mismatch
+h226	must	7	Video segments MUST start with an IDR frame
+h226	must	8	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h226	must	9	Has EXT-X-INDEPENDENT-SEGMENTS tag, but segments are not independent
+h226	must	10	Level for AV1 MUST be less than or equal to Level 6.2
+h226	should	11	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h226	should	12	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h226	should	13	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h226	should	14	You SHOULD support stream failover
+h226	should	15	Target durations SHOULD be 6 seconds.
+h226	should	16	All video variants and renditions SHOULD have segment boundaries at the same points in time
+h226	should	17	(Segment) You SHOULD use the recommended MIME types.
+h226	must	18	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h226	should	19	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h226	should	20	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h226	must	21	All video variants and renditions MUST have segment boundaries at the same points in time
+h379	must	1	Illegal MIME type
+h379	must	2	You MUST include the AVERAGE-BANDWIDTH attribute
+h379	must	3	The server MUST deliver playlists using gzip content-encoding
+h379	must	4	You MUST provide multiple bit rates of video
+h379	must	5	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h379	must	6	TLS MUST NOT use known-insecure cryptographic primitives (e.g., RC4 encryption, SHA-1 certificate signatures).
+h379	should	7	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h379	should	8	You SHOULD use the EXT-X-INDEPENDENT-SEGMENTS tag in the multivariant playlist
+h379	should	9	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h379	should	10	You SHOULD support stream failover
+h379	should	11	Target durations SHOULD be 6 seconds.
+h379	should	12	(Segment) You SHOULD use the recommended MIME types.
+h379	must	13	There MUST be no audio-only variants listed in the Multivariant playlist
+h375	must	1	Illegal MIME type
+h375	must	2	If EXT-X-ENDLIST is specified, then EXT-X-PLAYLIST-TYPE MUST also be specified
+h375	should	3	Top-level playlist is not a multivariant playlist.
+h375	should	4	Audio data SHOULD be provided as an elementary audio stream or in fMP4
+h375	should	5	You SHOULD deliver video and audio as separate streams
+h375	should	6	You SHOULD support stream failover
+h375	should	7	Target durations SHOULD be 6 seconds.
+h375	should	8	You SHOULD NOT switch codecs at discontinuities.
+h375	should	9	(Segment) You SHOULD use the recommended MIME types.

@@ -1,0 +1,342 @@
+id	kind	host	category	severity
+d042	dash	storage.googleapis.com	the segments end before the Period does	warning
+d043	dash	storage.googleapis.com	the segments end before the Period does	warning
+d045	dash	storage.googleapis.com	the segments end before the Period does	warning
+d050	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d050	dash	storage.googleapis.com	the segments end before the Period does	warning
+d051	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d051	dash	storage.googleapis.com	the segments end before the Period does	warning
+d053	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d053	dash	storage.googleapis.com	the segments end before the Period does	warning
+d054	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d054	dash	storage.googleapis.com	the segments end before the Period does	warning
+d055	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d055	dash	storage.googleapis.com	the segments end before the Period does	warning
+d057	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d057	dash	storage.googleapis.com	the segments end before the Period does	warning
+d058	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d058	dash	storage.googleapis.com	the segments end before the Period does	warning
+d064	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d066	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d066	dash	storage.googleapis.com	the segments end before the Period does	warning
+d069	dash	media.axprod.net	@bandwidth below what the segments need	error
+d070	dash	media.axprod.net	@bandwidth below what the segments need	error
+d071	dash	media.axprod.net	@bandwidth below what the segments need	error
+d072	dash	media.axprod.net	@bandwidth below what the segments need	error
+d072	dash	media.axprod.net	@frameRate is not the video's	warning
+d073	dash	media.axprod.net	@bandwidth below what the segments need	error
+d073	dash	media.axprod.net	@frameRate is not the video's	warning
+d081	dash	dash.akamaized.net	segments are not where or as long as the MPD says	warning
+d082	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d083	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d084	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d087	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d088	dash	livesim2.dashif.org	a segment longer than @maxSegmentDuration	error
+d090	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d091	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d092	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d093	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d094	dash	akamaibroadcasteruseast.akamaized.net	@bandwidth below what the segments need	error
+d094	dash	akamaibroadcasteruseast.akamaized.net	a segment longer than @maxSegmentDuration	warning
+d095	dash	dash.akamaized.net	@bandwidth below what the segments need	error
+d095	dash	dash.akamaized.net	no @codecs	warning
+d096	dash	dash.akamaized.net	no @codecs	warning
+d096	dash	dash.akamaized.net	segments are not where or as long as the MPD says	warning
+d097	dash	dash.akamaized.net	no @codecs	warning
+d097	dash	dash.akamaized.net	segments are not where or as long as the MPD says	warning
+d098	dash	dash.akamaized.net	no @codecs	warning
+d099	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d099	dash	livesim2.dashif.org	no @codecs	warning
+d100	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d101	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d102	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d103	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d104	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d105	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d107	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d108	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d109	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d110	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d111	dash	livesim2.dashif.org	segments are not where or as long as the MPD says	warning
+d112	dash	livesim2.dashif.org	segments are not where or as long as the MPD says	warning
+d113	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d114	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d115	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d122	dash	cf-sf-video.wmspanel.com	the segments end before the Period does	warning
+d124	dash	download.tsi.telecom-paristech.fr	@bandwidth below what the segments need	error
+d125	dash	download.tsi.telecom-paristech.fr	@bandwidth below what the segments need	error
+d126	dash	download.tsi.telecom-paristech.fr	@bandwidth below what the segments need	error
+d127	dash	content.uplynk.com	@bandwidth below what the segments need	error
+d128	dash	content.uplynk.com	@bandwidth below what the segments need	error
+d147	dash	test.playready.microsoft.com	@bandwidth below what the segments need	error
+d147	dash	test.playready.microsoft.com	@codecs is not the media's	warning
+d148	dash	test.playready.microsoft.com	@bandwidth below what the segments need	error
+d148	dash	test.playready.microsoft.com	@codecs is not the media's	warning
+d149	dash	test.playready.microsoft.com	@codecs is not the media's	error
+d149	dash	test.playready.microsoft.com	the segments end before the Period does	warning
+d150	dash	test.playready.microsoft.com	@bandwidth below what the segments need	error
+d151	dash	d3mfda3gpj3dw1.cloudfront.net	@bandwidth below what the segments need	error
+d151	dash	d3mfda3gpj3dw1.cloudfront.net	@width, @height or @sar is not the video's	warning
+d151	dash	d3mfda3gpj3dw1.cloudfront.net	the segments end before the Period does	warning
+d154	dash	d3mfda3gpj3dw1.cloudfront.net	@bandwidth below what the segments need	error
+d154	dash	d3mfda3gpj3dw1.cloudfront.net	@width, @height or @sar is not the video's	warning
+d154	dash	d3mfda3gpj3dw1.cloudfront.net	the Segment Index's SAP flags differ from the segments	error
+d155	dash	s3.eu-west-1.amazonaws.com	@bandwidth below what the segments need	error
+d155	dash	s3.eu-west-1.amazonaws.com	the segments end before the Period does	warning
+d156	dash	s3.eu-west-1.amazonaws.com	@bandwidth below what the segments need	error
+d156	dash	s3.eu-west-1.amazonaws.com	the segments end before the Period does	warning
+d165	dash	explo.broadpeak.tv:8343	a segment longer than @maxSegmentDuration	warning
+d165	dash	explo.broadpeak.tv:8343	segments are not where or as long as the MPD says	warning
+d168	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d169	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d170	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d171	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d171	dash	rdmedia.bbc.co.uk	@codecs is not the media's	error
+d172	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d172	dash	rdmedia.bbc.co.uk	@codecs is not the media's	error
+d174	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d174	dash	rdmedia.bbc.co.uk	@codecs is not the media's	error
+d176	dash	rdmedia.bbc.co.uk	@codecs is not the media's	error
+d178	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d179	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d183	dash	rdmedia.bbc.co.uk	@bandwidth below what the segments need	error
+d185	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d185	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d188	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d188	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d188	dash	ott.dolby.com	the segments end before the Period does	warning
+d189	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d190	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d191	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d191	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d192	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d193	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d194	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d194	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d194	dash	ott.dolby.com	the segments end before the Period does	warning
+d195	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d196	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d209	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d209	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d212	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d212	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d212	dash	ott.dolby.com	the segments end before the Period does	warning
+d213	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d214	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d215	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d215	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d218	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d218	dash	ott.dolby.com	PQ video without a TransferCharacteristics descriptor	error
+d218	dash	ott.dolby.com	the segments end before the Period does	warning
+d219	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d220	dash	ott.dolby.com	@bandwidth below what the segments need	error
+d233	dash	dash.akamaized.net	@bandwidth below what the segments need	error
+d234	dash	dash.akamaized.net	@codecs is not the media's	error
+d234	dash	dash.akamaized.net	@frameRate is not the video's	warning
+d236	dash	media.axprod.net	the Segment Index's SAP flags differ from the segments	error
+d239	dash	media.axprod.net	@bandwidth below what the segments need	error
+d239	dash	media.axprod.net	@frameRate is not the video's	warning
+d240	dash	media.axprod.net	@bandwidth below what the segments need	error
+d240	dash	media.axprod.net	@frameRate is not the video's	warning
+d241	dash	media.axprod.net	@bandwidth below what the segments need	error
+d242	dash	dash.akamaized.net	the segments end before the Period does	warning
+d244	dash	refapp.hbbtv.org	a segment longer than @maxSegmentDuration	error
+d245	dash	refapp.hbbtv.org	@bandwidth below what the segments need	error
+d246	dash	refapp.hbbtv.org	a segment longer than @maxSegmentDuration	error
+d246	dash	refapp.hbbtv.org	the segments end before the Period does	warning
+d248	dash	refapp.hbbtv.org	@bandwidth below what the segments need	error
+d249	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d250	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d251	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d252	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d253	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d254	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d255	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d256	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d258	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d259	dash	livesim.dashif.org	@bandwidth below what the segments need	error
+d262	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d262	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d263	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d263	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d264	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d264	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d265	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d265	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d266	dash	d10gktn8v7end7.cloudfront.net	no @codecs	warning
+d266	dash	d10gktn8v7end7.cloudfront.net	segments are not where or as long as the MPD says	warning
+d267	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d268	dash	cmafref.akamaized.net	a segment longer than @maxSegmentDuration	warning
+d270	dash	dash.akamaized.net	@bandwidth below what the segments need	error
+d270	dash	dash.akamaized.net	the segments end before the Period does	warning
+d271	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d272	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d274	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d277	dash	rdmedia.bbc.co.uk	@codecs is not the media's	error
+d278	dash	dash.akamaized.net	@bandwidth below what the segments need	error
+d278	dash	dash.akamaized.net	a segment longer than @maxSegmentDuration	error
+d280	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d280	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d281	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d281	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d282	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d282	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d283	dash	d24rwxnt7vw9qb.cloudfront.net	no @codecs	warning
+d283	dash	d24rwxnt7vw9qb.cloudfront.net	segments are not where or as long as the MPD says	warning
+d288	dash	media.axprod.net	@bandwidth below what the segments need	error
+d289	dash	media.axprod.net	@bandwidth below what the segments need	error
+d290	dash	media.axprod.net	@bandwidth below what the segments need	error
+d291	dash	media.axprod.net	@bandwidth below what the segments need	error
+d292	dash	media.axprod.net	@bandwidth below what the segments need	error
+d293	dash	media.axprod.net	@bandwidth below what the segments need	error
+d298	dash	media.axprod.net	@bandwidth below what the segments need	error
+d299	dash	media.axprod.net	@bandwidth below what the segments need	error
+d300	dash	media.axprod.net	@bandwidth below what the segments need	error
+d303	dash	media.axprod.net	@bandwidth below what the segments need	error
+d306	dash	demo.unified-streaming.com	@bandwidth below what the segments need	error
+d306	dash	demo.unified-streaming.com	the segments end before the Period does	warning
+d308	dash	content.uplynk.com	@bandwidth below what the segments need	error
+d308	dash	content.uplynk.com	@frameRate is not the video's	warning
+d308	dash	content.uplynk.com	segments are not where or as long as the MPD says	warning
+d309	dash	demo.unified-streaming.com	@bandwidth below what the segments need	error
+d309	dash	demo.unified-streaming.com	segments are not where or as long as the MPD says	warning
+d309	dash	demo.unified-streaming.com	the segments end before the Period does	warning
+d310	dash	demo.unified-streaming.com	@bandwidth below what the segments need	error
+d310	dash	demo.unified-streaming.com	the segments end before the Period does	warning
+d311	dash	livesim2.dashif.org	@bandwidth below what the segments need	error
+d315	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d315	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d316	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d316	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d317	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d317	dash	storage.googleapis.com	@width, @height or @sar is not the video's	warning
+d317	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d318	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d318	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d321	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d322	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d323	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d324	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d325	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d325	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d330	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d330	dash	storage.googleapis.com	@width, @height or @sar is not the video's	warning
+d331	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d332	dash	storage.googleapis.com	the segments end before the Period does	warning
+d333	dash	storage.googleapis.com	the segments end before the Period does	warning
+d334	dash	storage.googleapis.com	the segments end before the Period does	warning
+d335	dash	storage.googleapis.com	the segments end before the Period does	warning
+d336	dash	storage.googleapis.com	a segment longer than @maxSegmentDuration	error
+d336	dash	storage.googleapis.com	segments are not where or as long as the MPD says	warning
+d336	dash	storage.googleapis.com	the segments end before the Period does	warning
+d337	dash	storage.googleapis.com	a segment longer than @maxSegmentDuration	error
+d337	dash	storage.googleapis.com	the segments end before the Period does	warning
+d342	dash	storage.googleapis.com	@bandwidth below what the segments need	error
+d343	dash	storage.googleapis.com	the segments end before the Period does	warning
+d353	dash	dash.akamaized.net	the segments end before the Period does	warning
+d354	dash	yt-dash-mse-test.commondatastorage.googleapis.com	@bandwidth below what the segments need	error
+d354	dash	yt-dash-mse-test.commondatastorage.googleapis.com	@codecs is not the media's	error
+d354	dash	yt-dash-mse-test.commondatastorage.googleapis.com	segments are not where or as long as the MPD says	warning
+d354	dash	yt-dash-mse-test.commondatastorage.googleapis.com	the segments end before the Period does	warning
+d355	dash	d2zihajmogu5jn.cloudfront.net	@bandwidth below what the segments need	error
+d355	dash	d2zihajmogu5jn.cloudfront.net	segments are not where or as long as the MPD says	warning
+d355	dash	d2zihajmogu5jn.cloudfront.net	the segments end before the Period does	warning
+d358	dash	livesim.dashif.org	@bandwidth below what the segments need	error
+d359	dash	livesim.dashif.org	@bandwidth below what the segments need	error
+h001	hls	test-streams.mux.dev	BANDWIDTH below the measured peak	error
+h001	hls	test-streams.mux.dev	target durations differ between playlists	error
+h002	hls	cdn.jwplayer.com	BANDWIDTH below the measured peak	error
+h004	hls	test-streams.mux.dev	BANDWIDTH below the measured peak	error
+h004	hls	test-streams.mux.dev	no CODECS	warning
+h009	hls	playertest.longtailvideo.com	BANDWIDTH below the measured peak	error
+h010	hls	playertest.longtailvideo.com	target durations differ between playlists	error
+h011	hls	playertest.longtailvideo.com	BANDWIDTH below the measured peak	error
+h011	hls	playertest.longtailvideo.com	no CODECS	warning
+h016	hls	test-streams.mux.dev	BANDWIDTH below the measured peak	error
+h016	hls	test-streams.mux.dev	a segment's pictures do not span its EXTINF	warning
+h021	hls	playertest.longtailvideo.com	a segment's pictures do not span its EXTINF	warning
+h024	hls	playertest.longtailvideo.com	BANDWIDTH below the measured peak	error
+h024	hls	playertest.longtailvideo.com	CODECS is not the media's	error
+h026	hls	playertest.longtailvideo.com	AVERAGE-BANDWIDTH off the measured average	warning
+h028	hls	playertest.longtailvideo.com	CODECS is not the media's	error
+h028	hls	playertest.longtailvideo.com	RESOLUTION is not the video's	warning
+h030	hls	stream.mux.com	AVERAGE-BANDWIDTH off the measured average	warning
+h030	hls	stream.mux.com	BANDWIDTH below the measured peak	error
+h034	hls	playertest.longtailvideo.com	BANDWIDTH below the measured peak	error
+h034	hls	playertest.longtailvideo.com	CODECS is not the media's	error
+h037	hls	devoldemar.github.io	AVERAGE-BANDWIDTH off the measured average	warning
+h048	hls	storage.googleapis.com	target durations differ between playlists	error
+h049	hls	storage.googleapis.com	target durations differ between playlists	error
+h068	hls	storage.googleapis.com	CODECS is not the media's	warning
+h123	hls	cf-sf-video.wmspanel.com	BANDWIDTH below the measured peak	error
+h131	hls	devstreaming-cdn.apple.com	BANDWIDTH below the measured peak	error
+h131	hls	devstreaming-cdn.apple.com	CODECS is not the media's	error
+h131	hls	devstreaming-cdn.apple.com	a segment does not start on a key frame	warning
+h138	hls	devstreaming-cdn.apple.com	BANDWIDTH below the measured peak	error
+h141	hls	devstreaming-cdn.apple.com	BANDWIDTH below the measured peak	error
+h142	hls	devstreaming-cdn.apple.com	CODECS is not the media's	error
+h142	hls	devstreaming-cdn.apple.com	FRAME-RATE is not the video's	warning
+h146	hls	test.playready.microsoft.com	CODECS is not the media's	error
+h152	hls	d3mfda3gpj3dw1.cloudfront.net	AVERAGE-BANDWIDTH off the measured average	warning
+h152	hls	d3mfda3gpj3dw1.cloudfront.net	BANDWIDTH below the measured peak	error
+h152	hls	d3mfda3gpj3dw1.cloudfront.net	RESOLUTION is not the video's	warning
+h153	hls	d3mfda3gpj3dw1.cloudfront.net	AVERAGE-BANDWIDTH off the measured average	warning
+h153	hls	d3mfda3gpj3dw1.cloudfront.net	BANDWIDTH below the measured peak	error
+h153	hls	d3mfda3gpj3dw1.cloudfront.net	RESOLUTION is not the video's	warning
+h167	hls	demo.theoplayer.com	BANDWIDTH below the measured peak	error
+h167	hls	demo.theoplayer.com	no CODECS	warning
+h167	hls	demo.theoplayer.com	target durations differ between playlists	error
+h184	hls	rdmedia.bbc.co.uk	AVERAGE-BANDWIDTH off the measured average	warning
+h184	hls	rdmedia.bbc.co.uk	BANDWIDTH below the measured peak	error
+h197	hls	ott.dolby.com	target durations differ between playlists	error
+h198	hls	ott.dolby.com	target durations differ between playlists	error
+h199	hls	ott.dolby.com	target durations differ between playlists	error
+h200	hls	ott.dolby.com	target durations differ between playlists	error
+h201	hls	ott.dolby.com	target durations differ between playlists	error
+h202	hls	ott.dolby.com	target durations differ between playlists	error
+h203	hls	ott.dolby.com	target durations differ between playlists	error
+h204	hls	ott.dolby.com	target durations differ between playlists	error
+h205	hls	ott.dolby.com	target durations differ between playlists	error
+h206	hls	ott.dolby.com	target durations differ between playlists	error
+h207	hls	ott.dolby.com	target durations differ between playlists	error
+h208	hls	ott.dolby.com	target durations differ between playlists	error
+h221	hls	ott.dolby.com	target durations differ between playlists	error
+h222	hls	ott.dolby.com	target durations differ between playlists	error
+h223	hls	ott.dolby.com	target durations differ between playlists	error
+h224	hls	ott.dolby.com	a segment does not start on a key frame	warning
+h224	hls	ott.dolby.com	target durations differ between playlists	error
+h225	hls	ott.dolby.com	a segment does not start on a key frame	warning
+h225	hls	ott.dolby.com	target durations differ between playlists	error
+h226	hls	ott.dolby.com	a segment does not start on a key frame	warning
+h226	hls	ott.dolby.com	target durations differ between playlists	error
+h338	hls	devstreaming-cdn.apple.com	BANDWIDTH below the measured peak	error
+h338	hls	devstreaming-cdn.apple.com	a segment does not start on a key frame	warning
+h338	hls	devstreaming-cdn.apple.com	target durations differ between playlists	error
+h344	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h344	hls	d2zihajmogu5jn.cloudfront.net	CODECS is not the media's	error
+h344	hls	d2zihajmogu5jn.cloudfront.net	a segment does not start on a key frame	warning
+h346	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h346	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h346	hls	d2zihajmogu5jn.cloudfront.net	a segment's pictures do not span its EXTINF	warning
+h346	hls	d2zihajmogu5jn.cloudfront.net	no CODECS	warning
+h346	hls	d2zihajmogu5jn.cloudfront.net	target durations differ between playlists	error
+h352	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h352	hls	d2zihajmogu5jn.cloudfront.net	target durations differ between playlists	error
+h366	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h367	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h367	hls	d2zihajmogu5jn.cloudfront.net	CODECS is not the media's	error
+h367	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h369	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h369	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h369	hls	d2zihajmogu5jn.cloudfront.net	no CODECS	warning
+h370	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h370	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h370	hls	d2zihajmogu5jn.cloudfront.net	no CODECS	warning
+h372	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h372	hls	d2zihajmogu5jn.cloudfront.net	CODECS is not the media's	warning
+h372	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h372	hls	d2zihajmogu5jn.cloudfront.net	target durations differ between playlists	error
+h373	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error
+h373	hls	d2zihajmogu5jn.cloudfront.net	CODECS is not the media's	error
+h373	hls	d2zihajmogu5jn.cloudfront.net	RESOLUTION is not the video's	warning
+h378	hls	d2zihajmogu5jn.cloudfront.net	BANDWIDTH below the measured peak	error

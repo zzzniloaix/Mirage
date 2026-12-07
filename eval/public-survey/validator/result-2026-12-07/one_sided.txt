@@ -1,0 +1,8 @@
+RESOLUTION, reported by Apple's tools alone: manifests, what the messages say
+   8  one or two pixels
+   1  on an I-frame playlist
+   1  no RESOLUTION on a playlist with video
+
+target durations, reported by Apple's tools alone: manifests, what the messages say
+   4  through an I-frame playlist
+   3  between other playlists

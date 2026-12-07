@@ -1,0 +1,94 @@
+manifests: 379 (hls 124, dash 255); hosts: 47 (hls 32, dash 29)
+
+outcome by kind:
+  236  dash report
+    1  dash time limit
+    3  dash unreachable: HTTP 403
+    5  dash unreachable: HTTP 404
+    6  dash unreachable: HTTP 429
+    2  dash unreachable: HTTP 4XX
+    1  dash unreachable: HTTP 5XX
+    1  dash unreachable: timed out
+   22  hls  not a master playlist
+   85  hls  report
+    8  hls  unreachable: HTTP 403
+    4  hls  unreachable: HTTP 404
+    3  hls  unreachable: HTTP 4XX
+    1  hls  unreachable: HTTP 5XX
+    1  hls  unreachable: timed out
+
+reports, and reports with at least one error, with one error or warning (findings that state a limit of the check left out):
+  hls    85 reports on 19 hosts; with an error 52 (on 13 hosts); with an error or a warning 56
+  dash  236 reports on 22 hosts; with an error 140 (on 17 hosts); with an error or a warning 168
+  all   321 reports; with an error 192
+
+categories: manifests with an error of it (hosts; manifests with no error of another category), manifests with a finding of it at any severity (hosts), kind, category
+   28 ( 10;   16)    28 ( 10)  hls  BANDWIDTH below the measured peak
+   27 (  7;   21)    27 (  7)  hls  target durations differ between playlists
+    9 (  4;    3)    11 (  5)  hls  CODECS is not the media's
+    0 (  0;    0)     6 (  4)  hls  no CODECS
+    0 (  0;    0)     9 (  3)  hls  RESOLUTION is not the video's
+    0 (  0;    0)     1 (  1)  hls  FRAME-RATE is not the video's
+    0 (  0;    0)     6 (  5)  hls  AVERAGE-BANDWIDTH off the measured average
+    0 (  0;    0)     6 (  3)  hls  a segment does not start on a key frame
+    0 (  0;    0)     3 (  3)  hls  a segment's pictures do not span its EXTINF
+  130 ( 17;  116)   130 ( 17)  dash @bandwidth below what the segments need
+    8 (  4;    4)    10 (  4)  dash @codecs is not the media's
+    0 (  0;    0)    14 (  4)  dash no @codecs
+    0 (  0;    0)     4 (  2)  dash @width, @height or @sar is not the video's
+    0 (  0;    0)     6 (  3)  dash @frameRate is not the video's
+    6 (  4;    5)     9 (  7)  dash a segment longer than @maxSegmentDuration
+    0 (  0;    0)    25 ( 10)  dash segments are not where or as long as the MPD says
+    0 (  0;    0)    36 ( 11)  dash the segments end before the Period does
+    8 (  1;    0)     8 (  1)  dash PQ video without a TransferCharacteristics descriptor
+    2 (  2;    1)     2 (  2)  dash the Segment Index's SAP flags differ from the segments
+
+bit-rate errors by the largest excess of the measured rate over the declared one, per manifest:
+  hls  28 manifests with the error; largest excess above 1%: 28, 10%: 20, 25%: 15, 50%: 12; entries 101 (above 1%: 101, 10%: 67, 25%: 42, 50%: 24)
+  dash 130 manifests with the error; largest excess above 1%: 130, 10%: 64, 25%: 24, 50%: 19; entries 653 (above 1%: 653, 10%: 218, 25%: 146, 50%: 136); manifests where only audio falls short: 40 (their entries' median excess 0.0682, largest 0.2542); entries by track: {'video': 577, 'audio': 72, 'unknown': 4}
+
+the bit-rate category of each kind, by host: manifests with it / reports
+  hls    10 /   12  d2zihajmogu5jn.cloudfront.net
+  hls     4 /    9  playertest.longtailvideo.com
+  hls     4 /   14  devstreaming-cdn.apple.com
+  hls     3 /    3  test-streams.mux.dev
+  hls     2 /    2  d3mfda3gpj3dw1.cloudfront.net
+  hls     1 /    1  cdn.jwplayer.com
+  hls     1 /    1  stream.mux.com
+  hls     1 /    1  cf-sf-video.wmspanel.com
+  hls     1 /    1  demo.theoplayer.com
+  hls     1 /    1  rdmedia.bbc.co.uk
+  dash   36 /   45  livesim2.dashif.org
+  dash   21 /   47  storage.googleapis.com
+  dash   18 /   37  media.axprod.net
+  dash   18 /   25  ott.dolby.com
+  dash    9 /   16  rdmedia.bbc.co.uk
+  dash    4 /   17  dash.akamaized.net
+  dash    3 /    3  download.tsi.telecom-paristech.fr
+  dash    3 /    6  content.uplynk.com
+  dash    3 /    4  test.playready.microsoft.com
+  dash    3 /    3  livesim.dashif.org
+  dash    3 /    4  demo.unified-streaming.com
+  dash    2 /    2  d3mfda3gpj3dw1.cloudfront.net
+  dash    2 /    2  s3.eu-west-1.amazonaws.com
+  dash    2 /    6  refapp.hbbtv.org
+  dash    1 /    1  akamaibroadcasteruseast.akamaized.net
+  dash    1 /    1  yt-dash-mse-test.commondatastorage.googleapis.com
+  dash    1 /    4  d2zihajmogu5jn.cloudfront.net
+
+findings that state a limit of the check: manifests, kind, title
+   15  dash @codecs format "vp<n>" is not one this check knows
+   12  dash segment #<n> could not be read
+    6  dash @codecs format "vorbis" is not one this check knows
+    3  dash segment at <n> s could not be read
+    2  dash @codecs "lvc<n>" does not parse
+    2  dash @codecs format "lvc<n>" is not one this check knows
+    2  dash the Segment Index points to further sidx boxes, whose subsegments are not listed
+    2  dash @codecs "jpeg" does not parse
+    2  dash @codecs format "jpeg" is not one this check knows
+
+errors and warnings in no category: manifests, kind, severity, title
+    1  dash warning  AudioChannelConfiguration says <n> channels, the audio decodes to <n>
+    1  dash warning  @audioSamplingRate <n>, the audio decodes at <n> Hz
+    1  hls  warning  no FRAME-RATE
+    1  hls  warning  line <n>: PROGRAM-DATE-TIME "TEST<n>" does not parse
