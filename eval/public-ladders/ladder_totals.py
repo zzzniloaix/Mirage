@@ -11,7 +11,8 @@ those drops are listed with, by source and type, each event counted once per dro
 how many drops are listed with an event that is neither a segment nor a key frame; and how much of
 the curves the drops cover: per pair the reference frames in its drops (drop_frames) out of the
 reference frames from its first scored frame to its last (curve_frames), which is the axis a
-drop's interval is on.
+drop's interval is on. In all it also gives how many ladders have a drop, and which have more
+than half of their curves' reference frames in drops.
 
 With --selection, a table with the columns id, scored and in_totals: the totals are those of the
 ladders it gives in_totals yes; a ladder with a run and in_totals no has its row, marked, and is
@@ -92,14 +93,19 @@ def main():
     if selection is not None:
         have = {r["id"] for r in ladders}
         missing += sorted(i for i, r in selection.items() if r.get("in_totals") == "yes" and i not in have)
-    doc = {"ladders": sum(1 for r in ladders if r["complete"] and r["in_totals"]), "not_complete": missing,
+    counted_rows = [r for r in ladders if r["complete"] and r["in_totals"]]
+    doc = {"ladders": len(counted_rows), "not_complete": missing,
            "not_in_totals": [r["id"] for r in ladders if not r["in_totals"]],
+           "ladders_with_a_drop": sum(1 for r in counted_rows if r["drops"]),
+           "ladders_with_more_than_half_of_the_curves_in_drops":
+               sorted(r["id"] for r in counted_rows if 2 * r["drop_frames"] > r["curve_frames"]),
            "totals": dict(total), "drops_listed_with": dict(sorted(listed.items())), "per_ladder": ladders}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, sort_keys=True)
         f.write("\n")
-    print(json.dumps({k: doc[k] for k in ("ladders", "not_complete", "not_in_totals", "totals", "drops_listed_with")},
-                     sort_keys=True))
+    print(json.dumps({k: doc[k] for k in ("ladders", "not_complete", "not_in_totals", "ladders_with_a_drop",
+                                          "ladders_with_more_than_half_of_the_curves_in_drops", "totals",
+                                          "drops_listed_with")}, sort_keys=True))
 
 
 if __name__ == "__main__":

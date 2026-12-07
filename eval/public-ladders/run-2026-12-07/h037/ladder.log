@@ -1,0 +1,4 @@
+[WARN]  VMAFAnalyzer: the reference's video starts at 1.416667 s and the distorted input's at 1.400000 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+[INFO]  VMAFAnalyzer: 449 frames  mean=52.59  min=34.00  p5=46.03  [Analysis]
+mirage_vmaf: pair 1 of 1, https://dvdport.net/samples/hevc/bipbop/360p/index.m3u8: 449 frame pairs scored
+mirage_vmaf: 1 of 1 pair of the ladder scored against https://dvdport.net/samples/hevc/bipbop/1080p/index.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

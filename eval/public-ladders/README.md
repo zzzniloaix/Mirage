@@ -15,7 +15,7 @@ Public HLS ladders scored against their top rung with `mirage_vmaf --ladder`, th
 
 ## The runs
 
-`ladders.py` scores a ladder of `eval/public-survey/lists/candidates.tsv`, by its id there, builds its timeline with detection (T 6, W 50, N 12) and asks for its drops. With `--attempts` it runs a ladder again when a step fails, as a read from the network can; no ladder of this record needed a second attempt. Each `run-2026-12-07/<id>/` has `steps.tsv` (when the ladder started, then each step's exit status, seconds and command), the logs, and `report.json`, `timeline.json`, `drops.json` and `drops.txt`, compressed with xz. `run-2026-12-07/build.txt` names the program: `mirage_vmaf` built from `3ef0a5d`.
+`ladders.py` scores a ladder of `eval/public-survey/lists/candidates.tsv`, by its id there, builds its timeline with detection (T 6, W 50, N 12) and asks for its drops. With `--attempts` it runs a ladder again when a step fails, as a read from the network can. `h136` is its second attempt: the first stopped after 706 s on a read that timed out. Every other ladder ran at its first. A failed attempt's files are not in the record (P-103). Each `run-2026-12-07/<id>/` has `steps.tsv` (when the ladder started, then each step's exit status, seconds and command), the logs, and `report.json`, `timeline.json`, `drops.json` and `drops.txt`, compressed with xz. `run-2026-12-07/build.txt` names the program: `mirage_vmaf` built from `3ef0a5d`.
 
 `ladder_totals.py` adds the runs up, with `selection.tsv` saying which count (`run-2026-12-07/totals.json`); `ladders_table.py` prints it as the table below. A drop's interval is in reference frames, so the last column sets the reference frames that a ladder's drops cover against the reference frames its curves span.
 
@@ -28,16 +28,18 @@ Public HLS ladders scored against their top rung with `mirage_vmaf --ladder`, th
 | `h024` | https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 | 3 | 46656 | 0 | 115 | 35468 of 46656 |
 | `h028` | https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8 | 3 | 5250 | 0 | 0 | 0 of 5250 |
 | `h033` (not in the totals) | https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8 | 2 | 2880 | 0 | 2 | 2774 of 2880 |
+| `h037` | https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8 | 1 | 449 | 2 | 0 | 0 of 897 |
+| `h136` | https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8 | 7 | 198000 | 0 | 0 | 0 of 251997 |
 | `h152` | https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8 | 3 | 52860 | 0 | 126 | 9977 of 52860 |
 | `h153` | https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8 | 3 | 14409 | 0 | 50 | 2975 of 14409 |
 | `h167` | https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8 | 3 | 12075 | 0 | 10 | 11241 of 12075 |
 | `h346` | https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8 | 3 | 12879 | 0 | 29 | 1146 of 12879 |
 | `h352` | https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/master.m3u8 | 2 | 7930 | 0 | 0 | 0 of 7930 |
-| 11 ladders | | 41 | 364116 | 7 | 779 | 213096 of 407287 |
+| 13 ladders | | 49 | 562565 | 9 | 779 | 213096 of 660181 |
 
-`h037` and `h136` are being scored as this is written: `totals.json` names them as not complete, and the totals are those of the 11 ladders that are.
+No drop of these ladders is listed with an event other than the segments it lies in and their key frames (779 drops, 779 listed with a segment, 316 with a key frame): the first video playlist of none of them has a marker of an ad break or a discontinuity (`candidates-2026-12-07.tsv`), and no drop meets a corrupt packet.
 
-No drop of these ladders is listed with an event other than the segments it lies in and their key frames (779 drops, 779 listed with a segment, 316 with a key frame): the first video playlist of none of them has a marker of an ad break or a discontinuity (`candidates-2026-12-07.tsv`), and no drop meets a corrupt packet. At T 6 the drops cover 213096 of the 407287 reference frames of the curves. A rung that settles below the level of its first frames stays low against a baseline taken from scores that were not low; `eval/fault-ladders/README.md` has the same on a ladder made for the purpose, with a control.
+At T 6, 9 of the 13 ladders have a drop, and on 3 of them, `h001`, `h024` and `h167`, the drops cover more than half of the reference frames of the curves. A rung that settles below the level of its first frames stays low against a baseline taken from scores that were not low; `eval/fault-ladders/README.md` has the same on a ladder made for the purpose, with a control. The share over all ladders, 213096 of 660181, depends on which ladders are counted: `h136` alone adds 251997 reference frames without a drop.
 
 ## The time origin: time-origin-2026-12-07/
 

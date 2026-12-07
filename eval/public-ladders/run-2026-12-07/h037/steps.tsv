@@ -1,0 +1,5 @@
+started_utc 2026-12-07T22:13:46Z
+ladder	0	21.6	mirage_vmaf --ladder https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8 --jobs 2 --out report.json
+timeline	0	15.7	mirage_vmaf timeline --report report.json --out timeline.json --threshold 6 --window 50 --min-points 12
+attribute	0	0.1	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --out drops.txt
+attribute-json	0	0.1	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --format json --out drops.json

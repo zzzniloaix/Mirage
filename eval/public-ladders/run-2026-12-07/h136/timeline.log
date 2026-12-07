@@ -1,0 +1,17 @@
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 0 (1 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v9/prog_index.m3u8: 36000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 1 (2 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v5/prog_index.m3u8: 36000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 2 (3 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v8/prog_index.m3u8: 36000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 3 (4 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v7/prog_index.m3u8: 36000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 4 (5 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v6/prog_index.m3u8: 36000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 5 (6 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v4/prog_index.m3u8: 18000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 6 (7 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v3/prog_index.m3u8: 18000 frames in 100 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 7 (8 of 8), https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v2/prog_index.m3u8: 18000 frames in 100 segments
+mirage_vmaf timeline: 4000 events on 36000 reference frames, offsets in seconds on the reference's playlist time; 0 drops on 7 curves; 0 warnings; document written to timeline.json

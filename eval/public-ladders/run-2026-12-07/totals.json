@@ -3,11 +3,14 @@
   "decoder/keyframe": 316,
   "playlist/segment": 779
  },
- "ladders": 11,
- "not_complete": [
-  "h037",
-  "h136"
+ "ladders": 13,
+ "ladders_with_a_drop": 9,
+ "ladders_with_more_than_half_of_the_curves_in_drops": [
+  "h001",
+  "h024",
+  "h167"
  ],
+ "not_complete": [],
  "not_in_totals": [
   "h033"
  ],
@@ -149,6 +152,40 @@
   },
   {
    "complete": true,
+   "curve_frames": 897,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 449,
+   "frames_failed": 2,
+   "id": "h037",
+   "in_totals": true,
+   "master": "https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8",
+   "pairs": 1,
+   "pairs_with_a_warning": 1,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 251997,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 198000,
+   "frames_failed": 0,
+   "id": "h136",
+   "in_totals": true,
+   "master": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8",
+   "pairs": 7,
+   "pairs_with_a_warning": 3,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
    "curve_frames": 52860,
    "drop_frames": 9977,
    "drops": 126,
@@ -246,13 +283,13 @@
   }
  ],
  "totals": {
-  "curve_frames": 407287,
+  "curve_frames": 660181,
   "drop_frames": 213096,
   "drops": 779,
   "drops_with_another_event": 0,
-  "frame_pairs": 364116,
-  "frames_failed": 7,
-  "pairs": 41,
-  "pairs_with_a_warning": 2
+  "frame_pairs": 562565,
+  "frames_failed": 9,
+  "pairs": 49,
+  "pairs_with_a_warning": 6
  }
 }
