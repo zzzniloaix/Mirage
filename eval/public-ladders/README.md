@@ -43,7 +43,7 @@ At T 6, 9 of the 13 ladders have a drop, and on 3 of them, `h001`, `h024` and `h
 
 ## The time origin: time-origin-2026-12-07/
 
-`origin_evidence.py` makes four measurements with FFmpeg's libvmaf filter, in the command of `eval/consistency/vmafdelta.py`, and with `mirage_vmaf` before the change (built from `main` at `51967b4`) and after it (`3ef0a5d`); its header says how. Each case's directory has every command with its exit status (`cmd.txt`), the logs, and the outputs compressed with xz; `summary.txt` and `summary.json` have the figures.
+`origin_evidence.py` makes five measurements with FFmpeg's libvmaf filter, four in `time-origin-2026-12-07/` and one in `time-origin-2026-12-07-hq/`, in the command of `eval/consistency/vmafdelta.py`, and with `mirage_vmaf` before the change (built from `main` at `51967b4`) and after it (`3ef0a5d`); its header says how. Each case's directory has every command with its exit status (`cmd.txt`), the logs, and the outputs compressed with xz; `summary.txt` and `summary.json` have the figures.
 
 **`synthetic`**: two MPEG-TS clips made by the script, a reference with video alone and the same pictures at a higher quantizer in a file whose audio starts 0.48 s before its video, as an explicit pair. FFmpeg: 100 frames, mean 95.9989. Before: 87 pairs and 26 frames failed, the first pair reference frame 13 with distorted frame 0, mean 12.2998. After: 100 pairs, none failed, the distorted input measured from its `video-stream`, mean 95.9989, and no frame's score further than 5.0e-07 from FFmpeg's.
 
@@ -70,7 +70,17 @@ At T 6, 9 of the 13 ladders have a drop, and on 3 of them, `h001`, `h024` and `h
 | +1 | 2700 | 60.503 | 0.000 | 280 |
 | +2 | 2700 | 54.081 | 0.000 | 386 |
 
-On this ladder equal timestamps score above the other two origins, and one reference frame earlier scores higher still, at both frame rates: the rungs show their pictures a frame late against their timestamps. `mirage_vmaf --ladder` pairs equal timestamps (D-133 (a)); it does not look for the offset at which the pictures match best.
+**`x36_hq`**, in `time-origin-2026-12-07-hq/`: the 848x480 rung of the same ladder against the 1080p rung, both at 60 fps and with the same timestamps frame for frame, measured the same way later that day. A first run of this case had lost a segment to a network drop at one offset; `origin_evidence.py` now runs a command again when FFmpeg's log is not empty, and this is the run made after that, with every log empty:
+
+| o | pairs | mean | minimum | scores below 5 |
+|---|---|---|---|---|
+| -3 | 2700 | 53.792 | 0.000 | 4 |
+| -2 | 2700 | 63.398 | 43.016 | 0 |
+| -1 | 2700 | 53.449 | 0.000 | 4 |
+| +0 (equal timestamps) | 2700 | 46.682 | 0.000 | 290 |
+| +1 | 2700 | 42.300 | 0.000 | 394 |
+
+On the 512x288 rung, whose start differs from the reference's, equal timestamps score above the other two origins. On every rung measured an earlier reference frame scores higher still: one frame earlier on the 512x288 and 1280x720 rungs, two on the 848x480 rung. The rungs show their pictures late against their timestamps. `mirage_vmaf --ladder` pairs equal timestamps (D-133 (a)); it does not look for the offset at which the pictures match best.
 
 ## Key frames against the reference's: run-2026-12-07/h001/keyframe_offsets.txt
 

@@ -1,0 +1,10 @@
+== x36_hq
+  o -3: frames 2700, mean 53.792, min 0.000, below_5 4, exit 0
+  o -2: frames 2700, mean 63.398, min 43.016, below_5 0, exit 0
+  o -1: frames 2700, mean 53.449, min 0.000, below_5 4, exit 0
+  o +0: frames 2700, mean 46.682, min 0.000, below_5 290, exit 0
+  o +1: frames 2700, mean 42.300, min 0.000, below_5 394, exit 0
+  offset_of_equal_timestamps: 0
+  offset_with_the_highest_mean: -2
+  reference_first_pts: 10.033322
+  distorted_first_pts: 10.033322
