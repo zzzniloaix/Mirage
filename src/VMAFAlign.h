@@ -15,11 +15,15 @@
 // DECISIONS.md P-043.
 //
 // - Times. A frame's timestamp is in its input's time base, measured from the
-//   input's start, Clock::start: the container's start time, as `ffmpeg`
-//   shifts each input without -copyts; the input's first timestamped frame
-//   when the container has none. Times are compared exactly, as whole ticks
-//   of a time base that every time base, frame duration and the tolerance
-//   are whole multiples of.
+//   input's start, Clock::start: the start `ffmpeg` shifts each input to
+//   zero by without -copyts, which the caller gives (the container's start
+//   time, or the video stream's in a format whose timestamps may be
+//   discontinuous; D-133 (a)); the input's first timestamped frame when it
+//   has none. With a common origin both inputs' times are measured from one
+//   instant instead, in every discontinuity sequence, so that frames of
+//   equal timestamps pair. Times are compared exactly, as whole ticks of a
+//   time base that every time base, frame duration and the tolerance are
+//   whole multiples of.
 // - Rule A, the reference's timeline. A pair is a reference frame and a
 //   distorted frame whose times differ by at most the tolerance, half the
 //   reference's frame duration, 1 / Clock::frame_rate.

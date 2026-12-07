@@ -25,6 +25,7 @@ From `libavfilter/vf_libvmaf.c` and `libavfilter/framesync.{c,h}`:
 - Consequences: a distorted frame that is missing gives one score fewer, and the other frames stay paired correctly; a reference frame that is missing makes the distorted frame at its time pair with the previous reference frame, which is scored without a warning; a distorted input at a lower frame rate than the reference is scored at its own frame rate; one at a higher rate reuses reference frames.
 - Before the filter graph, `ffmpeg` shifts each input file's timestamps by that file's start time unless `-copyts` is given (`fftools/ffmpeg_demux.c`, `ts_offset`), so the inputs are aligned at their starts, not by their absolute PTS. For formats that may jump in time (`AVFMT_TS_DISCONT`, which the HLS and MPEG-TS demuxers set), it also removes timestamp jumps larger than its `dts_delta_threshold` option (`fftools/ffmpeg_opt.c`).
 - FFmpeg's libvmaf log numbers its frames (`frameNum`) by event, without timestamps.
+- **Correction** (2026-12-07): the start time `ffmpeg` shifts an input by is not always its container's. For a format with `AVFMT_TS_DISCONT`, `correct_input_start_times()` (`fftools/ffmpeg_opt.c`, FFmpeg 8.1.1) replaces it with the earliest start of the streams the command does not discard, where that is later: under §5's `-an`, the video stream's start. This plan read `ffmpeg_demux.c`'s `ts_offset` and not that function, so the design below measured an MPEG-TS or HLS input whose audio starts before its video from its audio's start. D-133 (a) corrects it, and gives the rungs of one ladder a common origin.
 
 ## Design (proposal)
 
@@ -32,6 +33,7 @@ From `libavfilter/vf_libvmaf.c` and `libavfilter/framesync.{c,h}`:
 
 - Each decoded frame's `best_effort_timestamp`, kept in its stream's time base and compared after `av_rescale_q()` to a common one, so that equal timestamps compare equal without floating point.
 - Measured from each input's start, as `ffmpeg` does without `-copyts`: the container's `start_time`, or the first frame's timestamp when the container has none. Option: absolute PTS (see "Decisions").
+  - **Decided** (2026-12-07, D-133 (a)): the input's start is the video stream's where the Correction above applies; and a ladder scored against its top rung takes the option, both inputs' timestamps as they are.
 - A frame without a timestamp cannot be placed and counts as an alignment failure.
 
 ### Matching rule
