@@ -354,6 +354,7 @@ hls::SegmentRead read_segment(const std::uint8_t* data, std::size_t n, int index
     const double atb = ai >= 0 ? av_q2d(fc->streams[ai]->time_base) : 0.0;
     bool first_video = true, vkey = false;
     double first_pts = std::numeric_limits<double>::quiet_NaN();   // the first video packet's
+    std::vector<std::int64_t> video_pts;                           // every video packet's, in ticks
     while (av_read_frame(fc, pkt) >= 0) {
         if (pkt->stream_index == vi) {
             ++r.frames;
@@ -379,6 +380,7 @@ hls::SegmentRead read_segment(const std::uint8_t* data, std::size_t n, int index
                 min_pts = std::min(min_pts, t);
                 max_pts = std::max(max_pts, t);
                 max_end = std::max(max_end, t + static_cast<double>(pkt->duration) * tb);
+                video_pts.push_back(pkt->pts);
             }
             // Decoding starts at a keyframe: before it the parameter sets
             // may not have come yet (a segment cut inside a GOP).
@@ -409,8 +411,7 @@ hls::SegmentRead read_segment(const std::uint8_t* data, std::size_t n, int index
         }
 
     if (vi >= 0) {
-        if (r.frames >= 2 && max_pts > min_pts)
-            r.frame_rate = static_cast<double>(r.frames - 1) / (max_pts - min_pts);
+        r.frame_rate = hls::frame_rate_of(std::move(video_pts), tb);
         if (std::isfinite(min_pts)) {
             const double end = max_end > max_pts ? max_end
                              : max_pts + (r.frame_rate > 0.0 ? 1.0 / r.frame_rate : 0.0);

@@ -888,6 +888,24 @@ bool hevc_rasl(const std::uint8_t* au, std::size_t n, int nal_length)
     return rasl;
 }
 
+// ── Frame rate ───────────────────────────────────────────────────────────────
+
+double frame_rate_of(std::vector<std::int64_t> pts, double tick)
+{
+    std::sort(pts.begin(), pts.end());
+    pts.erase(std::unique(pts.begin(), pts.end()), pts.end());
+    if (pts.size() < 2 || !(tick > 0.0)) return 0.0;
+    const std::size_t k = std::max<std::size_t>(1, (pts.size() - 1) / 2);
+    std::vector<std::int64_t> spans;
+    spans.reserve(pts.size() - k);
+    for (std::size_t i = 0; i + k < pts.size(); ++i) spans.push_back(pts[i + k] - pts[i]);
+    std::sort(spans.begin(), spans.end());
+    const std::size_t mid = spans.size() / 2;
+    const double median = spans.size() % 2 ? static_cast<double>(spans[mid])
+                                           : (static_cast<double>(spans[mid - 1]) + static_cast<double>(spans[mid])) / 2.0;
+    return median > 0.0 ? static_cast<double>(k) / (median * tick) : 0.0;
+}
+
 // ── Bit rates ────────────────────────────────────────────────────────────────
 
 Bitrates segment_bitrates(const std::vector<SegmentBits>& segs, double target)

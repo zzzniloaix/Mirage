@@ -405,6 +405,59 @@ TEST_CASE("segment_bitrates follows RFC 8216's peak segment bit rate", "[hls_con
     CHECK(format_bitrate(845'000.0) == "845 kb/s");
 }
 
+TEST_CASE("frame_rate_of: the median of half-segment spans", "[hls_conform]")
+{
+    const double tick = 1.0 / 90000.0;
+    const auto regular = [](int n, std::int64_t step, std::int64_t from = 0) {
+        std::vector<std::int64_t> p;
+        for (int i = 0; i < n; ++i) p.push_back(from + i * step);
+        return p;
+    };
+    // A regular cadence, in any order, from any origin.
+    CHECK(frame_rate_of(regular(50, 3600), tick) == Approx(25.0).epsilon(1e-12));
+    CHECK(frame_rate_of(regular(120, 3003, 900000), tick) == Approx(30000.0 / 1001.0).epsilon(1e-12));
+    std::vector<std::int64_t> reordered = regular(48, 3750);
+    for (std::size_t i = 0; i + 2 < reordered.size(); i += 3) std::swap(reordered[i + 1], reordered[i + 2]);
+    CHECK(frame_rate_of(reordered, tick) == Approx(24.0).epsilon(1e-12));
+
+    // 59.94 fps in ticks of 1/90000 s: a frame is 1501.5 ticks, written as 1501 and 1502 in
+    // turn. One interval would give 59.960 or 59.920; a span of many gives the rate.
+    std::vector<std::int64_t> ntsc60;
+    for (int i = 0; i < 120; ++i) ntsc60.push_back(i * 3003 / 2);
+    CHECK(frame_rate_of(ntsc60, tick) == Approx(60000.0 / 1001.0).epsilon(1e-4));
+    CHECK(std::fabs(frame_rate_of(ntsc60, tick) - 60000.0 / 1001.0) < kRateSlack);
+    // 30 is told from 30000/1001.
+    CHECK(std::fabs(frame_rate_of(regular(120, 3003), tick) - 30.0) > 10 * kRateSlack);
+
+    // The first frame 8 ms late, as an encoder's delay leaves it: over the whole segment the
+    // rate would read 24.05, the cadence is 24.
+    std::vector<std::int64_t> late_first = regular(96, 3750);
+    late_first[0] += 747;
+    CHECK(static_cast<double>(late_first.size() - 1)
+              / (static_cast<double>(late_first.back() - late_first.front()) * tick) > 24.04);
+    CHECK(frame_rate_of(late_first, tick) == Approx(24.0).epsilon(1e-12));
+    // Three leading pictures a little off before the first frame, and the last frame early.
+    std::vector<std::int64_t> edges = regular(252, 1000, 3000);
+    edges.push_back(2950);
+    edges.push_back(1960);
+    edges.push_back(940);
+    edges[251] -= 40;
+    CHECK(frame_rate_of(edges, tick) == Approx(90.0).epsilon(1e-12));
+    // One timestamp off in the middle is the end of two spans only.
+    std::vector<std::int64_t> middle = regular(100, 3600);
+    middle[40] += 1200;
+    CHECK(frame_rate_of(middle, tick) == Approx(25.0).epsilon(1e-12));
+
+    // Few frames: one interval, then spans of one; a repeated timestamp counts once.
+    CHECK(frame_rate_of({ 0, 3600 }, tick) == Approx(25.0));
+    CHECK(frame_rate_of({ 0, 3600, 7200 }, tick) == Approx(25.0));
+    CHECK(frame_rate_of({ 0, 0, 3600, 3600, 7200 }, tick) == Approx(25.0));
+    CHECK(frame_rate_of({}, tick) == 0.0);
+    CHECK(frame_rate_of({ 7 }, tick) == 0.0);
+    CHECK(frame_rate_of({ 7, 7 }, tick) == 0.0);
+    CHECK(frame_rate_of(regular(10, 3600), 0.0) == 0.0);
+}
+
 // ── The verdict ──────────────────────────────────────────────────────────────
 
 namespace {

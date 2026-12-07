@@ -202,6 +202,19 @@ struct Bitrates {
 // A segment without a size breaks a run: the peak is over what is known.
 Bitrates segment_bitrates(const std::vector<SegmentBits>& segs, double target);
 
+// The frame rate a segment's video runs at, from its packets' presentation
+// timestamps in ticks of `tick` seconds, in any order (D-133 (f)). With the
+// timestamps in presentation order and k half the number of intervals, it is
+// k over the median of the spans of k intervals, one span from each frame
+// that has a frame k places after it. An irregular timestamp is the end of
+// two spans at most, so the first or the last frame coming early or late (a
+// leading picture, an encoder's delay) does not move the median, as it moves
+// the rate over the whole segment; and a span of many intervals keeps the
+// rounding of a coarse time base small, where the median of single intervals
+// would take 1501 or 1502 ticks of 1/90000 s for a frame of 59.94 fps.
+// Timestamps that repeat count once. 0 when fewer than two differ.
+double frame_rate_of(std::vector<std::int64_t> pts, double tick);
+
 // ── What the media holds (HlsConformProbe fills these) ───────────────────────
 
 struct VideoSeen {
@@ -239,7 +252,7 @@ struct SegmentRead {                     // one media segment read in full
     int          rasl      = 0;          // HEVC: those of them that are RASL pictures
     double       media_duration = kNaN;  // video: max(pts + duration) − min(pts), seconds
     double       audio_duration = kNaN;  // the same for the audio stream
-    double       frame_rate = 0.0;       // (frames − 1) / (max pts − min pts); 0 = unknown
+    double       frame_rate = 0.0;       // frame_rate_of() its video packets' timestamps; 0 = unknown
     bool         encrypted = false;      // read without its key (SAMPLE-AES, CENC): the container,
                                          // timestamps, keyframe flags and clear NAL headers only —
                                          // nothing decoded, size and transfer from the container
