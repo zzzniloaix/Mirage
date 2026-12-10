@@ -75,6 +75,13 @@ From T 12 `none` has no drop at any fault's frames in either mode; at T 20 its 5
 
 In top-rung mode an event of the playlists is listed for the reference's playlist and for the rung's, in mezzanine mode for the rung's alone: the mezzanine is one file.
 
+## The edges of two faults: ladders-2026-12-07/edge-frames/
+
+`edge_frames.py` lists the pictures of three segments of the 540p rung with ffprobe, each with its size and its place in the file (`edge-frames/frames.tsv`, `summary.txt`, the commands in `cmd.txt`), to say why two drops lie where they do. It reads the ladders' media, which are not committed.
+
+- **The drop of `starved` begins 9 frames after the segment does and ends 13 frames after it.** The segment's frames were given a quantizer in the middle of an encode at a bit rate, and the encoder reaches that quantizer and leaves it over several pictures. The key frame that opens the segment has the size it has on `none` (114433 bytes against 114463), and the sixth picture is the first with less than half its size there. The key frame that opens the next segment has 8.1% of its size on `none` (10015 bytes against 123038), and the pictures after it take about a dozen frames to grow back. So the frames the layout gives the fault are those the quantizer was asked for, and the pictures it starved lie a few frames later.
+- **The drop of `packetloss` and the drop of `none` over the same frames both begin at frame 6577.** The 20 packets were cut at the middle of the segment's file, and their first byte lies in the picture of frame 6577, the segment's largest picture that is not a key frame: 186669 bytes of the file's 1172368 (186916 on `none`). The rungs have key frames at segment starts alone (`scenecut=0`), and a picture of that size inside a segment is what a change of scene costs. On `none` the scores fall there by 13.1 points for 38 frames; on `packetloss` the pictures from there on are damaged.
+
 ## The scripted session
 
 `run_session.sh` serves `none` with `eval/timeline/slow_server.py`, which holds the head of one response, `v540/main_040.ts`, for 2.3 s, and has `mirage_vmaf timeline` play a plan over it and time each request (`none/session/`: `plan.json`, `timeline.json.xz`, `server.log`, `timeline.log`). The scores of a session do not depend on how long a request took, and no drop marks the held segment. `interval.txt` and `interval.json` are the answer of `mirage_vmaf attribute --frames` for the held segment's frames on the session's curve: it lists the request with its time from request to last byte.
