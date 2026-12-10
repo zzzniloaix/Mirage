@@ -1,0 +1,15 @@
+h001: 38074 frames of 1/60 s; clocks agree; 4 rungs, 4 with key frames inside segments near the reference's, displaced: pair 0 (104 of 107), pair 1 (100 of 101), pair 2 (100 of 101), pair 3 (102 of 105)
+h002: 2125 frames of 1/30 s; clocks agree; 5 rungs, 0 with key frames inside segments near the reference's, displaced: none
+h004: 12750 frames of 1/25 s; clocks agree; 5 rungs, 0 with key frames inside segments near the reference's, displaced: none
+h016: 4080 frames of 1/25 s; clocks differ on frames 60 to 4079, by up to -2.336 s; 7 rungs, 7 with key frames inside segments near the reference's, displaced: none
+h024: 15552 frames of 1/24 s; clocks agree; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+h028: 1750 frames of 1/25 s; clocks agree; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+(not in the totals) h033: 1440 frames of 1001/24000 s; clocks agree; 2 rungs, 2 with key frames inside segments near the reference's, displaced: none
+h037: 901 frames of 1/60 s; clocks agree; 1 rungs, 0 with key frames inside segments near the reference's, displaced: none
+h136: 36000 frames of 1/60 s; clocks agree; 7 rungs, 7 with key frames inside segments near the reference's, displaced: none
+h152: 17620 frames of 1/24 s; clocks agree; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+h153: 4803 frames of 1/30 s; clocks agree; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+h167: 4025 frames of 1001/30000 s; clocks differ on frames 149 to 4024, by up to -0.023 s; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+h346: 4293 frames of 1001/30000 s; clocks agree; 3 rungs, 3 with key frames inside segments near the reference's, displaced: none
+h352: 3965 frames of 1001/24000 s; clocks agree; 2 rungs, 2 with key frames inside segments near the reference's, displaced: none
+{"ladders": 13, "ladders_with_a_clock_run": [{"frame_duration": "1/25", "frames": 4020, "id": "h016", "largest": -2.336, "of": 4080}, {"frame_duration": "1001/30000", "frames": 3876, "id": "h167", "largest": -0.023225333333333334, "of": 4025}], "ladders_with_a_displaced_rung": ["h001"], "not_in_totals": ["h033"], "rungs": 49, "rungs_displaced": 4, "rungs_with_key_frames_inside_segments": 38}

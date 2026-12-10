@@ -41,6 +41,30 @@ No drop of these ladders is listed with an event other than the segments it lies
 
 At T 6, 9 of the 13 ladders have a drop, and on 3 of them, `h001`, `h024` and `h167`, the drops cover more than half of the reference frames of the curves. A rung that settles below the level of its first frames stays low against a baseline taken from scores that were not low; `eval/fault-ladders/README.md` has the same on a ladder made for the purpose, with a control. The share over all ladders, 213096 of 660181, depends on which ladders are counted: `h136` alone adds 251997 reference frames without a drop.
 
+## The drops by threshold: run-2026-12-07/sweep/
+
+`ladder_sweep.py` asks each run's timeline again for its drops at other thresholds, with W 50 and N 12 as before, and scores nothing (`mirage_vmaf attribute --auto`, the program of `build.txt`). `sweep.tsv` has a line per ladder and T, `sweep.json` the sums over the 13 ladders counted, `sweep.txt` what the script printed. At T 6 it gives the drops and the frames of `totals.json`.
+
+| T | Drops | Ladders with a drop | Curves with a drop, of 49 | Reference frames in drops, of 660181 | Ladders with more than half of their curves' frames in drops |
+|---|---|---|---|---|---|
+| 6 | 779 | 9 | 28 | 213096 | `h001`, `h024`, `h167` |
+| 8 | 694 | 8 | 25 | 193121 | `h001`, `h024`, `h167` |
+| 10 | 561 | 7 | 22 | 174449 | `h001`, `h024`, `h167` |
+| 12 | 608 | 7 | 21 | 149208 | `h001`, `h167` |
+| 15 | 513 | 6 | 20 | 121780 | `h001` |
+| 20 | 322 | 5 | 15 | 97297 | none |
+| 25 | 257 | 4 | 12 | 72605 | none |
+| 30 | 182 | 4 | 11 | 60334 | none |
+
+At no threshold is a drop listed with an event other than a segment or a key frame. The count of drops does not fall steadily with T: a long drop at a low threshold is several shorter ones at a higher one. At T 20, where the 540p rung of the fault ladders' ladder without a fault has no drop (`eval/fault-ladders/README.md`), 5 of these ladders still have drops, on 15 of the 49 curves and over 97297 of the 660181 reference frames.
+
+## Clocks and key frames over every ladder: run-2026-12-07/clocks_and_keyframes.txt
+
+`clocks_and_keyframes.py` reads two things from each run's timeline document and scores nothing; `clocks_and_keyframes.json` has every count.
+
+- **Where the playlist's clock leaves the frames.** A timeline's axis counts seconds twice, from the declared durations of the reference playlist's segments and in frames, and the document lists each run of frames on which the two differ by more than half a frame. 2 of the 13 ladders have such a run: `h016` (`pts_shift`), by up to 2.336 s over 4020 of its 4080 frames, from its second segment on; and `h167`, by up to 0.023 s, less than one of its frames of 1001/30000 s, over 3876 of its 4025.
+- **Where a rung's key frames leave the reference's.** For every rung, `keyframe_offsets.py`'s count of its key frames inside segments and of those at segment starts, each against the reference's. A rung is called displaced when more than half of its key frames inside segments sit at another difference from the reference's than most of its key frames at segment starts do. Of the 49 rungs, 38 have key frames inside segments within 3 frames of one of the reference's, and 4 are displaced: the four of `h001` (`x36xhzz`), which the last section of this file describes. The three 30 fps rungs of `h136` have every key frame one reference frame after the reference's, inside segments and at segment starts alike: their timestamps start one reference frame after the reference's (`first_pts` in the report), and their key frames go with their timestamps.
+
 ## The time origin: time-origin-2026-12-07/
 
 `origin_evidence.py` makes five measurements with FFmpeg's libvmaf filter, four in `time-origin-2026-12-07/` and one in `time-origin-2026-12-07-hq/`, in the command of `eval/consistency/vmafdelta.py`, and with `mirage_vmaf` before the change (built from `main` at `51967b4`) and after it (`3ef0a5d`); its header says how. Each case's directory has every command with its exit status (`cmd.txt`), the logs, and the outputs compressed with xz; `summary.txt` and `summary.json` have the figures.

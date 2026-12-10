@@ -17,9 +17,9 @@ key frame within 3 frames, and the count at each difference.
 import bisect, collections, json, sys
 
 
-def main():
-    doc = json.load(open(sys.argv[1], encoding="utf-8"))
-    out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
+def offsets(doc):
+    """The result for a timeline document, and the lines main() prints."""
+    lines = []
     seg_start = collections.defaultdict(set)     # variant -> reference frames where its segments start
     keys = collections.defaultdict(list)         # variant -> reference frames of its key frames
     for e in doc["timeline"]:
@@ -52,8 +52,16 @@ def main():
                    "within_3_frames_of_a_reference_key_frame": near,
                    "difference_in_reference_frames": {str(d): n for d, n in sorted(diffs.items())}}
             result["variants"].append(row)
-            print(f"{row['where']:17s} variant {i} (pair {v.get('pair')}) {v['url'][-34:]}: {len(mine)} key frames, "
-                  f"reference {len(ref_keys)}; within 3 frames {near}; differences {dict(sorted(diffs.items()))}")
+            lines.append(f"{row['where']:17s} variant {i} (pair {v.get('pair')}) {v['url'][-34:]}: {len(mine)} key frames, "
+                         f"reference {len(ref_keys)}; within 3 frames {near}; differences {dict(sorted(diffs.items()))}")
+    return result, lines
+
+
+def main():
+    doc = json.load(open(sys.argv[1], encoding="utf-8"))
+    out = sys.argv[sys.argv.index("--json") + 1] if "--json" in sys.argv else None
+    result, lines = offsets(doc)
+    print("\n".join(lines))
     if out:
         with open(out, "w", encoding="utf-8") as f:
             json.dump(result, f, indent=1, sort_keys=True)

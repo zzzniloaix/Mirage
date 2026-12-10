@@ -1,0 +1,8 @@
+T 6: 779 drops on 9 of 13 ladders, 28 of 49 curves, 213096 of 660181 reference frames; more than half on ['h001', 'h024', 'h167']; 0 with another event; failed []
+T 8: 694 drops on 8 of 13 ladders, 25 of 49 curves, 193121 of 660181 reference frames; more than half on ['h001', 'h024', 'h167']; 0 with another event; failed []
+T 10: 561 drops on 7 of 13 ladders, 22 of 49 curves, 174449 of 660181 reference frames; more than half on ['h001', 'h024', 'h167']; 0 with another event; failed []
+T 12: 608 drops on 7 of 13 ladders, 21 of 49 curves, 149208 of 660181 reference frames; more than half on ['h001', 'h167']; 0 with another event; failed []
+T 15: 513 drops on 6 of 13 ladders, 20 of 49 curves, 121780 of 660181 reference frames; more than half on ['h001']; 0 with another event; failed []
+T 20: 322 drops on 5 of 13 ladders, 15 of 49 curves, 97297 of 660181 reference frames; more than half on []; 0 with another event; failed []
+T 25: 257 drops on 4 of 13 ladders, 12 of 49 curves, 72605 of 660181 reference frames; more than half on []; 0 with another event; failed []
+T 30: 182 drops on 4 of 13 ladders, 11 of 49 curves, 60334 of 660181 reference frames; more than half on []; 0 with another event; failed []
