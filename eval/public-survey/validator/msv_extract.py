@@ -28,11 +28,19 @@ Reads <id>.msv.json (the validator's data file) and <id>.hlsreport.html
   issue_details.tsv  the same lines with what the page prints under the
                  title: which variants, and the values it found (the lines
                  up to the next issue or heading, joined with " | ")
+  page_variants.tsv  one line per row of a page's "Variant Overview" table:
+                 id, the number the page gives the variant (the "Variant #n"
+                 of its issues; release 1.24.5 numbers the variants in the
+                 data file's order, release 2.0.284 by rising bit rate), and
+                 the table's resolution, frame rate, peak and average rate
+                 in kb/s, and share of the playlist processed
   summary.txt    the counts: data files, pages, and each distinct message and
                  issue title with its number of manifests
 
 The pages are read as text: the titles are the numbered lines after the
-"Must Fix Issues" and "Should Fix Issues" headings.
+"Must Fix Issues" and "Should Fix Issues" headings. A line of variants.tsv
+without a URL is a rendition that the validator supplies itself, which
+release 2.0 lists in this data format.
 """
 import collections, html, json, os, re, sys
 
@@ -60,6 +68,26 @@ def page_issues(path):
     return out
 
 
+def page_variants(path):
+    """The rows of the page's Variant Overview table, as dictionaries by column heading."""
+    s = open(path, encoding="utf-8", errors="replace").read()
+    s = re.sub(r"<script.*?</script>|<style.*?</style>", "", s, flags=re.S)
+    m = re.search(r"<h3[^>]*>\s*Variant Overview\s*</h3>", s)
+    if not m:
+        return []
+    nxt = re.search(r"<h[23][^>]*>", s[m.end():])
+    t = re.search(r"<table.*?</table>", s[m.end(): m.end() + nxt.start()] if nxt else s[m.end():], flags=re.S)
+    if not t:
+        return []
+    rows = [[re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
+             for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, flags=re.S)]
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", t.group(0), flags=re.S)]
+    rows = [r for r in rows if r]
+    if not rows or "#" not in rows[0]:
+        return []
+    return [dict(zip(rows[0], r)) for r in rows[1:] if len(r) == len(rows[0])]
+
+
 def main():
     d = sys.argv[1]
     out = sys.argv[sys.argv.index("--out") + 1]
@@ -70,7 +98,7 @@ def main():
             p = line.rstrip("\n").split("\t")
             if len(p) >= 9:
                 rows.append(p)
-    msgs, variants, issues, files, details = [], [], [], [], []
+    msgs, variants, issues, files, details, pvars = [], [], [], [], [], []
     n_json = n_page = 0
     by_msg = collections.defaultdict(set)
     by_issue = collections.defaultdict(set)
@@ -124,6 +152,9 @@ def main():
                 issues.append([ident, cls, str(num), title])
                 details.append([ident, cls, str(num), title, " | ".join(under)])
                 by_issue[(cls, title)].add(ident)
+            for r in page_variants(pg):
+                pvars.append([ident] + [r.get(k, "") for k in ("#", "Resolution", "Framerate", "Max Rate",
+                                                                "Avg Rate", "% Proc.")])
 
     def write(name, head, lines):
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
@@ -140,6 +171,8 @@ def main():
                            "data_id"], variants)
     write("issues.tsv", ["id", "class", "number", "title"], issues)
     write("issue_details.tsv", ["id", "class", "number", "title", "under_the_title"], details)
+    write("page_variants.tsv", ["id", "number", "resolution", "frame_rate", "max_rate_kbps", "avg_rate_kbps",
+                                "processed"], pvars)
     with open(os.path.join(out, "summary.txt"), "w", encoding="utf-8") as f:
         f.write(f"lines in the index: {len(rows)}\n")
         f.write(f"data files read: {n_json} ({dict(kinds)})\n")

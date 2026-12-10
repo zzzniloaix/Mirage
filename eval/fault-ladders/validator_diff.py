@@ -9,9 +9,13 @@ msv_extract.py's output for that run. A ladder's name is the directory of its ma
 For every other ladder it sets, against the first: the validator's messages (where, level, code,
 comment and detail, with the count of each) and hlsreport's issues (class and title), and prints
 those on one of the two alone; and, per variant, the peak and the mean the validator measured.
+An extract without issues.tsv is one of a run without hlsreport (msv3_extract.py's, of the data
+format hlsreport does not read): the issues are then left out. A line of variants.tsv without a
+URL is a rendition the validator supplies itself (version 2.0 lists them in the earlier data
+format) and is passed over.
 Python 3 standard library.
 """
-import collections, json, sys
+import collections, json, os, sys
 
 
 def rows(path):
@@ -32,28 +36,36 @@ def main():
                            collections.defaultdict(dict))
     for m in rows(args[1] + "/messages.tsv"):
         msgs[names[m["id"]]][(m["where"].split()[0], m["level"], m["code"], m["comment"], m["detail"])] += 1
-    for i in rows(args[1] + "/issues.tsv"):
+    with_issues = os.path.exists(args[1] + "/issues.tsv")
+    for i in rows(args[1] + "/issues.tsv") if with_issues else []:
         issues[names[i["id"]]].add((i["class"], i["title"]))
     for v in rows(args[1] + "/variants.tsv"):
+        if v["url"] == "None":
+            continue
         peaks[names[v["id"]]][v["url"]] = {"declared_peak": int(v["declared_peak"]), "measured_peak": int(v["measured_peak"]),
                                           "measured_mean": int(v["measured_mean"]),
                                           "segments": int(v["processed_segments"])}
     order = [names[k] for k in sorted(names)]
     first = order[0]
     doc = {"without_a_fault": first, "messages": sum(msgs[first].values()), "issues": len(issues[first]), "ladders": []}
+    if not with_issues:
+        doc["issues"] = None
     print(f"{first}: {sum(msgs[first].values())} messages of the validator ({len(msgs[first])} distinct), "
-          f"{len(issues[first])} issues of hlsreport")
+          + (f"{len(issues[first])} issues of hlsreport" if with_issues else "hlsreport not run"))
     for name in order[1:]:
         more = sorted(k for k in msgs[name] if msgs[name][k] != msgs[first].get(k, 0))
         fewer = sorted(k for k in msgs[first] if k not in msgs[name])
         i_more, i_fewer = sorted(issues[name] - issues[first]), sorted(issues[first] - issues[name])
-        doc["ladders"].append({"ladder": name, "messages": sum(msgs[name].values()), "issues": len(issues[name]),
+        doc["ladders"].append({"ladder": name, "messages": sum(msgs[name].values()),
+                               "issues": len(issues[name]) if with_issues else None,
                                "messages_not_as_without_a_fault": [list(k) + [msgs[name][k]] for k in more],
                                "messages_without_a_fault_alone": [list(k) for k in fewer],
                                "issues_not_without_a_fault": [list(k) for k in i_more],
                                "issues_without_a_fault_alone": [list(k) for k in i_fewer]})
-        print(f"{name}: {sum(msgs[name].values())} messages, {len(issues[name])} issues; messages that differ from "
-              f"{first}'s: {len(more) + len(fewer)}; issues that differ: {len(i_more) + len(i_fewer)}")
+        print(f"{name}: {sum(msgs[name].values())} messages, "
+              + (f"{len(issues[name])} issues" if with_issues else "hlsreport not run")
+              + f"; messages that differ from {first}'s: {len(more) + len(fewer)}"
+              + (f"; issues that differ: {len(i_more) + len(i_fewer)}" if with_issues else ""))
         for k in more:
             print(f"    message {msgs[name][k]} x ({msgs[first].get(k, 0)} on {first}): {k}")
         for k in fewer:
