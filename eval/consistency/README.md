@@ -633,7 +633,17 @@ The four pairs of `defaults-full/` again, their first 3000 frames, with the `mir
 eval/consistency/run_delta.sh build/macos-release/mirage_vmaf <out>/plain --frames 3000
 ```
 
-All four pairs pass (`plain/delta.md`): 3000 frame pairs on each side, none that failed to pair, and no frame's score further than 5.0e-07 from FFmpeg's, which logs six decimals. Limits: the first 3000 frames. `defaults-full/` has every frame of the same pairs with a program of October 2026, before D-133.
+All four pairs pass (`plain/delta.md`): 3000 frame pairs on each side, none that failed to pair, and no frame's score further than 5.0e-07 from FFmpeg's, which logs six decimals. Limits: the first 3000 frames. `defaults-full/` has every frame of the same pairs with a program of October 2026, before D-133, and `defaults-full-3ef0a5d/`, below, every frame with this program.
+
+### `defaults-full-3ef0a5d/`: every frame of the four pairs with the program of the paper's ladder runs (D-133 (a))
+
+The four pairs of `defaults-full/` once more, every frame, with the `mirage_vmaf` of `defaults-3000-3ef0a5d/` (`build.txt`), two pairs at a time:
+
+```
+eval/consistency/run_delta.sh build/macos-release/mirage_vmaf <out>/plain --jobs 2
+```
+
+All four pairs pass (`plain/delta.md`): 53946 frame pairs on each side of each pair, none that failed to pair, and no frame's score further than 5.0e-07 from FFmpeg's, which logs six decimals. FFmpeg's every frame has the score `defaults-full/` has for it, and each of Mirage's reports has, entry for entry, the `frames` of its report there: the indices, the timestamps and the score of every frame. So each pair's largest and mean difference and its pooled scores are those of that run, of October 2026, to the last digit. For these inputs the two programs' reports differ in what their `alignment` and `pooled` keys hold beside that.
 
 ### `align-cases-before/`, `align-cases-d028/`: frames that don't line up, before and after D-028 (P-048)
 
