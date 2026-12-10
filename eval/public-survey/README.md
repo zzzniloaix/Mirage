@@ -42,7 +42,7 @@ The frame-rate findings of these scans are those of the estimate before D-133 (f
 
 ## The comparison with Apple's tools: validator/
 
-`validator/msv.py` runs `mediastreamvalidator` and then `hlsreport` on every HLS URL of the list. Their own output, a data file and a page per manifest, is not committed. `validator/msv_extract.py` writes from it `files.tsv`, `variants.tsv`, `messages.tsv`, `issues.tsv` and `summary.txt`, which are committed, and `validator/compare_hls.py` reads those tables and the scans; its header gives the categories that pair a finding of the checker with a message of Apple's tools.
+`validator/msv.py` runs `mediastreamvalidator` and then `hlsreport` on every HLS URL of the list. Their own output, a data file and a page per manifest, is not committed. `validator/msv_extract.py` writes from it `files.tsv`, `variants.tsv`, `messages.tsv`, `issues.tsv`, `issue_details.tsv` (each issue with what the page prints under its title: the variants it names and the values it found; the page's footer, which has the time of the report, is left out) and `summary.txt`, which are committed, and `validator/compare_hls.py` reads those tables and the scans; its header gives the categories that pair a finding of the checker with a message of Apple's tools.
 
 `validator/run-2026-12-04/` has the run's `index.tsv` and `run.txt` (`mediastreamvalidator` and `hlsreport` 1.24.5, their SHA-256, 300 s each and 180 s of grace, two at a time). `validator/extract-2026-12-04/` is the extract of that run. `validator/result-2026-12-07/` sets it beside the scans (`coverage.txt`, `rates.txt`, `table.txt`, `one_sided.txt`; `summary.json` for a program):
 

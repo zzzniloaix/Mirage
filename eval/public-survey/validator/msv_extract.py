@@ -25,6 +25,9 @@ Reads <id>.msv.json (the validator's data file) and <id>.hlsreport.html
                  it is an I-frame playlist, its data id
   issues.tsv     one line per issue of an hlsreport page: id, class
                  (must or should), number, title
+  issue_details.tsv  the same lines with what the page prints under the
+                 title: which variants, and the values it found (the lines
+                 up to the next issue or heading, joined with " | ")
   summary.txt    the counts: data files, pages, and each distinct message and
                  issue title with its number of manifests
 
@@ -46,10 +49,14 @@ def page_issues(path):
             cls = "must"
         elif l == "Should Fix Issues":
             cls = "should"
+        elif l == "Report Information":
+            break                       # the page's footer: versions and the time of the report
         else:
             m = re.match(r"^(\d+)\.\s+(.*)$", l)
             if m and cls:
-                out.append((cls, int(m.group(1)), m.group(2)))
+                out.append((cls, int(m.group(1)), m.group(2), []))
+            elif out and cls and not l.startswith("Additional requirements"):
+                out[-1][3].append(l)
     return out
 
 
@@ -63,7 +70,7 @@ def main():
             p = line.rstrip("\n").split("\t")
             if len(p) >= 9:
                 rows.append(p)
-    msgs, variants, issues, files = [], [], [], []
+    msgs, variants, issues, files, details = [], [], [], [], []
     n_json = n_page = 0
     by_msg = collections.defaultdict(set)
     by_issue = collections.defaultdict(set)
@@ -113,8 +120,9 @@ def main():
         if os.path.exists(pg) and os.path.getsize(pg) > 0:
             n_page += 1
             frow[5] = "1"
-            for cls, num, title in page_issues(pg):
+            for cls, num, title, under in page_issues(pg):
                 issues.append([ident, cls, str(num), title])
+                details.append([ident, cls, str(num), title, " | ".join(under)])
                 by_issue[(cls, title)].add(ident)
 
     def write(name, head, lines):
@@ -131,6 +139,7 @@ def main():
                            "measured_mean", "parsed_segments", "processed_segments", "iframe_only",
                            "data_id"], variants)
     write("issues.tsv", ["id", "class", "number", "title"], issues)
+    write("issue_details.tsv", ["id", "class", "number", "title", "under_the_title"], details)
     with open(os.path.join(out, "summary.txt"), "w", encoding="utf-8") as f:
         f.write(f"lines in the index: {len(rows)}\n")
         f.write(f"data files read: {n_json} ({dict(kinds)})\n")
