@@ -1,0 +1,6 @@
+started_utc 2026-12-10T12:08:37Z
+list e3/validator-2026-12-10/list.tsv sha256 360ddf88c4c953e2420233f43b02f62af60413d5a4e9cebe031cd8f3339f53be
+tool mediastreamvalidator sha256 749ba378c07cb46d940aac6d57bc65f99b0291fe5d1eca361c119eee0cc54da2 version 'mediastreamvalidator: Version 1.24.5 (686.23b-241115)'
+tool hlsreport sha256 07c42f62b228c1492823d891ba9313aa1082481f799bcaa6fcf14b30aa0f6c33 version 'hlsreport: Version 1.24.5 (686.23b-241115)'
+validator_timeout_s 300 grace_s 180 jobs 1 manifests 4 todo 4
+finished_utc 2026-12-10T12:08:54Z

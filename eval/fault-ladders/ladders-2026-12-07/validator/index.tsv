@@ -1,0 +1,4 @@
+h001	0	0.9	0	1	1	1	fault-ladders	http://127.0.0.1:8765/none/master.m3u8
+h002	0	0.9	0	1	1	1	fault-ladders	http://127.0.0.1:8765/starved/master.m3u8
+h003	0	0.9	0	1	1	1	fault-ladders	http://127.0.0.1:8765/adlow/master.m3u8
+h004	0	0.8	0	1	1	1	fault-ladders	http://127.0.0.1:8765/packetloss/master.m3u8
