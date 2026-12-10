@@ -1321,6 +1321,17 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner, adopting the agent's recommendation
 - **Date**: 2026-12-10
 
+### D-135 What the paper says of release 2.0.284 of Apple's tools is confirmed, and the survey's comparison is made again with that release
+
+- **Decision**
+  - (a) The two passages of the paper's draft that the runs with release 2.0.284 changed are confirmed, and with them the Addition of P-104 that records those runs: Section 2 says "the releases we ran", and the HLS paragraph of Section 5.3 says that release 2.0.284 agrees with 1.24.5 in all that the paper cites of `x36xhzz`, `pts_shift` and the four fault ladders. The rest of P-104 stays pending.
+  - (b) The survey's comparison of the HLS checker with Apple's tools is made again with release 2.0.284, over every HLS URL of the list.
+- **Owner's words**, translated by the agent: "Changes confirmed. Rerun all of it.", on 2026-12-10 (UTC), in answer to the agent's list of that day, whose first item was the two passages and whose second was whether to make the whole comparison again with the new release.
+- **Alternatives**: (a) The passages as they were, saying that the 2.0 series was not run. (b) The comparison left with release 1.24.5, which the agent recommended: hours of runs, changes to `compare_hls.py` for the release's wording, and the numbers of Section 5.3 that follow, in the part of the paper that its reviews weigh least.
+- **Rationale**: (a) as the agent recommended: the runs are committed and the two passages say what they show. (b) The owner gave no reason. The agent's reading, not the owner's words: a comparison made with the release that Apple now distributes leaves a reader no question about an older one.
+- **Who**: owner; (a) adopting the agent's recommendation, (b) against it
+- **Date**: 2026-12-10
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
@@ -3197,6 +3208,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `eval/public-survey/README.md` and `table-2026-12-10/`; `eval/public-ladders/README.md` and `selection.tsv`; `eval/fault-ladders/README.md`; `eval/consistency/README.md`.
 - **Correction** (2026-12-10, from an audit of the paper's draft against the records): "half that width and height" holds for the upper rungs of the two LCEVC streams. The lowest rung of each is decoded at half the declared width and at its full height: 856x356 declared and 428x356 decoded on `h152`, 856x480 and 428x480 on `h153` (the runs' reports). Every rung of both is decoded at half its declared width.
 - **Addition** (2026-12-10, once release 2.0.284 of Apple's tools was at hand; the runs above and the survey's comparison used 1.24.5): the runs that the paper's cases cite Apple's tools on were made again with that release, each with the validator's compatible data file and `hlsreport` and with the validator alone in its own data format: `x36xhzz` and `pts_shift` (`eval/public-survey/validator/release-2.0.284/`), and the four fault ladders with their own master playlists and with that of `none` (`eval/fault-ladders/ladders-2026-12-07/validator-2.0.284/`). The tools were taken from Apple's signed package, unpacked and not installed (`release-2.0.284/tools.txt`). What the records of 1.24.5 say of those six ladders holds with 2.0.284: the same issue of `hlsreport` about segment boundaries on `x36xhzz`, with the same values; the same duration mismatch on `pts_shift`; the same measured rates on every playlist; and no message or issue that tells a fault ladder from `none`. The validator's own messages name no boundary on `x36xhzz` in either release: the issue is `hlsreport`'s, which release 2.0.284 calls deprecated. The survey's comparison (`result-2026-12-07/`) stays that of 1.24.5, and making it again with 2.0.284 is the owner's to ask for. For these runs `msv.py` takes a tool directory and options for the validator, `msv_extract.py` writes the page's table of variants (`page_variants.tsv`, added to `extract-2026-12-04/` from the pages of that run), `msv3_extract.py` reads the validator's own format, `versions_diff.py` sets two releases side by side, and `validator_diff.py` reads an extract without `hlsreport`'s issues; the committed extracts and comparisons of 1.24.5 come out of the changed scripts byte for byte.
+- **Decided** (2026-12-10): the Addition above is confirmed by D-135 (a). The rest of this entry stays pending.
 - **Who**: agent
 - **Date**: 2026-12-10
 - **Status**: pending owner confirmation
