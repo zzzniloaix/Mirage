@@ -88,6 +88,12 @@ In top-rung mode an event of the playlists is listed for the reference's playlis
 
 They say the same about all four: 6 messages of the validator, each that a playlist's MIME type, as this machine's server sent it, is not a legal one, and 15 issues of `hlsreport`, none of them about a segment's pictures. No fault adds, removes or changes a message or an issue. The rates the validator measured are in `diff.txt`: on `adlow` the 540p playlist's mean is 1810254 b/s where `none` has 1973306, and each ladder's measured peaks equal the `BANDWIDTH` its master playlist declares, which `make_ladder.py` computes from that ladder's own segments. The files the tools wrote are not committed (P-101).
 
+### With the declared values of the ladder without a fault: ladders-2026-12-07/validator-declared/
+
+Each ladder's master playlist declares the bit rates of that ladder's own segments, so in the run above no rule that sets a declared value against a measured one had anything to find. `validator-declared/` is the same run, on 2026-12-10, with one change: each fault ladder is given the master playlist of `none`, byte for byte, as `master_as_none.m3u8` beside its own (`list.tsv`), as a packager would have written it for the ladder as it was meant to be.
+
+The tools say the same again: 6 messages and 15 issues on each ladder, and `extract/messages.tsv`, `issues.tsv`, `issue_details.tsv` and `summary.txt` are, byte for byte, those of `validator/extract/`. `extract/variants.tsv` has what is now declared and what the validator measured: on `adlow` the 540p playlist's mean is 8.3% below the declared `AVERAGE-BANDWIDTH` and its peak 1.5% above `BANDWIDTH`; the largest peak above its `BANDWIDTH` is 2.2%, on `packetloss`'s 1080p playlist, a rung without a fault, since each ladder was encoded apart. The validator again processed all 83 segments of every playlist.
+
 ## The scripted session
 
 `run_session.sh` serves `none` with `eval/timeline/slow_server.py`, which holds the head of one response, `v540/main_040.ts`, for 2.3 s, and has `mirage_vmaf timeline` play a plan over it and time each request (`none/session/`: `plan.json`, `timeline.json.xz`, `server.log`, `timeline.log`). The scores of a session do not depend on how long a request took, and no drop marks the held segment. `interval.txt` and `interval.json` are the answer of `mirage_vmaf attribute --frames` for the held segment's frames on the session's curve: it lists the request with its time from request to last byte.
