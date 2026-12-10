@@ -13,7 +13,7 @@ the reports count in), its type, its size and where it starts in the file:
       several pictures. The sizes show over which.
   the segment of the cut packets, in none, and in packetloss as it was before the cut
       (the file with the bytes of <segment>.cut put back). The picture whose bytes hold the first
-      byte cut is named.
+      byte cut is named, and the picture stored before it in the file.
 
 Writes <out>/frames.tsv, <out>/summary.txt and <out>/cmd.txt. Python 3 standard library and ffprobe.
 """
@@ -110,6 +110,11 @@ def main():
     text.append(f"In packetloss before the cut, the first byte cut lies in the picture of program frame {base + hit['place']}"
                 f"{' (a key frame)' if hit['key'] else ''}, {hit['size']} bytes, which starts at byte {hit['pos']}; the "
                 f"segment's largest picture that is not a key frame is program frame {base + largest['place']}, {largest['size']} bytes.")
+    at = by_pos.index(hit)
+    if at > 0:
+        before = by_pos[at - 1]
+        text.append(f"The picture stored before it in the file is that of program frame {base + before['place']}, "
+                    f"{before['size']} bytes, which starts at byte {before['pos']}.")
     with open(os.path.join(out, "frames.tsv"), "w", encoding="utf-8") as f:
         f.write("ladder\trung\tmain_segment\tplace_in_segment\tprogram_frame\tkey\tbytes\tfirst_byte_in_file\n")
         for r in rows:
