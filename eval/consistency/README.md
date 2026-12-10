@@ -625,6 +625,16 @@ Limits:
 - bipbop 16x9's rungs were rendered separately, so these scores compare the two tools and the settings, not the rungs' quality (D-005, D-011).
 - 8-bit yuv420p inputs only, fetched from Apple's CDN during the run; every reference is yuv420p, so D-022's conversion of the reference doesn't apply.
 
+### `defaults-3000-3ef0a5d/`: the first 3000 frames with the program of the paper's ladder runs (D-133 (a))
+
+The four pairs of `defaults-full/` again, their first 3000 frames, with the `mirage_vmaf` that scored the ladders of `eval/public-ladders/` and `eval/fault-ladders/`, built from `3ef0a5d` (`build.txt`). That program has the time origins of D-133 (a): for an explicit pair, as here, each input from its own start, which is the video stream's for MPEG-TS.
+
+```
+eval/consistency/run_delta.sh build/macos-release/mirage_vmaf <out>/plain --frames 3000
+```
+
+All four pairs pass (`plain/delta.md`): 3000 frame pairs on each side, none that failed to pair, and no frame's score further than 5.0e-07 from FFmpeg's, which logs six decimals. Limits: the first 3000 frames. `defaults-full/` has every frame of the same pairs with a program of October 2026, before D-133.
+
 ### `align-cases-before/`, `align-cases-d028/`: frames that don't line up, before and after D-028 (P-048)
 
 D-028 has Mirage pair the two inputs' frames by timestamp, with the reference's timeline, and the delta tool compare the two sides by timestamp; where Mirage's rule A and FFmpeg's rule B differ, the reports are to show it. These are the alignment cases of `align_cases.py` (above), every frame, scored by `run_delta.sh` from a new clean worktree of `d9b1f51d87ee558a270ddbde0b7c67ec5400f09c`, the commit after the delta tool's comparison by timestamp (`ab4178d`) and `align_cases.py`, with the clips made once there:
