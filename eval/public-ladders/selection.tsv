@@ -11,8 +11,8 @@ h037	yes	yes		Apple's Bip Bop pattern in HEVC, the same in both rungs
 h131	no	no	rungs show their own names	Apple's Bip Bop pattern, 16x9, 30 minutes; each rung's title line gives its size and its name (GEAR 5 on the top rung, GEAR 1 on the bottom one)
 h133	no	no	a copy of another ladder	the variants of h136 on another host, attribute for attribute; the frames looked at are the same bytes
 h136	yes	yes		Apple's Bip Bop pattern, the advanced example in MPEG-TS, the same in every rung
-h152	yes	yes		
-h153	yes	yes		
+h152	yes	yes		an LCEVC stream ('Tears of Steel LCEVC H264' in Shaka Player's list): the playlists declare the enhanced picture's size, 1920x800 on the top rung, and the decoder of these runs gives the H.264 base layer, 960x400; noticed on 2026-12-10 (P-104)
+h153	yes	yes		an LCEVC stream ('eSports LCEVC H264 (HLS, TS)' in Shaka Player's list): 1920x1080 declared on the top rung, 960x540 decoded, the H.264 base layer; noticed on 2026-12-10 (P-104)
 h167	yes	yes		
 h338	no	no	rungs show their own names	Apple's Bip Bop pattern, 4x3, 30 minutes; each rung's title line gives its name (Gear 4 on the top rung, Gear 1 on the bottom one)
 h344	no	no	a copy of another ladder	the variants of h131 on another host, attribute for attribute; the frames looked at are the same bytes
