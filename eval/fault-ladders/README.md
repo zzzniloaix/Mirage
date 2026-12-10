@@ -28,7 +28,7 @@ Per ladder the directory has `layout.json`, `cmd.txt` (every ffmpeg and ffprobe 
 | `packetloss` | top | 6528 to 6623 | yes | 6577 to 6614 | 82.371 | 26 / 55 |
 | `packetloss` | mezz | 6528 to 6623 | yes | 6577 to 6614 | 82.302 | 27 / 53 |
 
-`sweep.py` asks each timeline again for the drops other thresholds find, without scoring anything again (`sweep/sweep.tsv`, `sweep/sweep.json`). For `none`, the drops on every curve and the frames they cover; for a fault ladder, on the 540p rung's curve: whether a drop has a frame of the fault, how many of the fault's frames lie in such drops, how many of the same frames lie in drops on `none`, the ladder without a fault, in the same mode at the same T, as a control, and how many other drops that curve has:
+`sweep.py` asks each timeline again for the drops other thresholds find, without scoring anything again (`sweep/sweep.tsv`, `sweep/sweep.json`). `sweep.json` also lists the drops on the fault rung's curve themselves, frame by frame, for each ladder, mode and T. For `none`, the drops on every curve and the frames they cover; for a fault ladder, on the 540p rung's curve: whether a drop has a frame of the fault, how many of the fault's frames lie in such drops, how many of the same frames lie in drops on `none`, the ladder without a fault, in the same mode at the same T, as a control, and how many other drops that curve has:
 
 | Ladder | Mode | T 6 | T 8 | T 10 | T 12 | T 15 | T 20 | T 25 | T 30 |
 |---|---|---|---|---|---|---|---|---|---|

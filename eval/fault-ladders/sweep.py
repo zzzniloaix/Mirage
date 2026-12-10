@@ -33,7 +33,9 @@ same mode and at the same T, on the same rung's curve:
                            have a frame of the fault's
 
 so that a row says what the detector marks at the fault's frames with the fault
-and without it. The ladder without a fault has the counts of drops by rung and,
+and without it. sweep.json has, beside these, the drops on the fault rung's curve
+themselves (drops_on_fault_rung_intervals: first frame, frame after the last, and
+drop_magnitude of each), which a figure draws. The ladder without a fault has the counts of drops by rung and,
 by rung, how many frames its drops cover (frames_in_drops_by_rung). Give it
 first: a fault ladder's row has the control's columns when the ladder without a
 fault was read before it. The frames are those of the program, which both
@@ -109,7 +111,8 @@ def main():
                                 "fault_frames_covered": covered,
                                 "deepest": max((x[3] for x in hits if x[3] is not None), default=None),
                                 "other_drops_on_fault_rung": len(on) - len(hits),
-                                "drops_on_other_rungs": len(drops) - len(on)})
+                                "drops_on_other_rungs": len(drops) - len(on),
+                                "drops_on_fault_rung_intervals": [[x[1], x[2], x[3]] for x in sorted(on, key=lambda x: x[1])]})
                     if (mode, t) in control:
                         there = [x for x in control[(mode, t)] if x[0] == fault["rung"] and x[1] < f1 and x[2] > f0]
                         row["control_frames_covered"] = sum(min(x[2], f1) - max(x[1], f0) for x in there)
