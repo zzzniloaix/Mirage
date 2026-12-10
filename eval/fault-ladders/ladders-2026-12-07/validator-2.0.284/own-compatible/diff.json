@@ -1,0 +1,164 @@
+{
+ "issues": 20,
+ "ladders": [
+  {
+   "issues": 20,
+   "issues_not_without_a_fault": [],
+   "issues_without_a_fault_alone": [],
+   "ladder": "starved",
+   "messages": 8,
+   "messages_not_as_without_a_fault": [],
+   "messages_without_a_fault_alone": []
+  },
+  {
+   "issues": 20,
+   "issues_not_without_a_fault": [],
+   "issues_without_a_fault_alone": [],
+   "ladder": "adlow",
+   "messages": 8,
+   "messages_not_as_without_a_fault": [],
+   "messages_without_a_fault_alone": []
+  },
+  {
+   "issues": 20,
+   "issues_not_without_a_fault": [],
+   "issues_without_a_fault_alone": [],
+   "ladder": "packetloss",
+   "messages": 8,
+   "messages_not_as_without_a_fault": [],
+   "messages_without_a_fault_alone": []
+  }
+ ],
+ "messages": 8,
+ "variants": {
+  "adlow": {
+   "v1080/out.m3u8": {
+    "declared_peak": 7804632,
+    "measured_mean": 5920690,
+    "measured_peak": 7804632,
+    "segments": 83
+   },
+   "v234/out.m3u8": {
+    "declared_peak": 220336,
+    "measured_mean": 166649,
+    "measured_peak": 220336,
+    "segments": 83
+   },
+   "v360/out.m3u8": {
+    "declared_peak": 985872,
+    "measured_mean": 735179,
+    "measured_peak": 985872,
+    "segments": 83
+   },
+   "v540/out.m3u8": {
+    "declared_peak": 2666968,
+    "measured_mean": 1810254,
+    "measured_peak": 2666968,
+    "segments": 83
+   },
+   "v720/out.m3u8": {
+    "declared_peak": 3903632,
+    "measured_mean": 2954082,
+    "measured_peak": 3903632,
+    "segments": 83
+   }
+  },
+  "none": {
+   "v1080/out.m3u8": {
+    "declared_peak": 7783952,
+    "measured_mean": 5921103,
+    "measured_peak": 7783952,
+    "segments": 83
+   },
+   "v234/out.m3u8": {
+    "declared_peak": 219584,
+    "measured_mean": 166536,
+    "measured_peak": 219584,
+    "segments": 83
+   },
+   "v360/out.m3u8": {
+    "declared_peak": 985872,
+    "measured_mean": 734966,
+    "measured_peak": 985872,
+    "segments": 83
+   },
+   "v540/out.m3u8": {
+    "declared_peak": 2626736,
+    "measured_mean": 1973306,
+    "measured_peak": 2626736,
+    "segments": 83
+   },
+   "v720/out.m3u8": {
+    "declared_peak": 3888968,
+    "measured_mean": 2948723,
+    "measured_peak": 3888968,
+    "segments": 83
+   }
+  },
+  "packetloss": {
+   "v1080/out.m3u8": {
+    "declared_peak": 7953528,
+    "measured_mean": 5923227,
+    "measured_peak": 7953528,
+    "segments": 83
+   },
+   "v234/out.m3u8": {
+    "declared_peak": 220336,
+    "measured_mean": 166509,
+    "measured_peak": 220336,
+    "segments": 83
+   },
+   "v360/out.m3u8": {
+    "declared_peak": 980608,
+    "measured_mean": 735437,
+    "measured_peak": 980608,
+    "segments": 83
+   },
+   "v540/out.m3u8": {
+    "declared_peak": 2621472,
+    "measured_mean": 1977442,
+    "measured_peak": 2621472,
+    "segments": 83
+   },
+   "v720/out.m3u8": {
+    "declared_peak": 3850992,
+    "measured_mean": 2952673,
+    "measured_peak": 3850992,
+    "segments": 83
+   }
+  },
+  "starved": {
+   "v1080/out.m3u8": {
+    "declared_peak": 7833208,
+    "measured_mean": 5919123,
+    "measured_peak": 7833208,
+    "segments": 83
+   },
+   "v234/out.m3u8": {
+    "declared_peak": 222592,
+    "measured_mean": 166545,
+    "measured_peak": 222592,
+    "segments": 83
+   },
+   "v360/out.m3u8": {
+    "declared_peak": 978728,
+    "measured_mean": 735057,
+    "measured_peak": 978728,
+    "segments": 83
+   },
+   "v540/out.m3u8": {
+    "declared_peak": 2627488,
+    "measured_mean": 1971639,
+    "measured_peak": 2627488,
+    "segments": 83
+   },
+   "v720/out.m3u8": {
+    "declared_peak": 3930704,
+    "measured_mean": 2951663,
+    "measured_peak": 3930704,
+    "segments": 83
+   }
+  }
+ },
+ "without_a_fault": "none"
+}

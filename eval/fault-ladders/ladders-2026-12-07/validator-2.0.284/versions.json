@@ -1,0 +1,322 @@
+{
+ "h001": {
+  "class_differs": {},
+  "issues_a": 15,
+  "issues_a_alone": [
+   "Illegal MIME type",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided",
+   "The server MUST deliver playlists using gzip content-encoding"
+  ],
+  "issues_b": 20,
+  "issues_b_alone": [
+   "All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute",
+   "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+   "Deprecated MIME type",
+   "Rendition implies codec, but not present in variant",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS",
+   "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+   "The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO",
+   "The server SHOULD deliver playlists using gzip content-encoding"
+  ],
+  "issues_on_both": [
+   "Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.",
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.",
+   "I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI",
+   "Key frames (IDRs) SHOULD be present every two seconds",
+   "Media playlists SHOULD be delivered using TLS",
+   "Media segments SHOULD be delivered over TLS",
+   "Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)",
+   "Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.",
+   "Target durations SHOULD be 6 seconds.",
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "You SHOULD support stream failover"
+  ],
+  "messages_a": 6,
+  "messages_a_alone": [
+   [
+    "1",
+    "Illegal MIME type",
+    6
+   ]
+  ],
+  "messages_b": 8,
+  "messages_b_alone": [
+   [
+    "1",
+    "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+    1
+   ],
+   [
+    "2",
+    "Deprecated MIME type",
+    6
+   ],
+   [
+    "2",
+    "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+    1
+   ]
+  ],
+  "playlists_measured_otherwise": [],
+  "playlists_measured_the_same": 5,
+  "under_the_title_differs": {
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "Target durations SHOULD be 6 seconds.": [
+    "All Variants",
+    "All Variants | All Audio Renditions"
+   ],
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ]
+  }
+ },
+ "h002": {
+  "class_differs": {},
+  "issues_a": 15,
+  "issues_a_alone": [
+   "Illegal MIME type",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided",
+   "The server MUST deliver playlists using gzip content-encoding"
+  ],
+  "issues_b": 20,
+  "issues_b_alone": [
+   "All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute",
+   "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+   "Deprecated MIME type",
+   "Rendition implies codec, but not present in variant",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS",
+   "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+   "The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO",
+   "The server SHOULD deliver playlists using gzip content-encoding"
+  ],
+  "issues_on_both": [
+   "Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.",
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.",
+   "I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI",
+   "Key frames (IDRs) SHOULD be present every two seconds",
+   "Media playlists SHOULD be delivered using TLS",
+   "Media segments SHOULD be delivered over TLS",
+   "Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)",
+   "Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.",
+   "Target durations SHOULD be 6 seconds.",
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "You SHOULD support stream failover"
+  ],
+  "messages_a": 6,
+  "messages_a_alone": [
+   [
+    "1",
+    "Illegal MIME type",
+    6
+   ]
+  ],
+  "messages_b": 8,
+  "messages_b_alone": [
+   [
+    "1",
+    "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+    1
+   ],
+   [
+    "2",
+    "Deprecated MIME type",
+    6
+   ],
+   [
+    "2",
+    "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+    1
+   ]
+  ],
+  "playlists_measured_otherwise": [],
+  "playlists_measured_the_same": 5,
+  "under_the_title_differs": {
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "Target durations SHOULD be 6 seconds.": [
+    "All Variants",
+    "All Variants | All Audio Renditions"
+   ],
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ]
+  }
+ },
+ "h003": {
+  "class_differs": {},
+  "issues_a": 15,
+  "issues_a_alone": [
+   "Illegal MIME type",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided",
+   "The server MUST deliver playlists using gzip content-encoding"
+  ],
+  "issues_b": 20,
+  "issues_b_alone": [
+   "All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute",
+   "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+   "Deprecated MIME type",
+   "Rendition implies codec, but not present in variant",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS",
+   "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+   "The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO",
+   "The server SHOULD deliver playlists using gzip content-encoding"
+  ],
+  "issues_on_both": [
+   "Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.",
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.",
+   "I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI",
+   "Key frames (IDRs) SHOULD be present every two seconds",
+   "Media playlists SHOULD be delivered using TLS",
+   "Media segments SHOULD be delivered over TLS",
+   "Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)",
+   "Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.",
+   "Target durations SHOULD be 6 seconds.",
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "You SHOULD support stream failover"
+  ],
+  "messages_a": 6,
+  "messages_a_alone": [
+   [
+    "1",
+    "Illegal MIME type",
+    6
+   ]
+  ],
+  "messages_b": 8,
+  "messages_b_alone": [
+   [
+    "1",
+    "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+    1
+   ],
+   [
+    "2",
+    "Deprecated MIME type",
+    6
+   ],
+   [
+    "2",
+    "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+    1
+   ]
+  ],
+  "playlists_measured_otherwise": [],
+  "playlists_measured_the_same": 5,
+  "under_the_title_differs": {
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "Target durations SHOULD be 6 seconds.": [
+    "All Variants",
+    "All Variants | All Audio Renditions"
+   ],
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ]
+  }
+ },
+ "h004": {
+  "class_differs": {},
+  "issues_a": 15,
+  "issues_a_alone": [
+   "Illegal MIME type",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided",
+   "The server MUST deliver playlists using gzip content-encoding"
+  ],
+  "issues_b": 20,
+  "issues_b_alone": [
+   "All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute",
+   "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+   "Deprecated MIME type",
+   "Rendition implies codec, but not present in variant",
+   "Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS",
+   "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+   "The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO",
+   "The server SHOULD deliver playlists using gzip content-encoding"
+  ],
+  "issues_on_both": [
+   "Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.",
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.",
+   "I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI",
+   "Key frames (IDRs) SHOULD be present every two seconds",
+   "Media playlists SHOULD be delivered using TLS",
+   "Media segments SHOULD be delivered over TLS",
+   "Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)",
+   "Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.",
+   "Target durations SHOULD be 6 seconds.",
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.",
+   "You SHOULD support stream failover"
+  ],
+  "messages_a": 6,
+  "messages_a_alone": [
+   [
+    "1",
+    "Illegal MIME type",
+    6
+   ]
+  ],
+  "messages_b": 8,
+  "messages_b_alone": [
+   [
+    "1",
+    "At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared",
+    1
+   ],
+   [
+    "2",
+    "Deprecated MIME type",
+    6
+   ],
+   [
+    "2",
+    "Stream SHOULD declare either subtitle or caption group attributes for all video variants",
+    1
+   ]
+  ],
+  "playlists_measured_otherwise": [],
+  "playlists_measured_the_same": 5,
+  "under_the_title_differs": {
+   "For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ],
+   "Target durations SHOULD be 6 seconds.": [
+    "All Variants",
+    "All Variants | All Audio Renditions"
+   ],
+   "The default video variant(s) SHOULD be the 2000 kb/s variant.": [
+    "Variant #1",
+    "Variant #5"
+   ]
+  }
+ }
+}

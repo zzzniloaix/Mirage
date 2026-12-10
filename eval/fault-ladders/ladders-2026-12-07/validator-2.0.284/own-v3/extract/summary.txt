@@ -1,0 +1,7 @@
+lines in the index: 4
+data files read: 4
+
+mediastreamvalidator messages: manifests, messages, level, code, text
+   4     4  MustAuth  433088  At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+   4    24  Should  351001  Deprecated MIME type
+   4     4  ShouldAuth  242528  Stream SHOULD declare either subtitle or caption group attributes for all video variants

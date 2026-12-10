@@ -1,0 +1,51 @@
+lines in the index: 2
+data files read: 2 ({'multivariant': 2})
+hlsreport pages read: 2
+
+mediastreamvalidator messages: manifests, level, comment
+   2  1  At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+   2  1  Measured peak bitrate is too far above the multivariant playlist declared value
+   2  2  PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF
+   2  2  Stream SHOULD declare either subtitle or caption group attributes for all video variants
+   2  3  Multivariant playlist SHOULD declare EXT-X-INDEPENDENT-SEGMENTS tag since all media playlists appear to be independent
+   1  1  Different target durations detected
+   1  1  EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG
+   1  2  Invalid attribute for #EXT-X-STREAM-INF
+
+hlsreport issues: manifests, class, title
+   2  must    At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared [#433088]
+   2  must    Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute [#1036]
+   2  must    I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI [#1019]
+   2  must    If EXT-X-INDEPENDENT-SEGMENTS is not in the multivariant playlist, then you MUST use the EXT-X-INDEPENDENT-SEGMENTS tag in all video media playlists [#1034]
+   2  must    Measured peak bitrate is too far above the multivariant playlist declared value [#-50043]
+   2  must    Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s. [#1038]
+   2  must    Rendition implies codec, but not present in variant [#1050]
+   2  must    The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO [#1024]
+   2  must    You MUST include the AVERAGE-BANDWIDTH attribute [#1035]
+   2  should  (Segment) You SHOULD use the recommended MIME types. [#1086]
+   2  should  All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute [#1049]
+   2  should  Audio data SHOULD be provided as an elementary audio stream or in fMP4 [#1009]
+   2  should  Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing. [#1016]
+   2  should  Key frames (IDRs) SHOULD be present every two seconds [#1006]
+   2  should  Media playlists SHOULD be delivered using TLS [#1042]
+   2  should  Media segments SHOULD be delivered over TLS [#1043]
+   2  should  Multivariant playlist SHOULD declare EXT-X-INDEPENDENT-SEGMENTS tag since all media playlists appear to be independent [#135042]
+   2  should  Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS) [#1041]
+   2  should  PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF [#-12274]
+   2  should  Stream SHOULD declare either subtitle or caption group attributes for all video variants [#242528]
+   2  should  Target durations SHOULD be 6 seconds. [#1054]
+   2  should  The server SHOULD deliver playlists using gzip content-encoding [#1039]
+   2  should  You SHOULD deliver video and audio as separate streams [#1030]
+   1  must    (Segment) Playlist vs segment duration mismatch [#-50060]
+   1  must    All video variants and renditions MUST have segment boundaries at the same points in time [#1078]
+   1  must    Different target durations detected [#-50065]
+   1  must    EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG [#433063]
+   1  must    The CODECS attribute MUST include every media format present [#1051]
+   1  should  All video variants SHOULD have identical aspect ratios [#1058]
+   1  should  All video variants and renditions SHOULD have segment boundaries at the same points in time [#1078]
+   1  should  For H.264 you SHOULD use High Profile in preference to Main or Baseline Profile [#1005]
+   1  should  For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant. [#1082]
+   1  should  For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant. [#1083]
+   1  should  Invalid attribute for #EXT-X-STREAM-INF [#-12274]
+   1  should  The default video variant(s) SHOULD be the 2000 kb/s variant. [#1008]
+   1  should  You SHOULD support stream failover [#1040]

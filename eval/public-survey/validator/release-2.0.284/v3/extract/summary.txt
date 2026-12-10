@@ -1,0 +1,13 @@
+lines in the index: 2
+data files read: 2
+
+mediastreamvalidator messages: manifests, messages, level, code, text
+   2     2  Advisory  135042  Multivariant playlist SHOULD declare EXT-X-INDEPENDENT-SEGMENTS tag since all media playlists appear to be independent
+   2     2  MustAuth  433088  At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+   2     9  MustAuth  435018  Measured peak bitrate is too far above the multivariant playlist declared value
+   2     9  Should  311002  PROGRAM-ID is deprecated
+   2     2  ShouldAuth  242528  Stream SHOULD declare either subtitle or caption group attributes for all video variants
+   1     8  Must  535024  Playlist vs segment duration mismatch
+   1     4  Must  536009  Different target durations detected
+   1     8  MustAuth  433063  EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG
+   1     5  Should  321018  Invalid attribute for variant

@@ -1,0 +1,42 @@
+id	where	level	code	domain	comment	detail	ref_data_id
+h001	root	3	135042	ValidatorErrorDomain	Multivariant playlist SHOULD declare EXT-X-INDEPENDENT-SEGMENTS tag since all media playlists appear to be independent		
+h001	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h001	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	Invalid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	Invalid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	Invalid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	Invalid attribute for #EXT-X-STREAM-INF		
+h001	root	2	-12274	CoreMediaErrorDomain	Invalid attribute for #EXT-X-STREAM-INF		
+h001	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h001	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 3675.17 kb/s, Multivariant playlist: 2149.28 kb/s, Error: 71.00	3
+h001	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 588.82 kb/s, Multivariant playlist: 460.56 kb/s, Error: 27.85	5
+h001	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 490.30 kb/s, Multivariant playlist: 246.44 kb/s, Error: 98.95	4
+h001	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 1078.97 kb/s, Multivariant playlist: 836.28 kb/s, Error: 29.02	6
+h001	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 10827.90 kb/s, Multivariant playlist: 6221.60 kb/s, Error: 74.04	7
+h001	variant 1	1	-50065	ValidatorErrorDomain	Different target durations detected	Target duration: 10 vs Target duration: 11	
+h001	variant 1	1	-50065	ValidatorErrorDomain	Different target durations detected	Target duration: 10 vs Target duration: 11	
+h001	variant 1	1	-50065	ValidatorErrorDomain	Different target durations detected	Target duration: 10 vs Target duration: 11	
+h001	variant 4	1	-50065	ValidatorErrorDomain	Different target durations detected	Target duration: 11 vs Target duration: 10	
+h016	root	3	135042	ValidatorErrorDomain	Multivariant playlist SHOULD declare EXT-X-INDEPENDENT-SEGMENTS tag since all media playlists appear to be independent		
+h016	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h016	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h016	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h016	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h016	root	2	-12274	CoreMediaErrorDomain	PROGRAM-ID has been deprecated and is no longer a valid attribute for #EXT-X-STREAM-INF		
+h016	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h016	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 751.69 kb/s, Multivariant playlist: 678.00 kb/s, Error: 10.87	4
+h016	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 239.39 kb/s, Multivariant playlist: 198.00 kb/s, Error: 20.90	7
+h016	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 751.69 kb/s, Multivariant playlist: 678.00 kb/s, Error: 10.87	3
+h016	root	1	-50043	ValidatorErrorDomain	Measured peak bitrate is too far above the multivariant playlist declared value	Measured: 239.39 kb/s, Multivariant playlist: 198.00 kb/s, Error: 20.90	8
+h016	variant 0	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 1	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 2	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 3	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 4	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 5	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 6	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		
+h016	variant 7	1	433063	ValidatorErrorDomain	EXT-X-PLAYLIST-TYPE must be specified for playlists which have an EXT-X-ENDLIST TAG		

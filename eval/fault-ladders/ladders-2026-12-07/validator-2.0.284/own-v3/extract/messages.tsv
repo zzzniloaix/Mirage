@@ -1,0 +1,33 @@
+id	where	level	code	domain	comment	detail	ref_data_id	repetitions
+h001	root /M01	ShouldAuth	242528		Stream SHOULD declare either subtitle or caption group attributes for all video variants			
+h001	root /M01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	playlist /M01/P01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	playlist /M01/P02	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	playlist /M01/P03	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	playlist /M01/P04	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	playlist /M01/P05	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h001	root /M01	MustAuth	433088		At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared			
+h002	root /M01	ShouldAuth	242528		Stream SHOULD declare either subtitle or caption group attributes for all video variants			
+h002	root /M01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	playlist /M01/P01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	playlist /M01/P02	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	playlist /M01/P03	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	playlist /M01/P04	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	playlist /M01/P05	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h002	root /M01	MustAuth	433088		At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared			
+h003	root /M01	ShouldAuth	242528		Stream SHOULD declare either subtitle or caption group attributes for all video variants			
+h003	root /M01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	playlist /M01/P01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	playlist /M01/P02	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	playlist /M01/P03	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	playlist /M01/P04	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	playlist /M01/P05	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h003	root /M01	MustAuth	433088		At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared			
+h004	root /M01	ShouldAuth	242528		Stream SHOULD declare either subtitle or caption group attributes for all video variants			
+h004	root /M01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	playlist /M01/P01	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	playlist /M01/P02	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	playlist /M01/P03	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	playlist /M01/P04	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	playlist /M01/P05	Should	351001		Deprecated MIME type	{"mimeType": "application/x-mpegurl"}		
+h004	root /M01	MustAuth	433088		At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared			

@@ -1,0 +1,152 @@
+h001: measured peak, mean and segments the same on 5 of 5 media playlists
+  hlsreport issues: 15 in A, 20 in B, 12 titles on both pages
+    both: Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+    both: For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+    both: Key frames (IDRs) SHOULD be present every two seconds
+    both: Media playlists SHOULD be delivered using TLS
+    both: Media segments SHOULD be delivered over TLS
+    both: Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+    both: Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+    both: Target durations SHOULD be 6 seconds.
+        A: All Variants
+        B: All Variants | All Audio Renditions
+    both: The default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: You SHOULD support stream failover
+    A alone (must): Illegal MIME type  [All Variants, MIME type: application/x-mpegurl | Multivariant Playlist, MIME type: application/x-mpegurl]
+    A alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided  [Multivariant Playlist]
+    A alone (must): The server MUST deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+    B alone (should): All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute  [All Audio Renditions]
+    B alone (must): At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared  [Multivariant Playlist]
+    B alone (should): Deprecated MIME type  [All Variants, mimeType:application/x-mpegurl | Multivariant Playlist, mimeType:application/x-mpegurl]
+    B alone (must): Rendition implies codec, but not present in variant  [Variant #1 Rendition #6,  no codec of type Audio | Variant #1 Rendition #7,  no codec of type Closed-Captions | Variant #2 Rendition #6,  no codec of type Audio | Variant #2 Rendition #7,  no codec of type Closed-Captions | Variant #3 Rendition #6,  no codec of type Audio | Variant #3 Rendition #7,  no codec of type Closed-Captions | Variant #4 Rendition #6,  no codec of type Audio | Variant #4 Rendition #7,  no codec of type Closed-Captions | Variant #5 Rendition #6,  no codec of type Audio | Variant #5 Rendition #7,  no codec of type Closed-Captions]
+    B alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS  [Multivariant Playlist]
+    B alone (should): Stream SHOULD declare either subtitle or caption group attributes for all video variants  [Multivariant Playlist]
+    B alone (must): The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO  [Multivariant Playlist Stream Definition for All Renditions]
+    B alone (should): The server SHOULD deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+  validator messages: 6 in A, 8 in B
+    A alone, 6 x: level 1: Illegal MIME type
+    B alone, 1 x: level 1: At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+    B alone, 6 x: level 2: Deprecated MIME type
+    B alone, 1 x: level 2: Stream SHOULD declare either subtitle or caption group attributes for all video variants
+h002: measured peak, mean and segments the same on 5 of 5 media playlists
+  hlsreport issues: 15 in A, 20 in B, 12 titles on both pages
+    both: Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+    both: For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+    both: Key frames (IDRs) SHOULD be present every two seconds
+    both: Media playlists SHOULD be delivered using TLS
+    both: Media segments SHOULD be delivered over TLS
+    both: Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+    both: Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+    both: Target durations SHOULD be 6 seconds.
+        A: All Variants
+        B: All Variants | All Audio Renditions
+    both: The default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: You SHOULD support stream failover
+    A alone (must): Illegal MIME type  [All Variants, MIME type: application/x-mpegurl | Multivariant Playlist, MIME type: application/x-mpegurl]
+    A alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided  [Multivariant Playlist]
+    A alone (must): The server MUST deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+    B alone (should): All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute  [All Audio Renditions]
+    B alone (must): At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared  [Multivariant Playlist]
+    B alone (should): Deprecated MIME type  [All Variants, mimeType:application/x-mpegurl | Multivariant Playlist, mimeType:application/x-mpegurl]
+    B alone (must): Rendition implies codec, but not present in variant  [Variant #1 Rendition #6,  no codec of type Audio | Variant #1 Rendition #7,  no codec of type Closed-Captions | Variant #2 Rendition #6,  no codec of type Audio | Variant #2 Rendition #7,  no codec of type Closed-Captions | Variant #3 Rendition #6,  no codec of type Audio | Variant #3 Rendition #7,  no codec of type Closed-Captions | Variant #4 Rendition #6,  no codec of type Audio | Variant #4 Rendition #7,  no codec of type Closed-Captions | Variant #5 Rendition #6,  no codec of type Audio | Variant #5 Rendition #7,  no codec of type Closed-Captions]
+    B alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS  [Multivariant Playlist]
+    B alone (should): Stream SHOULD declare either subtitle or caption group attributes for all video variants  [Multivariant Playlist]
+    B alone (must): The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO  [Multivariant Playlist Stream Definition for All Renditions]
+    B alone (should): The server SHOULD deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+  validator messages: 6 in A, 8 in B
+    A alone, 6 x: level 1: Illegal MIME type
+    B alone, 1 x: level 1: At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+    B alone, 6 x: level 2: Deprecated MIME type
+    B alone, 1 x: level 2: Stream SHOULD declare either subtitle or caption group attributes for all video variants
+h003: measured peak, mean and segments the same on 5 of 5 media playlists
+  hlsreport issues: 15 in A, 20 in B, 12 titles on both pages
+    both: Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+    both: For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+    both: Key frames (IDRs) SHOULD be present every two seconds
+    both: Media playlists SHOULD be delivered using TLS
+    both: Media segments SHOULD be delivered over TLS
+    both: Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+    both: Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+    both: Target durations SHOULD be 6 seconds.
+        A: All Variants
+        B: All Variants | All Audio Renditions
+    both: The default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: You SHOULD support stream failover
+    A alone (must): Illegal MIME type  [All Variants, MIME type: application/x-mpegurl | Multivariant Playlist, MIME type: application/x-mpegurl]
+    A alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided  [Multivariant Playlist]
+    A alone (must): The server MUST deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+    B alone (should): All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute  [All Audio Renditions]
+    B alone (must): At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared  [Multivariant Playlist]
+    B alone (should): Deprecated MIME type  [All Variants, mimeType:application/x-mpegurl | Multivariant Playlist, mimeType:application/x-mpegurl]
+    B alone (must): Rendition implies codec, but not present in variant  [Variant #1 Rendition #6,  no codec of type Audio | Variant #1 Rendition #7,  no codec of type Closed-Captions | Variant #2 Rendition #6,  no codec of type Audio | Variant #2 Rendition #7,  no codec of type Closed-Captions | Variant #3 Rendition #6,  no codec of type Audio | Variant #3 Rendition #7,  no codec of type Closed-Captions | Variant #4 Rendition #6,  no codec of type Audio | Variant #4 Rendition #7,  no codec of type Closed-Captions | Variant #5 Rendition #6,  no codec of type Audio | Variant #5 Rendition #7,  no codec of type Closed-Captions]
+    B alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS  [Multivariant Playlist]
+    B alone (should): Stream SHOULD declare either subtitle or caption group attributes for all video variants  [Multivariant Playlist]
+    B alone (must): The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO  [Multivariant Playlist Stream Definition for All Renditions]
+    B alone (should): The server SHOULD deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+  validator messages: 6 in A, 8 in B
+    A alone, 6 x: level 1: Illegal MIME type
+    B alone, 1 x: level 1: At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+    B alone, 6 x: level 2: Deprecated MIME type
+    B alone, 1 x: level 2: Stream SHOULD declare either subtitle or caption group attributes for all video variants
+h004: measured peak, mean and segments the same on 5 of 5 media playlists
+  hlsreport issues: 15 in A, 20 in B, 12 titles on both pages
+    both: Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+    both: For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+    both: Key frames (IDRs) SHOULD be present every two seconds
+    both: Media playlists SHOULD be delivered using TLS
+    both: Media segments SHOULD be delivered over TLS
+    both: Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+    both: Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+    both: Target durations SHOULD be 6 seconds.
+        A: All Variants
+        B: All Variants | All Audio Renditions
+    both: The default video variant(s) SHOULD be the 2000 kb/s variant.
+        A: Variant #1
+        B: Variant #5
+    both: You SHOULD support stream failover
+    A alone (must): Illegal MIME type  [All Variants, MIME type: application/x-mpegurl | Multivariant Playlist, MIME type: application/x-mpegurl]
+    A alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided  [Multivariant Playlist]
+    A alone (must): The server MUST deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+    B alone (should): All audio EXT-X-MEDIA tags SHOULD have a CHANNELS attribute  [All Audio Renditions]
+    B alone (must): At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared  [Multivariant Playlist]
+    B alone (should): Deprecated MIME type  [All Variants, mimeType:application/x-mpegurl | Multivariant Playlist, mimeType:application/x-mpegurl]
+    B alone (must): Rendition implies codec, but not present in variant  [Variant #1 Rendition #6,  no codec of type Audio | Variant #1 Rendition #7,  no codec of type Closed-Captions | Variant #2 Rendition #6,  no codec of type Audio | Variant #2 Rendition #7,  no codec of type Closed-Captions | Variant #3 Rendition #6,  no codec of type Audio | Variant #3 Rendition #7,  no codec of type Closed-Captions | Variant #4 Rendition #6,  no codec of type Audio | Variant #4 Rendition #7,  no codec of type Closed-Captions | Variant #5 Rendition #6,  no codec of type Audio | Variant #5 Rendition #7,  no codec of type Closed-Captions]
+    B alone (must): Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided, except on visionOS  [Multivariant Playlist]
+    B alone (should): Stream SHOULD declare either subtitle or caption group attributes for all video variants  [Multivariant Playlist]
+    B alone (must): The LANGUAGE attribute MUST be included in every EXT-X-MEDIA tag that does not have TYPE=VIDEO  [Multivariant Playlist Stream Definition for All Renditions]
+    B alone (should): The server SHOULD deliver playlists using gzip content-encoding  [All Variants | Multivariant Playlist]
+  validator messages: 6 in A, 8 in B
+    A alone, 6 x: level 1: Illegal MIME type
+    B alone, 1 x: level 1: At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared
+    B alone, 6 x: level 2: Deprecated MIME type
+    B alone, 1 x: level 2: Stream SHOULD declare either subtitle or caption group attributes for all video variants

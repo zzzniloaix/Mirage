@@ -1,0 +1,4 @@
+http://127.0.0.1:8765/none/master.m3u8	hls	fault-ladders
+http://127.0.0.1:8765/starved/master.m3u8	hls	fault-ladders
+http://127.0.0.1:8765/adlow/master.m3u8	hls	fault-ladders
+http://127.0.0.1:8765/packetloss/master.m3u8	hls	fault-ladders
