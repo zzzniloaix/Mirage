@@ -117,3 +117,15 @@ On the 512x288 rung, whose start differs from the reference's, equal timestamps 
 ## Key frames against the reference's: run-2026-12-07/h001/keyframe_offsets.txt
 
 `keyframe_offsets.py` reads a timeline document and sets each rung's key frames against the reference's, apart for those at segment starts and those inside segments, which an encoder puts at scene cuts as a rule. On `x36xhzz` the same lateness shows without scoring anything at other offsets: of the 108 key frames inside segments of the 720p rung, 104 sit exactly one reference frame after one of the reference's and 3 at the same frame; of the 848x480 rung's 108, 102 sit two frames after. At segment starts, 61 of the 720p rung's 64 key frames are at the reference's frame.
+
+## Three ladders that the count does not flag: key-frame-controls-2026-12-10/
+
+`origin_evidence.py`'s case `offsets` measures any pair of a ladder report as `x36_hd` was measured: FFmpeg's libvmaf over the first 45 s, with the rung's frame k against the reference's frame k + o. On 2026-12-10 it was run, for o from -2 to 2, on one rung of each of three ladders on which `clocks_and_keyframes.py` finds no displaced rung, the pair with the highest mean of each run in `run-2026-12-07/`: `h024` (pair 0, 768x432 against 1280x720 at 24 fps), `h346` (pair 2, 1280x720 against 1920x1080) and `h167` (pair 2, 2026x1080 against 3840x2048). Each ladder's directory has `summary.txt`, `summary.json` and the case's commands, probes and libvmaf logs. The mean VMAF at each offset:
+
+| Ladder | o -2 | o -1 | o 0 | o +1 | o +2 |
+|---|---|---|---|---|---|
+| `h024` | 28.7 | 44.4 | 88.4 | 43.8 | 27.8 |
+| `h346` | 20.5 | 39.5 | 80.8 | 39.1 | 20.3 |
+| `h167` | 33.0 | 46.7 | 81.2 | 45.3 | 31.8 |
+
+In all three the two inputs' videos start at the same timestamp, so equal timestamps are o 0, and o 0 has the highest mean, by 34.6 points or more over either neighbour. On the 720p rung of `h001` (`x36xhzz`), which the count flags, the highest mean is at o -1 (85.1, against 70.1 at o 0; `time-origin-2026-12-07/summary.txt`). Of the three rungs' key frames inside segments near one of the reference's, 216 of 216, 54 of 54 and 7 of 11 sit on it (`run-2026-12-07/clocks_and_keyframes.json`). Limits: one rung of each ladder and its first 45 s, each run made once; no log of a run has a line.

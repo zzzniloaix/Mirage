@@ -4,7 +4,8 @@
 usage: python3 -I origin_evidence.py --out <new dir> [--after <mirage_vmaf>] [--before <mirage_vmaf>]
            [--pts-shift-report <ladder report> --pts-shift-pair N]
            [--x36-report <ladder report> --x36-low-pair N --x36-hd-pair N --x36-hq-pair N]
-           [--only synthetic,pts_shift,x36_low,x36_hd,x36_hq] [--ffmpeg ffmpeg] [--ffprobe ffprobe]
+           [--offsets-report <ladder report> --offsets-pair N --offsets-name NAME [--offsets -2,-1,0,1,2]]
+           [--only synthetic,pts_shift,x36_low,x36_hd,x36_hq,offsets] [--ffmpeg ffmpeg] [--ffprobe ffprobe]
            [--threads 8] [--seconds 45]
 
 Four cases, each in <out>/<case>/ with every command, its exit status and its
@@ -32,6 +33,10 @@ log, and <out>/summary.json and summary.txt with the figures:
               k + s, for s from -2 to 2, over the first --seconds seconds.
   x36_hq      Another rung at the reference's frame rate, of the same ladder, the
               same way, for s from -3 to 1.
+  offsets     Pair N of any ladder report, measured as x36_hd and x36_low are, at the
+              offsets --offsets gives, in <out>/<NAME>/: for a ladder to set beside
+              the one above. Where a rung's pictures go with its timestamps, the
+              offset of equal timestamps is the one with the highest mean.
 
 FFmpeg's side is the command of eval/consistency/vmafdelta.py: the distorted
 input first, scaled to the reference's size with bicubic interpolation, both in
@@ -189,9 +194,9 @@ def case_pts_shift(out, a):
     return res
 
 
-def case_x36(out, a, name, pair, offsets):
+def case_x36(out, a, name, pair, offsets, report=None):
     c = Case(out, name)
-    ref, dis, _, p = pair_of(a["x36_report"], pair)
+    ref, dis, _, p = pair_of(report or a["x36_report"], pair)
     rs, rr, w, h = video_start(c, a, ref, "ref")
     ds, dr, _, _ = video_start(c, a, dis, "dis")
     step = rr / dr                       # reference frames per distorted frame: 2 or 1
@@ -233,8 +238,11 @@ def main():
          "seconds": int(opt("--seconds", "45")), "after": opt("--after"), "before": opt("--before"),
          "pts_shift_report": opt("--pts-shift-report"), "pts_shift_pair": int(opt("--pts-shift-pair", "-1")),
          "x36_report": opt("--x36-report"), "x36_low_pair": int(opt("--x36-low-pair", "-1")),
-         "x36_hd_pair": int(opt("--x36-hd-pair", "-1")), "x36_hq_pair": int(opt("--x36-hq-pair", "-1"))}
-    for k in ("after", "before", "pts_shift_report", "x36_report"):
+         "x36_hd_pair": int(opt("--x36-hd-pair", "-1")), "x36_hq_pair": int(opt("--x36-hq-pair", "-1")),
+         "offsets_report": opt("--offsets-report"), "offsets_pair": int(opt("--offsets-pair", "-1")),
+         "offsets_name": opt("--offsets-name", "offsets"),
+         "offsets": [int(x) for x in opt("--offsets", "-2,-1,0,1,2").split(",")]}
+    for k in ("after", "before", "pts_shift_report", "x36_report", "offsets_report"):
         if a[k]:
             a[k] = os.path.abspath(a[k])
     programs = {}
@@ -246,7 +254,7 @@ def main():
     if os.path.exists(out) and os.listdir(out):
         die(f"{out} is not empty")
     os.makedirs(out, exist_ok=True)
-    only = (opt("--only") or "synthetic,pts_shift,x36_low,x36_hd,x36_hq").split(",")
+    only = (opt("--only") or "synthetic,pts_shift,x36_low,x36_hd,x36_hq,offsets").split(",")
     summary = {"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "model": MODEL,
                "mirage_vmaf_sha256": programs, "cases": {}}
     v = subprocess.run([a["ffmpeg"], "-hide_banner", "-version"], capture_output=True, text=True).stdout.splitlines()
@@ -261,6 +269,9 @@ def main():
         summary["cases"]["x36_hd"] = case_x36(out, a, "x36_hd", a["x36_hd_pair"], [-2, -1, 0, 1, 2])
     if "x36_hq" in only and a["x36_report"] and a["x36_hq_pair"] >= 0:
         summary["cases"]["x36_hq"] = case_x36(out, a, "x36_hq", a["x36_hq_pair"], [-3, -2, -1, 0, 1])
+    if "offsets" in only and a["offsets_report"] and a["offsets_pair"] >= 0:
+        summary["cases"][a["offsets_name"]] = case_x36(out, a, a["offsets_name"], a["offsets_pair"], a["offsets"],
+                                                       a["offsets_report"])
     summary["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     with open(os.path.join(out, "summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=1, sort_keys=True)
