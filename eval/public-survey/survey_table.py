@@ -43,6 +43,16 @@ The excess of a bit-rate finding is (measured - declared) / declared, so that
 For HLS the measured value is the variant's peak segment bit rate as the report
 has it; for DASH it is the bit rate the Representation's segments need with the
 MPD's @minBufferTime (need_bps).
+
+How much the count of reports with an error owes to that one rule and to a few
+hosts is counted too ("what the count of reports with an error rests on"): the
+reports whose every error is of the bit-rate category, and those of them whose
+largest excess is no more than 10%; the reports that still hold an error when
+the rule allows 10%, and when the rule is left out; the hosts with the most
+reports with an error; and the reports for which no segment was read (no
+playlist of an HLS report has a read, of a variant or of a rendition, and no
+Representation of a DASH report a segment read), where the checks of sizes
+and of the manifest alone ran.
 """
 import collections, json, os, re, sys, urllib.parse
 
@@ -187,6 +197,10 @@ def main():
     limit_errors = collections.Counter()
     worst_short = {}                              # manifest -> largest excess over the declared rate
     short_kinds = collections.defaultdict(set)    # manifest -> track kinds with a shortfall
+    bitrate_cat = {"hls": "BANDWIDTH below the measured peak", "dash": "@bandwidth below what the segments need"}
+    rate_errors, other_errors = collections.Counter(), collections.Counter()   # manifest -> error findings
+    error_host = {}                               # manifest with an error -> host
+    nothing_read = []                             # reports for which no segment was read
     for ident in sorted(rows):
         p, d = rows[ident]
         kind, url = p[1], p[8]
@@ -218,12 +232,15 @@ def main():
                     limit_findings += 1
                     limit_errors[kind] += 1 if sev == "error" else 0
                     continue
-                hit = False
+                hit = of_the_rate = False
                 for ck, name, sevs, pats in CATEGORIES:
                     if ck == kind and sev in sevs and any(re.search(x, title) for x in pats):
                         if sev == "error" or name not in found:
                             found[name] = sev
                         hit = True
+                        of_the_rate = of_the_rate or name == bitrate_cat[kind]
+                if sev == "error":
+                    (rate_errors if of_the_rate else other_errors)[ident] += 1
                 if not hit:
                     unmapped[(kind, sev, re.sub(r"[-+]?\d+(\.\d+)?", "<n>", title)[:90])].add(ident)
             for name in sorted(found):
@@ -242,13 +259,16 @@ def main():
             if errors:
                 with_error[kind] += 1
                 hosts_error[kind].add(host)
+                error_host[ident] = host
+            if not (sum((x.get("measured") or {}).get("segments_read") or 0 for x in doc.get("representations", []))
+                    + sum(len(x.get("reads") or []) for x in doc.get("playlists", []))):
+                nothing_read.append(ident)
             if errors + warnings - limit_findings > 0:
                 with_error_or_warning[kind] += 1
         outcome_rows.append([ident, kind, host, oc, os.path.basename(os.path.normpath(d)),
                              str(errors), str(warnings), str(limit_findings), url])
 
     kind_of = {r[0]: r[1] for r in outcome_rows}
-    bitrate_cat = {"hls": "BANDWIDTH below the measured peak", "dash": "@bandwidth below what the segments need"}
     bands = {}
     for kind in ("hls", "dash"):
         ids = cat_err_ids[(kind, bitrate_cat[kind])]
@@ -275,6 +295,20 @@ def main():
     for ident, names in err_cats_of.items():
         if len(names) == 1:
             solo[(kind_of[ident], next(iter(names)))] += 1
+    rate_alone = sorted(i for i in error_host if rate_errors[i] and not other_errors[i])
+    by_host = collections.Counter(error_host.values()).most_common()
+    rests_on = {
+        "reports_with_an_error": len(error_host),
+        "the_bit_rate_is_their_only_error": len(rate_alone),
+        "of_them_with_no_excess_above_10%": sum(1 for i in rate_alone if worst_short.get(i, 0.0) <= 0.10),
+        "with_an_error_when_the_bit_rate_rule_allows_10%": sum(1 for i in error_host
+                                                               if other_errors[i] or worst_short.get(i, 0.0) > 0.10),
+        "with_an_error_without_the_bit_rate_rule": sum(1 for i in error_host if other_errors[i]),
+        "hosts_by_reports_with_an_error": [{"host": h, "reports_with_an_error": n} for h, n in by_host],
+        "reports_for_which_no_segment_was_read": {"all": len(nothing_read),
+                                                  "hls": sum(1 for i in nothing_read if kind_of[i] == "hls"),
+                                                  "dash": sum(1 for i in nothing_read if kind_of[i] == "dash")},
+    }
 
     with open(os.path.join(out, "outcome.tsv"), "w", encoding="utf-8") as f:
         f.write("id\tkind\thost\toutcome\tscan\terrors\twarnings\tof_them_limits_of_the_check\turl\n")
@@ -323,6 +357,17 @@ def main():
                        f"entries by track: {b['entries_by_track']}" if kind == "dash" else "")
                     + (f"; without a listed shortfall: {b['manifests_without_a_listed_shortfall']}"
                        if b["manifests_without_a_listed_shortfall"] else "") + "\n")
+        f.write("\nwhat the count of reports with an error rests on:\n")
+        f.write(f"  {rests_on['reports_with_an_error']} reports with an error; the bit rate is the only error of "
+                f"{rests_on['the_bit_rate_is_their_only_error']}, and {rests_on['of_them_with_no_excess_above_10%']} of "
+                f"those have no excess above 10%\n")
+        f.write(f"  with an error when the bit-rate rule allows 10%: "
+                f"{rests_on['with_an_error_when_the_bit_rate_rule_allows_10%']}; without the bit-rate rule: "
+                f"{rests_on['with_an_error_without_the_bit_rate_rule']}\n")
+        f.write("  hosts by their reports with an error: " + ", ".join(f"{h} {n}" for h, n in by_host) + "\n")
+        f.write(f"  reports for which no segment was read: {len(nothing_read)} "
+                f"(hls {rests_on['reports_for_which_no_segment_was_read']['hls']}, "
+                f"dash {rests_on['reports_for_which_no_segment_was_read']['dash']})\n")
         f.write("\nthe bit-rate category of each kind, by host: manifests with it / reports\n")
         for kind in ("hls", "dash"):
             c = collections.Counter(r[2] for r in cat_rows if r[1] == kind and r[3] == bitrate_cat[kind])
@@ -363,6 +408,7 @@ def main():
                         "manifests_with_no_error_of_another_category": solo[(kind, name)]}
                        for kind, name, _, _ in CATEGORIES],
         "bit_rate_errors": bands,
+        "what_the_count_of_reports_with_an_error_rests_on": rests_on,
         "category_by_host": {
             f"{kind}: {name}": [{"host": host, "manifests": k, "reports": per_host[(kind, host)]}
                                 for host, k in collections.Counter(

@@ -1,0 +1,75 @@
+started_utc 2026-12-08T22:16:55Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-08T22:25:00Z
+started_utc 2026-12-08T22:30:01Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-08T22:50:36Z
+started_utc 2026-12-09T01:26:38Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-09T01:54:31Z
+started_utc 2026-12-10T09:44:14Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T09:44:41Z
+started_utc 2026-12-10T09:49:42Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T09:50:10Z
+started_utc 2026-12-10T09:55:13Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T10:06:51Z
+note 2026-12-10: the lines of d275 and d276 were taken out of index.tsv and those manifests run again: this machine slept through part of their runs of 2026-12-08 and 2026-12-09 (index.tsv had 491.8 s and 10.5 s for them, counted while awake, where the checker's own clock had 1234.8 s and 664.5 s), and requests of both timed out. d271 and d109 are run here again because their runs in scan-2026-12-07-retry429 overlapped a drop of this machine's network: the checker's output names the manifest's own host as not resolved during both.
+started_utc 2026-12-10T11:11:31Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T11:12:34Z
+started_utc 2026-12-10T11:28:20Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T11:41:38Z
+started_utc 2026-12-10T11:51:39Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T12:04:52Z
+started_utc 2026-12-10T12:14:53Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T12:35:20Z
+note 2026-12-10: the line of d276 was taken out of index.tsv a second time and the manifest run again: its run of 11:11:31Z began while this machine's lid was shut and went through two of its maintenance wakes (index.tsv had 22.7 s for it, counted while awake, where the checker's own clock had 61.2 s), and a video segment it then asked for was no longer listed.
+started_utc 2026-12-10T14:40:56Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T14:41:12Z
+note 2026-12-10: the line of d109 was taken out of index.tsv and the manifest run again once the host counted this address's requests anew: in its run of 12:14:53Z the host answered 429 Too Many Requests part-way, after the other runs of that day, and the report sized 859 of the 5400 segments. The host allows an address 10000 requests in an interval (24 hours by the default in the simulator's source, cmd/livesim2/app/config.go); its page /reqcount, read at 13:45:43Z, said '14555 (max 10000) until 10 Dec 26 14:39 UTC'.
+started_utc 2026-12-10T14:41:28Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool hls wt-main/build/macos-release/mirage_hlscheck sha256 12f63da36ed01465fd8d5d0727fed411873431f9b7515e71844e845171c0909f
+tool dash wt-main/build/macos-release/mirage_dashcheck sha256 b85636e1a01bd78041f406c9919e281ecb4cb679b75e393be66cadec31f47e37
+timeout_s 1800.0 jobs 1 extra '' manifests 1 todo 1
+finished_utc 2026-12-10T15:01:51Z

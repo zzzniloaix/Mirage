@@ -1,0 +1,20 @@
+{
+ "after": "scan-2026-12-05-fix",
+ "before": [
+  "scan-2026-12-04",
+  "scan-2026-12-04-pass2"
+ ],
+ "error_findings_gone": 6,
+ "error_findings_new": 2,
+ "manifests": [
+  "h025",
+  "h026",
+  "h131",
+  "h344",
+  "h366",
+  "h367"
+ ],
+ "manifests_rerun": 6,
+ "manifests_with_a_changed_peak": 6,
+ "variants_with_a_changed_peak": 8
+}
