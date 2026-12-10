@@ -1305,8 +1305,20 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Alternatives**: (a) Every input from the start of the streams `ffmpeg` would enable, in every mode: the agent recommended this first, and withdrew it after measuring a second public stream on which it pairs worse than equal timestamps do. The container's start as before, with the difference documented. (b) Other clips and encoder settings. (c) Other values, or no sweep. (d) The tools' output committed whole; nothing committed before the paper is accepted. (e) Phase 5 first. (f) A wider `kRateSlack`; the estimate as it was, with the frame-rate findings left out of the paper.
 - **Rationale**: as the agent recommended. (a) On one public test stream the rungs' video starts at the same timestamp and their audio does not, and measuring from the container's start pairs every frame of a pair several frames off; on another, the rungs' video starts differ by a frame of the faster rungs while their containers' starts are equal, and there the `ffmpeg` rule pairs worse than equal timestamps. Equal timestamps are right on both, and are what the HLS specification requires of a ladder; an explicit pair or a mezzanine has no such requirement, and there the `ffmpeg` program's result is the one a reader can reproduce. The records of these measurements are not committed yet: MEASUREMENT PENDING. (b) Openly licensed content with a lossless source, so that a mezzanine exists; an ad from other content, so that the splice is a change of content; faults of the kinds the timeline's sources can show, each at a place the layout records. (c) The values of Phase 3's acceptance tests, and the sweep shows what the count of drops owes to T. (d) The numbers a document quotes come from committed outputs (hard rule 2 of the work order); the tools' own pages and data files are large and are Apple's. (e) The paper's deadline. (f) The estimate over a whole segment turns an irregular first or last timestamp into a frame-rate finding; the median interval does not, and still tells 30 from 30000/1001.
 - **Correction** (2026-12-07, after the owner's answer): the Rationale's "Equal timestamps are right on both" says more than the measurement shows, and the agent's words to the owner on 2026-12-04, that on the second stream the frames of equal timestamps score highest, were wrong: in that first measurement the agent had labelled its frame offsets one frame off. Measured again (`eval/public-ladders/time-origin-2026-12-07/summary.txt`), a rung at half the reference's frame rate scores, over its first 45 s, higher with equal timestamps than with either of the other two origins, and higher still one reference frame earlier; a rung at the reference's frame rate, whose timestamps equal the reference's frame for frame, also scores highest one frame earlier. That stream's rungs show their pictures a frame late against their timestamps. So equal timestamps are the specification's rule and what a player shows at a switch, and of the three origins they score highest there; they are not the alignment at which that stream's pictures match best. The owner is asked whether (a) stands as decided; the agent's recommendation is that it does, with the lateness reported as a defect of the stream.
+- **Decided** (2026-12-10, D-134): (a) stands as decided, which answers the Correction's question, and (f)'s estimate is the one P-100 builds, with its allowance for the time base's resolution.
 - **Who**: owner, adopting the agent's recommendation
 - **Date**: 2026-12-07
+
+### D-134 D-133 (a) stands after its Correction, and the process choices P-098 to P-103 are confirmed
+
+- **Decision**
+  - (a) D-133 (a) stands as decided. A ladder scored against its top rung pairs frames of equal presentation timestamps, and `mirage_vmaf` does not look for the offset at which the pictures of two rungs match best. Where a stream's rungs show their pictures late against their timestamps, as those of the stream of D-133's Correction do, the scores are those of the frames a player shows together at a switch, and the lateness is reported as a defect of the stream.
+  - (b) The agent's measurement and process choices P-098 to P-103 are confirmed as their entries state them, P-100 and P-102 with their Additions. For P-100 this answers the question its Status line asked: the estimate and the allowance for the time base's resolution, as built, stand for D-133 (f).
+- **Owner's words**, translated by the agent: "1 and 2: all as recommended, then", on 2026-12-10, in answer to the agent's list of 2026-12-08, whose first item was (a) with the measurements below and whose second was the six entries, a line for each.
+- **Alternatives**: (a) A search of a few frames either way for the offset at which a pair scores highest, which the agent named and did not recommend. (b) None was put to the owner but to leave an entry pending.
+- **Rationale**: as the agent recommended. (a) Equal timestamps are what RFC 8216 requires of a ladder and what a player shows at a switch. A search would take the pairing from the scores it is there to produce, raise the scores of rungs whose pictures are late, and leave the lateness out of the report. The measurements the list gave, to one decimal there, are means of FFmpeg's libvmaf over the first 45 s of mux's `x36xhzz` against its 1080p rung: the 512x288 rung 28.599 from each input's own start, 35.400 at equal timestamps and 41.474 one reference frame earlier (`eval/public-ladders/time-origin-2026-12-07/summary.txt`); the 848x480 rung 46.682 at equal timestamps and 63.398 two reference frames earlier (`eval/public-ladders/time-origin-2026-12-07-hq/summary.txt`). (b) Each entry states what was built or measured and where its tests or records are.
+- **Who**: owner, adopting the agent's recommendation
+- **Date**: 2026-12-10
 
 ---
 
@@ -3079,7 +3091,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `tests/test_hls_conform.cpp`, "analyze_conformance: an audio-only variant and its audio group are not added up": a variant listed again in its own group, a smaller and a larger rendition beside it, an unread playlist with and without CODECS, and a video variant of the same group, which is unchanged. No record of the unit test suite at `3276558` is committed: MEASUREMENT PENDING.
 - **Who**: agent
 - **Date**: 2026-12-04
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-10, D-134)
 
 ### P-099 The scorer's two time origins as built (D-133 (a))
 
@@ -3094,7 +3106,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `tests/test_vmaf_align.cpp`, "a common origin pairs frames of equal timestamps, in every sequence (D-133)"; `tests/test_vmaf_analyzer.cpp`, "an MPEG-TS input starts at its video, whatever its audio does (D-133)" and "with a common origin, frames of equal timestamps pair (D-133)"; `tests/test_vmaf_ladder.cpp`, the two modes' origins. The first of the analyzer's cases fails with the origin as it was, in a build that was not committed. No record of the unit test suite at these commits is committed, nor a comparison with FFmpeg's libvmaf on the streams that showed the defect when this entry was written; that comparison is now `eval/public-ladders/time-origin-2026-12-07/` (`summary.txt`).
 - **Who**: agent
 - **Date**: 2026-12-07
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-10, D-134)
 
 ### P-100 The checks' frame-rate estimate as built: the median of half-segment spans (D-133 (f))
 
@@ -3106,7 +3118,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Addition** (2026-12-07): the estimate alone left one of the survey's false findings, on a stream whose timestamps tick in 1/600 s: a frame of 90 fps is 6 or 7 such ticks, and over the second and a half the rate is taken from, one tick is a tenth of a frame per second, fifty times `kRateSlack`. No estimate from those timestamps tells 90.00 from 90.04. `hls::frame_rate_of()` now returns, with the rate, the resolution the time base gives it, one tick on the median span, and both checks allow that resolution beside `kRateSlack` (`ab05bcb`). `kRateSlack` itself is as D-084 has it; at MPEG-TS's 1/90000 s the resolution is far below it and nothing changes. The seven manifests the old estimate flagged, run again: `eval/public-survey/table-2026-12-07/framerate_effect.txt`.
 - **Who**: agent
 - **Date**: 2026-12-07
-- **Status**: pending owner confirmation; the owner is asked whether the estimate and the allowance for the time base's resolution, as built, stand for D-133 (f)
+- **Status**: confirmed by the owner (2026-12-10, D-134): the estimate and the allowance for the time base's resolution, as built, stand for D-133 (f)
 
 ### P-101 The survey of public manifests: its population, its records and what of them is committed (D-133 (d))
 
@@ -3121,7 +3133,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `eval/public-survey/table-2026-12-07/survey.txt` and `eval/public-survey/validator/result-2026-12-07/`, as `eval/public-survey/README.md` quotes them. Six manifests of one host are still refused for the rate of requests and are being tried again; the tables are made again when they answer.
 - **Who**: agent
 - **Date**: 2026-12-07
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-10, D-134)
 
 ### P-102 The fault ladders: how they are made, what is recorded, and how the faults are checked (D-133 (b), (c))
 
@@ -3139,7 +3151,7 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Addition** (2026-12-07): **found**, as defined above, says that a drop has a frame of the fault. It does not say that the fault made the drop, and the first record had nothing to say so with. `sweep.py` now gives a control beside each count: how many of the fault's frames lie in drops on the ladder without a fault, in the same mode at the same T, and the deepest drop there. At T 6 the control is clean for the starved segment alone. Of the ad's 768 frames, 412 are in drops without the fault (464 against the mezzanine), and the ladder without a fault has a drop over the same frames, 6577 to 6614, as the drop at the cut packets, 13 points deep where the fault's is 82. From T 12 the control has no drop at any fault's frames, in either mode. The sweep also gives, for the ladder without a fault, the frames its drops cover on each rung: at T 6, 6910 and 7874 of the 7968 frames of the two lowest rungs. The values of the first sweep are unchanged; `eval/fault-ladders/README.md` has the tables with the control.
 - **Who**: agent
 - **Date**: 2026-12-07
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-10, D-134)
 
 ### P-103 The public ladders: which are scored, and what of their runs is committed (D-133 (d))
 
@@ -3153,4 +3165,4 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `eval/public-ladders/README.md`.
 - **Who**: agent
 - **Date**: 2026-12-07
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-10, D-134)

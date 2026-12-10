@@ -95,7 +95,7 @@ The branches `feat/engineer-tools-poc-on-main` (the panels P, S, X, B and L), `f
   - **What the owner asked**: as above. The owner chose none of the streams, scripts or tables; D-133 (b) and (c) set the fault ladders' content, rungs, faults and detection parameters as the agent had recommended them.
   - **What the AI did**: Claude Fable 5.2 (via Claude Code) wrote and ran the scripts of `eval/public-survey/`, `eval/fault-ladders/` and `eval/public-ladders/`, and wrote their READMEs and P-101 to P-103. It chose which of the lists' ladders are scored (`eval/public-ladders/selection.tsv`, P-103). On 2026-12-07, while checking a draft of the paper against the records, it found that its first record of the fault ladders gave the detector's hits without a control, added one (`bcfd864`, P-102's Addition), and changed the selection of ladders after looking at their pictures.
   - **What no committed record backs**: the frames of the ladders that the agent looked at, which are not committed.
-- **Pending owner confirmation**: the owner's review of these commits and of this section.
+- **Confirmed by the owner** (2026-12-10, `docs/DECISIONS.md` D-134): P-098 to P-103 as their entries state them, P-100's estimate among them, and D-133 (a) as decided, after its Correction. **Pending owner confirmation**: the owner's review of these commits and of this section.
 
 ## HLS break markers and encrypted segments
 
