@@ -1,0 +1,17 @@
+A: eval/public-survey/validator/extract-2026-12-04
+B: eval/public-survey/validator/release-2.0.284/survey-2026-12-10/extract
+limit: 300 s
+
+  124  manifests
+   21  at the limit in A
+   27  at the limit in B
+   17  at the limit in A alone
+   23  at the limit in B alone
+  722  complete playlists in A
+  499  complete playlists in B
+  105  manifests with a playlist in either
+   77  manifests processed alike
+  437  playlists with rates in the manifests processed alike
+  437  of them measured the same
+   24  manifests where B processed less of a playlist than A
+    2  manifests where A processed less of a playlist than B

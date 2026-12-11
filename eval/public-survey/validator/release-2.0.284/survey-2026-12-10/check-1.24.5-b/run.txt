@@ -1,0 +1,6 @@
+started_utc 2026-12-11T01:14:30Z
+list lists/candidates.tsv sha256 030c1fd38064445cd6cc8fe74d84c598d5e08e1938d4b83081dae2988536de01
+tool mediastreamvalidator sha256 749ba378c07cb46d940aac6d57bc65f99b0291fe5d1eca361c119eee0cc54da2 version 'mediastreamvalidator: Version 1.24.5 (686.23b-241115)'
+tool hlsreport sha256 07c42f62b228c1492823d891ba9313aa1082481f799bcaa6fcf14b30aa0f6c33 version 'hlsreport: Version 1.24.5 (686.23b-241115)'
+validator_timeout_s 300 grace_s 180 jobs 1 manifests 3 todo 3
+finished_utc 2026-12-11T01:24:51Z

@@ -1,0 +1,4 @@
+id	kind_a	kind_b	seconds_a	seconds_b	at_limit_a	at_limit_b	playlists_a	parsed_a	processed_a	complete_a	playlists_b	parsed_b	processed_b	complete_b	processed_alike	named_alike	measured_the_same
+h011	multivariant	multivariant	22.0	11.9	0	0	1	16	16	1	1	16	16	1	1	1	1
+h077	multivariant	multivariant	60.1	300.1	0	1	11	2024	1667	8	11	2024	66	0	0	11	0
+h143	multivariant	multivariant	98.8	300.1	0	1	10	445	445	10	10	445	271	1	0	10	1
