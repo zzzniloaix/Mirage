@@ -39,6 +39,13 @@ that states the same defect; CATEGORIES below is the whole mapping, by the
 tools' own words. For the peak bit rate the direction is read from the
 validator's detail (measured above declared), since mirage_hlscheck reports a
 declared peak below the measured one as an error and one above it as a note.
+
+The mapping holds the words of two releases of Apple's tools, 1.24.5 and
+2.0.284 (the latter run with --compatible-output=full, so that hlsreport reads
+its data file): release 2.0.284 words several messages anew, splits some by
+direction or by where the media was found, checks CODECS and FRAME-RATE
+against the media in rule sets of their own, and appends a rule number in
+brackets to a title of hlsreport, which is left out here.
 """
 import collections, json, os, re, sys, urllib.parse
 
@@ -47,23 +54,43 @@ sys.path[:0] = [HERE, os.path.dirname(HERE)]   # reports.py is beside this scrip
 sys.dont_write_bytecode = True
 import reports  # noqa: E402
 
+# release 1.24.5's message on a RESOLUTION that is not the video's, and release 2.0.284's two
+RESOLUTION_COMMENTS = ["Playlist video resolution doesn't match parsed video resolution",
+                       "Variant declared video resolution doesn't match resolution found in variant playlist track",
+                       "Variant declared video resolution doesn't match resolution found in rendition playlist track"]
+# release 2.0.284's messages on a CODECS attribute against the media (its rule set 35001): a codec
+# of the media that is not declared, a declared codec whose attributes are not the media's, a
+# declared codec that no playlist holds; each for any codec, for video and for audio, and the
+# first two for a variant's own playlist and for a rendition's
+CODECS_COMMENTS_2 = (
+    [f"Variant CODECS attribute does not declare {c}codec found in {w}playlist track"
+     for c in ("", "video ", "audio ") for w in ("", "rendition ")]
+    + [f"Variant CODECS attribute declares {c}codec with attributes that don't match codec attributes found in {w}playlist track"
+       for c in ("", "video ", "audio ") for w in ("", "rendition ")]
+    + [f"Variant CODECS attribute declares {c}codec that was not found in any associated playlist track"
+       for c in ("", "video ", "audio ")])
+
 # category: (regexes on mirage_hlscheck's finding titles, with the severities that count;
 #            comments of mediastreamvalidator; titles of hlsreport)
 CATEGORIES = [
     ("peak bit rate above BANDWIDTH",
      [(r"BANDWIDTH .* below the measured peak", ("error",))],
-     ["Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance"],
+     ["Measured peak bitrate compared to multivariant playlist declared value exceeds error tolerance",
+      "Measured peak bitrate is too far above the multivariant playlist declared value",
+      "Measured peak bitrate is too far below the multivariant playlist declared value"],
      []),
     ("average bit rate off AVERAGE-BANDWIDTH",
      [(r"AVERAGE-BANDWIDTH .* off the measured average", ("error", "warning"))],
-     ["Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance"],
+     ["Measured average bitrate compared to multivariant playlist declared value exceeds error tolerance",
+      "Measured average bitrate is too far above the multivariant playlist declared value",
+      "Measured average bitrate is too far below the multivariant playlist declared value"],
      []),
     ("target durations differ between playlists",
      [(r"EXT-X-TARGETDURATION differ", ("error",))],
      ["Different target durations detected"], []),
     ("RESOLUTION is not the video's",
      [(r"RESOLUTION .*, the video is", ("error", "warning"))],
-     ["Playlist video resolution doesn't match parsed video resolution"], []),
+     RESOLUTION_COMMENTS, []),
     ("CODECS is not the media's formats",
      [(r"CODECS level .* below the stream's", ("error", "warning")),
       (r"CODECS names another profile", ("error", "warning")),
@@ -71,7 +98,7 @@ CATEGORIES = [
       (r"CODECS HE-AAC but the audio is AAC-LC", ("error", "warning")),
       (r"CODECS lists .* but no segment read holds it", ("error", "warning"))],
      ["Playlist video level doesn't match video content level",
-      "Playlist video profile doesn't match video content profile"],
+      "Playlist video profile doesn't match video content profile"] + CODECS_COMMENTS_2,
      ["The CODECS attribute MUST include every media format present"]),
     ("no CODECS",
      [(r"no CODECS", ("error", "warning"))],
@@ -80,7 +107,9 @@ CATEGORIES = [
      [(r"no FRAME-RATE", ("error", "warning", "info"))],
      [], ["Each EXT-X-STREAM-INF tag MUST have a FRAME-RATE attribute"]),
     ("FRAME-RATE is not the video's",
-     [(r"FRAME-RATE .*, the video is", ("error", "warning"))], [], []),
+     [(r"FRAME-RATE .*, the video is", ("error", "warning"))],
+     ["Detected variant segment video frame rate exceeds variant declared frame rate",
+      "Detected rendition segment video frame rate exceeds variant declared frame rate"], []),
     ("a segment does not start on a key frame",
      [(r"segments read start with a (P/B picture|picture without the keyframe flag)",
        ("error", "warning"))],
@@ -163,7 +192,7 @@ def load_extract(d):
         else:
             doc["variants"][int(r["where"].split()[1])]["messages"].append(m)
     for r in tsv_rows(os.path.join(d, "issues.tsv")):
-        issues[r["id"]].append((r["class"], r["title"]))
+        issues[r["id"]].append((r["class"], re.sub(r"\s*\[#-?\d+\]$", "", r["title"])))
     return docs, issues
 
 
@@ -210,6 +239,10 @@ def main():
                 a_what = "validator data file, media playlist, fetched, no segment processed"
             else:
                 a_what = "validator data file, the header alone (nothing fetched)"
+        elif a_kind == "unknown":
+            # Release 2.0.284 on a URL it could not fetch: the kind is unknown and one message
+            # gives the reason (an HTTP status, a certificate).
+            a_what = "validator data file, kind unknown (the playlist was not fetched)"
         elif "validations" in a_doc:
             # A stream with interstitials: data version 2.1, one validation per stream; not read here.
             a_what = "validator data file in the layout for interstitials (not read by this script)"
@@ -432,7 +465,7 @@ def main():
                     used_a.add(k)
                     if name.startswith("peak bit rate"):
                         mm = re.search(r"Measured: ([\d.]+) kb/s, Multivariant playlist: ([\d.]+) kb/s", det)
-                        if mm and float(mm.group(1)) <= float(mm.group(2)):
+                        if (mm and float(mm.group(1)) <= float(mm.group(2))) or " too far below " in com:
                             continue   # declared above measured: the other direction
                     has_a = True
             for k, (cls, title) in enumerate(a_issues):
@@ -486,14 +519,18 @@ def main():
         if r[1] == "RESOLUTION is not the video's":
             kinds = set()
             for url, iframe, x in apple_messages(r[0]):
-                if x.get("errorComment") != "Playlist video resolution doesn't match parsed video resolution":
+                if x.get("errorComment") not in RESOLUTION_COMMENTS:
                     continue
-                mm = re.search(r"Playlist: ([\d.]+) x ([\d.]+), Video: ([\d.]+) x ([\d.]+)",
-                               x.get("errorDetail") or "")
-                if not mm:
+                det = x.get("errorDetail") or ""
+                mm = re.search(r"Playlist: ([\d.]+) x ([\d.]+), Video: ([\d.]+) x ([\d.]+)", det)
+                m2 = re.search(r"foundValue:([\d.]+) x ([\d.]+), declaredValue:([\d.]+) x ([\d.]+)", det)
+                if mm:
+                    pw, ph, vw, vh = (float(g) for g in mm.groups())
+                elif m2:   # release 2.0.284: the video's size first, then the declared one
+                    vw, vh, pw, ph = (float(g) for g in m2.groups())
+                else:
                     kinds.add("no detail")
                     continue
-                pw, ph, vw, vh = (float(g) for g in mm.groups())
                 if iframe or "iframe" in url.lower():
                     kinds.add("on an I-frame playlist")
                 elif pw == 0 and ph == 0:
