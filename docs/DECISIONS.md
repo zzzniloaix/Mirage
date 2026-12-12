@@ -1342,6 +1342,16 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner, adopting the agent's recommendation
 - **Date**: 2026-12-11
 
+### D-137 The full-length paper is submitted with the survey's comparison as it stands, made with release 1.24.5; the comparison with release 2.0.284 is not made before the submission
+
+- **Decision**: the paper's draft goes to submission with Section 5.3 as it is: the comparison of the HLS checker with Apple's tools is that of `result-2026-12-07/`, made with release 1.24.5, and the paper says of release 2.0.284 what D-135 (a) confirmed, that it agrees with 1.24.5 in all that the paper cites of `x36xhzz`, `pts_shift` and the four fault ladders. The comparison over the whole list that D-135 (b) asked for is not made before the submission. P-105 stands for a run made later.
+- **Owner's words**, translated by the agent: "Submit it as it stands, then.", on 2026-12-12 (UTC), in answer to the agent's report of that day: a check of two manifests with release 2.0.284 and the first run's parameters had again run several times longer than on 2026-12-04, one of them into the limit, so that a run of the list would be cut short as that of 2026-12-10 was; the report gave three ways on and recommended this one.
+- **Alternatives**: a check of the connection at another hour, and the run if it gets as far as on 2026-12-04; a longer limit, which P-105 (3) had set aside.
+- **Rationale**: as the agent recommended. The paper is due on 2026-12-18, the run that P-105 (2) names needs a connection that the agent cannot count on before then, and what the paper says holds without it.
+- **What no committed record backs**: the times of the check of 2026-12-12, whose files are not committed (P-101).
+- **Who**: owner, adopting the agent's recommendation
+- **Date**: 2026-12-12
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
