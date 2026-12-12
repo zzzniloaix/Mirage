@@ -112,6 +112,7 @@ The branches `feat/engineer-tools-poc-on-main` (the panels P, S, X, B and L), `f
   - **What the AI did**: Claude Fable 5.2 (via Claude Code) ran the release over the 124 HLS URLs with the first run's parameters. Reading the run before using it, it saw 23 manifests at the time limit that had finished within it on 2026-12-04. It ran release 1.24.5 again on three of them and release 2.0.284 again on one, and found the connection of the day to be the cause and not the release. It wrote `coverage_diff.py`, recorded the run and the checks (`eval/public-survey/validator/release-2.0.284/survey-2026-12-10/`), drew no comparison from the run, and gave `compare_hls.py` the words of release 2.0.284; the result of release 1.24.5 comes out of the changed script byte for byte. P-105 has what it proposes: the comparison from a run in which the validator gets as far as it did on 2026-12-04.
   - **What no committed record backs**: the files the tools wrote in the run and in the checks (P-101), and the run's tables other than the two that say how far the validator got; that the connection was slower, beyond what the checks' times and segment counts show.
   - **Pending owner confirmation**: P-105. The comparison with release 2.0.284 is not made yet.
+  - **Confirmed by the owner** (2026-12-11, `docs/DECISIONS.md` D-136): P-105. The comparison with release 2.0.284 is still not made.
 
 ## HLS break markers and encrypted segments
 

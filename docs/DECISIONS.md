@@ -1332,6 +1332,16 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner; (a) adopting the agent's recommendation, (b) against it
 - **Date**: 2026-12-10
 
+### D-136 P-105 is confirmed: the first run with release 2.0.284 is not used, and the comparison is drawn from a run of the whole list in which the validator gets as far as on 2026-12-04
+
+- **Decision**: the agent's process choice P-105 is confirmed as its entry states it: (1) no comparison is drawn from the run of 2026-12-10, which stays as a record; (2) the comparison of D-135 (b) is drawn from one run of the whole list with the first run's parameters, checked with `coverage_diff.py` against `extract-2026-12-04/`; (3) the validator's limit stays 300 s; (4) the words of release 2.0.284 are paired as the entry lists them.
+- **Owner's words**, translated by the agent: "P-105 confirmed", on 2026-12-11 (UTC), in answer to the agent's report of that day, which asked for it and recommended it.
+- **Alternatives**: as P-105 lists them; the one the report named beside it was a longer limit for the 23 manifests now, which the agent did not recommend.
+- **Rationale**: as the agent recommended (P-105).
+- **State**: the run that (2) names is not made as of this entry, and the comparison of `result-2026-12-07/`, made with release 1.24.5, is still the one the survey and the paper's draft have.
+- **Who**: owner, adopting the agent's recommendation
+- **Date**: 2026-12-11
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
@@ -3232,4 +3242,4 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `eval/public-survey/README.md`; `eval/public-survey/validator/coverage_diff.py`, `compare_hls.py`, `release-2.0.284/survey-2026-12-10/`. The comparison with release 2.0.284 is not made yet, and the paper's draft still gives that of release 1.24.5.
 - **Who**: agent
 - **Date**: 2026-12-11
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-11, D-136)
