@@ -119,8 +119,9 @@ TEST_CASE("cross manifest — two packagings paired by kind, one shorter", "[cro
     CHECK(r.pairs[0].how == "same picture height");
     CHECK(r.pairs[1].how == "same language");
     CHECK(r.pairs[0].worst == Severity::Ok);
-    CHECK(r.pairs[1].worst == Severity::Error);   // 4 s shorter
-    CHECK(r.errors == 1);
+    CHECK(r.pairs[1].worst == Severity::Warning);   // 4 s shorter, of a pair that shares no segment
+    CHECK(r.errors == 0);
+    CHECK(r.warnings == 1);
 }
 
 TEST_CASE("cross manifest — live is not compared", "[cross_manifest]")

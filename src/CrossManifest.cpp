@@ -188,14 +188,23 @@ Report compare(const std::vector<HlsIn>& in, const dash::Mpd& m)
 
         // The same length.
         const double ht = h.tl.total, dt = d.total(), diff = ht - dt;
-        if (std::fabs(diff) > kSame)
-            note(std::fabs(diff) > kOff ? Severity::Error : Severity::Warning,
+        // An error only where the two list the same segments: a pair made by
+        // kind may be two encodings (another codec frames its audio otherwise),
+        // and one made by order alone may not be a pair at all.
+        if (std::fabs(diff) > kSame) {
+            const bool by_order = pr.shared == 0 && pr.how.find("by order") != std::string::npos;
+            const Severity sev = by_order ? Severity::Info
+                                 : pr.shared > 0 && std::fabs(diff) > kOff ? Severity::Error : Severity::Warning;
+            note(sev,
                  std::format("{} is {} {} in the playlist than in the MPD", h.label, hls::format_seconds(std::fabs(diff)),
                              diff < 0 ? "shorter" : "longer"),
-                 std::format("The playlist lists {} that last {}; the MPD lists {} for {} that last {}. One format's viewers "
-                             "get {} of this rendition that the other's do not.",
+                 std::format("The playlist lists {} that last {}; the MPD lists {} for {} that last {}.{}",
                              plural(h.tl.segments.size(), "segment"), hls::format_clock(ht), plural(d.segments.size(), "segment"),
-                             d.label, hls::format_clock(dt), hls::format_seconds(std::fabs(diff))));
+                             d.label, hls::format_clock(dt),
+                             pr.shared > 0 ? std::format(" One format's viewers get {} of this rendition that the other's do not.",
+                                                         hls::format_seconds(std::fabs(diff)))
+                                           : std::format(" The two were paired by this alone: {}; they may be two encodings.", pr.how)));
+        }
 
         if (pr.shared > 0) {
             // Shared segments at the same times.
