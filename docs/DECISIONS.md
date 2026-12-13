@@ -1352,6 +1352,19 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner, adopting the agent's recommendation
 - **Date**: 2026-12-12
 
+### D-138 The full-length paper is rewritten around manifests as descriptions of the media, and P-106 is confirmed
+
+- **Decision**
+  - (a) The paper's subject changes, and D-137's "as it stands" is set aside for it: the paper argues that a manifest is a description of the media and that descriptions are checked against each other and against the media: the renditions of one HLS master playlist, each playlist against the timestamps in its segments, and an HLS master playlist against a DASH MPD of the same presentation. The frame axis and its per-frame scores become one section, with `x36xhzz` as the case of timestamps that agree where the pictures do not. The evidence is that of `eval/alignment/` beside what the draft had.
+  - (b) The title follows the subject; candidates are put to the owner with the draft.
+  - (c) P-106 is confirmed as its entry states it, its pairing rules and its two thresholds included. What its **Open** line lists stays open.
+  - (d) DASH on the frame axis, fragmented MP4 there, and Media over QUIC are not in this paper.
+- **Owner's words**, translated by the agent: on the subject, "This is a new argument. Let us go this way.", and of decoupling the media from the manifest, "I think this idea works too; let us take this direction", on 2026-12-13; on the agent's three points of that day (the outline with the frame axis as one section, the title's direction, P-106's rules and thresholds), "I think all that you say makes sense".
+- **Alternatives**: the draft of D-137 submitted as it was, with the alignment work left for a later paper, which the agent recommended first; a paper on alignment within HLS alone, where Apple's tools report the same faults.
+- **Rationale**: the owner's: misaligned renditions are what a video engineer meets, and existing tools are not direct about them. The agent's reading of the evidence since: every tool run on the packages of `eval/alignment/` reports their faults, so the paper's claim is what each names and what a comparison of two formats adds, not detection alone.
+- **Who**: owner; (c) adopting the agent's recommendation
+- **Date**: 2026-12-13
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
@@ -3269,4 +3282,4 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Result**: `eval/alignment/README.md`; `tests/test_cross_manifest.cpp`.
 - **Who**: agent
 - **Date**: 2026-12-13
-- **Status**: pending owner confirmation
+- **Status**: confirmed by the owner (2026-12-13, D-138)
