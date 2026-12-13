@@ -71,6 +71,8 @@ const char* kUsage =
     "                          first video playlist's, and the start timestamps in the\n"
     "                          segments against where the playlists put them (the first\n"
     "                          bytes of two segments per period, more where they differ)\n"
+    "  --align-only            that check and the markers only: no segment read in full,\n"
+    "                          none sized\n"
     "  --json FILE             write the report as JSON\n"
     "  --html FILE             write the report as an HTML page: self-contained, no\n"
     "                          request, opens offline in any browser\n"
@@ -275,6 +277,8 @@ int main(int argc, char** argv)
             opts.markers_only = true;
         } else if (a == "--align") {
             opts.align = true;
+        } else if (a == "--align-only") {
+            opts.align = opts.align_only = true;
         } else if (a == "--json") {
             if (!value(v)) {
                 std::fprintf(stderr, "mirage_hlscheck: --json takes a file name\n");
@@ -325,7 +329,7 @@ int main(int argc, char** argv)
         std::fprintf(stderr, "mirage_hlscheck: %s\n", r.error.c_str());
         return 2;
     }
-    if (!opts.markers_only) print_report(r, quiet);
+    if (!opts.markers_only && !opts.align_only) print_report(r, quiet);
     print_markers(r, opts.marker_tags, quiet);
     print_alignment(r, quiet);
     if (!json_path.empty() || !html_path.empty()) {
@@ -345,5 +349,6 @@ int main(int argc, char** argv)
             return 2;
     }
     if (opts.markers_only) return r.markers.errors > 0 ? 1 : 0;
+    if (opts.align_only) return r.markers.errors > 0 || r.align.errors > 0 ? 1 : 0;
     return r.report.errors > 0 || r.markers.errors > 0 || r.align.errors > 0 ? 1 : 0;
 }

@@ -600,7 +600,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
         pr.sizes.assign(segs.size(), -1);
         for (std::size_t i = 0; i < segs.size(); ++i)
             if (!segs[i].range.whole()) pr.sizes[i] = segs[i].range.length;
-        if (o.markers_only) continue;
+        if (o.markers_only || o.align_only) continue;
         const bool audio = audio_uris.contains(pr.uri);
         const std::vector<int> picks = conformprobe::pick_segments(static_cast<int>(segs.size()),
                                                                    audio ? o.audio_segments : o.segments);
@@ -722,7 +722,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
     // where the two put the media a different distance from the playlist's
     // times, the segments between them, halving, down to the pair of
     // neighbours the distance changes between.
-    if (o.align && !o.markers_only) {
+    if ((o.align || o.align_only) && !o.markers_only) {
         constexpr std::int64_t kHead = 256 * 1024;
         struct Pl { hls::PlaylistRead* pr; Starts* starts; hls::Track kind; };
         std::vector<Pl> list;
@@ -775,7 +775,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
     }
 
     // Markers only: nothing was read to compare the declarations with.
-    hls::ConformReport rep = o.markers_only ? hls::ConformReport{} : hls::analyze_conformance(m, pls);
+    hls::ConformReport rep = o.markers_only || o.align_only ? hls::ConformReport{} : hls::analyze_conformance(m, pls);
 
     // ── Markers: every variant, audio and subtitle playlist ──────────────────
     std::vector<hls::MarkerIn> marker_in;
@@ -797,7 +797,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
             if (uri.empty() || !used.insert(uri).second) return;
             const hls::PlaylistRead* p = timeline_of(uri);
             if (!p || !p->error.empty() || !p->tl.ok) return;
-            if (o.align && !o.markers_only) align_in.push_back({ label, kind, false, p->tl, starts_of(p) });
+            if ((o.align || o.align_only) && !o.markers_only) align_in.push_back({ label, kind, false, p->tl, starts_of(p) });
             marker_in.push_back({ std::move(label), kind, p->tl });
         };
         for (std::size_t i = 0; i < m.variants.size(); ++i) {

@@ -54,6 +54,7 @@ public:
         // first bytes of the first and last segment of every period, and of
         // the segments between them where the two disagree, to find where.
         bool align = false;
+        bool align_only = false;    // the alignment check and the markers only: no segment read in full or sized
     };
     enum class State : std::uint8_t { Idle, Running, Done, Failed, Stopped };
 
