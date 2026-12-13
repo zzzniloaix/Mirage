@@ -1,0 +1,25 @@
+{
+  "source": "https://pl.streamingvideoprovider.com/mp3-playlist/playlist.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://pl.streamingvideoprovider.com/mp3-playlist/chunklist_w905519204.m3u8",
+     "declared": {"bandwidth": 63701, "average_bandwidth": null, "codecs": ["mp4a.40.34"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://pl.streamingvideoprovider.com/mp3-playlist/chunklist_w905519204.m3u8", "error": null, "target_duration": 10, "segments": 52, "sized": 0, "bytes": 0, "duration": 516.833, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 52, "duration": 516.833, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "v0: playlist consistent", "detail": "Only one playlist to compare: no other rendition is in scope.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -3253,3 +3253,20 @@ P-094 to P-097 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent
 - **Date**: 2026-12-11
 - **Status**: confirmed by the owner (2026-12-11, D-136)
+
+### P-106 The alignment check from the command line, the HLS against DASH comparison, and their records
+
+- **Choice**
+  1. `mirage_hlscheck --align` runs the check of `src/HlsAlign.h` that the player's inspector had; `--align-only` runs it and the markers without the conformance check's requests. Both are off by default: without them the text and the JSON of `mirage_hlscheck` are what they were, byte for byte on the packages of `eval/alignment/`.
+  2. The start timestamps come from the segments read in full, from the first 256 kB of the first and last segment of every period of every playlist, and, where the two put the media a different distance from the playlist's times (more than `kAlignOk`, 100 ms), from the segments between them, halving, down to two neighbours.
+  3. `mirage_crosscheck` (`src/CrossManifest.h`) compares an HLS master playlist with a DASH MPD from the manifests alone. A rendition is paired with a Representation by the segment addresses the two share (URI and byte offset), else by kind with the same picture height or language, in order of bit rate. A Representation is followed through the Periods by its kind, height or language and its rank by `@bandwidth`, not by its `@id`.
+  4. Lengths within 100 ms are the same. A larger difference is an error above 500 ms and a warning below it between two that list the same segments, a warning between two paired by height or language, a note between two paired by order alone. Segments both list at times that differ by more than 100 ms are an error, and so are segments one lists and the other does not.
+  5. Live manifests are not compared by `mirage_crosscheck`.
+  6. Records: `eval/alignment/` as its README describes; of Apple's tools the titles of their messages only (P-101).
+- **Open**: whether the alignment check's finding of timestamps later than the reference's is folded into the finding of the jump that causes it; the two thresholds of (4); unit tests of `--align` through `ConformProbe` (the analysis has its own; the request path has none).
+- **Alternatives**: the check on by default, which would change every committed report of `mirage_hlscheck`; every segment's head read, in place of two per period and a search; pairs by `@id` and name, which packagers do not keep alike across formats.
+- **Rationale**: an option leaves the survey's records reproducible; two heads per period find a jump wherever it lies at the cost of a few requests; shared addresses pair two manifests of one set of segments without a guess.
+- **Result**: `eval/alignment/README.md`; `tests/test_cross_manifest.cpp`.
+- **Who**: agent
+- **Date**: 2026-12-13
+- **Status**: pending owner confirmation

@@ -1,0 +1,73 @@
+{
+  "source": "https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8",
+  "summary": {"variants": 7, "playlists": 8, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 8, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_3.m3u8",
+     "declared": {"bandwidth": 798038, "average_bandwidth": 241720, "codecs": ["avc1.4d400c", "mp4a.40.2"], "resolution": "346x144", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 1, "line": 10, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_8.m3u8",
+     "declared": {"bandwidth": 2118834, "average_bandwidth": 376372, "codecs": ["avc1.4d4015", "mp4a.40.2"], "resolution": "576x240", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 2, "line": 12, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_1.m3u8",
+     "declared": {"bandwidth": 5072534, "average_bandwidth": 536408, "codecs": ["avc1.4d401e", "mp4a.40.2"], "resolution": "864x360", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 3, "line": 14, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_5.m3u8",
+     "declared": {"bandwidth": 12677032, "average_bandwidth": 1135742, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "1152x480", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 4, "line": 16, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_4.m3u8",
+     "declared": {"bandwidth": 20675194, "average_bandwidth": 1642246, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "1382x576", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 5, "line": 18, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_2.m3u8",
+     "declared": {"bandwidth": 33424856, "average_bandwidth": 2148217, "codecs": ["avc1.640028", "mp4a.40.2"], "resolution": "1728x720", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 6, "line": 20, "uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8",
+     "declared": {"bandwidth": 91186242, "average_bandwidth": 4152414, "codecs": ["avc1.640032", "mp4a.40.2"], "resolution": "2592x1080", "frame_rate": 24, "video_range": null, "audio": "default-audio-group"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_3.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 10086801, "duration": 734.166, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_8.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 22443868, "duration": 734.166, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_1.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 37130485, "duration": 734.1659999999999, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_5.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 92131870, "duration": 734.1659999999999, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_4.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 138614210, "duration": 734.164, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_2.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 185047617, "duration": 734.165, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 368974448, "duration": 734.164, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/tos/stream_7.m3u8", "error": null, "target_duration": 8, "segments": 184, "sized": 184, "bytes": 12095212, "duration": 734.165000000003, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 144p", "errors": 1, "warnings": 7,
+    "renditions": [
+      {"label": "v0 144p", "kind": "video", "segments": 184, "duration": 734.166, "discontinuities": 0, "worst": "error", "media_minus_playlist": 1.4833333333333334, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.791, "media_time": 734.275}]},
+      {"label": "v1 240p", "kind": "video", "segments": 184, "duration": 734.166, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 0.45800000000002683,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.791, "media_time": 734.275}]},
+      {"label": "v2 360p", "kind": "video", "segments": 184, "duration": 734.1659999999999, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 0.7899999999999636,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.7909999999999, "media_time": 734.275}]},
+      {"label": "v3 480p", "kind": "video", "segments": 184, "duration": 734.1659999999999, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 2.084999999999866,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.7909999999999, "media_time": 734.275}]},
+      {"label": "v4 576p", "kind": "video", "segments": 184, "duration": 734.164, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 2.1240000000000805,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.747, "media_time": 734.2333333333333}]},
+      {"label": "v5 720p", "kind": "video", "segments": 184, "duration": 734.165, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 2.125,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.7479999999999, "media_time": 734.2333333333333}]},
+      {"label": "v6 1080p", "kind": "video", "segments": 184, "duration": 734.164, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4833333333333334, "against_reference": 0, "largest_boundary_distance": 3.6240000000000805,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4833333333333334}, {"sequence": 183, "playlist_time": 732.789, "media_time": 734.275}]},
+      {"label": "audio default-audio-group/stream_7", "kind": "audio", "segments": 184, "duration": 734.165000000003, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4, "against_reference": -0.08333333333333348, "largest_boundary_distance": 3.580999999999733,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 183, "playlist_time": 730.636000000003, "media_time": 732.0158666666666}]},
+      {"label": "subtitles default-text-group/stream_0", "kind": "subtitles", "segments": 142, "duration": 568, "discontinuities": 0, "worst": "error", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 2.4170000000000016,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 141, "playlist_time": 564, "media_time": 564}]}
+    ],
+    "findings": [
+      {"severity": "error", "title": "subtitles default-text-group/stream_0 is 166.166 s shorter than v0 144p", "detail": "subtitles default-text-group/stream_0 lasts 9:28.000 (142 segments), v0 144p 12:14.166 (184 segments). The end of the presentation differs by 166.166 s.", "renditions": ["subtitles default-text-group/stream_0", "v0 144p"], "time": 568},
+      {"severity": "warning", "title": "v1 240p segment boundaries differ from v0 144p by up to 458 ms", "detail": "1 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 458 ms.", "renditions": ["v1 240p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "v2 360p segment boundaries differ from v0 144p by up to 790 ms", "detail": "5 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 790 ms.", "renditions": ["v2 360p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "v3 480p segment boundaries differ from v0 144p by up to 2.085 s", "detail": "8 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.085 s.", "renditions": ["v3 480p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "v4 576p segment boundaries differ from v0 144p by up to 2.124 s", "detail": "12 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.124 s.", "renditions": ["v4 576p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "v5 720p segment boundaries differ from v0 144p by up to 2.125 s", "detail": "12 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.125 s.", "renditions": ["v5 720p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "v6 1080p segment boundaries differ from v0 144p by up to 3.624 s", "detail": "52 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.624 s.", "renditions": ["v6 1080p", "v0 144p"], "time": null},
+      {"severity": "warning", "title": "audio default-audio-group/stream_7: audio timestamps 103 ms earlier than v0 144p", "detail": "At the same playlist position audio default-audio-group/stream_7's timestamps are 103 ms earlier than v0 144p's. The sound runs 103 ms ahead of the picture; the first 103 ms play sound over a black or frozen frame until video timestamps begin.", "renditions": ["audio default-audio-group/stream_7", "v0 144p"], "time": 730.636000000003}
+    ]
+  }
+}

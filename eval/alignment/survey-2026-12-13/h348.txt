@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/master.m3u8 — 1 playlists (and 1 subtitle, for the markers), 0 segments read, 0 sized, 0.5 MB in 9.6 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 2 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes

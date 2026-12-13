@@ -1,0 +1,33 @@
+[INFO]  ConformProbe: master.m3u8 — 6 playlists, 16 segments read, 479 sized, 23.4 MB in 0.1 s: 0 errors, 0 warnings
+master.m3u8
+5 variants, 6 media playlists: 495 of 495 segments sized, 16 read, in 0.1 s
+
+  #  BANDWIDTH   peak        AVG    CODECS RES    FPS    RANGE  START  DUR    playlist
+  0  7.97 Mb/s   7.97 Mb/s   ok     ok     ok     ok     ok     ok     ok     v1080.m3u8
+  1  4.08 Mb/s   4.07 Mb/s   ok     ok     ok     ok     ok     ok     ok     v720.m3u8
+  2  2.82 Mb/s   2.81 Mb/s   ok     ok     ok     ok     ok     ok     ok     v540.m3u8
+  3  1.18 Mb/s   1.17 Mb/s   ok     ok     ok     ok     ok     ok     ok     v360.m3u8
+  4  410 kb/s    403 kb/s    ok     ok     ok     ok     ok     ok     ok     v234.m3u8
+
+0 errors, 0 warnings, 1 note
+note  audio "Tone" (audio.m3u8): no CHANNELS  [variants 0–4]
+      It decodes to 2 channels. RFC 8216 §4.3.4.1: every audio EXT-X-MEDIA SHOULD have CHANNELS.
+
+markers: 1 splice points over 6 playlists, reference v0 1080p
+  ad-1                    120.000 s  marked in 6, missing in 0  [com.apple.hls.interstitial]
+0 errors, 0 warnings, 0 notes
+
+alignment: 6 playlists, 46 segment starts read, reference v0 1080p
+  error v0 1080p                     83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v1 720p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v2 540p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v3 360p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v4 234p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  error audio aud/Tone               80 segments    320.000 s  2 discontinuities  media - playlist 11.379 s
+3 errors, 0 warnings, 0 notes
+ERROR audio aud/Tone is 12.000 s shorter than v0 1080p
+      audio aud/Tone lasts 5:20.000 (80 segments), v0 1080p 5:32.000 (83 segments). The last 12.000 s of the video play without sound.
+ERROR audio aud/Tone: timestamps jump 12.011 s at segment #40 without a discontinuity
+      Segment #40 should start where #39 ends, but its media timestamps are 12.011 s off. With no EXT-X-DISCONTINUITY the player keeps the timeline and stalls or skips 12.011 s there.
+ERROR audio aud/Tone: audio timestamps 11.989 s later than v0 1080p after discontinuity 2
+      At the same playlist position audio aud/Tone's timestamps are 11.989 s later than v0 1080p's. Players sync by timestamp: the sound runs 11.989 s behind the picture, and the first 11.989 s show picture without sound (or are dropped, with audio as the master clock).

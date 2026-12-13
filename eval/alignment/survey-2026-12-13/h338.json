@@ -1,0 +1,49 @@
+{
+  "source": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8",
+  "summary": {"variants": 5, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 4, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8",
+     "declared": {"bandwidth": 232370, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d4015"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 1, "line": 7, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear2/prog_index.m3u8",
+     "declared": {"bandwidth": 649879, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401e"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 2, "line": 10, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear3/prog_index.m3u8",
+     "declared": {"bandwidth": 991714, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401e"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 3, "line": 13, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear4/prog_index.m3u8",
+     "declared": {"bandwidth": 1927833, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401f"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 4, "line": 16, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear0/prog_index.m3u8",
+     "declared": {"bandwidth": 41457, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear1/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 181, "sized": 0, "bytes": 0, "duration": 1800.000590000002, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear2/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 181, "sized": 0, "bytes": 0, "duration": 1800.000590000002, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear3/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 181, "sized": 0, "bytes": 0, "duration": 1800.000590000002, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear4/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 181, "sized": 0, "bytes": 0, "duration": 1800.000590000002, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear0/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 180, "sized": 0, "bytes": 0, "duration": 1799.9645600000017, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 1,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 181, "duration": 1800.000590000002, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}]},
+      {"label": "v1", "kind": "video", "segments": 181, "duration": 1800.000590000002, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7972600000019, "media_time": 1805.7633333333333}]},
+      {"label": "v2", "kind": "video", "segments": 181, "duration": 1800.000590000002, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7972600000019, "media_time": 1805.7633333333333}]},
+      {"label": "v3", "kind": "video", "segments": 181, "duration": 1800.000590000002, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7972600000019, "media_time": 1805.7966666666666}]},
+      {"label": "v4", "kind": "video", "segments": 180, "duration": 1799.9645600000017, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.159389999999803,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v4 segment boundaries differ from v0 by up to 4.159 s", "detail": "176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.159 s.", "renditions": ["v4", "v0"], "time": null}
+    ]
+  }
+}

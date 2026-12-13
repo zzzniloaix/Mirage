@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/master.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.1 MB in 8.5 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 0 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes

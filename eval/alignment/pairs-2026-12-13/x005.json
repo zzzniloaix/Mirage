@@ -1,0 +1,14 @@
+{
+  "hls": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8",
+  "dash": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 1080p", "dash": "video 1080p (id video)", "paired_by": "shares 75 segment addresses", "worst": "ok", "hls_segments": 75, "dash_segments": 75, "hls_duration": 634.5332800000007, "dash_duration": 634.5332800000007, "shared": 75, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio ac-3/English", "dash": "audio (id audio)", "paired_by": "shares 64 segment addresses", "worst": "ok", "hls_segments": 64, "dash_segments": 64, "hls_duration": 634.144, "dash_duration": 634.144, "shared": 64, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "ok", "title": "2 renditions agree with the MPD", "detail": "Same lengths; 2 of the pairs share their segments, each at the same time in both.", "hls": null, "dash": null, "time": null}
+  ]
+}

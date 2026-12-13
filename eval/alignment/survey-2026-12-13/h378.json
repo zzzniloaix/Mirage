@@ -1,0 +1,28 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/master.m3u8",
+  "summary": {"variants": 1, "playlists": 2, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 4, "uri": "https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/manifest0/prog_index.m3u8",
+     "declared": {"bandwidth": 20888964, "average_bandwidth": 7597137, "codecs": ["avc1.4d4028", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": 25, "video_range": "SDR", "audio": "audio1"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/manifest0/prog_index.m3u8", "error": null, "target_duration": 2, "segments": 17, "sized": 0, "bytes": 0, "duration": 32.48, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/encrypted-init-segment/manifest1/prog_index.m3u8", "error": null, "target_duration": 2, "segments": 17, "sized": 0, "bytes": 0, "duration": 32.99500000000001, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 1080p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 1080p", "kind": "video", "segments": 17, "duration": 32.48, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "audio audio1/audio1", "kind": "audio", "segments": 17, "duration": 32.99500000000001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.255999999999986,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

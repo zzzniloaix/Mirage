@@ -1,0 +1,8 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8 — 6 playlists, 0 segments read, 0 sized, 2.6 MB in 24.6 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 6 segment starts read, reference v0 1080p
+2 errors, 0 warnings, 0 notes
+ERROR PROGRAM-DATE-TIME of audio aac/birds is 1216.313 s off v0 1080p
+      At 0:00.000 the playlists date the same position 1216.313 s apart. Players that pair renditions by date misalign them by that much.
+ERROR PROGRAM-DATE-TIME of audio aac/goats is 1216.315 s off v0 1080p
+      At 0:00.000 the playlists date the same position 1216.315 s apart. Players that pair renditions by date misalign them by that much.

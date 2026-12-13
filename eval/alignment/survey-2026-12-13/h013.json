@@ -1,0 +1,78 @@
+{
+  "source": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+  "summary": {"variants": 5, "playlists": 11, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 16, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0576p-1400k-libx264.mp4.m3u8",
+     "declared": {"bandwidth": 8062646, "average_bandwidth": 1824731, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "768x576", "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 1, "line": 18, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0480p-1000k-libx264.mp4.m3u8",
+     "declared": {"bandwidth": 6096050, "average_bandwidth": 1410993, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "640x480", "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 2, "line": 20, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0360p-0750k-libx264.mp4.m3u8",
+     "declared": {"bandwidth": 4005148, "average_bandwidth": 1146764, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "480x360", "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 3, "line": 22, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0240p-0400k-libx264.mp4.m3u8",
+     "declared": {"bandwidth": 2190444, "average_bandwidth": 784019, "codecs": ["avc1.4d401f", "mp4a.40.2"], "resolution": "320x240", "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null},
+    {"index": 4, "line": 24, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0144p-0100k-libx264.mp4.m3u8",
+     "declared": {"bandwidth": 827972, "average_bandwidth": 482170, "codecs": ["avc1.42c01e", "mp4a.40.2"], "resolution": "192x144", "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0576p-1400k-libx264.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0480p-1000k-libx264.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0360p-0750k-libx264.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0240p-0400k-libx264.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_v-0144p-0100k-libx264.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-eng-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-deu-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 59.221, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-ita-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-fra-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-spa-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-eng-0384k-aac-6c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 576p", "errors": 0, "warnings": 4,
+    "renditions": [
+      {"label": "v0 576p", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 0, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 14, "playlist_time": 56, "media_time": 56}]},
+      {"label": "v1 480p", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 14, "playlist_time": 56, "media_time": 56}]},
+      {"label": "v2 360p", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 14, "playlist_time": 56, "media_time": 56}]},
+      {"label": "v3 240p", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]},
+      {"label": "v4 144p", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_5", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_4", "kind": "audio", "segments": 15, "duration": 59.221, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.7680000000000007,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_8", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_7", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_9", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_6", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "subtitles default-text-group/stream_0", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "subtitles default-text-group/stream_1", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "subtitles default-text-group/stream_2", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "subtitles default-text-group/stream_3", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "subtitles default-text-group/stream_0 is 4.000 s longer than v0 576p", "detail": "subtitles default-text-group/stream_0 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/stream_0", "v0 576p"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/stream_1 is 4.000 s longer than v0 576p", "detail": "subtitles default-text-group/stream_1 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/stream_1", "v0 576p"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/stream_2 is 4.000 s longer than v0 576p", "detail": "subtitles default-text-group/stream_2 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/stream_2", "v0 576p"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/stream_3 is 4.000 s longer than v0 576p", "detail": "subtitles default-text-group/stream_3 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/stream_3", "v0 576p"], "time": 60}
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "hls": "master.m3u8",
+  "dash": "manifest.mpd",
+  "compared": true, "errors": 2, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 1080p", "dash": "video 1080p (id 0)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 720p", "dash": "video 720p (id 1)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 540p", "dash": "video 540p (id 2)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 360p", "dash": "video 360p (id 3)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v4 234p", "dash": "video 234p (id 4)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio group_A1/audio_5", "dash": "audio (id 5)", "paired_by": "shares 81 segment addresses", "worst": "error", "hls_segments": 81, "dash_segments": 84, "hls_duration": 320.042667, "dash_duration": 332.03200000000004, "shared": 81, "only_hls": 0, "only_dash": 3}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "error", "title": "audio group_A1/audio_5 is 11.989 s shorter in the playlist than in the MPD", "detail": "The playlist lists 81 segments that last 5:20.043; the MPD lists 84 segments for audio (id 5) that last 5:32.032. One format's viewers get 11.989 s of this rendition that the other's do not.", "hls": "audio group_A1/audio_5", "dash": "audio (id 5)", "time": null},
+    {"severity": "error", "title": "audio group_A1/audio_5: from seg_5_00044.m4s on, the playlist and the MPD put the same segments 11.989 s apart", "detail": "seg_5_00044.m4s is at 2:39.936 in the playlist and at 2:51.925 in the MPD (audio (id 5)). Between it and the shared segment before, the MPD lists 3 segments (2:39.936 to 2:51.925) that the playlist does not: the playlist has a hole there, with no tag that says so.", "hls": "audio group_A1/audio_5", "dash": "audio (id 5)", "time": 159.936}
+  ]
+}

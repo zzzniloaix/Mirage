@@ -1,0 +1,12 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/historic_planet_content_2023-10-26-3d-video/main.m3u8 — 14 playlists, 0 segments read, 0 sized, 5.1 MB in 64.1 s: 0 errors, 0 warnings
+
+alignment: 10 playlists, 16 segment starts read, reference v0 360p
+0 errors, 0 warnings, 0 notes
+[tls @ 0xa38c597c0] Error in the pull function.
+[tls @ 0xa38c597c0] IO error: Operation timed out
+[tls @ 0xa38c59900] Error in the pull function.
+[tls @ 0xa38c59900] IO error: Operation timed out
+[tls @ 0xa38c59680] Error in the pull function.
+[tls @ 0xa38c59680] IO error: Operation timed out
+[tls @ 0xa38c59d60] Error in the pull function.
+[tls @ 0xa38c59d60] IO error: Operation timed out

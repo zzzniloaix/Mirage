@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8 — 6 playlists, 0 segments read, 0 sized, 2.2 MB in 20.4 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 5 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes

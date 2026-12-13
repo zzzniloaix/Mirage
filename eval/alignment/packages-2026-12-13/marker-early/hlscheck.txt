@@ -1,0 +1,31 @@
+[INFO]  ConformProbe: master.m3u8 — 6 playlists, 16 segments read, 482 sized, 23.0 MB in 0.1 s: 0 errors, 0 warnings
+master.m3u8
+5 variants, 6 media playlists: 498 of 498 segments sized, 16 read, in 0.1 s
+
+  #  BANDWIDTH   peak        AVG    CODECS RES    FPS    RANGE  START  DUR    playlist
+  0  7.97 Mb/s   7.97 Mb/s   ok     ok     ok     ok     ok     ok     ok     v1080.m3u8
+  1  4.08 Mb/s   4.07 Mb/s   ok     ok     ok     ok     ok     ok     ok     v720.m3u8
+  2  2.82 Mb/s   2.81 Mb/s   ok     ok     ok     ok     ok     ok     ok     v540.m3u8
+  3  1.18 Mb/s   1.17 Mb/s   ok     ok     ok     ok     ok     ok     ok     v360.m3u8
+  4  410 kb/s    403 kb/s    ok     ok     ok     ok     ok     ok     ok     v234.m3u8
+
+0 errors, 0 warnings, 1 note
+note  audio "Tone" (audio.m3u8): no CHANNELS  [variants 0–4]
+      It decodes to 2 channels. RFC 8216 §4.3.4.1: every audio EXT-X-MEDIA SHOULD have CHANNELS.
+
+markers: 1 splice points over 6 playlists, reference v0 1080p
+  ad-1                    120.000 s  marked in 6, missing in 0, 1 off  [com.apple.hls.interstitial]
+1 error, 0 warnings, 0 notes
+ERROR ad-1: #EXT-X-CUE-MARKER in audio aud/Tone is one segment early
+      Line 67: it comes before segment #29 at 116.011 s (1:56.011), −3.989 s from the event at 120.000 s (2:00.000) (EXT-X-DATERANGE START-DATE in v0 1080p). The boundary nearest the event is 120.000 s (2:00.000) (segment #30), +0 ms from it. A player splices audio aud/Tone 3.989 s away from the renditions that mark it there.
+
+alignment: 6 playlists, 41 segment starts read, reference v0 1080p
+  error v0 1080p                     83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v1 720p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v2 540p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v3 360p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  ok    v4 234p                      83 segments    332.000 s  2 discontinuities  media - playlist 11.400 s
+  error audio aud/Tone               83 segments    332.011 s  2 discontinuities  media - playlist 11.379 s
+1 error, 0 warnings, 0 notes
+ERROR Discontinuity 1 is 3.989 s apart in audio aud/Tone and v0 1080p
+      At 1:56.011 in audio aud/Tone, at 2:00.000 in v0 1080p. Between the two points one rendition has crossed into the new period and the other has not: mismatched content (an ad's picture with the programme's sound), then a jump.

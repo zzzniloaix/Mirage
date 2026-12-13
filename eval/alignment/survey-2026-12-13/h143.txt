@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/mvp.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.6 MB in 35.1 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 10 segment starts read, reference v0 4096p
+0 errors, 0 warnings, 0 notes

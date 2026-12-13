@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://cdn.jwplayer.com/manifests/pZxWPRg4.m3u8 — 7 playlists, 0 segments read, 0 sized, 3.2 MB in 36.4 s: 0 errors, 0 warnings
+
+alignment: 7 playlists, 11 segment starts read, reference v0 360p
+0 errors, 0 warnings, 0 notes

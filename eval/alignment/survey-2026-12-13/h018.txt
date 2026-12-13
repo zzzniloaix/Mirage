@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://s3.amazonaws.com/qa.jwplayer.com/~alex/121628/new_master.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.3 MB in 11.5 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 0 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes

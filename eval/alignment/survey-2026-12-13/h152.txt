@@ -1,0 +1,10 @@
+[INFO]  ConformProbe: https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8 — 8 playlists, 0 segments read, 0 sized, 2.2 MB in 19.5 s: 0 errors, 0 warnings
+
+alignment: 8 playlists, 4 segment starts read, reference v0 800p
+0 errors, 3 warnings, 0 notes
+warn  v1 800p segment boundaries differ from v0 800p by up to 125 ms
+      1 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 125 ms.
+warn  v2 536p segment boundaries differ from v0 800p by up to 1.333 s
+      1 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 1.333 s.
+warn  v3 356p segment boundaries differ from v0 800p by up to 1.332 s
+      3 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 1.332 s.

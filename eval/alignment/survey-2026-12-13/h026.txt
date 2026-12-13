@@ -1,0 +1,12 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/angel-one.m3u8 — 5 playlists (and 4 subtitle, for the markers), 0 segments read, 0 sized, 0.6 MB in 22.4 s: 0 errors, 0 warnings
+
+alignment: 9 playlists, 0 segment starts read, reference v0
+0 errors, 4 warnings, 0 notes
+warn  subtitles default-text-group/English is 4.000 s longer than v0
+      subtitles default-text-group/English lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/Greek is 4.000 s longer than v0
+      subtitles default-text-group/Greek lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/French is 4.000 s longer than v0
+      subtitles default-text-group/French lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/Brazilian Portuguese is 4.000 s longer than v0
+      subtitles default-text-group/Brazilian Portuguese lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.

@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8 — 6 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 1.1 MB in 18.6 s: 0 errors, 0 warnings
+
+alignment: 9 playlists, 0 segment starts read, reference v0 540p
+0 errors, 1 warning, 0 notes
+warn  subtitles text-720/Text is 5.942 s longer than v0 540p
+      subtitles text-720/Text lasts 1:06.000 (11 segments), v0 540p 1:00.058 (10 segments). The end of the presentation differs by 5.942 s.

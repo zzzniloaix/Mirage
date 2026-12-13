@@ -1,0 +1,8 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8 — 7 playlists (and 8 subtitle, for the markers), 0 segments read, 0 sized, 3.0 MB in 27.7 s: 0 errors, 0 warnings
+
+alignment: 15 playlists, 14 segment starts read, reference v0 234p
+0 errors, 1 warning, 0 notes
+warn  v5 segment boundaries differ from v0 234p by up to 4.153 s
+      176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.153 s.
+[tls @ 0x906c5c1e0] Error in the pull function.
+[tls @ 0x906c5c1e0] IO error: Connection reset by peer

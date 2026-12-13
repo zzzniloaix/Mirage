@@ -1,0 +1,58 @@
+{
+  "source": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/master.m3u8",
+  "summary": {"variants": 6, "playlists": 7, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 10, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-1/stream.m3u8",
+     "declared": {"bandwidth": 406935, "average_bandwidth": 258520, "codecs": ["avc1.42C01E", "mp4a.40.2"], "resolution": "256x110", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null},
+    {"index": 1, "line": 12, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-2/stream.m3u8",
+     "declared": {"bandwidth": 1465939, "average_bandwidth": 582512, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "426x182", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null},
+    {"index": 2, "line": 14, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-3/stream.m3u8",
+     "declared": {"bandwidth": 2270955, "average_bandwidth": 945276, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "640x272", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null},
+    {"index": 3, "line": 16, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-4/stream.m3u8",
+     "declared": {"bandwidth": 3058487, "average_bandwidth": 1221810, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "854x364", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null},
+    {"index": 4, "line": 18, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-5/stream.m3u8",
+     "declared": {"bandwidth": 4223147, "average_bandwidth": 1642559, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "1024x436", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null},
+    {"index": 5, "line": 20, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-6/stream.m3u8",
+     "declared": {"bandwidth": 7382111, "average_bandwidth": 2835140, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "1280x546", "frame_rate": null, "video_range": null, "audio": "audio_aac"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-1/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-2/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-3/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-4/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-5/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/media-6/stream.m3u8", "error": null, "target_duration": 8, "segments": 111, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-ts-aes-key-rotation/audio/aac/eng/stream.m3u8", "error": null, "target_duration": 6, "segments": 148, "sized": 0, "bytes": 0, "duration": 888.0533329999984, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 110p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 110p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "v1 182p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "v2 272p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "v3 364p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "v4 436p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "v5 546p", "kind": "video", "segments": 111, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.1111111111111111, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1111111111111111}]},
+      {"label": "audio audio_aac/eng", "kind": "audio", "segments": 148, "duration": 888.0533329999984, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 3.9680000000008704,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "7 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 110p.", "renditions": [], "time": null}
+    ]
+  }
+}

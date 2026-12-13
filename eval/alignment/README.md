@@ -1,0 +1,64 @@
+# eval/alignment/
+
+Do the manifests of a presentation describe the same media? Three checks, on packages made here with one fault each and on the public streams of `eval/public-survey/`:
+
+- `mirage_hlscheck --align`: the renditions of one HLS master playlist against each other, and the start timestamps in their segments against where the playlists put them (`src/HlsAlign.h`);
+- `mirage_hlscheck --marker-tag`: where each rendition marks a break (`src/HlsMarkers.h`);
+- `mirage_crosscheck`: an HLS master playlist against a DASH MPD of the same presentation, the manifests only (`src/CrossManifest.h`).
+
+The tools are those of commit `664b47d` (branch `feat/hlscheck-align`), release build. Apple's `mediastreamvalidator` and `hlsreport` were run in releases 1.24.5 and 2.0.284 (the second with `--compatible-output=full`); the files they wrote are not committed (P-101), the titles of their messages are, in `summary.txt`.
+
+## The packages: `packages-2026-12-13/`
+
+`make_align.py` adds one audio rendition to the `none` ladder of `eval/fault-ladders/` (a tone, 440 Hz over the main content and 880 Hz over the ad, AAC in MPEG-TS, 4 s segments) and writes three packages; `make_cmaf.py` repackages the same streams once with FFmpeg's dash muxer, which lists one set of CMAF segments in an HLS playlist set and in an MPD, and writes two more. Each directory has the package's manifests (`manifests/`, the segments are not committed) and the reports.
+
+| Package | What is wrong |
+|---|---|
+| `control` | nothing: the audio marks the ad break where the video does |
+| `marker-early` | the audio playlist has the break's discontinuity, cue and `EXT-X-CUE-MARKER` one segment early |
+| `audio-short` | three consecutive audio segments (12 s) after the ad are missing from the audio playlist, with no tag in their place |
+| `cmaf-control` | nothing |
+| `cmaf-audio-short` | the HLS audio playlist lacks segments 41 to 43 (12 s); the MPD lists them |
+
+`EXT-X-CUE-MARKER` stands for any packager's own cue tag; every date and ID is made up.
+
+`run_packages.sh` runs every tool over every package from a local HTTP server; `summarize_packages.py` writes `summary.txt`: what each tool says of a package that it does not say of the package's control.
+
+| Package | `mirage_hlscheck --align --marker-tag` | `mirage_crosscheck` | Apple's tools, 1.24.5 | Apple's tools, 2.0.284 |
+|---|---|---|---|---|
+| `marker-early` | the marker is one segment early; discontinuity 1 is 3.989 s apart in the audio and the video | no MPD | segment timestamps too far apart; program date-time tags too far apart; different content duration between discontinuities | the same three |
+| `audio-short` | the audio is 12.000 s shorter; its timestamps jump 12.011 s at segment #40 without a discontinuity; its timestamps are 11.989 s later than the video's after discontinuity 2 | no MPD | different content duration between discontinuities; playlist vs segment duration mismatch | different content duration between discontinuities |
+| `cmaf-audio-short` | the audio is 11.957 s shorter; its timestamps jump 11.989 s at segment #41 without a discontinuity; its timestamps are 11.989 s later than the video's; its PROGRAM-DATE-TIME jumps there | the audio is 11.989 s shorter in the playlist than in the MPD; from `seg_5_00044.m4s` on the two put the same segments 11.989 s apart, and the MPD lists 3 segments the playlist does not | different content duration between discontinuities; playlist vs segment duration mismatch | the same two |
+
+Every tool reports every fault. They differ in what they name: Apple's tools name a symptom (a duration that differs, a segment longer than its playlist entry), the alignment check names the pair of segments the jump lies between, and the cross-check names the segments one manifest lists and the other does not. On `cmaf-control` `mirage_hlscheck` also reports each BANDWIDTH below the measured peak: FFmpeg's dash muxer declares an average there; the same findings are in `cmaf-audio-short` and are not counted above.
+
+The third line of the alignment check on `audio-short` restates the second from the other side; whether the two are folded into one is open (P-106).
+
+## Public streams, rendition against rendition: `survey-2026-12-13/`
+
+`align_survey.py` runs `mirage_hlscheck --align-only` over the 124 HLS URLs of `eval/public-survey/validator/extract-2026-12-04/files.tsv`, three at a time, 300 s each (`index.tsv`; per URL the JSON report and what the tool printed). The run took 2211 s of tool time in all.
+
+- 84 master playlists were checked. Of the other 40, 21 are media playlists, which the tool does not take, and 19 could not be fetched (403, 404, other 4xx, a 5xx, a time-out).
+- 62 of the 84 have no error and no warning, 17 have warnings only, 5 have errors.
+- The 5 with errors: `h016` (Mux's `pts_shift`: timestamps that jump at the second segment, audio muxed 2.3 s before the video), `h017` and `h065` (two of Shaka's demo assets: subtitle playlists without the video's discontinuity, or 166 s shorter than the video), `h023` (muxed audio 10 s later than the video in a segment), `h028` (a test stream whose audio renditions carry dates 1216 s off the video's).
+- The most frequent warning is segment boundaries that differ between variants (45 findings).
+
+These are test and demonstration streams, some made to show a defect; the counts say nothing about services.
+
+## Public streams, HLS against DASH: `pairs-2026-12-13/`
+
+`pairs.py` lists candidate pairs among the survey's 379 manifests: an HLS URL and a DASH URL of one host whose directories are equal, or equal once `hls`/`m3u8` and `dash`/`mpd` are taken out (`pairs.tsv`, 27 pairs). A candidate is not a claim that the two are one presentation: `x007` pairs a radio stream with a television one. `mirage_crosscheck` was run on each (`index.tsv`, `<id>.json`, `<id>.txt`).
+
+- 21 were compared; 1 is live, which the tool does not compare, and 5 could not be fetched.
+- 19 of the 21 agree. 2 have errors, both of Dolby's public Dolby Vision test signals: `x023` (`cbcs/P10_25`) and `x024` (`cbcs/P10_4_25`).
+- `x023`: the playlist of the 480p variant and the Segment Index of the same file give the same byte range for 3 of 24 segments. `check_ranges.py`, which uses neither tool of this repository, lists both (`x023-v0-ranges.tsv`): the playlist gives the fourth segment 112 818 bytes where the index gives 112 824, and every later range of the playlist starts 6 bytes before the index's. At each of the index's offsets the file has a `moof` box; at the playlist's offsets from the fifth segment on it has none. Apple's tools (1.24.5, `eval/public-survey/validator/extract-2026-12-04/`, id `h224`) report on this stream that video segments must start with an IDR frame and that segments are not independent; whether that is this defect was not tested.
+
+A first run (not committed) paired an E-AC-3 audio rendition with an MPD's AAC Representation by order and reported their lengths as an error on three pairs; the tool now grades a difference in length as an error only between two that list the same segments.
+
+## A live stream: `live-2026-12-13/`
+
+`mirage_hlscheck --align-only` twice, seconds apart, on a public live stream (Shaka's `player-source.m3u8`, 12 playlists of about 900 segments): both runs find the renditions aligned, placed by media sequence number since the playlists carry no dates. The timestamps of three audio renditions and of two or three variants were not read in either run. One stream, without a fault: it shows that the check runs on a live playlist, not what it finds there. `mirage_crosscheck` does not compare live manifests.
+
+## What is not here
+
+A player's behaviour on the faulty packages; a fault in a live stream; a pair of manifests of one presentation that share no segment and differ; the player's alignment view on these packages.

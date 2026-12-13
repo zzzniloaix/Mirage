@@ -1,0 +1,5 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/av1-sample/av1-sample.m3u8 — 23 playlists (and 13 subtitle, for the markers), 0 segments read, 0 sized, 4.8 MB in 95.3 s: 0 errors, 0 warnings
+
+alignment: 36 playlists, 19 segment starts read, reference v0 270p
+0 errors, 0 warnings, 0 notes
+[https @ 0x893054000] Unexpected offset: expected 15271, got 0

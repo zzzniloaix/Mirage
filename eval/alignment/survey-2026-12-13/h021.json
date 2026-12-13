@@ -1,0 +1,27 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/progdatime/playlist2.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 4, "uri": "https://playertest.longtailvideo.com/adaptive/progdatime/interpretation-audio=64000-video=500000.m3u8",
+     "declared": {"bandwidth": 597840, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/progdatime/interpretation-audio=64000-video=500000.m3u8", "error": null, "target_duration": 10, "segments": 17, "sized": 0, "bytes": 0, "duration": 142, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 360p", "errors": 0, "warnings": 3,
+    "renditions": [
+      {"label": "v0 360p", "kind": "video", "segments": 17, "duration": 142, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v0 360p: line 7: PROGRAM-DATE-TIME \"TEST1\" does not parse", "detail": "A spec violation (RFC 8216).", "renditions": ["v0 360p"], "time": null},
+      {"severity": "warning", "title": "v0 360p: line 18: PROGRAM-DATE-TIME \"TEST3\" does not parse", "detail": "A spec violation (RFC 8216).", "renditions": ["v0 360p"], "time": null},
+      {"severity": "warning", "title": "v0 360p: line 33: PROGRAM-DATE-TIME \"TEST4\" does not parse", "detail": "A spec violation (RFC 8216).", "renditions": ["v0 360p"], "time": null}
+    ]
+  }
+}

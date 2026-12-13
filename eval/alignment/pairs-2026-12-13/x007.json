@@ -1,0 +1,19 @@
+{
+  "hls": "https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8",
+  "dash": "https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-ctv-stereo-en-sfdt-woff.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0", "dash": "audio eng (id en-320kbps-2_0)", "paired_by": "audio, by order", "worst": "ok", "hls_segments": 938, "dash_segments": 938, "hls_duration": 3600.0000000000396, "dash_duration": 3600.0000000000396, "shared": 0, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": ["video 396p (id 704x396p50)", "video 396p (id 704x396p25)", "video 720p (id 1280x720p50)", "video 1080p (id 1920x1080p50)", "audio eng (id en-128kbps)", "subtitles eng (id fd-subs)"],
+  "findings": [
+    {"severity": "info", "title": "video 396p (id 704x396p50) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "video 396p (id 704x396p50)", "time": null},
+    {"severity": "info", "title": "video 396p (id 704x396p25) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "video 396p (id 704x396p25)", "time": null},
+    {"severity": "info", "title": "video 720p (id 1280x720p50) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "video 720p (id 1280x720p50)", "time": null},
+    {"severity": "info", "title": "video 1080p (id 1920x1080p50) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "video 1080p (id 1920x1080p50)", "time": null},
+    {"severity": "info", "title": "audio eng (id en-128kbps) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "audio eng (id en-128kbps)", "time": null},
+    {"severity": "info", "title": "subtitles eng (id fd-subs) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "subtitles eng (id fd-subs)", "time": null},
+    {"severity": "ok", "title": "1 rendition agree with the MPD", "detail": "Same lengths.", "hls": null, "dash": null, "time": null}
+  ]
+}

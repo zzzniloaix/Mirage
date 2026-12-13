@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8 — 11 playlists (and 1 subtitle, for the markers), 0 segments read, 0 sized, 4.9 MB in 55.5 s: 0 errors, 0 warnings
+
+alignment: 12 playlists, 21 segment starts read, reference v0 540p
+0 errors, 0 warnings, 0 notes
+[tls @ 0x96d003ac0] Error in the pull function.
+[tls @ 0x96d003ac0] IO error: Operation timed out

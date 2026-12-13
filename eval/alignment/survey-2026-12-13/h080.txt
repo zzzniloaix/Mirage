@@ -1,0 +1,12 @@
+[INFO]  ConformProbe: https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/manifest.m3u8 — 8 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 0.5 MB in 42.6 s: 0 errors, 0 warnings
+
+alignment: 11 playlists, 0 segment starts read, reference v0 1080p
+0 errors, 4 warnings, 0 notes
+warn  v1 288p segment boundaries differ from v0 1080p by up to 177 ms
+      70 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 177 ms.
+warn  v2 720p segment boundaries differ from v0 1080p by up to 168 ms
+      31 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 168 ms.
+warn  v3 480p segment boundaries differ from v0 1080p by up to 166 ms
+      46 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 166 ms.
+warn  v4 360p segment boundaries differ from v0 1080p by up to 168 ms
+      48 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 168 ms.

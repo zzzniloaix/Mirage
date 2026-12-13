@@ -1,0 +1,52 @@
+{
+  "source": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/primary.m3u8",
+  "summary": {"variants": 5, "playlists": 6, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 10, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_1/playlist.m3u8",
+     "declared": {"bandwidth": 110318142, "average_bandwidth": 99766343, "codecs": ["hvc1.2.20000000.H153.B0", "apac.31.00"], "resolution": "4320x4320", "frame_rate": 90, "video_range": "PQ", "audio": "audio"},
+     "measured": null},
+    {"index": 1, "line": 13, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_2/playlist.m3u8",
+     "declared": {"bandwidth": 82840942, "average_bandwidth": 79896494, "codecs": ["hvc1.2.20000000.H153.B0", "apac.31.00"], "resolution": "4320x4320", "frame_rate": 90, "video_range": "PQ", "audio": "audio"},
+     "measured": null},
+    {"index": 2, "line": 16, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_3/playlist.m3u8",
+     "declared": {"bandwidth": 51539011, "average_bandwidth": 49896717, "codecs": ["hvc1.2.20000000.H153.B0", "apac.31.00"], "resolution": "4320x4320", "frame_rate": 90, "video_range": "PQ", "audio": "audio"},
+     "measured": null},
+    {"index": 3, "line": 19, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_4/playlist.m3u8",
+     "declared": {"bandwidth": 33424900, "average_bandwidth": 31979317, "codecs": ["hvc1.2.20000000.H153.B0", "apac.31.00"], "resolution": "4320x4320", "frame_rate": 90, "video_range": "PQ", "audio": "audio"},
+     "measured": null},
+    {"index": 4, "line": 22, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_5/playlist.m3u8",
+     "declared": {"bandwidth": 26262613, "average_bandwidth": 25058340, "codecs": ["hvc1.2.20000000.H153.B0", "apac.31.00"], "resolution": "4320x4320", "frame_rate": 90, "video_range": "PQ", "audio": "audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_1/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.36667, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_2/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.36667, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_3/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.36667, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_4/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.36667, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/AivBeachWWDC_VideoVar_5/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.36667, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/hls/audio/playlist.m3u8", "error": null, "target_duration": 3, "segments": 10, "sized": 0, "bytes": 0, "duration": 29.418689999999998, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 4320p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 4320p", "kind": "video", "segments": 10, "duration": 29.36667, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.023333333333333334, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.023333333333333334}, {"sequence": 9, "playlist_time": 27.03334, "media_time": 27.05666666666667}]},
+      {"label": "v1 4320p", "kind": "video", "segments": 10, "duration": 29.36667, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.023333333333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.023333333333333334}, {"sequence": 9, "playlist_time": 27.03334, "media_time": 27.05666666666667}]},
+      {"label": "v2 4320p", "kind": "video", "segments": 10, "duration": 29.36667, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.023333333333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.023333333333333334}, {"sequence": 9, "playlist_time": 27.03334, "media_time": 27.05666666666667}]},
+      {"label": "v3 4320p", "kind": "video", "segments": 10, "duration": 29.36667, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.023333333333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.023333333333333334}, {"sequence": 9, "playlist_time": 27.03334, "media_time": 27.05666666666667}]},
+      {"label": "v4 4320p", "kind": "video", "segments": 10, "duration": 29.36667, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.023333333333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.023333333333333334}, {"sequence": 9, "playlist_time": 27.03334, "media_time": 27.05666666666667}]},
+      {"label": "audio audio/English", "kind": "audio", "segments": 10, "duration": 29.418689999999998, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.398340000000001,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "6 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 4320p.", "renditions": [], "time": null}
+    ]
+  }
+}

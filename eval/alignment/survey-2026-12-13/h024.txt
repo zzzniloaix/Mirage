@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 — 7 playlists (and 2 subtitle, for the markers), 0 segments read, 0 sized, 2.7 MB in 39.1 s: 0 errors, 0 warnings
+
+alignment: 9 playlists, 7 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes

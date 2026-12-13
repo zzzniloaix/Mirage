@@ -1,0 +1,18 @@
+{
+  "hls": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/master_ec3.m3u8",
+  "dash": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_1_25/dash.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 480p", "dash": "video 480p (id video-av01-dav1-db1p-1)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.68, "dash_duration": 46.68, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 720p", "dash": "video 720p (id video-av01-dav1-db1p-2)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.68, "dash_duration": 46.68, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 1080p", "dash": "video 1080p (id video-av01-dav1-db1p-3)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.68, "dash_duration": 46.68, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 2160p", "dash": "video 2160p (id video-av01-dav1-db1p-4)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.68, "dash_duration": 46.68, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio audio/ec-3/16-JOC/Unknown", "dash": "audio (id audio-und-mp4a)", "paired_by": "audio, by order", "worst": "info", "hls_segments": 24, "dash_segments": 24, "hls_duration": 47.36, "dash_duration": 46.74133333333334, "shared": 0, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "info", "title": "audio audio/ec-3/16-JOC/Unknown is 619 ms longer in the playlist than in the MPD", "detail": "The playlist lists 24 segments that last 0:47.360; the MPD lists 24 segments for audio (id audio-und-mp4a) that last 0:46.741. The two were paired by this alone: audio, by order; they may be two encodings.", "hls": "audio audio/ec-3/16-JOC/Unknown", "dash": "audio (id audio-und-mp4a)", "time": null},
+    {"severity": "ok", "title": "5 renditions agree with the MPD", "detail": "Same lengths; 4 of the pairs share their segments, each at the same time in both.", "hls": null, "dash": null, "time": null}
+  ]
+}

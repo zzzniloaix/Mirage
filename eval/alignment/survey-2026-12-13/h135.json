@@ -1,0 +1,25 @@
+{
+  "source": "https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/manifest.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/stream.m4a.m3u8",
+     "declared": {"bandwidth": 41457, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/stream.m4a.m3u8", "error": null, "target_duration": 11, "segments": 180, "sized": 0, "bytes": 0, "duration": 1799.9645600000017, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 180, "duration": 1799.9645600000017, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "v0: playlist consistent", "detail": "Only one playlist to compare: no other rendition is in scope.", "renditions": [], "time": null}
+    ]
+  }
+}

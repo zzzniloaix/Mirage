@@ -1,0 +1,58 @@
+{
+  "source": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/master.m3u8",
+  "summary": {"variants": 6, "playlists": 7, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 12, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/1/media.m3u8",
+     "declared": {"bandwidth": 421060, "average_bandwidth": 233186, "codecs": ["avc1.42C01E", "mp4a.40.2"], "resolution": "256x110", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 1, "line": 14, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/2/media.m3u8",
+     "declared": {"bandwidth": 1692594, "average_bandwidth": 550357, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "426x182", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 2, "line": 16, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/3/media.m3u8",
+     "declared": {"bandwidth": 2797432, "average_bandwidth": 905429, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "640x272", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 3, "line": 18, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/4/media.m3u8",
+     "declared": {"bandwidth": 3893522, "average_bandwidth": 1176057, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "854x364", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 4, "line": 20, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/5/media.m3u8",
+     "declared": {"bandwidth": 5416616, "average_bandwidth": 1587877, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "1024x436", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 5, "line": 22, "uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/6/media.m3u8",
+     "declared": {"bandwidth": 9796104, "average_bandwidth": 2755167, "codecs": ["avc1.4D401F", "mp4a.40.2"], "resolution": "1280x546", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/1/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/2/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/3/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/4/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/5/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/video/avc1/6/media.m3u8", "error": null, "target_duration": 4, "segments": 222, "sized": 0, "bytes": 0, "duration": 888, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/audio/en/mp4a.40.2/media.m3u8", "error": null, "target_duration": 5, "segments": 222, "sized": 0, "bytes": 0, "duration": 888.0533333333358, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 110p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 110p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "v1 182p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v2 272p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v3 364p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v4 436p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v5 546p", "kind": "video", "segments": 222, "duration": 888, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio audio/English", "kind": "audio", "segments": 222, "duration": 888.0533333333358, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.9946666666686497,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "7 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

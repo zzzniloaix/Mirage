@@ -1,0 +1,5 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/manifest.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.0 MB in 11.9 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 0 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes
+[https @ 0x89e778a80] Unexpected offset: expected 7131, got 0

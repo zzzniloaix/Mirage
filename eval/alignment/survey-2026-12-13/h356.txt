@@ -1,0 +1,4 @@
+[tls @ 0x706c6c000] Error in the pull function.
+[tls @ 0x706c6c000] IO error: Operation timed out
+[https @ 0x707020000] Error reading HTTP response: Operation timed out
+mirage_hlscheck: cannot fetch the master playlist: Operation timed out

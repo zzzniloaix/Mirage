@@ -1,0 +1,25 @@
+{
+  "source": "https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/new_master.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/popularteutonia-video/popularteutonia-video/chunklist_w506387179.m3u8",
+     "declared": {"bandwidth": 281439, "average_bandwidth": null, "codecs": ["avc1.66.31", "mp4a.40.2"], "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/popularteutonia-video/popularteutonia-video/chunklist_w506387179.m3u8", "error": null, "target_duration": 14, "segments": 3, "sized": 0, "bytes": 0, "duration": 30.686, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 360p", "errors": 1, "warnings": 0,
+    "renditions": [
+      {"label": "v0 360p", "kind": "video", "segments": 3, "duration": 30.686, "discontinuities": 0, "worst": "error", "media_minus_playlist": 70890.53493333333, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 37121, "playlist_time": 0, "media_time": 70890.53493333333}]}
+    ],
+    "findings": [
+      {"severity": "error", "title": "v0 360p: muxed audio starts 10.092 s later than video in segment #37121", "detail": "Inside one segment the audio PES starts at 19:41:40.627 and the video at 19:41:30.535.", "renditions": ["v0 360p"], "time": 0}
+    ]
+  }
+}
