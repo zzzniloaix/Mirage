@@ -1,8 +1,0 @@
-https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8
-https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p.mpd
-2 HLS playlists, 2 DASH tracks in 1 Period: 2 paired
-  ok    v0 1080p                   75 seg   634.533 s  |  video 1080p (id video)         75 seg   634.533 s  (shares 75 segment addresses)
-  ok    audio ac-3/English         64 seg   634.144 s  |  audio (id audio)               64 seg   634.144 s  (shares 64 segment addresses)
-0 errors, 0 warnings, 0 notes
-ok    2 renditions agree with the MPD
-      Same lengths; 2 of the pairs share their segments, each at the same time in both.

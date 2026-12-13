@@ -132,8 +132,10 @@ Report compare(const std::vector<HlsIn>& in, const dash::Mpd& m)
             std::vector<int> hs, ds;
             for (std::size_t h = 0; h < in.size(); ++h)
                 if (!hls_used[h] && in[h].tl.ok && in[h].kind == kind) hs.push_back(static_cast<int>(h));
+            // A track whose segments the MPD does not list here (a WebM file addressed by
+            // its Cues, an index that was not fetched) has nothing to compare: not paired.
             for (std::size_t t = 0; t < rep.tracks.size(); ++t)
-                if (!dash_used[t] && rep.tracks[t].kind == kind) ds.push_back(static_cast<int>(t));
+                if (!dash_used[t] && rep.tracks[t].kind == kind && !rep.tracks[t].segments.empty()) ds.push_back(static_cast<int>(t));
             std::stable_sort(hs.begin(), hs.end(), [&](int a, int b) { return in[static_cast<std::size_t>(a)].bandwidth > in[static_cast<std::size_t>(b)].bandwidth; });
             std::stable_sort(ds.begin(), ds.end(), [&](int a, int b) { return rep.tracks[static_cast<std::size_t>(a)].bandwidth > rep.tracks[static_cast<std::size_t>(b)].bandwidth; });
             for (const int h : hs) {
@@ -318,8 +320,14 @@ Report compare(const std::vector<HlsIn>& in, const dash::Mpd& m)
     for (const int h : rep.hls_alone)
         if (in[static_cast<std::size_t>(h)].tl.ok)
             add(Severity::Info, std::format("{} has no counterpart in the MPD", in[static_cast<std::size_t>(h)].label), "", h, -1);
-    for (const int t : rep.dash_alone)
-        add(Severity::Info, std::format("{} has no counterpart in the master playlist", rep.tracks[static_cast<std::size_t>(t)].label), "", -1, t);
+    for (const int t : rep.dash_alone) {
+        const DashTrack& d = rep.tracks[static_cast<std::size_t>(t)];
+        if (d.segments.empty())
+            add(Severity::Info, std::format("{}: the MPD's addressing of its segments is not read here", d.label),
+                "It is paired with no rendition.", -1, t);
+        else
+            add(Severity::Info, std::format("{} has no counterpart in the master playlist", d.label), "", -1, t);
+    }
 
     std::stable_sort(rep.findings.begin(), rep.findings.end(), [](const Finding& a, const Finding& b) { return a.sev < b.sev; });
     for (const auto& f : rep.findings) {

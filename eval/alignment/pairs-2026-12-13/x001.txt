@@ -1,6 +1,0 @@
-https://storage.googleapis.com/shaka-live-assets/player-source.m3u8
-https://storage.googleapis.com/shaka-live-assets/player-source.mpd
-12 HLS playlists, 12 DASH tracks in 1 Period: 0 paired
-0 errors, 0 warnings, 1 note
-note  Live manifests are not compared
-      A live playlist and a dynamic MPD each list a window that moves; placing the two on one clock is not done here yet.
