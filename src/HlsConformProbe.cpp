@@ -639,6 +639,29 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
         inits[i].second = fetch(mp.uri, mp.range.offset, mp.range.length, -1, st, received);
     });
 
+    // Segment start timestamps for the alignment check, by media sequence
+    // number: of the segments read in full, then of the heads probed below.
+    using Starts = std::map<std::int64_t, hls::SegmentStart>;
+    std::vector<Starts> starts_pls(pls.size()), starts_subs(subs.size());
+    std::mutex init_info_mtx;
+    std::map<std::pair<std::string, std::int64_t>, hls::InitInfo> init_info;
+    // The init segment a segment's EXT-X-MAP names, parsed; nullptr = none.
+    const auto init_of = [&](const hls::PlaylistRead& pr, const hls::Segment& s) -> const hls::InitInfo* {
+        if (s.map < 0) return nullptr;
+        const hls::InitMap& mp = pr.tl.maps[static_cast<std::size_t>(s.map)];
+        const auto key = std::make_pair(mp.uri, mp.range.offset);
+        {
+            std::lock_guard lk(init_info_mtx);
+            if (const auto it = init_info.find(key); it != init_info.end()) return it->second.ok ? &it->second : nullptr;
+        }
+        const Fetched f = fetch(mp.uri, mp.range.offset, mp.range.length, -1, st, received);
+        hls::InitInfo info;
+        if (f.ok()) info = hls::parse_init_segment(reinterpret_cast<const std::uint8_t*>(f.body.data()), f.body.size());
+        std::lock_guard lk(init_info_mtx);
+        const auto it = init_info.emplace(key, std::move(info)).first;   // std::map: the address stays
+        return it->second.ok ? &it->second : nullptr;
+    };
+
     std::mutex reads_mtx;
     parallel_for(jobs.size(), o.workers, st, [&](std::size_t k) {
         const Job& j = jobs[k];
@@ -675,6 +698,14 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
                 r = conformprobe::read_segment(reinterpret_cast<const std::uint8_t*>(data.data()), data.size(), j.seg,
                                                pr.sizes[si], j.encrypted);
             }
+            if (o.align) {
+                hls::SegmentStart ss = hls::parse_segment_start(reinterpret_cast<const std::uint8_t*>(f.body.data()),
+                                                                f.body.size(), init_of(pr, s));
+                if (ss.ok()) {
+                    std::lock_guard lk(reads_mtx);
+                    starts_pls[j.pl][s.seq] = std::move(ss);
+                }
+            }
         }
         {
             std::lock_guard lk(reads_mtx);
@@ -686,11 +717,69 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
         std::sort(pr.reads.begin(), pr.reads.end(),
                   [](const hls::SegmentRead& a, const hls::SegmentRead& b) { return a.index < b.index; });
 
+    // ── Alignment: segment heads ─────────────────────────────────────────────
+    // The first and the last segment of every period of every playlist; then,
+    // where the two put the media a different distance from the playlist's
+    // times, the segments between them, halving, down to the pair of
+    // neighbours the distance changes between.
+    if (o.align && !o.markers_only) {
+        constexpr std::int64_t kHead = 256 * 1024;
+        struct Pl { hls::PlaylistRead* pr; Starts* starts; hls::Track kind; };
+        std::vector<Pl> list;
+        for (std::size_t p = 0; p < pls.size(); ++p)
+            list.push_back({ &pls[p], &starts_pls[p], audio_uris.contains(pls[p].uri) ? hls::Track::Audio : hls::Track::Video });
+        for (std::size_t p = 0; p < subs.size(); ++p) list.push_back({ &subs[p], &starts_subs[p], hls::Track::Text });
+        parallel_for(list.size(), o.workers, st, [&](std::size_t k) {
+            const hls::PlaylistRead& pr = *list[k].pr;
+            Starts& starts = *list[k].starts;
+            if (!pr.error.empty() || !pr.tl.ok) return;
+            const auto& segs = pr.tl.segments;
+            const auto time_of = [&](const hls::SegmentStart& ss) {
+                double t = ss.start(list[k].kind);
+                for (std::size_t i = 0; std::isnan(t) && i < ss.tracks.size(); ++i) t = ss.tracks[i].start;
+                return t;
+            };
+            // Media time less playlist time at segment i; NaN = not read.
+            const auto distance = [&](int i) {
+                const hls::Segment& s = segs[static_cast<std::size_t>(i)];
+                if (!starts.contains(s.seq)) {
+                    if (s.gap || st.stop_requested()) return hls::kNaN;
+                    if (!s.key.empty() && s.key != "NONE" && !conformprobe::readable_without_key(s.key)) return hls::kNaN;
+                    const std::int64_t off = s.range.whole() ? 0 : s.range.offset;
+                    const std::int64_t len = s.range.whole() ? kHead : std::min(kHead, s.range.length);
+                    const Fetched f = fetch(s.uri, off, len, kHead, st, received);
+                    if (!f.ok()) return hls::kNaN;
+                    hls::SegmentStart ss = hls::parse_segment_start(reinterpret_cast<const std::uint8_t*>(f.body.data()),
+                                                                    f.body.size(), init_of(pr, s));
+                    if (!ss.ok()) return hls::kNaN;
+                    starts[s.seq] = std::move(ss);
+                }
+                return time_of(starts.at(s.seq)) - s.start;
+            };
+            for (std::size_t a = 0; a < segs.size();) {
+                std::size_t b = a;
+                while (b + 1 < segs.size() && segs[b + 1].disc_seq == segs[a].disc_seq) ++b;
+                int lo = static_cast<int>(a), hi = static_cast<int>(b);
+                double dlo = distance(lo), dhi = distance(hi);
+                while (list[k].kind != hls::Track::Text && hi - lo > 1 && !std::isnan(dlo) && !std::isnan(dhi)
+                       && std::fabs(dhi - dlo) > hls::kAlignOk) {
+                    const int mid = lo + (hi - lo) / 2;
+                    const double dmid = distance(mid);
+                    if (std::isnan(dmid)) break;
+                    if (std::fabs(dmid - dlo) > hls::kAlignOk) { hi = mid; dhi = dmid; }
+                    else { lo = mid; dlo = dmid; }
+                }
+                a = b + 1;
+            }
+        });
+    }
+
     // Markers only: nothing was read to compare the declarations with.
     hls::ConformReport rep = o.markers_only ? hls::ConformReport{} : hls::analyze_conformance(m, pls);
 
     // ── Markers: every variant, audio and subtitle playlist ──────────────────
     std::vector<hls::MarkerIn> marker_in;
+    std::vector<hls::RenditionIn> align_in;
     {
         const auto timeline_of = [&](const std::string& uri) -> const hls::PlaylistRead* {
             for (const auto* v : { &pls, &subs })
@@ -698,11 +787,17 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
                     if (p.uri == uri) return &p;
             return nullptr;
         };
+        const auto starts_of = [&](const hls::PlaylistRead* p) -> const Starts& {
+            const bool sub = !subs.empty() && p >= subs.data() && p < subs.data() + subs.size();
+            return sub ? starts_subs[static_cast<std::size_t>(p - subs.data())]
+                       : starts_pls[static_cast<std::size_t>(p - pls.data())];
+        };
         std::set<std::string> used;
         const auto push = [&](const std::string& uri, std::string label, hls::Track kind) {
             if (uri.empty() || !used.insert(uri).second) return;
             const hls::PlaylistRead* p = timeline_of(uri);
             if (!p || !p->error.empty() || !p->tl.ok) return;
+            if (o.align && !o.markers_only) align_in.push_back({ label, kind, false, p->tl, starts_of(p) });
             marker_in.push_back({ std::move(label), kind, p->tl });
         };
         for (std::size_t i = 0; i < m.variants.size(); ++i) {
@@ -720,6 +815,8 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
     bool any_marker = false;
     for (const auto& mi : marker_in) any_marker = any_marker || !mi.tl.markers.empty();
     hls::MarkerReport markers = any_marker ? hls::analyze_markers(marker_in) : hls::MarkerReport{};
+    const bool aligned = !align_in.empty();
+    hls::AlignReport align = aligned ? hls::analyze_alignment(align_in) : hls::AlignReport{};
     const bool stopped = st.stop_requested();
     logger::info("ConformProbe: {} — {} playlists{}, {} segments read, {} sized, {:.1f} MB in {:.1f} s: {} errors, "
                  "{} warnings{}", source, pls.size(),
@@ -733,6 +830,9 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
         result_.report = std::move(rep);
         result_.marker_in = std::move(marker_in);
         result_.markers = std::move(markers);
+        result_.align_in = std::move(align_in);
+        result_.align = std::move(align);
+        result_.aligned = aligned;
         result_.tag_candidates.clear();
         for (const auto& c : candidates)
             for (const auto& name : c)

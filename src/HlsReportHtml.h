@@ -21,6 +21,10 @@ namespace hls {
 // as they were. What mirage_hlscheck --json writes.
 std::string with_markers(std::string conformance_json, const std::vector<MarkerIn>& in, const MarkerReport& r);
 
+// The same report with the alignment check (HlsAlign.h) as one more member,
+// "alignment": its findings, and per rendition what was read of it.
+std::string with_alignment(std::string report_json, const std::vector<RenditionIn>& in, const AlignReport& r);
+
 // The run, for report_html: how long it took, whether it was the marker
 // check only, the tags asked for, and when (UTC, now).
 std::string run_meta_json(double seconds, bool markers_only, const std::vector<std::string>& marker_tags);

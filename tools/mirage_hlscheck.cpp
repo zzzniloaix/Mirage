@@ -66,6 +66,11 @@ const char* kUsage =
     "                          EXT-X-CUE-OUT); its ID attribute, else its value,\n"
     "                          pairs it with the others; repeatable\n"
     "  --markers-only          the marker check only: playlists, no segment request\n"
+    "  --align                 also check that the renditions line up: each playlist's\n"
+    "                          segment timeline, discontinuities and dates against the\n"
+    "                          first video playlist's, and the start timestamps in the\n"
+    "                          segments against where the playlists put them (the first\n"
+    "                          bytes of two segments per period, more where they differ)\n"
     "  --json FILE             write the report as JSON\n"
     "  --html FILE             write the report as an HTML page: self-contained, no\n"
     "                          request, opens offline in any browser\n"
@@ -134,6 +139,35 @@ void print_report(const ConformProbe::Result& r, bool quiet)
         const char* tag = f.sev == hls::Severity::Error ? "ERROR" : f.sev == hls::Severity::Warning ? "warn " : "note ";
         std::printf("%s %s%s\n", tag, f.title.c_str(), vs.empty() ? "" : std::format("  [variants {}]", vs).c_str());
         if (!f.detail.empty() && !quiet) std::printf("      %s\n", f.detail.c_str());
+    }
+}
+
+void print_alignment(const ConformProbe::Result& r, bool quiet)
+{
+    if (!r.aligned) return;
+    const auto& in = r.align_in;
+    const auto& rep = r.align;
+    int probed = 0;
+    for (const auto& ri : in) probed += static_cast<int>(ri.starts.size());
+    std::printf("\nalignment: %zu playlists, %d segment starts read, reference %s\n", in.size(), probed,
+                rep.reference >= 0 ? in[static_cast<std::size_t>(rep.reference)].label.c_str() : "-");
+    if (!quiet) {
+        for (std::size_t i = 0; i < in.size(); ++i) {
+            const hls::RenditionRow row = i < rep.rows.size() ? rep.rows[i] : hls::RenditionRow{};
+            std::printf("  %-5s %-26s %4zu segments %10.3f s  %d discontinuities  media - playlist %s\n",
+                        hls::severity_name(row.worst), in[i].label.c_str(), in[i].tl.segments.size(), in[i].tl.total,
+                        in[i].tl.discontinuities, std::isnan(row.offset) ? "-" : hls::format_seconds(row.offset).c_str());
+        }
+    }
+    int notes = 0;
+    for (const auto& f : rep.findings) notes += f.sev == hls::Severity::Info ? 1 : 0;
+    std::printf("%d error%s, %d warning%s, %d note%s\n", rep.errors, rep.errors == 1 ? "" : "s", rep.warnings,
+                rep.warnings == 1 ? "" : "s", notes, notes == 1 ? "" : "s");
+    for (const auto& f : rep.findings) {
+        if (f.sev == hls::Severity::Ok && quiet) continue;
+        const char* tag = f.sev == hls::Severity::Error ? "ERROR" : f.sev == hls::Severity::Warning ? "warn " : f.sev == hls::Severity::Ok ? "ok   " : "note ";
+        std::printf("%s %s\n", tag, f.title.c_str());
+        if (!f.detail.empty()) std::printf("      %s\n", f.detail.c_str());
     }
 }
 
@@ -239,6 +273,8 @@ int main(int argc, char** argv)
             opts.marker_tags.emplace_back(v);
         } else if (a == "--markers-only") {
             opts.markers_only = true;
+        } else if (a == "--align") {
+            opts.align = true;
         } else if (a == "--json") {
             if (!value(v)) {
                 std::fprintf(stderr, "mirage_hlscheck: --json takes a file name\n");
@@ -291,9 +327,11 @@ int main(int argc, char** argv)
     }
     if (!opts.markers_only) print_report(r, quiet);
     print_markers(r, opts.marker_tags, quiet);
+    print_alignment(r, quiet);
     if (!json_path.empty() || !html_path.empty()) {
-        const std::string text = hls::with_markers(hls::conformance_json(r.master, r.playlists, r.report, r.source),
-                                                   r.marker_in, r.markers);
+        const std::string text = hls::with_alignment(
+            hls::with_markers(hls::conformance_json(r.master, r.playlists, r.report, r.source), r.marker_in, r.markers),
+            r.align_in, r.align);
         auto write = [](const std::string& path, const std::string& body) {
             std::ofstream out(path, std::ios::binary);
             out << body;
@@ -307,5 +345,5 @@ int main(int argc, char** argv)
             return 2;
     }
     if (opts.markers_only) return r.markers.errors > 0 ? 1 : 0;
-    return r.report.errors > 0 || r.markers.errors > 0 ? 1 : 0;
+    return r.report.errors > 0 || r.markers.errors > 0 || r.align.errors > 0 ? 1 : 0;
 }

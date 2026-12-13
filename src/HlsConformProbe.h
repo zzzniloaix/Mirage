@@ -48,6 +48,12 @@ public:
         // marker check (HlsMarkers.h), a packager's own cue tag.
         std::vector<std::string> marker_tags;
         bool markers_only = false;  // the playlists only: no segment read or sized
+        // The alignment check (HlsAlign.h) over every variant, audio and
+        // subtitle playlist: rendition against rendition, and each segment's
+        // start timestamp against where its playlist puts it. It reads the
+        // first bytes of the first and last segment of every period, and of
+        // the segments between them where the two disagree, to find where.
+        bool align = false;
     };
     enum class State : std::uint8_t { Idle, Running, Done, Failed, Stopped };
 
@@ -67,6 +73,10 @@ public:
         // (subtitle playlists are read for it only: no segment, no size).
         std::vector<hls::MarkerIn>     marker_in;
         hls::MarkerReport              markers;
+        // The alignment check (Options::align), over the same playlists.
+        std::vector<hls::RenditionIn>  align_in;
+        hls::AlignReport               align;
+        bool                           aligned = false;   // it was run
         // Tags carrying an ID that are not RFC 8216's, in any playlist read
         // (hls::marker_tag_candidates): what Options::marker_tags could name.
         std::vector<std::string>       tag_candidates;
