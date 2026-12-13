@@ -41,7 +41,7 @@ The third line of the alignment check on `audio-short` restates the second from 
 - 84 master playlists were checked. Of the other 40, 21 are media playlists, which the tool does not take, and 19 could not be fetched (403, 404, other 4xx, a 5xx, a time-out).
 - 62 of the 84 have no error and no warning, 17 have warnings only, 5 have errors.
 - The 5 with errors: `h016` (Mux's `pts_shift`: timestamps that jump at the second segment, audio muxed 2.3 s before the video), `h017` and `h065` (two of Shaka's demo assets: subtitle playlists without the video's discontinuity, or 166 s shorter than the video), `h023` (muxed audio 10 s later than the video in a segment), `h028` (a test stream whose audio renditions carry dates 1216 s off the video's).
-- The most frequent warning is segment boundaries that differ between variants (45 findings).
+- The most frequent warning is segment boundaries that differ between variants (48 findings).
 
 These are test and demonstration streams, some made to show a defect; the counts say nothing about services.
 
