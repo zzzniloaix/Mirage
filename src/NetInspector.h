@@ -142,6 +142,12 @@ private:
     // ── Alignment model (NetInspectorAlign.cpp) ──────────────────────────────
     void update_alignment(const Inputs& in);
     void plan_probes(const Inputs& in);
+    // After the probes plan_probes asked for: where two segments read in one
+    // period put the media a different distance from the playlist's times,
+    // the segment halfway between them, and so on down to two neighbours
+    // (as ConformProbe does for mirage_hlscheck --align). False: nothing
+    // left to ask for.
+    bool plan_refinement();
     double playlist_time_now(const Inputs& in) const;   // playhead on the reference timeline, NaN if unknown
     struct AlignModel;
     void follow_live_window(const AlignModel& was, const AlignModel& now);
@@ -207,6 +213,8 @@ private:
     Scope         scope_ = Scope::InUse;
     NetProbe      probe_;
     bool          qa_probe_ = false;
+    bool          refine_probes_ = false;          // plan_refinement() once the probes are in
+    std::set<std::string> refine_tried_;           // "uri@offset" of the segments it asked for
     int           qa_finding_ = -1;
     std::unordered_map<std::uint64_t, std::shared_ptr<const hls::MediaTimeline>> tl_cache_;
     std::unordered_map<std::uint64_t, hls::InitInfo>     init_cache_;

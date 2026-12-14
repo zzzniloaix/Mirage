@@ -292,6 +292,9 @@ void NetInspector::update_alignment(const Inputs& in)
         if (c->second.ok()) {
             m.in[k].starts[seq] = c->second;
             ar.seg_req[seq] = row.r.id;
+        } else if (!row.r.body_truncated || row.r.body_bytes >= 4096) {
+            // Bytes were fetched where the playlist puts the segment and are not the start of one.
+            m.in[k].unread[seq] = c->second.error;
         }
     }
 
@@ -329,6 +332,7 @@ void NetInspector::update_alignment(const Inputs& in)
         qa_probe_ = false;
         plan_probes(in);
     }
+    if (refine_probes_ && probe_.pending() == 0 && !align_.in.empty() && !plan_refinement()) refine_probes_ = false;
 }
 
 void NetInspector::follow_live_window(const AlignModel& was, const AlignModel& now)
@@ -405,6 +409,47 @@ void NetInspector::plan_probes(const Inputs& in)
         }
     }
     probe_.request(jobs);
+    refine_probes_ = true;
+    refine_tried_.clear();
+}
+
+bool NetInspector::plan_refinement()
+{
+    std::vector<NetProbe::Job> jobs;
+    for (std::size_t k = 0; k < align_.in.size() && jobs.size() < 24; ++k) {
+        const auto& ri = align_.in[k];
+        const auto& tl = ri.tl;
+        if (!tl.ok || ri.kind == hls::Track::Text) continue;
+        // The segments read, in playlist order, with media time less playlist time.
+        std::vector<std::pair<int, double>> read;
+        for (const auto& [seq, ss] : ri.starts) {
+            const int i = tl.index_of(seq);
+            if (i < 0) continue;
+            double t = ss.start(ri.kind);
+            for (std::size_t n = 0; std::isnan(t) && n < ss.tracks.size(); ++n) t = ss.tracks[n].start;
+            if (!std::isnan(t)) read.emplace_back(i, t - tl.segments[static_cast<std::size_t>(i)].start);
+        }
+        std::sort(read.begin(), read.end());
+        for (std::size_t n = 1; n < read.size(); ++n) {
+            const auto [i1, d1] = read[n - 1];
+            const auto [i2, d2] = read[n];
+            if (i2 - i1 < 2 || std::fabs(d2 - d1) <= hls::kAlignOk) continue;
+            if (tl.segments[static_cast<std::size_t>(i1)].disc_seq != tl.segments[static_cast<std::size_t>(i2)].disc_seq) continue;
+            const int mid = i1 + (i2 - i1) / 2;
+            const auto& sg = tl.segments[static_cast<std::size_t>(mid)];
+            if (sg.gap || !refine_tried_.insert(std::format("{}@{}", sg.uri, sg.range.offset < 0 ? 0 : sg.range.offset)).second) continue;
+            if (sg.map >= 0) {
+                const auto& mp = tl.maps[static_cast<std::size_t>(sg.map)];
+                if (!find_body_row(mp.uri, mp.range.offset)) jobs.push_back({ mp.uri, mp.range.offset, mp.range.length });
+            }
+            const auto head = static_cast<std::int64_t>(NetworkLogger::head_bytes(sg.uri));
+            const std::int64_t len = sg.range.length > 0 ? std::min(sg.range.length, head) : head;
+            jobs.push_back({ sg.uri, sg.range.whole() ? 0 : sg.range.offset, len });
+        }
+    }
+    if (jobs.empty()) return false;
+    probe_.request(jobs);
+    return true;
 }
 
 std::string NetInspector::alignment_text() const
