@@ -6,7 +6,7 @@ Do the manifests of a presentation describe the same media? Three checks, on pac
 - `mirage_hlscheck --marker-tag`: where each rendition marks a break (`src/HlsMarkers.h`);
 - `mirage_crosscheck`: an HLS master playlist against a DASH MPD of the same presentation, the manifests only (`src/CrossManifest.h`).
 
-The tools are those of commit `664b47d` (branch `feat/hlscheck-align`), release build. Apple's `mediastreamvalidator` and `hlsreport` were run in releases 1.24.5 and 2.0.284 (the second with `--compatible-output=full`); the files they wrote are not committed (P-101), the titles of their messages are, in `summary.txt`.
+The tools are those of commit `664b47d` (branch `feat/hlscheck-align`), release build, but for the pairs and the kit, which name their own. Apple's `mediastreamvalidator` and `hlsreport` were run in releases 1.24.5 and 2.0.284 (the second with `--compatible-output=full`); the files they wrote are not committed (P-101), the titles of their messages are, in `summary.txt`.
 
 ## The packages: `packages-2026-12-13/`
 
@@ -47,13 +47,24 @@ These are test and demonstration streams, some made to show a defect; the counts
 
 ## Public streams, HLS against DASH: `pairs-2026-12-13/`
 
-`pairs.py` lists candidate pairs among the survey's 379 manifests: an HLS URL and a DASH URL of one host whose directories are equal, or equal once `hls`/`m3u8` and `dash`/`mpd` are taken out (`pairs.tsv`, 27 pairs). A candidate is not a claim that the two are one presentation: `x007` pairs a radio stream with a television one. `mirage_crosscheck` was run on each (`index.tsv`, `<id>.json`, `<id>.txt`).
+`pairs.py` lists candidate pairs among the survey's 379 manifests: an HLS URL and a DASH URL of one host whose directories are equal once the formats' names are taken out of them, and, where a directory has several of either, whose file names are equal once the usual words are taken out (`master_ec3.m3u8` goes with `dash_ec3.mpd`): `pairs.tsv`, 37 pairs. A candidate is not a claim that the two are one presentation. `cross_survey.py` runs `mirage_crosscheck` on each (`index.tsv`, `<id>.json`, `<id>.txt`); the tool is that of commit `64f62a3`.
 
-- 21 were compared; 1 is live, which the tool does not compare, and 5 could not be fetched.
-- 19 of the 21 agree. 2 have errors, both of Dolby's public Dolby Vision test signals: `x023` (`cbcs/P10_25`) and `x024` (`cbcs/P10_4_25`).
-- `x023`: the playlist of the 480p variant and the Segment Index of the same file give the same byte range for 3 of 24 segments. `check_ranges.py`, which uses neither tool of this repository, lists both (`x023-v0-ranges.tsv`): the playlist gives the fourth segment 112 818 bytes where the index gives 112 824, and every later range of the playlist starts 6 bytes before the index's. At each of the index's offsets the file has a `moof` box; at the playlist's offsets from the fifth segment on it has none. Apple's tools (1.24.5, `eval/public-survey/validator/extract-2026-12-04/`, id `h224`) report on this stream that video segments must start with an IDR frame and that segments are not independent; whether that is this defect was not tested.
+- 26 were compared. Of the other 11, 3 are HLS media playlists, 1 is live, which the tool does not compare, and 7 could not be fetched.
+- 23 of the 26 agree, 1 has warnings only (subtitles that an MPD gives as one file of 60 s and a playlist as 16 segments of 64 s, paired by language) and 2 have errors, both of Dolby's Dolby Vision Online Delivery Kit: `x031` (`cbcs/P10_25`) and `x032` (`cbcs/P10_4_25`).
 
-A first run (not committed) paired an E-AC-3 audio rendition with an MPD's AAC Representation by order and reported their lengths as an error on three pairs; the tool now grades a difference in length as an error only between two that list the same segments.
+Two earlier runs are not committed. The first took the first MPD of a directory for every playlist in it, so that it paired an E-AC-3 audio rendition with an AAC Representation and reported their lengths as an error on three pairs; `pairs.py` now pairs by file name within a directory, and the tool grades a difference in length as an error only between two that list the same segments. The second paired renditions with WebM Representations whose segments an MPD addresses by Cues, which the tool does not read; it now pairs no rendition with a Representation that lists no segment.
+
+## The kit the two belong to: `kit-2026-12-13/`
+
+The kit has 24 signals with a `master.m3u8` and a `dash.mpd` side by side: 12 profiles and frame rates, each clear and encrypted (`cbcs`); the survey's lists name 11 of them. `pairs.tsv` lists all 24 and `cross_survey.py` ran `mirage_crosscheck` on each. Three whose MPD could not be fetched in the run were run again the next day (`retries.txt`).
+
+- 19 signals agree; 5 have errors, all of them `cbcs` and of profile 10: `P10_25`, `P10_1_25`, `P10_1_30`, `P10_4_25`, `P10_4_30`. Every clear signal agrees, those five profiles included, and so does every `cbcs` signal of profiles 5 and 8.
+- Each signal is one MP4 file per rendition, which the MPD addresses by the file's Segment Index and the playlist by `EXT-X-BYTERANGE`. `check_kit.py`, which uses neither tool of this repository, sets the two side by side for every video variant of the five signals and of two that agree (`ranges.tsv`), and reads the box type at every offset where they differ.
+  - In `cbcs/P10_25` one variant of four differs: 3 of 24 segments have the same range, and from the fifth segment on the playlist's offset is 6 bytes before the index's (`cbcs-P10_25-v0-ranges.tsv`, written by `check_ranges.py`, has every segment).
+  - In the other four signals every one of the 16 video variants differs in every segment: no range is the same, and the playlist's offset falls behind the index's by 594 bytes more with every segment at 25 frames a second and by 714 bytes more at 30.
+  - At all 388 offsets of the index where the two differ the file has a `moof` box; at none of the playlist's 388.
+  - Where the two agree they still differ in the size of the last segment, which the playlist runs to the end of the file; `mirage_crosscheck` compares offsets.
+- Apple's tools (1.24.5, `eval/public-survey/validator/extract-2026-12-04/`, ids `h224` and `h226`) report on `cbcs/P10_25` and `cbcs/P10_4_25` that video segments must start with an IDR frame and that segments are not independent; whether that is this defect was not tested.
 
 ## A live stream: `live-2026-12-13/`
 
@@ -61,4 +72,4 @@ A first run (not committed) paired an E-AC-3 audio rendition with an MPD's AAC R
 
 ## What is not here
 
-A player's behaviour on the faulty packages; a fault in a live stream; a pair of manifests of one presentation that share no segment and differ; the player's alignment view on these packages.
+A player's behaviour on the faulty packages; a fault in a live stream; a pair of manifests of one presentation that share no segment and differ; the player's alignment view on these packages; what a player does with the five signals of the kit.

@@ -1,0 +1,14 @@
+{
+  "hls": "https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/playlist.m3u8",
+  "dash": "https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/manifest.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 180p", "dash": "video 180p (id v0)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 100, "dash_segments": 100, "hls_duration": 596.416, "dash_duration": 596.4166666666666, "shared": 0, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": ["audio und (id a0)"],
+  "findings": [
+    {"severity": "info", "title": "audio und (id a0) has no counterpart in the master playlist", "detail": "", "hls": null, "dash": "audio und (id a0)", "time": null},
+    {"severity": "ok", "title": "1 rendition agree with the MPD", "detail": "Same lengths.", "hls": null, "dash": null, "time": null}
+  ]
+}

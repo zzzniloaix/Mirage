@@ -1,0 +1,59 @@
+https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine-hls/hls.m3u8
+https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd
+15 HLS playlists, 26 DASH tracks in 1 Period: 15 paired
+  ok    v0 144p                    15 seg    60.000 s  |  video 144p (id 4)              15 seg    60.000 s  (same picture height)
+  ok    v1 576p                    15 seg    60.000 s  |  video 576p (id 14)             15 seg    60.000 s  (same picture height)
+  ok    v2 480p                    15 seg    60.000 s  |  video 480p (id 13)             15 seg    60.000 s  (same picture height)
+  ok    v3 240p                    15 seg    60.000 s  |  video 240p (id 11)             15 seg    60.000 s  (same picture height)
+  ok    v4 360p                    15 seg    60.000 s  |  video 360p (id 12)             15 seg    60.000 s  (same picture height)
+  ok    audio default-audio-group/stream_6   15 seg    60.000 s  |  audio en (id 10)               15 seg    60.000 s  (same language)
+  ok    audio default-audio-group/stream_7   15 seg    60.000 s  |  audio fr (id 7)                15 seg    60.000 s  (same language)
+  ok    audio default-audio-group/stream_4   15 seg    59.221 s  |  audio de (id 9)                15 seg    59.221 s  (same language)
+  ok    audio default-audio-group/stream_8   15 seg    60.000 s  |  audio it (id 8)                15 seg    60.000 s  (same language)
+  ok    audio default-audio-group/stream_9   15 seg    60.000 s  |  audio es (id 6)                15 seg    60.000 s  (same language)
+  ok    audio default-audio-group/stream_5   15 seg    60.000 s  |  audio en (id 5)                15 seg    60.000 s  (same language)
+  warning subtitles default-text-group/stream_0   16 seg    64.000 s  |  subtitles en (id 0)             1 seg    60.000 s  (same language)
+  warning subtitles default-text-group/stream_1   16 seg    64.000 s  |  subtitles el (id 1)             1 seg    60.000 s  (same language)
+  warning subtitles default-text-group/stream_2   16 seg    64.000 s  |  subtitles fr (id 2)             1 seg    60.000 s  (same language)
+  warning subtitles default-text-group/stream_3   16 seg    64.000 s  |  subtitles pt-BR (id 3)          1 seg    60.000 s  (same language)
+0 errors, 4 warnings, 16 notes
+warn  subtitles default-text-group/stream_0 is 4.000 s longer in the playlist than in the MPD
+      The playlist lists 16 segments that last 1:04.000; the MPD lists 1 segment for subtitles en (id 0) that last 1:00.000. The two were paired by this alone: same language; they may be two encodings.
+warn  subtitles default-text-group/stream_1 is 4.000 s longer in the playlist than in the MPD
+      The playlist lists 16 segments that last 1:04.000; the MPD lists 1 segment for subtitles el (id 1) that last 1:00.000. The two were paired by this alone: same language; they may be two encodings.
+warn  subtitles default-text-group/stream_2 is 4.000 s longer in the playlist than in the MPD
+      The playlist lists 16 segments that last 1:04.000; the MPD lists 1 segment for subtitles fr (id 2) that last 1:00.000. The two were paired by this alone: same language; they may be two encodings.
+warn  subtitles default-text-group/stream_3 is 4.000 s longer in the playlist than in the MPD
+      The playlist lists 16 segments that last 1:04.000; the MPD lists 1 segment for subtitles pt-BR (id 3) that last 1:00.000. The two were paired by this alone: same language; they may be two encodings.
+note  subtitles default-text-group/stream_0 and subtitles en (id 0) are cut at different times
+      1 of the playlist's 16 segments start where one of the MPD's 1 segment does.
+note  subtitles default-text-group/stream_1 and subtitles el (id 1) are cut at different times
+      1 of the playlist's 16 segments start where one of the MPD's 1 segment does.
+note  subtitles default-text-group/stream_2 and subtitles fr (id 2) are cut at different times
+      1 of the playlist's 16 segments start where one of the MPD's 1 segment does.
+note  subtitles default-text-group/stream_3 and subtitles pt-BR (id 3) are cut at different times
+      1 of the playlist's 16 segments start where one of the MPD's 1 segment does.
+note  The playlist has 1 discontinuity, the MPD 1 Period
+      A Period boundary and a discontinuity both say that the timeline restarts; a packager may mark a splice in one format and run the timestamps on in the other.
+note  video 144p (id 15): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 240p (id 16): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 360p (id 17): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 480p (id 18): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 576p (id 19): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio de (id 21): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio en (id 24): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio en (id 23): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio es (id 25): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio fr (id 22): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio it (id 20): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.

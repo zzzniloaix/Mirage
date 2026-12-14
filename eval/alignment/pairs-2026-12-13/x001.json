@@ -1,0 +1,43 @@
+{
+  "hls": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+  "dash": "https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 576p", "dash": "video 576p (id 15)", "paired_by": "same picture height", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 60, "dash_duration": 60.00000000000001, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 480p", "dash": "video 480p (id 14)", "paired_by": "same picture height", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 60, "dash_duration": 60.00000000000001, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 360p", "dash": "video 360p (id 7)", "paired_by": "same picture height", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 60, "dash_duration": 60.00000000000001, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 240p", "dash": "video 240p (id 6)", "paired_by": "same picture height", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 60, "dash_duration": 60.00000000000001, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v4 144p", "dash": "video 144p (id 12)", "paired_by": "same picture height", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 60, "dash_duration": 60.00000000000001, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio default-audio-group/stream_5", "dash": "audio en (id 13)", "paired_by": "same language", "worst": "ok", "hls_segments": 15, "dash_segments": 16, "hls_duration": 60, "dash_duration": 60.02133333333333, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio default-audio-group/stream_4", "dash": "audio de (id 5)", "paired_by": "same language", "worst": "info", "hls_segments": 15, "dash_segments": 15, "hls_duration": 59.221, "dash_duration": 59.221333333333334, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio default-audio-group/stream_8", "dash": "audio it (id 23)", "paired_by": "same language", "worst": "ok", "hls_segments": 15, "dash_segments": 16, "hls_duration": 60, "dash_duration": 60.02133333333333, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio default-audio-group/stream_7", "dash": "audio fr (id 19)", "paired_by": "same language", "worst": "ok", "hls_segments": 15, "dash_segments": 16, "hls_duration": 60, "dash_duration": 60.02133333333333, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio default-audio-group/stream_9", "dash": "audio es (id 4)", "paired_by": "same language", "worst": "ok", "hls_segments": 15, "dash_segments": 16, "hls_duration": 60, "dash_duration": 60.02133333333333, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles default-text-group/stream_0", "dash": "subtitles en (id 2)", "paired_by": "same language", "worst": "ok", "hls_segments": 16, "dash_segments": 16, "hls_duration": 64, "dash_duration": 64, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles default-text-group/stream_1", "dash": "subtitles el (id 0)", "paired_by": "same language", "worst": "ok", "hls_segments": 16, "dash_segments": 16, "hls_duration": 64, "dash_duration": 64, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles default-text-group/stream_2", "dash": "subtitles fr (id 1)", "paired_by": "same language", "worst": "ok", "hls_segments": 16, "dash_segments": 16, "hls_duration": 64, "dash_duration": 64, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles default-text-group/stream_3", "dash": "subtitles pt-BR (id 3)", "paired_by": "same language", "worst": "ok", "hls_segments": 16, "dash_segments": 16, "hls_duration": 64, "dash_duration": 64, "shared": 0, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": ["audio default-audio-group/stream_6"],
+  "dash_alone": ["video 144p (id 11)", "video 240p (id 8)", "video 360p (id 9)", "video 480p (id 20)", "video 576p (id 10)", "audio de (id 21)", "audio en (id 18)", "audio es (id 17)", "audio fr (id 16)", "audio it (id 22)"],
+  "findings": [
+    {"severity": "info", "title": "v0 576p and video 576p (id 15) are cut at different times", "detail": "3 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "v0 576p", "dash": "video 576p (id 15)", "time": null},
+    {"severity": "info", "title": "v1 480p and video 480p (id 14) are cut at different times", "detail": "3 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "v1 480p", "dash": "video 480p (id 14)", "time": null},
+    {"severity": "info", "title": "v2 360p and video 360p (id 7) are cut at different times", "detail": "3 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "v2 360p", "dash": "video 360p (id 7)", "time": null},
+    {"severity": "info", "title": "v3 240p and video 240p (id 6) are cut at different times", "detail": "3 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "v3 240p", "dash": "video 240p (id 6)", "time": null},
+    {"severity": "info", "title": "v4 144p and video 144p (id 12) are cut at different times", "detail": "3 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "v4 144p", "dash": "video 144p (id 12)", "time": null},
+    {"severity": "info", "title": "audio default-audio-group/stream_4 and audio de (id 5) are cut at different times", "detail": "1 of the playlist's 15 segments start where one of the MPD's 15 segments does.", "hls": "audio default-audio-group/stream_4", "dash": "audio de (id 5)", "time": null},
+    {"severity": "info", "title": "audio default-audio-group/stream_6 has no counterpart in the MPD", "detail": "", "hls": "audio default-audio-group/stream_6", "dash": null, "time": null},
+    {"severity": "info", "title": "video 144p (id 11): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "video 144p (id 11)", "time": null},
+    {"severity": "info", "title": "video 240p (id 8): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "video 240p (id 8)", "time": null},
+    {"severity": "info", "title": "video 360p (id 9): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "video 360p (id 9)", "time": null},
+    {"severity": "info", "title": "video 480p (id 20): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "video 480p (id 20)", "time": null},
+    {"severity": "info", "title": "video 576p (id 10): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "video 576p (id 10)", "time": null},
+    {"severity": "info", "title": "audio de (id 21): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "audio de (id 21)", "time": null},
+    {"severity": "info", "title": "audio en (id 18): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "audio en (id 18)", "time": null},
+    {"severity": "info", "title": "audio es (id 17): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "audio es (id 17)", "time": null},
+    {"severity": "info", "title": "audio fr (id 16): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "audio fr (id 16)", "time": null},
+    {"severity": "info", "title": "audio it (id 22): the MPD's addressing of its segments is not read here", "detail": "It is paired with no rendition.", "hls": null, "dash": "audio it (id 22)", "time": null},
+    {"severity": "ok", "title": "14 renditions agree with the MPD", "detail": "Same lengths.", "hls": null, "dash": null, "time": null}
+  ]
+}

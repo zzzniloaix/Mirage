@@ -1,0 +1,53 @@
+https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8
+https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+15 HLS playlists, 24 DASH tracks in 1 Period: 14 paired
+  info  v0 576p                    15 seg    60.000 s  |  video 576p (id 15)             15 seg    60.000 s  (same picture height)
+  info  v1 480p                    15 seg    60.000 s  |  video 480p (id 14)             15 seg    60.000 s  (same picture height)
+  info  v2 360p                    15 seg    60.000 s  |  video 360p (id 7)              15 seg    60.000 s  (same picture height)
+  info  v3 240p                    15 seg    60.000 s  |  video 240p (id 6)              15 seg    60.000 s  (same picture height)
+  info  v4 144p                    15 seg    60.000 s  |  video 144p (id 12)             15 seg    60.000 s  (same picture height)
+  ok    audio default-audio-group/stream_5   15 seg    60.000 s  |  audio en (id 13)               16 seg    60.021 s  (same language)
+  info  audio default-audio-group/stream_4   15 seg    59.221 s  |  audio de (id 5)                15 seg    59.221 s  (same language)
+  ok    audio default-audio-group/stream_8   15 seg    60.000 s  |  audio it (id 23)               16 seg    60.021 s  (same language)
+  ok    audio default-audio-group/stream_7   15 seg    60.000 s  |  audio fr (id 19)               16 seg    60.021 s  (same language)
+  ok    audio default-audio-group/stream_9   15 seg    60.000 s  |  audio es (id 4)                16 seg    60.021 s  (same language)
+  ok    subtitles default-text-group/stream_0   16 seg    64.000 s  |  subtitles en (id 2)            16 seg    64.000 s  (same language)
+  ok    subtitles default-text-group/stream_1   16 seg    64.000 s  |  subtitles el (id 0)            16 seg    64.000 s  (same language)
+  ok    subtitles default-text-group/stream_2   16 seg    64.000 s  |  subtitles fr (id 1)            16 seg    64.000 s  (same language)
+  ok    subtitles default-text-group/stream_3   16 seg    64.000 s  |  subtitles pt-BR (id 3)         16 seg    64.000 s  (same language)
+0 errors, 0 warnings, 17 notes
+note  v0 576p and video 576p (id 15) are cut at different times
+      3 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  v1 480p and video 480p (id 14) are cut at different times
+      3 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  v2 360p and video 360p (id 7) are cut at different times
+      3 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  v3 240p and video 240p (id 6) are cut at different times
+      3 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  v4 144p and video 144p (id 12) are cut at different times
+      3 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  audio default-audio-group/stream_4 and audio de (id 5) are cut at different times
+      1 of the playlist's 15 segments start where one of the MPD's 15 segments does.
+note  audio default-audio-group/stream_6 has no counterpart in the MPD
+note  video 144p (id 11): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 240p (id 8): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 360p (id 9): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 480p (id 20): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 576p (id 10): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio de (id 21): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio en (id 18): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio es (id 17): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio fr (id 16): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio it (id 22): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+ok    14 renditions agree with the MPD
+      Same lengths.

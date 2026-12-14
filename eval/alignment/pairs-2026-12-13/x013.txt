@@ -1,0 +1,1 @@
+mirage_crosscheck: cannot fetch the master playlist: Server returned 4XX Client Error, but not one of 40{0,1,3,4}
