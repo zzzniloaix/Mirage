@@ -1334,6 +1334,27 @@ AlignReport analyze_alignment(const std::vector<RenditionIn>& in)
         }
         for (const auto& p : r.tl.problems)
             add(Severity::Warning, std::format("{}: {}", r.label, p), "A spec violation (RFC 8216).", { i });
+        // Bytes that were fetched where the playlist puts a segment, and are not the start of one.
+        if (!r.unread.empty()) {
+            std::string which;
+            int listed = 0;
+            for (const auto& [seq, why] : r.unread)
+                if (listed++ < 6) which += std::format("{}#{}", which.empty() ? "" : ", ", r.tl.index_of(seq) >= 0 ? r.tl.index_of(seq) : static_cast<int>(seq));
+            const bool ranges = std::any_of(r.tl.segments.begin(), r.tl.segments.end(), [](const Segment& s) { return !s.range.whole(); });
+            const std::size_t probed = r.starts.size() + r.unread.size();
+            // With other segments of the rendition read, the format is one that is read here: the
+            // playlist's address is what is off. With none read, it may be a format that is not.
+            add(r.starts.empty() ? Severity::Warning : Severity::Error,
+                std::format("{}: {} of the {} segments probed do not begin where the playlist says ({}{})", r.label, r.unread.size(),
+                            probed, which, r.unread.size() > 6 ? ", ..." : ""),
+                std::format("The bytes at {} do not start a segment: no fragment or packet header was found in them{}. A player "
+                            "that starts, seeks or switches to one of them has nothing it can parse there.{}",
+                            ranges ? "their EXT-X-BYTERANGE" : "their URI",
+                            r.unread.begin()->second.empty() || r.unread.begin()->second.starts_with("not a media segment format")
+                                ? std::string() : std::format(" ({})", r.unread.begin()->second),
+                            r.starts.empty() ? " No segment of this rendition was read: its format may be one that is not read here." : ""),
+                { i });
+        }
         int gaps = 0;
         for (const auto& s : r.tl.segments) gaps += s.gap ? 1 : 0;
         if (gaps)

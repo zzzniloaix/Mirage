@@ -173,6 +173,10 @@ struct RenditionIn {
     bool          in_use = false;   // what is played now (video variant, audio, subtitles)
     MediaTimeline tl;
     std::map<std::int64_t, SegmentStart> starts;   // read from segments, by media sequence number
+    // Segments whose first bytes were fetched and hold no start time, by media
+    // sequence number: why (SegmentStart::error). The bytes a playlist gives
+    // for a segment that do not begin with one.
+    std::map<std::int64_t, std::string> unread;
 };
 
 enum class Severity : std::uint8_t { Error, Warning, Info, Ok };
