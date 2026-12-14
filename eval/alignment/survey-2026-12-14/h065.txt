@@ -1,0 +1,22 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8 — 8 playlists (and 1 subtitle, for the markers), 0 segments read, 0 sized, 0.3 MB in 38.3 s: 0 errors, 0 warnings
+
+alignment: 9 playlists, 18 segment starts read, reference v0 144p
+1 error, 7 warnings, 0 notes
+ERROR subtitles default-text-group/stream_0 is 166.166 s shorter than v0 144p
+      subtitles default-text-group/stream_0 lasts 9:28.000 (142 segments), v0 144p 12:14.166 (184 segments). The end of the presentation differs by 166.166 s.
+warn  v1 240p segment boundaries differ from v0 144p by up to 458 ms
+      1 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 458 ms.
+warn  v2 360p segment boundaries differ from v0 144p by up to 790 ms
+      5 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 790 ms.
+warn  v3 480p segment boundaries differ from v0 144p by up to 2.085 s
+      8 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.085 s.
+warn  v4 576p segment boundaries differ from v0 144p by up to 2.124 s
+      12 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.124 s.
+warn  v5 720p segment boundaries differ from v0 144p by up to 2.125 s
+      12 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.125 s.
+warn  v6 1080p segment boundaries differ from v0 144p by up to 3.624 s
+      52 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.624 s.
+warn  audio default-audio-group/stream_7: audio timestamps 103 ms earlier than v0 144p
+      At the same playlist position audio default-audio-group/stream_7's timestamps are 103 ms earlier than v0 144p's. The sound runs 103 ms ahead of the picture; the first 103 ms play sound over a black or frozen frame until video timestamps begin.
+[tls @ 0x8d8c075c0] Error in the pull function.
+[tls @ 0x8d8c075c0] IO error: Operation timed out

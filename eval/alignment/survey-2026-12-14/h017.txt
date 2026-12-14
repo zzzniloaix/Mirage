@@ -1,0 +1,25 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine-hls/hls.m3u8 — 11 playlists (and 4 subtitle, for the markers), 0 segments read, 0 sized, 9.4 MB in 160.1 s: 0 errors, 0 warnings
+
+alignment: 15 playlists, 12 segment starts read, reference v0 144p
+4 errors, 5 warnings, 0 notes
+ERROR subtitles default-text-group/stream_0 has 0 discontinuities, v0 144p has 1
+      subtitles default-text-group/stream_0: none. v0 144p: 0:08.000. Each EXT-X-DISCONTINUITY starts a new timeline (an ad, a splice); a rendition without the matching one keeps the old content and timestamps, so the player shows one period's picture with another's sound, or stalls waiting for timestamps that never come.
+ERROR subtitles default-text-group/stream_1 has 0 discontinuities, v0 144p has 1
+      subtitles default-text-group/stream_1: none. v0 144p: 0:08.000. Each EXT-X-DISCONTINUITY starts a new timeline (an ad, a splice); a rendition without the matching one keeps the old content and timestamps, so the player shows one period's picture with another's sound, or stalls waiting for timestamps that never come.
+ERROR subtitles default-text-group/stream_2 has 0 discontinuities, v0 144p has 1
+      subtitles default-text-group/stream_2: none. v0 144p: 0:08.000. Each EXT-X-DISCONTINUITY starts a new timeline (an ad, a splice); a rendition without the matching one keeps the old content and timestamps, so the player shows one period's picture with another's sound, or stalls waiting for timestamps that never come.
+ERROR subtitles default-text-group/stream_3 has 0 discontinuities, v0 144p has 1
+      subtitles default-text-group/stream_3: none. v0 144p: 0:08.000. Each EXT-X-DISCONTINUITY starts a new timeline (an ad, a splice); a rendition without the matching one keeps the old content and timestamps, so the player shows one period's picture with another's sound, or stalls waiting for timestamps that never come.
+warn  Discontinuity 1 is 768 ms apart in audio default-audio-group/stream_4 and v0 144p
+      At 0:07.232 in audio default-audio-group/stream_4, at 0:08.000 in v0 144p. Between the two points one rendition has crossed into the new period and the other has not: mismatched content (an ad's picture with the programme's sound), then a jump.
+warn  subtitles default-text-group/stream_0 is 4.000 s longer than v0 144p
+      subtitles default-text-group/stream_0 lasts 1:04.000 (16 segments), v0 144p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_1 is 4.000 s longer than v0 144p
+      subtitles default-text-group/stream_1 lasts 1:04.000 (16 segments), v0 144p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_2 is 4.000 s longer than v0 144p
+      subtitles default-text-group/stream_2 lasts 1:04.000 (16 segments), v0 144p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_3 is 4.000 s longer than v0 144p
+      subtitles default-text-group/stream_3 lasts 1:04.000 (16 segments), v0 144p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+[tls @ 0xbe6c6ab20] Error in the pull function.
+[tls @ 0xbe6c6ab20] IO error: Operation timed out
+[https @ 0xbe6008000] Error reading HTTP response: Operation timed out

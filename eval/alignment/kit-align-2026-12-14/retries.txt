@@ -1,0 +1,1 @@
+k17 was run again: in the first attempt the playlist of one variant could not be fetched (a time-out). The second attempt is kept.

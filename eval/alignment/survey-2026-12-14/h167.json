@@ -1,0 +1,45 @@
+{
+  "source": "https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8",
+  "summary": {"variants": 4, "playlists": 4, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/480p/index.m3u8",
+     "declared": {"bandwidth": 1800000, "average_bandwidth": null, "codecs": null, "resolution": "900x480", "frame_rate": 29.97, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 1, "line": 5, "uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/720p/index.m3u8",
+     "declared": {"bandwidth": 4500000, "average_bandwidth": null, "codecs": null, "resolution": "1350x720", "frame_rate": 29.97, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 2, "line": 7, "uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/1080p/index.m3u8",
+     "declared": {"bandwidth": 8500000, "average_bandwidth": null, "codecs": null, "resolution": "2026x1080", "frame_rate": 29.97, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 3, "line": 9, "uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/2048p/index.m3u8",
+     "declared": {"bandwidth": 25000000, "average_bandwidth": null, "codecs": null, "resolution": "3840x2048", "frame_rate": 29.97, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/480p/index.m3u8", "error": null, "target_duration": 8, "segments": 34, "sized": 0, "bytes": 0, "duration": 134.32406300000002, "key": null, "reads": []},
+    {"uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/720p/index.m3u8", "error": null, "target_duration": 7, "segments": 34, "sized": 0, "bytes": 0, "duration": 134.32406100000003, "key": null, "reads": []},
+    {"uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/1080p/index.m3u8", "error": null, "target_duration": 7, "segments": 34, "sized": 0, "bytes": 0, "duration": 134.32406000000003, "key": null, "reads": []},
+    {"uri": "https://demo.theoplayer.com/hubfs/videos/natgeo/2048p/index.m3u8", "error": null, "target_duration": 7, "segments": 34, "sized": 0, "bytes": 0, "duration": 134.32405900000003, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 480p", "errors": 0, "warnings": 3,
+    "renditions": [
+      {"label": "v0 480p", "kind": "video", "segments": 34, "duration": 134.32406300000002, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4232222222222222, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4232222222222222}]},
+      {"label": "v1 720p", "kind": "video", "segments": 34, "duration": 134.32406100000003, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4232222222222222, "against_reference": 0, "largest_boundary_distance": 2.1021,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4232222222222222}]},
+      {"label": "v2 1080p", "kind": "video", "segments": 34, "duration": 134.32406000000003, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4232222222222222, "against_reference": 0, "largest_boundary_distance": 2.0687350000000038,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4232222222222222}]},
+      {"label": "v3 2048p", "kind": "video", "segments": 34, "duration": 134.32405900000003, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 1.4232222222222222, "against_reference": 0, "largest_boundary_distance": 2.0353679999999983,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4232222222222222}]}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v1 720p segment boundaries differ from v0 480p by up to 2.102 s", "detail": "18 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.102 s.", "renditions": ["v1 720p", "v0 480p"], "time": null},
+      {"severity": "warning", "title": "v2 1080p segment boundaries differ from v0 480p by up to 2.069 s", "detail": "31 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.069 s.", "renditions": ["v2 1080p", "v0 480p"], "time": null},
+      {"severity": "warning", "title": "v3 2048p segment boundaries differ from v0 480p by up to 2.035 s", "detail": "30 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.035 s.", "renditions": ["v3 2048p", "v0 480p"], "time": null}
+    ]
+  }
+}

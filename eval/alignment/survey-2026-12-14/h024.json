@@ -1,0 +1,56 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8",
+  "summary": {"variants": 4, "playlists": 7, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 8, "uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+     "declared": {"bandwidth": 2962000, "average_bandwidth": null, "codecs": ["avc1.66.30"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 1, "line": 10, "uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8",
+     "declared": {"bandwidth": 1427000, "average_bandwidth": null, "codecs": ["avc1.66.30"], "resolution": "768x432", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 2, "line": 12, "uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8",
+     "declared": {"bandwidth": 688000, "average_bandwidth": null, "codecs": ["avc1.66.30"], "resolution": "448x252", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 3, "line": 14, "uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8",
+     "declared": {"bandwidth": 331000, "average_bandwidth": null, "codecs": ["avc1.66.30"], "resolution": "284x160", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b160000-english.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b160000-spanish.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b160000-commentary.m3u8", "error": null, "target_duration": 6, "segments": 108, "sized": 0, "bytes": 0, "duration": 648, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 720p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 720p", "kind": "video", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.042, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.042}, {"sequence": 107, "playlist_time": 642, "media_time": 642.042}]},
+      {"label": "v1 432p", "kind": "video", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.042, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.042}, {"sequence": 107, "playlist_time": 642, "media_time": 642.042}]},
+      {"label": "v2 252p", "kind": "video", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.042, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.042}, {"sequence": 107, "playlist_time": 642, "media_time": 642.042}]},
+      {"label": "v3 160p", "kind": "video", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.042, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.042}]},
+      {"label": "subtitles subs/Chinese", "kind": "subtitles", "segments": 4, "duration": 600, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "subtitles subs/French", "kind": "subtitles", "segments": 4, "duration": 600, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio aac/English", "kind": "audio", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio aac/Spanish", "kind": "audio", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio aac/Commentary (eng)", "kind": "audio", "segments": 108, "duration": 648, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "9 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 720p.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/apple-immersive-video/primary.m3u8 — 6 playlists, 0 segments read, 0 sized, 2.8 MB in 57.3 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 10 segment starts read, reference v0 4320p
+0 errors, 0 warnings, 0 notes

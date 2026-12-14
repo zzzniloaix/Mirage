@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes.m3u8 — 7 playlists, 0 segments read, 0 sized, 0.0 MB in 7.2 s: 0 errors, 0 warnings
+
+alignment: 7 playlists, 0 segment starts read, reference v0 128p
+0 errors, 0 warnings, 0 notes

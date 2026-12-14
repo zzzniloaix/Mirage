@@ -1,0 +1,57 @@
+{
+  "source": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8",
+  "summary": {"variants": 4, "playlists": 8, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 7, "uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_2/lcevc_2.m3u8",
+     "declared": {"bandwidth": 2867200, "average_bandwidth": 2867200, "codecs": ["avc1.64001f", "mp4a.40.2"], "resolution": "1920x800", "frame_rate": null, "video_range": null, "audio": "audio_2"},
+     "measured": null},
+    {"index": 1, "line": 9, "uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_3/lcevc_3.m3u8",
+     "declared": {"bandwidth": 1638400, "average_bandwidth": 1638400, "codecs": ["avc1.64001f", "mp4a.40.2"], "resolution": "1920x800", "frame_rate": null, "video_range": null, "audio": "audio_3"},
+     "measured": null},
+    {"index": 2, "line": 11, "uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_4/lcevc_4.m3u8",
+     "declared": {"bandwidth": 972800, "average_bandwidth": 972800, "codecs": ["avc1.640015", "mp4a.40.2"], "resolution": "1280x536", "frame_rate": null, "video_range": null, "audio": "audio_4"},
+     "measured": null},
+    {"index": 3, "line": 13, "uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_5/lcevc_5.m3u8",
+     "declared": {"bandwidth": 409600, "average_bandwidth": 409600, "codecs": ["avc1.640015", "mp4a.40.2"], "resolution": "856x356", "frame_rate": null, "video_range": null, "audio": "audio_5"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_2/lcevc_2.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1659999999998, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_3/lcevc_3.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1659999999998, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_4/lcevc_4.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.165, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_5/lcevc_5.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.165, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_audio_2/lcevc_audio.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1650000000005, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_audio_3/lcevc_audio.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1650000000005, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_audio_4/lcevc_audio.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1650000000005, "key": null, "reads": []},
+    {"uri": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_audio_5/lcevc_audio.m3u8", "error": null, "target_duration": 12, "segments": 74, "sized": 0, "bytes": 0, "duration": 734.1650000000005, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 800p", "errors": 0, "warnings": 3,
+    "renditions": [
+      {"label": "v0 800p", "kind": "video", "segments": 74, "duration": 734.1659999999998, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 0.1, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1}]},
+      {"label": "v1 800p", "kind": "video", "segments": 74, "duration": 734.1659999999998, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 0.1, "against_reference": 0, "largest_boundary_distance": 0.125,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1}]},
+      {"label": "v2 536p", "kind": "video", "segments": 74, "duration": 734.165, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 0.1, "against_reference": 0, "largest_boundary_distance": 1.3330000000000268,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1}]},
+      {"label": "v3 356p", "kind": "video", "segments": 74, "duration": 734.165, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 0.1, "against_reference": 0, "largest_boundary_distance": 1.3320000000001073,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.1}]},
+      {"label": "audio audio_2/ENGLISH", "kind": "audio", "segments": 74, "duration": 734.1650000000005, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.9079999999999586,
+       "probed": []},
+      {"label": "audio audio_3/ENGLISH", "kind": "audio", "segments": 74, "duration": 734.1650000000005, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.9079999999999586,
+       "probed": []},
+      {"label": "audio audio_4/ENGLISH", "kind": "audio", "segments": 74, "duration": 734.1650000000005, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.9079999999999586,
+       "probed": []},
+      {"label": "audio audio_5/ENGLISH", "kind": "audio", "segments": 74, "duration": 734.1650000000005, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.9079999999999586,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v1 800p segment boundaries differ from v0 800p by up to 125 ms", "detail": "1 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 125 ms.", "renditions": ["v1 800p", "v0 800p"], "time": null},
+      {"severity": "warning", "title": "v2 536p segment boundaries differ from v0 800p by up to 1.333 s", "detail": "1 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 1.333 s.", "renditions": ["v2 536p", "v0 800p"], "time": null},
+      {"severity": "warning", "title": "v3 356p segment boundaries differ from v0 800p by up to 1.332 s", "detail": "3 of 74 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 1.332 s.", "renditions": ["v3 356p", "v0 800p"], "time": null}
+    ]
+  }
+}

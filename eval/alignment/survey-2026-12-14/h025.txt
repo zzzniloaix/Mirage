@@ -1,0 +1,9 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.3 MB in 39.2 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 0 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes
+[tls @ 0x7b389c3c0] Error in the pull function.
+[tls @ 0x7b389c3c0] IO error: Operation timed out
+[tls @ 0x7b389c3c0] The specified session has been invalidated for some reason.
+[tls @ 0x7b4f74000] Error in the pull function.
+[tls @ 0x7b4f74000] IO error: Operation timed out

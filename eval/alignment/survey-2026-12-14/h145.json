@@ -1,0 +1,52 @@
+{
+  "source": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/mvp.m3u8",
+  "summary": {"variants": 5, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_1/prog_index.m3u8",
+     "declared": {"bandwidth": 105419654, "average_bandwidth": 100129890, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L183.B0"], "resolution": "3840x3840", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 1, "line": 6, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_2/prog_index.m3u8",
+     "declared": {"bandwidth": 85767490, "average_bandwidth": 80353521, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L183.B0"], "resolution": "3840x3840", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 2, "line": 9, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_3/prog_index.m3u8",
+     "declared": {"bandwidth": 64993043, "average_bandwidth": 60530407, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L156.B0"], "resolution": "2880x2880", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 3, "line": 12, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_4/prog_index.m3u8",
+     "declared": {"bandwidth": 44871593, "average_bandwidth": 40644738, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L153.B0"], "resolution": "2880x2880", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 4, "line": 15, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_5/prog_index.m3u8",
+     "declared": {"bandwidth": 33123130, "average_bandwidth": 30432331, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L153.B0"], "resolution": "2048x2048", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_1/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 20, "sized": 0, "bytes": 0, "duration": 183.61682, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_2/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 20, "sized": 0, "bytes": 0, "duration": 183.61681999999996, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_3/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 20, "sized": 0, "bytes": 0, "duration": 183.61681999999996, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_4/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 20, "sized": 0, "bytes": 0, "duration": 183.61682, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/wfovCausewayWalk_Variant_5/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 20, "sized": 0, "bytes": 0, "duration": 183.61682999999996, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 3840p", "errors": 0, "warnings": 4,
+    "renditions": [
+      {"label": "v0 3840p", "kind": "video", "segments": 20, "duration": 183.61682, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10.066733333333334, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 19, "playlist_time": 178.17804999999998, "media_time": 188.24473333333333}]},
+      {"label": "v1 3840p", "kind": "video", "segments": 20, "duration": 183.61681999999996, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0.6006,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 19, "playlist_time": 177.94448999999997, "media_time": 188.01116666666667}]},
+      {"label": "v2 2880p", "kind": "video", "segments": 20, "duration": 183.61681999999996, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0.5338600000000042,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 19, "playlist_time": 177.84438999999998, "media_time": 187.91106666666667}]},
+      {"label": "v3 2880p", "kind": "video", "segments": 20, "duration": 183.61682, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0.5338600000000042,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 19, "playlist_time": 177.64418999999998, "media_time": 187.71086666666667}]},
+      {"label": "v4 2048p", "kind": "video", "segments": 20, "duration": 183.61682999999996, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0.4003900000000158,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 19, "playlist_time": 177.77765999999997, "media_time": 187.84433333333334}]}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v1 3840p segment boundaries differ from v0 3840p by up to 601 ms", "detail": "13 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 601 ms.", "renditions": ["v1 3840p", "v0 3840p"], "time": null},
+      {"severity": "warning", "title": "v2 2880p segment boundaries differ from v0 3840p by up to 534 ms", "detail": "9 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 534 ms.", "renditions": ["v2 2880p", "v0 3840p"], "time": null},
+      {"severity": "warning", "title": "v3 2880p segment boundaries differ from v0 3840p by up to 534 ms", "detail": "16 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 534 ms.", "renditions": ["v3 2880p", "v0 3840p"], "time": null},
+      {"severity": "warning", "title": "v4 2048p segment boundaries differ from v0 3840p by up to 400 ms", "detail": "10 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 400 ms.", "renditions": ["v4 2048p", "v0 3840p"], "time": null}
+    ]
+  }
+}

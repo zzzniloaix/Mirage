@@ -1,0 +1,53 @@
+{
+  "source": "https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8",
+  "summary": {"variants": 5, "playlists": 6, "errors": 0, "warnings": 0},
+  "independent_segments": true,
+  "variants": [
+    {"index": 0, "line": 6, "uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/jMDHMjbnqNQ5N00ohI2DWEGBURbUee00pZWZzyOuMWeeNxc8z700wj9IEs02RzcXMuB5os0102kWuTMgUNu4oIm00CYqcHPTqjylq3v01efSZKe84OI/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzhiMGFlZmE5ZmE2ZmRjYTVmMWMyNTJjYTZiOWEzMmQxMjlhMWNlNDU4MDM0YzkyZWNlNDkyMjBjNmZjNGEwYw==",
+     "declared": {"bandwidth": 2564100, "average_bandwidth": 2564100, "codecs": ["mp4a.40.2", "avc1.640020"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "audio-hi-0"},
+     "measured": null},
+    {"index": 1, "line": 8, "uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/00GWguWbpW789v02C502r9PjCDrjjoc9LwysUa7yzYRFmAmgXmiOu01R9wAtaJJ2y23Kv2O9hMW9kg02PDwfgnoa00vgTw0126uy9kWiQwAtl2V01OQ/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzhiNjUzNDFkYzRmYmFjNTM5MjhlZGEzNzhmOGY4ODhkYTAxMjczYTJlOWQ2MjVmMTZlOGYzZTY1YjhhNDcxNg==",
+     "declared": {"bandwidth": 1696200, "average_bandwidth": 1696200, "codecs": ["mp4a.40.2", "avc1.640020"], "resolution": "960x540", "frame_rate": null, "video_range": null, "audio": "audio-hi-0"},
+     "measured": null},
+    {"index": 2, "line": 10, "uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/z8mFkK4TQEsLflYqb39OxgD6VcHLQ6Ij4qSbv01p8jU702aL9AxWX2WH00Saxb3TVgIfOzE7v7R00A02d00m3Tido7HXssW5sp79uM/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNDRlYzdmM2ZjMTcwZGJlYWI0N2RiZmMwOGRhZDg2NDdlM2Y1MzU5ZWMxNTkwNjU5YjQ3NjZmZjY4YzFjODllOQ==",
+     "declared": {"bandwidth": 4712400, "average_bandwidth": 4712400, "codecs": ["mp4a.40.2", "avc1.64002a"], "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": "audio-hi-0"},
+     "measured": null},
+    {"index": 3, "line": 12, "uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/SzgTs01xxBV3dzdYYIg82j7uaqqgrXV2JA9OdJ8AWq1uaOVQFbrCKuFCkiDUYw00d7Bo4p4JmsUqO75k5x6aU2xS6FsN2lmCJTB02NVqmdZP024/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfMTEzZGY5MDBhNDhkNzE2ZWMwZDc0MWYwMjY5MGI1ZWZkMTNhNjAxODI0N2EyZjBkMWFmZGZjZGQ2NWUzNDAwYg==",
+     "declared": {"bandwidth": 987800, "average_bandwidth": 987800, "codecs": ["mp4a.40.2", "avc1.64001f"], "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": "audio-hi-0"},
+     "measured": null},
+    {"index": 4, "line": 14, "uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/xuxyeDxwsw1DtvZbYNBPHnUlUTi1XSHRkd4yFaY202e8IUWS02jShm2DoUyKfByBmhETDw5TBzcvq01LEwjCyFgDnzJ00cP7WKjN/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzU2MWQxNmMxMjJmNzBmY2U4ZjU3YTViZmVjNDMzODhlMjk0ZDA4NjQ1ZDgwODQyYTQ5N2E0OTRjYjJiNTBhMg==",
+     "declared": {"bandwidth": 700700, "average_bandwidth": 700700, "codecs": ["mp4a.40.2", "avc1.64001e"], "resolution": "480x270", "frame_rate": null, "video_range": null, "audio": "audio-hi-0"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/jMDHMjbnqNQ5N00ohI2DWEGBURbUee00pZWZzyOuMWeeNxc8z700wj9IEs02RzcXMuB5os0102kWuTMgUNu4oIm00CYqcHPTqjylq3v01efSZKe84OI/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzhiMGFlZmE5ZmE2ZmRjYTVmMWMyNTJjYTZiOWEzMmQxMjlhMWNlNDU4MDM0YzkyZWNlNDkyMjBjNmZjNGEwYw==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []},
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/00GWguWbpW789v02C502r9PjCDrjjoc9LwysUa7yzYRFmAmgXmiOu01R9wAtaJJ2y23Kv2O9hMW9kg02PDwfgnoa00vgTw0126uy9kWiQwAtl2V01OQ/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzhiNjUzNDFkYzRmYmFjNTM5MjhlZGEzNzhmOGY4ODhkYTAxMjczYTJlOWQ2MjVmMTZlOGYzZTY1YjhhNDcxNg==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []},
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/z8mFkK4TQEsLflYqb39OxgD6VcHLQ6Ij4qSbv01p8jU702aL9AxWX2WH00Saxb3TVgIfOzE7v7R00A02d00m3Tido7HXssW5sp79uM/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNDRlYzdmM2ZjMTcwZGJlYWI0N2RiZmMwOGRhZDg2NDdlM2Y1MzU5ZWMxNTkwNjU5YjQ3NjZmZjY4YzFjODllOQ==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []},
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/SzgTs01xxBV3dzdYYIg82j7uaqqgrXV2JA9OdJ8AWq1uaOVQFbrCKuFCkiDUYw00d7Bo4p4JmsUqO75k5x6aU2xS6FsN2lmCJTB02NVqmdZP024/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfMTEzZGY5MDBhNDhkNzE2ZWMwZDc0MWYwMjY5MGI1ZWZkMTNhNjAxODI0N2EyZjBkMWFmZGZjZGQ2NWUzNDAwYg==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []},
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/xuxyeDxwsw1DtvZbYNBPHnUlUTi1XSHRkd4yFaY202e8IUWS02jShm2DoUyKfByBmhETDw5TBzcvq01LEwjCyFgDnzJ00cP7WKjN/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfNzU2MWQxNmMxMjJmNzBmY2U4ZjU3YTViZmVjNDMzODhlMjk0ZDA4NjQ1ZDgwODQyYTQ5N2E0OTRjYjJiNTBhMg==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []},
+    {"uri": "https://manifest-oci-us-ashburn-1-vop1.fastly.mux.com/c02WfspaEakZlddEtfiz61WZF00Rs02xFvRO2r9eruymT61i7luXqWe601j5pf1bwTH7n4OuZYVK5vL01502Pveij9wg/rendition.m3u8?cdn=fastly&expires=1797868800&live=1&skid=default&signature=NmIyOTRkMDBfYjQ1YTA4YjZkZmU0OGFkNGNmOTY0ZDY5NTU3YmQ0MmU4M2E1MGJlZWQ4M2M3MmE4OTQzZWRhNmExNTNkYzI1NA==", "error": null, "target_duration": 2, "segments": 10, "sized": 0, "bytes": 0, "duration": 20, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 720p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 720p", "kind": "video", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 42270.01666666667, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 21135, "playlist_time": 0, "media_time": 42270.01666666667}, {"sequence": 21144, "playlist_time": 18, "media_time": 42288.01666666667}]},
+      {"label": "v1 540p", "kind": "video", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "info", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v2 1080p", "kind": "video", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 42270.01562222222, "against_reference": -0.0010444444487802684, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 21135, "playlist_time": 0, "media_time": 42270.01562222222}, {"sequence": 21144, "playlist_time": 18, "media_time": 42288.01562222222}]},
+      {"label": "v3 360p", "kind": "video", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v4 270p", "kind": "video", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio audio-hi-0/Default", "kind": "audio", "segments": 10, "duration": 20, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "info", "title": "v1 540p: no segment start could be read (2 probed)", "detail": "No fragment or packet header was found in their first bytes (tfdt 3804300000 — timescale unknown without the init segment): a format that is not read here, or addresses that are off. The rendition's timestamps are not compared.", "renditions": ["v1 540p"], "time": null},
+      {"severity": "ok", "title": "6 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 1 ms of v0 720p.", "renditions": [], "time": null}
+    ]
+  }
+}

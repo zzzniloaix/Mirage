@@ -1,0 +1,25 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 — 7 playlists (and 8 subtitle, for the markers), 0 segments read, 0 sized, 2.6 MB in 91.1 s: 0 errors, 0 warnings
+
+alignment: 15 playlists, 13 segment starts read, reference v0 234p
+0 errors, 2 warnings, 0 notes
+warn  v5 segment boundaries differ from v0 234p by up to 4.153 s
+      176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.153 s.
+warn  audio bipbop_audio/BipBop Audio 2 is 9.832 s shorter than v0 234p
+      audio bipbop_audio/BipBop Audio 2 lasts 29:50.213 (180 segments), v0 234p 30:00.045 (181 segments). The last 9.832 s of the video play without sound.
+[tls @ 0xaad060000] Error in the pull function.
+[tls @ 0xaad060000] IO error: Operation timed out
+[https @ 0xaad977d80] Error reading HTTP response: Operation timed out
+[tls @ 0xaad060000] Error in the pull function.
+[tls @ 0xaad060000] IO error: Operation timed out
+[tls @ 0xaad060140] Error in the pull function.
+[tls @ 0xaad060140] IO error: Operation timed out
+[https @ 0xaacc58000] Unexpected offset: expected 372, got 0
+[https @ 0xaacc581c0] Unexpected offset: expected 1647, got 0
+[https @ 0xaacc580e0] Unexpected offset: expected 1514, got 0
+[https @ 0xaacc58000] Unexpected offset: expected 1625, got 0
+[tls @ 0xaad0600a0] Error in the pull function.
+[tls @ 0xaad0600a0] IO error: Operation timed out
+[https @ 0xaacc581c0] Error reading HTTP response: Operation timed out
+[tls @ 0xaad060000] Error in the pull function.
+[tls @ 0xaad060000] IO error: Operation timed out
+[https @ 0xaacc580e0] Error reading HTTP response: Operation timed out

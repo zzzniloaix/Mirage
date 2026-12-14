@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/playlist.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.6 MB in 25.8 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 1 segment starts read, reference v0 180p
+0 errors, 0 warnings, 0 notes

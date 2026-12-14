@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/aes-with-tracks/master.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.0 MB in 2.1 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 0 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes

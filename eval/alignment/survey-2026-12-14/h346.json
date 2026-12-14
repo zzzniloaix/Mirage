@@ -1,0 +1,43 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8",
+  "summary": {"variants": 4, "playlists": 4, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/360p/360p.m3u8",
+     "declared": {"bandwidth": 800000, "average_bandwidth": null, "codecs": null, "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 1, "line": 5, "uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/480p/480p.m3u8",
+     "declared": {"bandwidth": 1400000, "average_bandwidth": null, "codecs": null, "resolution": "842x480", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 2, "line": 7, "uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8",
+     "declared": {"bandwidth": 2800000, "average_bandwidth": null, "codecs": null, "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 3, "line": 9, "uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8",
+     "declared": {"bandwidth": 5000000, "average_bandwidth": null, "codecs": null, "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/360p/360p.m3u8", "error": null, "target_duration": 5, "segments": 36, "sized": 0, "bytes": 0, "duration": 143.176367, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/480p/480p.m3u8", "error": null, "target_duration": 9, "segments": 18, "sized": 0, "bytes": 0, "duration": 143.17636699999997, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8", "error": null, "target_duration": 5, "segments": 36, "sized": 0, "bytes": 0, "duration": 143.176367, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8", "error": null, "target_duration": 9, "segments": 18, "sized": 0, "bytes": 0, "duration": 143.17636699999997, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 360p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 360p", "kind": "video", "segments": 36, "duration": 143.176367, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4667333333333332, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4667333333333332}, {"sequence": 35, "playlist_time": 140.9408, "media_time": 142.40753333333333}]},
+      {"label": "v1 480p", "kind": "video", "segments": 18, "duration": 143.17636699999997, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4667333333333332, "against_reference": 0, "largest_boundary_distance": 2.842170943040401e-14,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4667333333333332}, {"sequence": 17, "playlist_time": 136.13599999999997, "media_time": 137.60273333333333}]},
+      {"label": "v2 720p", "kind": "video", "segments": 36, "duration": 143.176367, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4667333333333332, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4667333333333332}, {"sequence": 35, "playlist_time": 140.9408, "media_time": 142.40753333333333}]},
+      {"label": "v3 1080p", "kind": "video", "segments": 18, "duration": 143.17636699999997, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4667333333333332, "against_reference": 0, "largest_boundary_distance": 2.842170943040401e-14,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4667333333333332}, {"sequence": 17, "playlist_time": 136.13599999999997, "media_time": 137.60273333333333}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "4 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 360p.", "renditions": [], "time": null}
+    ]
+  }
+}

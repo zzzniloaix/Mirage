@@ -1,0 +1,7 @@
+[tls @ 0xb19080300] Error in the pull function.
+[tls @ 0xb19080300] IO error: Operation timed out
+[tls @ 0xb19080300] The specified session has been invalidated for some reason.
+[INFO]  ConformProbe: https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P8_1_25/master.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.2 MB in 33.3 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 10 segment starts read, reference v0 480p
+0 errors, 0 warnings, 0 notes

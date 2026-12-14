@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.6 MB in 88.0 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 9 segment starts read, reference v0 720p
+0 errors, 1 warning, 0 notes
+warn  v2 288p segment boundaries differ from v0 720p by up to 100 ms
+      3 of 64 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 100 ms.

@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/new_master.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.7 MB in 101.3 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 1 segment starts read, reference v0 360p
+1 error, 0 warnings, 0 notes
+ERROR v0 360p: muxed audio starts 10.092 s later than video in segment #37121
+      Inside one segment the audio PES starts at 19:41:40.627 and the video at 19:41:30.535.

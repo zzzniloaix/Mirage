@@ -1,0 +1,28 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/vod-with-mp3/manifest.m3u8",
+  "summary": {"variants": 2, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 5, "uri": "https://playertest.longtailvideo.com/adaptive/vod-with-mp3/mp3-in-ts-level/index.m3u8",
+     "declared": {"bandwidth": 759977, "average_bandwidth": null, "codecs": null, "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 1, "line": 8, "uri": "https://playertest.longtailvideo.com/adaptive/vod-with-mp3/mp3-in-ts-level/index.m3u8",
+     "declared": {"bandwidth": 759977, "average_bandwidth": null, "codecs": null, "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/vod-with-mp3/mp3-in-ts-level/index.m3u8", "error": null, "target_duration": 6, "segments": 16, "sized": 0, "bytes": 0, "duration": 70.038, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 720p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 720p", "kind": "video", "segments": 16, "duration": 70.038, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "v0 720p: playlist consistent", "detail": "Only one playlist to compare: no other rendition is in scope.", "renditions": [], "time": null}
+    ]
+  }
+}

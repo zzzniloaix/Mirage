@@ -1,0 +1,18 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8 — 11 playlists (and 4 subtitle, for the markers), 0 segments read, 0 sized, 4.5 MB in 107.9 s: 0 errors, 0 warnings
+
+alignment: 15 playlists, 7 segment starts read, reference v0 576p
+0 errors, 4 warnings, 0 notes
+warn  subtitles default-text-group/stream_0 is 4.000 s longer than v0 576p
+      subtitles default-text-group/stream_0 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_1 is 4.000 s longer than v0 576p
+      subtitles default-text-group/stream_1 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_2 is 4.000 s longer than v0 576p
+      subtitles default-text-group/stream_2 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+warn  subtitles default-text-group/stream_3 is 4.000 s longer than v0 576p
+      subtitles default-text-group/stream_3 lasts 1:04.000 (16 segments), v0 576p 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.
+[tls @ 0x943070140] Error in the pull function.
+[tls @ 0x943070140] IO error: Operation timed out
+[https @ 0x944404f00] Error reading HTTP response: Operation timed out
+[tls @ 0x943070000] Error in the pull function.
+[tls @ 0x943070000] IO error: Operation timed out
+[tls @ 0x943070000] The specified session has been invalidated for some reason.

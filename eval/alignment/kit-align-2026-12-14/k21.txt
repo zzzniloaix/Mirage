@@ -1,0 +1,15 @@
+[tls @ 0x72ac10280] Error in the pull function.
+[tls @ 0x72ac10280] IO error: Operation timed out
+[tls @ 0x72ac10280] The specified session has been invalidated for some reason.
+[INFO]  ConformProbe: https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/master.m3u8 — 5 playlists, 0 segments read, 0 sized, 3.8 MB in 40.5 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 6 segment starts read, reference v0 480p
+4 errors, 0 warnings, 0 notes
+ERROR v0 480p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)
+      The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.
+ERROR v1 720p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)
+      The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.
+ERROR v2 1080p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)
+      The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.
+ERROR v3 2160p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)
+      The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.

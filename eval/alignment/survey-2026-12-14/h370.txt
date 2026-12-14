@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/fmp4-opus-no-manifest-codecs/master.m3u8 — 2 playlists, 0 segments read, 0 sized, 1.0 MB in 33.3 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 2 segment starts read, reference v0 192p
+0 errors, 0 warnings, 0 notes

@@ -1,0 +1,49 @@
+{
+  "source": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/master.m3u8",
+  "summary": {"variants": 4, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 12, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-1.m3u8",
+     "declared": {"bandwidth": 2789580, "average_bandwidth": 1173089, "codecs": ["av01.0.31M.10.0.111.09.16.09.0", "mp4a.40.2"], "resolution": "854x480", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 1, "line": 14, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-2.m3u8",
+     "declared": {"bandwidth": 5074700, "average_bandwidth": 2167481, "codecs": ["av01.0.31M.10.0.111.09.16.09.0", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 2, "line": 16, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-3.m3u8",
+     "declared": {"bandwidth": 8708460, "average_bandwidth": 4145469, "codecs": ["av01.0.31M.10.0.111.09.16.09.0", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 3, "line": 18, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-4.m3u8",
+     "declared": {"bandwidth": 15600080, "average_bandwidth": 8184507, "codecs": ["av01.0.31M.10.0.111.09.16.09.0", "mp4a.40.2"], "resolution": "3840x2160", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-1.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 6069082, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-2.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 11871360, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-3.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 23412921, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/video-av01-dav1-db1p-4.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 46980708, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/audio/cbcs/audio-und-mp4a.m3u8", "error": null, "target_duration": 3, "segments": 24, "sized": 24, "bytes": 777542, "duration": 46.74133333333334, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 480p", "errors": 4, "warnings": 0,
+    "renditions": [
+      {"label": "v0 480p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "error", "media_minus_playlist": 0, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]},
+      {"label": "v1 720p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "error", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]},
+      {"label": "v2 1080p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "error", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]},
+      {"label": "v3 2160p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "error", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]},
+      {"label": "audio audio/mp4a/2ch/Unknown", "kind": "audio", "segments": 24, "duration": 46.74133333333334, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0.010666666666667268,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 45.99466666666667, "media_time": 45.99466666666667}]}
+    ],
+    "findings": [
+      {"severity": "error", "title": "v0 480p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)", "detail": "The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.", "renditions": ["v0 480p"], "time": null},
+      {"severity": "error", "title": "v1 720p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)", "detail": "The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.", "renditions": ["v1 720p"], "time": null},
+      {"severity": "error", "title": "v2 1080p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)", "detail": "The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.", "renditions": ["v2 1080p"], "time": null},
+      {"severity": "error", "title": "v3 2160p: 3 of the 4 segments probed do not begin where the playlist says (#1, #11, #23)", "detail": "The bytes at their EXT-X-BYTERANGE do not start a segment: no fragment or packet header was found in them. A player that starts, seeks or switches to one of them has nothing it can parse there.", "renditions": ["v3 2160p"], "time": null}
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+[INFO]  ConformProbe: https://test-streams.mux.dev/pts_shift/master.m3u8 — 8 playlists, 0 segments read, 0 sized, 9.8 MB in 234.2 s: 0 errors, 0 warnings
+
+alignment: 8 playlists, 30 segment starts read, reference v0 432p
+12 errors, 1 warning, 0 notes
+ERROR v2 720p: timestamps jump -2.336 s at segment #1 without a discontinuity
+      Segment #1 should start where #0 ends, but its media timestamps are -2.336 s off. With no EXT-X-DISCONTINUITY the player keeps the timeline and stalls or skips 2.336 s there.
+ERROR v2 720p: muxed audio starts 2.336 s earlier than video in segment #0
+      Inside one segment the audio PES starts at 0:00.064 and the video at 0:02.400.
+ERROR v3 720p: timestamps jump -1.910 s at segment #1 without a discontinuity
+      Segment #1 should start where #0 ends, but its media timestamps are -1.910 s off. With no EXT-X-DISCONTINUITY the player keeps the timeline and stalls or skips 1.910 s there.
+ERROR v3 720p: muxed audio starts 1.910 s earlier than video in segment #0
+      Inside one segment the audio PES starts at 0:00.490 and the video at 0:02.400.
+ERROR v6 486p: timestamps jump -1.910 s at segment #1 without a discontinuity
+      Segment #1 should start where #0 ends, but its media timestamps are -1.910 s off. With no EXT-X-DISCONTINUITY the player keeps the timeline and stalls or skips 1.910 s there.
+ERROR v6 486p: muxed audio starts 1.910 s earlier than video in segment #0
+      Inside one segment the audio PES starts at 0:00.490 and the video at 0:02.400.
+ERROR v7 486p: timestamps jump -1.910 s at segment #1 without a discontinuity
+      Segment #1 should start where #0 ends, but its media timestamps are -1.910 s off. With no EXT-X-DISCONTINUITY the player keeps the timeline and stalls or skips 1.910 s there.
+ERROR v7 486p: muxed audio starts 1.910 s earlier than video in segment #0
+      Inside one segment the audio PES starts at 0:00.490 and the video at 0:02.400.
+ERROR v2 720p: timestamps 1.913 s later than v0 432p
+      The same playlist position carries media time 0:02.400 in v2 720p and 2:40.800 in v0 432p. Switching between them jumps 1.913 s, and audio paired with one is off by that much with the other.
+ERROR v3 720p: timestamps 1.913 s later than v0 432p
+      The same playlist position carries media time 0:02.400 in v3 720p and 2:40.800 in v0 432p. Switching between them jumps 1.913 s, and audio paired with one is off by that much with the other.
+ERROR v6 486p: timestamps 1.913 s later than v0 432p
+      The same playlist position carries media time 0:02.400 in v6 486p and 2:40.800 in v0 432p. Switching between them jumps 1.913 s, and audio paired with one is off by that much with the other.
+ERROR v7 486p: timestamps 1.913 s later than v0 432p
+      The same playlist position carries media time 0:02.400 in v7 486p and 2:40.800 in v0 432p. Switching between them jumps 1.913 s, and audio paired with one is off by that much with the other.
+warn  v2 720p segment boundaries differ from v0 432p by up to 423 ms
+      40 of 41 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 423 ms.
