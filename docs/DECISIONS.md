@@ -1365,6 +1365,15 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner; (c) adopting the agent's recommendation
 - **Date**: 2026-12-13
 
+### D-139 The paper's subject is the player; the comparison of manifests is one of its methods
+
+- **Decision**: D-138 (a) is corrected in its emphasis. The paper is about Mirage, the player for video engineers, and how far it gets in analysing and finding playback problems. Setting manifests against each other and against the media is the method it shows that with, beside the frame axis, and is not the paper's subject. The evidence of D-138 stands; the title, the abstract, the introduction and the section on the checks are written from the player.
+- **Owner's words**, translated by the agent: "Our paper is not to be rewritten as a comparison of manifests; that is a reference method to show how far our player gets in analysing and finding playback problems", on 2026-12-14, on reading the draft of the day before.
+- **Alternatives**: the draft of 2026-12-13, whose title and introduction made the comparison the subject.
+- **Rationale**: the owner's. The agent's note: the reviews of the abstract found a description of a tool where they looked for lessons, so the draft is ordered by the problems found, each with what follows from it, and says of each check whether it is a view of the player or a command-line tool; the comparison of HLS with DASH is the second only.
+- **Who**: owner
+- **Date**: 2026-12-14
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
