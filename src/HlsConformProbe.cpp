@@ -750,12 +750,19 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
                     if (!s.key.empty() && s.key != "NONE" && !conformprobe::readable_without_key(s.key)) return hls::kNaN;
                     const std::int64_t off = s.range.whole() ? 0 : s.range.offset;
                     const std::int64_t len = s.range.whole() ? kHead : std::min(kHead, s.range.length);
-                    const Fetched f = fetch(s.uri, off, len, kHead, st, received);
+                    // The bytes asked for, all of them: a head cut short by the connection says
+                    // nothing of the segment. One more try, then the segment counts as not fetched.
+                    const auto whole_head = [&](const Fetched& f) {
+                        const auto got = static_cast<std::int64_t>(f.body.size());
+                        return f.ok() && (got >= len || (f.total > 0 && got >= f.total - off));
+                    };
+                    Fetched f = fetch(s.uri, off, len, kHead, st, received);
+                    if (!whole_head(f) && !st.stop_requested()) f = fetch(s.uri, off, len, kHead, st, received);
                     if (!f.ok()) return hls::kNaN;
                     hls::SegmentStart ss = hls::parse_segment_start(reinterpret_cast<const std::uint8_t*>(f.body.data()),
                                                                     f.body.size(), init_of(pr, s));
                     if (!ss.ok()) {
-                        unread[s.seq] = ss.error;
+                        if (whole_head(f)) unread[s.seq] = ss.error;
                         return hls::kNaN;
                     }
                     starts[s.seq] = std::move(ss);
@@ -813,6 +820,14 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
         const auto push = [&](const std::string& uri, std::string label, hls::Track kind) {
             if (uri.empty() || !used.insert(uri).second) return;
             const hls::PlaylistRead* p = timeline_of(uri);
+            // A playlist that was not fetched or is none is a finding of the alignment check, not a rendition less.
+            if (p && (o.align || o.align_only) && !o.markers_only && (!p->error.empty() || !p->tl.ok)) {
+                hls::RenditionIn bad;
+                bad.label = label;
+                bad.kind = kind;
+                bad.tl.problems.push_back(p->error.empty() ? std::string("not a media playlist") : p->error);
+                align_in.push_back(std::move(bad));
+            }
             if (!p || !p->error.empty() || !p->tl.ok) return;
             if ((o.align || o.align_only) && !o.markers_only) align_in.push_back({ label, kind, false, p->tl, starts_of(p), unread_of(p) });
             marker_in.push_back({ std::move(label), kind, p->tl });
