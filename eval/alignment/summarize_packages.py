@@ -6,7 +6,7 @@ Mirage: the errors and warnings of the JSON reports. Apple: the titles of the va
 titles of hlsreport's page, as sets; the control's set is taken off."""
 import json, os, re, sys, html
 R = sys.argv[1]
-CONTROL = {"marker-early": "control", "audio-short": "control", "cmaf-audio-short": "cmaf-control"}
+CONTROL = {"marker-early": "control", "marker-only": "control", "audio-short": "control", "cmaf-audio-short": "cmaf-control"}
 def mirage(d):
     out = []
     p = os.path.join(R, d, "hlscheck.json")
@@ -35,6 +35,17 @@ def apple(d, rel):
             x = re.sub(r"^\d+\.\s*", "", x)   # the page numbers its issues
             if 8 < len(x) < 160: s.add("hlsreport: " + x)
     return s
+def apple_details(d, rel):
+    # title -> (the first detail line of the message, the first source it names), URLs cut to file names
+    log = re.sub(r"http://127\.0\.0\.1:\d+/[a-z-]+/", "", open(os.path.join(R, d, "msv-%s.log" % rel), errors="replace").read())
+    out = {}
+    pat = r"^(?:Error|Warning): (.+)\n--> Detail: +(.*)\n--> Source: +(.*)$|^\d{6}: (.+)\n-+\nDetails: ?(.*)\n +\( +1\): (.*)$"
+    for m in re.finditer(pat, log, re.M):
+        t, det, name = (m.group(1), m.group(2), m.group(3)) if m.group(1) else (m.group(4), m.group(5), m.group(6))
+        if "date-time:" in det:   # release 1.24.5 prints dates in the time zone of the machine it runs on
+            det = "the two playlists' dates, in the machine's local time: not copied here"
+        out.setdefault("validator: " + t.strip(), (det.strip(), name.strip()))
+    return out
 for d in ("control", "cmaf-control"):
     print("== %s (control)" % d)
     for x in mirage(d): print("   mirage  ", x)
@@ -46,6 +57,9 @@ for d, c in CONTROL.items():
         if x not in mc: print("   mirage  ", x)
     for rel in ("old", "new"):
         extra = sorted(apple(d, rel) - apple(c, rel)); gone = sorted(apple(c, rel) - apple(d, rel))
-        for x in extra: print("   apple %s +" % rel, x)
+        det = apple_details(d, rel)   # under a message the control does not have: its first detail and source
+        for x in extra:
+            print("   apple %s +" % rel, x)
+            if x in det: print("        detail: %s | source: %s" % det[x])
         for x in gone: print("   apple %s -" % rel, x)
         if not extra and not gone: print("   apple %s: the same titles as its control" % rel)

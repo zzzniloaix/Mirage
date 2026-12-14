@@ -4,6 +4,8 @@
 
   control       audio marks the ad break where the video does
   marker-early  the audio playlist marks the break one segment early (discontinuity, cue, marker tag)
+  marker-only   the audio playlist has the marker tag alone one segment early; its discontinuity
+                and cue are where the video's are
   audio-short   three consecutive audio segments (12 s) of the main content after the ad are
                 missing from the audio playlist, with no tag in their place
 
@@ -61,14 +63,18 @@ if len(audio) == MAIN1 + AD + MAIN2 + 1 and float(audio[-1][0].split(":")[1].rst
     audio = audio[:-1]                           # the encoder's last frames, 21 ms: left out of the playlists
 assert len(audio) == MAIN1 + AD + MAIN2, len(audio)
 
-def audio_playlist(cue_out_before, drop=()):
+def audio_playlist(cue_out_before, drop=(), marker_before=None):
+    if marker_before is None: marker_before = cue_out_before
     L = ["#EXTM3U", "#EXT-X-VERSION:3", "#EXT-X-TARGETDURATION:" + atarget, "#EXT-X-MEDIA-SEQUENCE:0",
          "#EXT-X-PLAYLIST-TYPE:VOD", "#EXT-X-PROGRAM-DATE-TIME:" + PDT0]
     for i, (inf, uri) in enumerate(audio):
         if i in drop:
             continue
+        if i == marker_before and marker_before != cue_out_before:
+            L += ['#EXT-X-CUE-MARKER:ID="ad-1"']
         if i == cue_out_before:
-            L += ["#EXT-X-DISCONTINUITY", "#EXT-X-CUE-OUT:DURATION=32", '#EXT-X-CUE-MARKER:ID="ad-1"']
+            L += ["#EXT-X-DISCONTINUITY", "#EXT-X-CUE-OUT:DURATION=32"]
+            if marker_before == cue_out_before: L += ['#EXT-X-CUE-MARKER:ID="ad-1"']
         if i == MAIN1 + AD:
             L += ["#EXT-X-DISCONTINUITY", "#EXT-X-CUE-IN"]
         L += [inf, "../media-audio/" + uri]
@@ -108,6 +114,7 @@ def master():
 
 PKG = {"control": dict(cue_out_before=MAIN1),
        "marker-early": dict(cue_out_before=MAIN1 - 1),
+       "marker-only": dict(cue_out_before=MAIN1, marker_before=MAIN1 - 1),
        "audio-short": dict(cue_out_before=MAIN1, drop=(MAIN1 + AD + 2, MAIN1 + AD + 3, MAIN1 + AD + 4))}
 for name, kw in PKG.items():
     d = os.path.join(root, name)

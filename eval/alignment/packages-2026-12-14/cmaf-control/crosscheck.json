@@ -1,0 +1,18 @@
+{
+  "hls": "master.m3u8",
+  "dash": "manifest.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 1080p", "dash": "video 1080p (id 0)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 720p", "dash": "video 720p (id 1)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 540p", "dash": "video 540p (id 2)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 360p", "dash": "video 360p (id 3)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "v4 234p", "dash": "video 234p (id 4)", "paired_by": "shares 83 segment addresses", "worst": "ok", "hls_segments": 83, "dash_segments": 83, "hls_duration": 332, "dash_duration": 332, "shared": 83, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio group_A1/audio_5", "dash": "audio (id 5)", "paired_by": "shares 84 segment addresses", "worst": "ok", "hls_segments": 84, "dash_segments": 84, "hls_duration": 332.03200000000004, "dash_duration": 332.03200000000004, "shared": 84, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "ok", "title": "6 renditions agree with the MPD", "detail": "Same lengths; 6 of the pairs share their segments, each at the same time in both.", "hls": null, "dash": null, "time": null}
+  ]
+}

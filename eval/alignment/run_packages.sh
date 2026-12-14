@@ -9,7 +9,7 @@ mkdir -p "$OUT"
 ( cd "$ROOT" && exec python3 -I -m http.server $PORT --bind 127.0.0.1 ) > "$OUT/http.log" 2>&1 &
 SERVER=$!
 sleep 1
-for p in control marker-early audio-short cmaf-control cmaf-audio-short; do
+for p in control marker-early marker-only audio-short cmaf-control cmaf-audio-short; do
   D=$OUT/$p; mkdir -p "$D"
   ( cd "$ROOT/$p" && "$BUILD/mirage_hlscheck" --align --marker-tag EXT-X-CUE-MARKER --json "$D/hlscheck.json" master.m3u8 > "$D/hlscheck.txt" 2>&1; echo "hlscheck $?" > "$D/exit.txt" )
   if [ -f "$ROOT/$p/manifest.mpd" ]; then

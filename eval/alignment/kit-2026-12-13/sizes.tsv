@@ -1,0 +1,7 @@
+profile	variant	segments	clear_playlist_minus_index	cbcs_playlist_minus_index	cbcs_index_minus_clear_index	cbcs_playlist_minus_clear_playlist
+P10_1_25	video-av01-dav1-db1p-1.m3u8	23	0	-594	647	53
+P10_1_30	video-av01-dav1-db1p-1.m3u8	23	0	-714	767	53
+P10_4_25	video-av01-dav1-db4h-1.m3u8	23	0	-594	647	53
+P10_4_30	video-av01-dav1-db4h-1.m3u8	23	0	-714	767	53
+P10_25	video-dav1-dav1-1.m3u8	23	0	-6,0	647	641,647
+P8_1_25	video-hvc1-dvh1-db1p-1.m3u8	23	0	0	803	803
