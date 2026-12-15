@@ -62,9 +62,9 @@
        "probed": []},
       {"label": "subtitles subs/Español (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
        "probed": []},
-      {"label": "subtitles subs/日本語", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+      {"label": "subtitles subs/\u65e5\u672c\u8a9e", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
        "probed": []},
-      {"label": "subtitles subs/日本語 (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+      {"label": "subtitles subs/\u65e5\u672c\u8a9e (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
        "probed": []}
     ],
     "findings": [

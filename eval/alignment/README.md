@@ -48,6 +48,7 @@ The third line of the alignment check on `audio-short` restates the second from 
 - 58 of the 83 have no error and no warning, 17 have warnings only, 8 have errors.
 - The 8 with errors: `h224`, `h225` and `h226`, three signals of the kit below, whose segments do not begin where the playlists say; `h016` (Mux's `pts_shift`: timestamps that jump at the second segment, audio muxed 2.3 s before the video), `h017` and `h065` (two of Shaka's demo assets: subtitle playlists without the video's discontinuity, or 166 s shorter than the video), `h023` (muxed audio 10 s later than the video in a segment) and `h028` (audio renditions whose dates are off the video's).
 - The most frequent warning is segment boundaries that differ between variants (48 findings).
+- In the reports of `h131`, `h137`, `h138` and `h344`, here and in `survey-2026-12-13/`, the Chinese, Japanese and Korean characters of the playlists' rendition names are written as JSON `\uXXXX` escapes; the reports parse to what the tool wrote.
 
 `survey-2026-12-13/` is the first run, with the tool of `664b47d`, three at a time. That tool dropped a segment whose head it could not read and concluded from the rest: it reports `h224`, `h225` and `h226` aligned. A run between the two is not committed: the tool then reported every head it could not read, and on a slow link heads that arrived cut short were reported as segments in the wrong place. The tool now concludes only from a head that arrived whole and asks once more for one that did not.
 
