@@ -935,3 +935,129 @@ TEST_CASE("ConformProbe checks a local HLS package end to end", "[hls_conform][p
     CHECK(find_finding(r, Severity::Warning, "a/index.m3u8: EXT-X-TARGETDURATION is 0"));
     CHECK_FALSE(find_finding(r, Severity::Error, "no EXT-X-TARGETDURATION"));
 }
+
+// ── The alignment check from the probe (mirage_hlscheck --align, --align-only) ──
+
+namespace {
+
+ConformProbe::Result run_probe(const fs::path& master, ConformProbe::Options o)
+{
+    ConformProbe probe;
+    probe.start(master.string(), std::move(o));
+    const auto t0 = std::chrono::steady_clock::now();
+    while (probe.running() && std::chrono::steady_clock::now() - t0 < std::chrono::seconds(60))
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    REQUIRE(probe.state() == ConformProbe::State::Done);
+    return probe.result();
+}
+
+std::string align_titles(const hls::AlignReport& r)
+{
+    std::string s;
+    for (const auto& f : r.findings) s += f.title + "\n";
+    return s;
+}
+
+bool align_has(const hls::AlignReport& r, hls::Severity sev, const std::string& part)
+{
+    for (const auto& f : r.findings)
+        if (f.sev == sev && f.title.find(part) != std::string::npos) return true;
+    return false;
+}
+
+} // namespace
+
+TEST_CASE("ConformProbe runs the alignment check over a local HLS package", "[hls_conform][probe][align]")
+{
+    if (!avcodec_find_encoder_by_name("libx264")) SKIP("no H.264 encoder (libx264)");
+    const fs::path dir = testtemp::path("conform_align_package");
+    fs::create_directories(dir / "a");
+    fs::create_directories(dir / "b");
+    // Two variants cut alike, a GOP (0.5 s) per segment: four segments each.
+    static std::string names[2];
+    const auto hls_opts = [&](const char* sub) {
+        names[sub[0] - 'a'] = (dir / sub / "s%d.ts").string();
+        return std::vector<std::pair<const char*, const char*>>{ { "hls_time", "0.5" }, { "hls_list_size", "0" },
+                                                                 { "hls_playlist_type", "vod" },
+                                                                 { "hls_segment_filename", names[sub[0] - 'a'].c_str() } };
+    };
+    REQUIRE(encode(dir / "a" / "index.m3u8", { .format = "hls", .codec_opts = { { "x264-params", kX264 } }, .mux_opts = hls_opts("a") }));
+    REQUIRE(encode(dir / "b" / "index.m3u8", { .format = "hls", .codec_opts = { { "x264-params", kX264 } }, .mux_opts = hls_opts("b") }));
+    {
+        std::ofstream out(dir / "master.m3u8");
+        out << "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n"
+            << "#EXT-X-STREAM-INF:BANDWIDTH=200000,RESOLUTION=64x64\na/index.m3u8\n"
+            << "#EXT-X-STREAM-INF:BANDWIDTH=100000,RESOLUTION=64x64\nb/index.m3u8\n";
+    }
+
+    SECTION("--align: the conformance check and the alignment check, and the two variants agree")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .segments = 0, .workers = 2, .align = true });
+        INFO(align_titles(res.align));
+        CHECK(res.aligned);
+        REQUIRE(res.align_in.size() == 2);
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.errors == 0);
+        CHECK(res.align.rows[0].probed >= 2);   // the first and the last segment of the one period
+        CHECK(res.align.rows[1].probed >= 2);
+        CHECK(res.report.rows.size() == 2);     // the conformance check ran too
+        REQUIRE(res.playlists.size() == 2);
+        CHECK(res.playlists[0].reads.size() == res.playlists[0].tl.segments.size());
+    }
+    SECTION("--align-only: no segment is read in full, and the conformance report is empty")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(res.aligned);
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.errors == 0);
+        CHECK(res.align.rows[0].probed >= 2);
+        CHECK(res.report.rows.empty());
+        REQUIRE(res.playlists.size() == 2);
+        CHECK(res.playlists[0].reads.empty());
+        CHECK(res.playlists[1].reads.empty());
+    }
+    SECTION("without --align the alignment check is not run")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .segments = 0, .workers = 2 });
+        CHECK_FALSE(res.aligned);
+        CHECK(res.align.rows.empty());
+    }
+    SECTION("segments missing from one playlist: the timestamps jump where they are missing")
+    {
+        // b lists its first and its last segment only: 1 s of media has no entry.
+        std::ifstream in(dir / "b" / "index.m3u8");
+        std::string line, text;
+        int uris = 0;
+        std::string held;
+        while (std::getline(in, line)) {
+            if (line.starts_with("#EXTINF")) { held = line + "\n"; continue; }
+            if (!line.empty() && line[0] != '#') {
+                const int i = uris++;
+                if (i == 0 || i == 3) text += held + line + "\n";
+                held.clear();
+                continue;
+            }
+            text += line + "\n";
+        }
+        in.close();
+        REQUIRE(uris == 4);
+        { std::ofstream out(dir / "b" / "index.m3u8"); out << text; }
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(res.align.errors >= 1);
+        CHECK(align_has(res.align, hls::Severity::Error, "timestamps jump"));
+        CHECK(align_has(res.align, hls::Severity::Error, "at segment #1"));
+    }
+    SECTION("a segment file that does not start a segment: reported as an address that is off")
+    {
+        const auto size = fs::file_size(dir / "b" / "s3.ts");
+        { std::ofstream out(dir / "b" / "s3.ts", std::ios::binary | std::ios::trunc); out << std::string(size, '\0'); }
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(align_has(res.align, hls::Severity::Error, "do not begin where the playlist says (#3)"));
+        // The other variant is still read and has no such finding.
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.rows[0].probed >= 2);
+    }
+}

@@ -36,9 +36,24 @@ The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, t
 # VMAF scores without the player: a pair, or an HLS ladder
 ./build/macos-debug/mirage_vmaf --help
 
-# Does an HLS master declare what its media holds? (BANDWIDTH, CODECS,
-# RESOLUTION, FRAME-RATE, VIDEO-RANGE, segment starts; exit status 1 on errors)
+# Does an HLS multivariant playlist declare what its media holds? (BANDWIDTH,
+# CODECS, RESOLUTION, FRAME-RATE, VIDEO-RANGE, segment starts; exit status 1 on
+# errors)
 ./build/macos-debug/mirage_hlscheck --json report.json https://example.com/master.m3u8
+
+# Do its renditions line up? --align adds the alignment check: every playlist's
+# segment timeline, discontinuities and dates against the first video
+# playlist's, and the start timestamps in the segments against where the
+# playlists put them, with a search for the two segments a jump lies between.
+# --align-only runs that check and the break markers alone: no segment is read
+# in full. --marker-tag NAME also matches a packager's own tag as a break marker
+./build/macos-debug/mirage_hlscheck --align-only --marker-tag EXT-X-CUE-OUT https://example.com/master.m3u8
+
+# Do an HLS multivariant playlist and a DASH MPD of one presentation describe
+# the same media? Pairs every rendition with a Representation and names the
+# segments one manifest lists and the other lacks; manifests only, no media
+# segment is requested (exit status 1 on errors, 2 when not compared)
+./build/macos-debug/mirage_crosscheck --json report.json https://example.com/master.m3u8 https://example.com/manifest.mpd
 
 # The same for an MPEG-DASH MPD (@bandwidth with @minBufferTime, @codecs,
 # @width/@height, @frameRate, colour, audio, @startWithSAP, the timeline,
@@ -49,7 +64,7 @@ The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, t
 
 Or drag-and-drop a file onto the launch screen.
 
-The launch screen opens the `N` inspector too: press `N`, or click "Check a stream without playing it". Its Conformance tab checks an HLS master or a DASH MPD by URL or path with nothing playing, a DRM stream included. When a playlist fails to open, the error offers "Check it", which checks that playlist there. In a scripted run, `--ui-net "…,hls=<master>"` with no media argument checks it from the launch screen, and `--ui-snapshot` captures it once the check is done.
+The launch screen opens the `N` inspector too: press `N`, or click "Check a stream without playing it". Its Conformance tab checks an HLS multivariant playlist or a DASH MPD by URL or path with nothing playing, a DRM stream included. When a playlist fails to open, the error offers "Check it", which checks that playlist there. In a scripted run, `--ui-net "…,hls=<master>"` with no media argument checks it from the launch screen, and `--ui-snapshot` captures it once the check is done.
 
 ---
 
@@ -135,6 +150,7 @@ Mirage/
 ├── tools/mirage_vmaf.cpp  — mirage_vmaf, the VMAF analyzer without a window
 ├── tools/mirage_hlscheck.cpp — mirage_hlscheck, the HLS conformance check without a window
 ├── tools/mirage_dashcheck.cpp — mirage_dashcheck, the DASH conformance check (src/Dash*)
+├── tools/mirage_crosscheck.cpp — mirage_crosscheck, an HLS multivariant playlist against a DASH MPD (src/CrossManifest.*)
 ├── tests/                 — mirage_tests (Catch2), and the HW-vs-SW snapshot check
 ├── third_party/glad/      — the OpenGL 4.1 core loader glad generated
 ├── docs/                  — the build, the decision log, the Phase 1 status

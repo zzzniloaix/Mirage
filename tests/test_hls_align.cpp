@@ -608,3 +608,71 @@ TEST_CASE("analyze_alignment — subtitles and live/VOD mismatch", "[hls_align][
     rep = analyze_alignment(in);
     CHECK(has_title(rep, Severity::Error, "a1 is live but v9 is VOD"));
 }
+
+// ── Segments whose first bytes are not a segment start ──────────────────────
+
+namespace {
+
+const Finding* align_finding(const AlignReport& rep, Severity s, const std::string& needle)
+{
+    for (const auto& f : rep.findings)
+        if (f.sev == s && f.title.find(needle) != std::string::npos) return &f;
+    return nullptr;
+}
+
+} // namespace
+
+TEST_CASE("analyze_alignment — heads that hold no segment start, with other segments read: the playlist's address is off",
+          "[hls_align][analyze][unread]")
+{
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, vod(10, 6.0, {}, "v")),
+                                    rendition("a1", Track::Audio, vod(10, 6.0, {}, "a")) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    in[0].starts[9] = av_start(64.0, kNaN);
+    in[0].unread[3] = "";
+    in[0].unread[7] = "no packet header";
+    in[1].starts[0] = av_start(kNaN, 10.0);
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Error, "v9: 2 of the 4 segments probed do not begin where the playlist says (#3, #7)");
+    REQUIRE(f);
+    // The playlist addresses whole files: the finding says so, and names no byte range.
+    CHECK(f->detail.find("their URI") != std::string::npos);
+    CHECK(f->detail.find("EXT-X-BYTERANGE") == std::string::npos);
+    CHECK(rep.errors >= 1);
+    // The rendition that was read stays compared: its own row has no such finding.
+    CHECK_FALSE(align_finding(rep, Severity::Error, "a1: "));
+}
+
+TEST_CASE("analyze_alignment — heads that hold no segment start, with none read: a note, and no comparison",
+          "[hls_align][analyze][unread]")
+{
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, vod(10, 6.0, {}, "v")),
+                                    rendition("a1", Track::Audio, vod(10, 6.0, {}, "a")) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    in[0].starts[9] = av_start(64.0, kNaN);
+    in[1].unread[0] = "not a media segment format";
+    in[1].unread[9] = "not a media segment format";
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Info, "a1: no segment start could be read (2 probed)");
+    REQUIRE(f);
+    CHECK(f->detail.find("timestamps are not compared") != std::string::npos);
+    // Not an error: the format may be one that is not read here.
+    CHECK(rep.errors == 0);
+    CHECK_FALSE(align_finding(rep, Severity::Error, "do not begin where the playlist says"));
+}
+
+TEST_CASE("analyze_alignment — heads that hold no segment start: byte ranges are named, and a long list is cut",
+          "[hls_align][analyze][unread]")
+{
+    std::string text = "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:6\n#EXT-X-PLAYLIST-TYPE:VOD\n"
+                       "#EXT-X-MAP:URI=\"f.mp4\",BYTERANGE=\"800@0\"\n";
+    for (int i = 0; i < 12; ++i) text += std::format("#EXTINF:6.000,\n#EXT-X-BYTERANGE:1000@{}\nf.mp4\n", 800 + 1000 * i);
+    text += "#EXT-X-ENDLIST\n";
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, text) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    for (int i = 1; i <= 8; ++i) in[0].unread[i] = "";
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Error, "v9: 8 of the 9 segments probed do not begin where the playlist says (#1, #2, #3, #4, #5, #6, ...)");
+    REQUIRE(f);
+    CHECK(f->detail.find("their EXT-X-BYTERANGE") != std::string::npos);
+}
