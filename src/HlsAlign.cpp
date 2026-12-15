@@ -1301,6 +1301,32 @@ std::string lag_text(double d)   // d > 0: later
 
 } // namespace
 
+std::vector<int> refinement_segments(const RenditionIn& r)
+{
+    std::vector<int> out;
+    const auto& tl = r.tl;
+    if (!tl.ok || r.kind == Track::Text) return out;
+    // The segments read, in playlist order, with media time less playlist time.
+    std::vector<std::pair<int, double>> read;
+    for (const auto& [seq, ss] : r.starts) {
+        const int i = tl.index_of(seq);
+        if (i < 0) continue;
+        double t = ss.start(r.kind);
+        for (std::size_t n = 0; std::isnan(t) && n < ss.tracks.size(); ++n) t = ss.tracks[n].start;
+        if (!std::isnan(t)) read.emplace_back(i, t - tl.segments[static_cast<std::size_t>(i)].start);
+    }
+    std::sort(read.begin(), read.end());
+    for (std::size_t n = 1; n < read.size(); ++n) {
+        const auto [i1, d1] = read[n - 1];
+        const auto [i2, d2] = read[n];
+        if (i2 - i1 < 2 || std::fabs(d2 - d1) <= kAlignOk) continue;
+        if (tl.segments[static_cast<std::size_t>(i1)].disc_seq != tl.segments[static_cast<std::size_t>(i2)].disc_seq) continue;
+        const int mid = i1 + (i2 - i1) / 2;
+        if (!tl.segments[static_cast<std::size_t>(mid)].gap) out.push_back(mid);
+    }
+    return out;
+}
+
 AlignReport analyze_alignment(const std::vector<RenditionIn>& in)
 {
     AlignReport rep;

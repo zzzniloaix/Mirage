@@ -213,6 +213,17 @@ inline constexpr double kAlignBad = 0.500;
 
 AlignReport analyze_alignment(const std::vector<RenditionIn>& in);
 
+// The search for the two segments a jump lies between, one step of it. Where
+// two segments of `r` that were read in one period put the media a different
+// distance (more than kAlignOk) from the playlist's times, and are not
+// neighbours, the index of the segment halfway between them: what to read
+// next. In playlist order, one index per such pair; a segment marked as a
+// gap is not asked for. None for a subtitle rendition or a playlist that did
+// not parse. Called again with what it asked for read, it ends at two
+// neighbours (the player's alignment view, src/NetInspectorAlign.cpp;
+// ConformProbe searches the same way for mirage_hlscheck --align).
+std::vector<int> refinement_segments(const RenditionIn& r);
+
 // Media times from here on are wall-clock: seconds since 1970 (2001-09-09
 // on) — live CMAF timestamps such as Unified Streaming's.
 inline constexpr double kWallClockMedia = 1e9;

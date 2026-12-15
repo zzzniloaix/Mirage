@@ -419,25 +419,10 @@ bool NetInspector::plan_refinement()
     for (std::size_t k = 0; k < align_.in.size() && jobs.size() < 24; ++k) {
         const auto& ri = align_.in[k];
         const auto& tl = ri.tl;
-        if (!tl.ok || ri.kind == hls::Track::Text) continue;
-        // The segments read, in playlist order, with media time less playlist time.
-        std::vector<std::pair<int, double>> read;
-        for (const auto& [seq, ss] : ri.starts) {
-            const int i = tl.index_of(seq);
-            if (i < 0) continue;
-            double t = ss.start(ri.kind);
-            for (std::size_t n = 0; std::isnan(t) && n < ss.tracks.size(); ++n) t = ss.tracks[n].start;
-            if (!std::isnan(t)) read.emplace_back(i, t - tl.segments[static_cast<std::size_t>(i)].start);
-        }
-        std::sort(read.begin(), read.end());
-        for (std::size_t n = 1; n < read.size(); ++n) {
-            const auto [i1, d1] = read[n - 1];
-            const auto [i2, d2] = read[n];
-            if (i2 - i1 < 2 || std::fabs(d2 - d1) <= hls::kAlignOk) continue;
-            if (tl.segments[static_cast<std::size_t>(i1)].disc_seq != tl.segments[static_cast<std::size_t>(i2)].disc_seq) continue;
-            const int mid = i1 + (i2 - i1) / 2;
+        // The segment halfway between two that were read and disagree (hls::refinement_segments).
+        for (const int mid : hls::refinement_segments(ri)) {
             const auto& sg = tl.segments[static_cast<std::size_t>(mid)];
-            if (sg.gap || !refine_tried_.insert(std::format("{}@{}", sg.uri, sg.range.offset < 0 ? 0 : sg.range.offset)).second) continue;
+            if (!refine_tried_.insert(std::format("{}@{}", sg.uri, sg.range.offset < 0 ? 0 : sg.range.offset)).second) continue;
             if (sg.map >= 0) {
                 const auto& mp = tl.maps[static_cast<std::size_t>(sg.map)];
                 if (!find_body_row(mp.uri, mp.range.offset)) jobs.push_back({ mp.uri, mp.range.offset, mp.range.length });
