@@ -1,0 +1,13 @@
+Timeline timeline.json: 947 events on 7968 reference frames, offsets in seconds on the reference's playlist time
+Ladder report ../run-top/report.json: its SHA-256 is the one the document names
+Query: reference frames 4608-4703 (96 frames) (--frames)
+Overlap: half-open on reference frames, margins 0 s before and 0 s after
+
+Curve session:0, the session "up twice, one response held": entry 3, segments 0-4, reference frames 0-479 (480 frames); entry 2, segments 5-59, reference frames 480-5759 (5280 frames); entry 1, segments 60-82, reference frames 5760-7967 (2208 frames); scored against entry 0 (../v1080/out.m3u8, 1920x1080, BANDWIDTH 7783952; rank 1 from the top, 5 from the bottom)
+Interval: reference frames 4608-4703 (96 frames), 192.000-196.000 s; 96 points, min 84.378, mean 87.715
+  network  segment_request  entry 2, segment 48 at +0.000 s to +4.000 s (+0 to +96 frames): http://127.0.0.1:56407/v540/main_040.ts, requested at 0.059 s: 2.305 s from request to last byte (2.304 s to the response head), 1131008 bytes, 200 OK
+  playlist segment          entry 0, segment 48 at +0.000 s to +4.000 s (+0 to +96 frames): main_040.ts, EXTINF 4 s
+  playlist segment          entry 2, segment 48 at +0.000 s to +4.000 s (+0 to +96 frames): main_040.ts, EXTINF 4 s
+  player   variant_span     entry 2 at -172.000 s to +48.000 s (-4128 to +1152 frames): entry 2 (v540/out.m3u8, 960x540, BANDWIDTH 2626736; rank 3 from the top, 3 from the bottom), segments 5-59
+  decoder  keyframe         entry 0, segment 48 at +0.000 s (+0 frames): frame 4608 of its input
+  decoder  keyframe         entry 2, segment 48 at +0.000 s (+0 frames): frame 4608 of its input

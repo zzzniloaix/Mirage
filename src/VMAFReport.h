@@ -42,8 +42,12 @@
 //                                      interpolation
 //   alignment {            how the frames were paired by timestamp (D-028,
 //                          src/VMAFAlign.h; VMAFResult::alignment)
-//     rule, timestamp_origin, grid, tolerance (seconds),
-//     reference / distorted { frame_rate, start (seconds), start_from,
+//     rule, timestamp_origin ("input-start": each input's times from its
+//                          own start; "common": both inputs' timestamps as
+//                          they are, D-133 (a)), grid, tolerance (seconds),
+//     reference / distorted { frame_rate, start (seconds), start_from
+//                             ("container", "video-stream", "first-frame",
+//                             or "zero" with a common origin),
 //                             sequences [ { first_index, first_pts (seconds),
 //                                           frames } ] }   (D-057)
 //     paired, failed, failure_rate, threshold, exceeded,
@@ -82,12 +86,12 @@
 //                          first complete pair's settings, or with none
 //                          complete those the run asked for
 //                          (vmafladder::Result::settings; model_sha256 null)
-//   ladder { url, location, sha256,     the master playlist as given, where
+//   ladder { url, location, sha256,     the multivariant playlist as given, where
 //                                       it was read from, and its SHA-256
 //            entries [ { index, line, uri, url, bandwidth, average_bandwidth,
 //                        resolution, codecs, frame_rate, video } ] }
 //                          its EXT-X-STREAM-INF entries: their attributes as
-//                          the master gives them (null when absent), each URI
+//                          the multivariant playlist gives them (null when absent), each URI
 //                          resolved (url), and whether the entry has video
 //   reference { url, entries [ index ] }   the reference: the top rung and
 //                          the entries naming it, or the mezzanine as given

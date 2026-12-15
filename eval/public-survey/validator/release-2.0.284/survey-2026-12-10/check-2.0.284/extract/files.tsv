@@ -1,0 +1,3 @@
+id	exit	seconds	stopped_at_limit	data_file	page	layout	playlist_kind	url	fetch_count	parsed_segments	processed_segments	variants
+h008	0	3.8	0	1	1	1	media	https://playertest.longtailvideo.com/adaptive/customIV/prog_index.m3u8	1	2	0	0
+h011	0	6.9	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/manifest.m3u8				4

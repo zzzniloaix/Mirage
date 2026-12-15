@@ -1,0 +1,6 @@
+started_utc 2026-12-11T01:10:31Z
+list wt-fix/eval/public-survey/validator/release-2.0.284/list-x36.tsv sha256 e890a9607daa0ebf6f161467f4f31c78c9945aa370af80e7cf8772754824d073
+tool mediastreamvalidator sha256 749ba378c07cb46d940aac6d57bc65f99b0291fe5d1eca361c119eee0cc54da2 version 'mediastreamvalidator: Version 1.24.5 (686.23b-241115)'
+tool hlsreport sha256 07c42f62b228c1492823d891ba9313aa1082481f799bcaa6fcf14b30aa0f6c33 version 'hlsreport: Version 1.24.5 (686.23b-241115)'
+validator_timeout_s 300 grace_s 180 jobs 1 manifests 1 todo 1
+finished_utc 2026-12-11T01:13:15Z

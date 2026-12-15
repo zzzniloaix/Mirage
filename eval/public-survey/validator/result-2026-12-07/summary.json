@@ -1,0 +1,247 @@
+{
+ "apple_only": {
+  "RESOLUTION is not the video's": {
+   "no RESOLUTION on a playlist with video": 1,
+   "on an I-frame playlist": 1,
+   "one or two pixels": 8
+  },
+  "target durations differ between playlists": {
+   "between other playlists": 3,
+   "through an I-frame playlist": 4
+  }
+ },
+ "categories": [
+  {
+   "apple_only": 0,
+   "both": 20,
+   "category": "peak bit rate above BANDWIDTH",
+   "mirage_only": 8
+  },
+  {
+   "apple_only": 0,
+   "both": 4,
+   "category": "average bit rate off AVERAGE-BANDWIDTH",
+   "mirage_only": 2
+  },
+  {
+   "apple_only": 7,
+   "both": 27,
+   "category": "target durations differ between playlists",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 10,
+   "both": 9,
+   "category": "RESOLUTION is not the video's",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 8,
+   "both": 10,
+   "category": "CODECS is not the media's formats",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 0,
+   "both": 6,
+   "category": "no CODECS",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 2,
+   "both": 31,
+   "category": "no FRAME-RATE",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 0,
+   "both": 0,
+   "category": "FRAME-RATE is not the video's",
+   "mirage_only": 1
+  },
+  {
+   "apple_only": 1,
+   "both": 6,
+   "category": "a segment does not start on a key frame",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 5,
+   "both": 2,
+   "category": "a segment's duration is not its EXTINF",
+   "mirage_only": 1
+  },
+  {
+   "apple_only": 24,
+   "both": 0,
+   "category": "segment boundaries differ between variants",
+   "mirage_only": 0
+  },
+  {
+   "apple_only": 8,
+   "both": 0,
+   "category": "content duration differs between discontinuities",
+   "mirage_only": 0
+  }
+ ],
+ "coverage": [
+  {
+   "manifests": 1,
+   "mirage": "mirage report",
+   "validator": "validator data file in the layout for interstitials (not read by this script)"
+  },
+  {
+   "manifests": 84,
+   "mirage": "mirage report",
+   "validator": "validator data file, multivariant"
+  },
+  {
+   "manifests": 1,
+   "mirage": "no mirage report",
+   "validator": "validator data file in the layout for interstitials (not read by this script)"
+  },
+  {
+   "manifests": 1,
+   "mirage": "no mirage report",
+   "validator": "validator data file, media playlist, fetched, no segment processed"
+  },
+  {
+   "manifests": 20,
+   "mirage": "no mirage report",
+   "validator": "validator data file, media playlist, segments processed"
+  },
+  {
+   "manifests": 17,
+   "mirage": "no mirage report",
+   "validator": "validator data file, the header alone (nothing fetched)"
+  }
+ ],
+ "hls_manifests": 124,
+ "mirage_reports": 85,
+ "no_mirage_report": [
+  {
+   "last_line": "mirage_hlscheck: a media playlist, not a master playlist: no variant is declared",
+   "manifests": 22
+  },
+  {
+   "last_line": "mirage_hlscheck: cannot fetch the master playlist: Server returned <n> Forbidden (access denied)",
+   "manifests": 8
+  },
+  {
+   "last_line": "mirage_hlscheck: cannot fetch the master playlist: Server returned <n> Not Found",
+   "manifests": 4
+  },
+  {
+   "last_line": "mirage_hlscheck: cannot fetch the master playlist: Server returned <n>XX Client Error, but not one of <n>{<n>,",
+   "manifests": 3
+  },
+  {
+   "last_line": "mirage_hlscheck: cannot fetch the master playlist: Server returned <n>XX Server Error reply",
+   "manifests": 1
+  },
+  {
+   "last_line": "mirage_hlscheck: cannot fetch the master playlist: Operation timed out",
+   "manifests": 1
+  }
+ ],
+ "printed_peaks_left_out": {
+  "an I-frame variant": 42
+ },
+ "rates": {
+  "average of a video playlist, every segment in both, the same number of segments": {
+   "equal": 42,
+   "largest": 0.00016059097478721696,
+   "median": 3.8029768942532835e-07,
+   "n": 481,
+   "within_0.1_percent": 481,
+   "within_1_percent": 481,
+   "within_5_percent": 481
+  },
+  "average, all": {
+   "equal": 37,
+   "largest": 5.346749234677445,
+   "median": 0.07655825518548111,
+   "n": 635,
+   "within_0.1_percent": 76,
+   "within_1_percent": 92,
+   "within_5_percent": 245
+  },
+  "average, every segment in both": {
+   "equal": 28,
+   "largest": 3.783802285895706,
+   "median": 0.065363065322895,
+   "n": 575,
+   "within_0.1_percent": 62,
+   "within_1_percent": 78,
+   "within_5_percent": 230
+  },
+  "average, every segment in both, no audio group": {
+   "equal": 27,
+   "largest": 0.00016059097478721696,
+   "median": 1.5515745153203166e-08,
+   "n": 54,
+   "within_0.1_percent": 54,
+   "within_1_percent": 54,
+   "within_5_percent": 54
+  },
+  "average, every segment in both, with an audio group": {
+   "equal": 1,
+   "largest": 3.783802285895706,
+   "median": 0.08229241701728622,
+   "n": 521,
+   "within_0.1_percent": 8,
+   "within_1_percent": 24,
+   "within_5_percent": 176
+  },
+  "peak, all": {
+   "equal": 33,
+   "largest": 4.194830119711975,
+   "median": 0.051166387226032166,
+   "n": 635,
+   "within_0.1_percent": 75,
+   "within_1_percent": 118,
+   "within_5_percent": 313
+  },
+  "peak, every segment in both": {
+   "equal": 26,
+   "largest": 2.1622029253029136,
+   "median": 0.049631780395864876,
+   "n": 575,
+   "within_0.1_percent": 61,
+   "within_1_percent": 104,
+   "within_5_percent": 289
+  },
+  "peak, every segment in both, no audio group": {
+   "equal": 20,
+   "largest": 1.5603301658630966e-05,
+   "median": 9.235403698428236e-08,
+   "n": 54,
+   "within_0.1_percent": 54,
+   "within_1_percent": 54,
+   "within_5_percent": 54
+  },
+  "peak, every segment in both, with an audio group": {
+   "equal": 6,
+   "largest": 2.1622029253029136,
+   "median": 0.06106910760387125,
+   "n": 521,
+   "within_0.1_percent": 7,
+   "within_1_percent": 50,
+   "within_5_percent": 235
+  },
+  "printed peak, a variant combined with an audio rendition": {
+   "largest": 2.760143527463428e-05,
+   "n": 42,
+   "within_0.1_percent": 42,
+   "within_1_percent": 42
+  },
+  "printed peak, a variant's playlist alone": {
+   "largest": 0.0007564296520423601,
+   "n": 43,
+   "within_0.1_percent": 43,
+   "within_1_percent": 43
+  }
+ },
+ "reported_on_by_both": 84,
+ "variants_both_measured": 635
+}

@@ -1,0 +1,7 @@
+[INFO]  ConformProbe: https://test-streams.mux.dev/test_001/stream.m3u8 — 6 playlists, 0 segments read, 0 sized, 3.6 MB in 83.7 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 10 segment starts read, reference v0 234p
+0 errors, 0 warnings, 0 notes
+[tls @ 0x81f024080] Error in the pull function.
+[tls @ 0x81f024080] IO error: Operation timed out
+[https @ 0x81e04c0c0] Error reading HTTP response: Operation timed out

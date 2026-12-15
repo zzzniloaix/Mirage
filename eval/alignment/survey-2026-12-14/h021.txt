@@ -1,0 +1,10 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/progdatime/playlist2.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.2 MB in 28.5 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 0 segment starts read, reference v0 360p
+0 errors, 3 warnings, 0 notes
+warn  v0 360p: line 7: PROGRAM-DATE-TIME "TEST1" does not parse
+      A spec violation (RFC 8216).
+warn  v0 360p: line 18: PROGRAM-DATE-TIME "TEST3" does not parse
+      A spec violation (RFC 8216).
+warn  v0 360p: line 33: PROGRAM-DATE-TIME "TEST4" does not parse
+      A spec violation (RFC 8216).

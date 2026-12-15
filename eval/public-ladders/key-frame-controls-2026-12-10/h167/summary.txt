@@ -1,0 +1,10 @@
+== h167
+  o -2: frames 1348, mean 32.979, min 0.000, below_5 199, exit 0
+  o -1: frames 1348, mean 46.681, min 0.000, below_5 97, exit 0
+  o +0: frames 1348, mean 81.233, min 48.196, below_5 0, exit 0
+  o +1: frames 1348, mean 45.342, min 0.000, below_5 96, exit 0
+  o +2: frames 1348, mean 31.782, min 0.000, below_5 204, exit 0
+  offset_of_equal_timestamps: 0
+  offset_with_the_highest_mean: 0
+  reference_first_pts: 1.423222
+  distorted_first_pts: 1.423222

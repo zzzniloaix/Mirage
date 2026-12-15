@@ -1,0 +1,8 @@
+d072: before ['24 vs 24.010', '24 vs 24.020', '24 vs 24.040', '24 vs 24.050']; after []
+d073: before ['24 vs 24.010', '24 vs 24.020', '24 vs 24.040', '24 vs 24.050']; after []
+d234: before ['30000/1001 vs 25.000']; after ['30000/1001 vs 25.000']
+d239: before ['24 vs 24.010', '24 vs 24.020', '24 vs 24.040', '24 vs 24.050']; after []
+d240: before ['24 vs 24.010', '24 vs 24.020', '24 vs 24.040', '24 vs 24.050']; after []
+d308: before ['15 vs 14.743', '30 vs 23.978', '30 vs 29.973', '30 vs 30.005']; after ['15 vs 14.737', '30 vs 23.985', '30 vs 29.970']
+h142: before ['90.000 vs 90.022']; after []
+{"after": ["scan-2026-12-07-framerate", "scan-2026-12-07-framerate-b"], "before": ["scan-2026-12-04", "scan-2026-12-04-pass2"], "findings_after": 4, "findings_after_within_0.25_percent": 1, "findings_before": 22, "findings_before_within_0.25_percent": 19, "manifests_rerun": 7, "manifests_with_a_finding_after": 2, "manifests_with_a_finding_before": 7}

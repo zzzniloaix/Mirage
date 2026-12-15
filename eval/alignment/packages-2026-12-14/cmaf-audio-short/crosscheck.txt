@@ -1,0 +1,14 @@
+master.m3u8
+manifest.mpd
+6 HLS playlists, 6 DASH tracks in 1 Period: 6 paired
+  ok    v0 1080p                   83 seg   332.000 s  |  video 1080p (id 0)             83 seg   332.000 s  (shares 83 segment addresses)
+  ok    v1 720p                    83 seg   332.000 s  |  video 720p (id 1)              83 seg   332.000 s  (shares 83 segment addresses)
+  ok    v2 540p                    83 seg   332.000 s  |  video 540p (id 2)              83 seg   332.000 s  (shares 83 segment addresses)
+  ok    v3 360p                    83 seg   332.000 s  |  video 360p (id 3)              83 seg   332.000 s  (shares 83 segment addresses)
+  ok    v4 234p                    83 seg   332.000 s  |  video 234p (id 4)              83 seg   332.000 s  (shares 83 segment addresses)
+  error audio group_A1/audio_5     81 seg   320.043 s  |  audio (id 5)                   84 seg   332.032 s  (shares 81 segment addresses)
+2 errors, 0 warnings, 0 notes
+ERROR audio group_A1/audio_5 is 11.989 s shorter in the playlist than in the MPD
+      The playlist lists 81 segments that last 5:20.043; the MPD lists 84 segments for audio (id 5) that last 5:32.032. One format's viewers get 11.989 s of this rendition that the other's do not.
+ERROR audio group_A1/audio_5: from seg_5_00044.m4s on, the playlist and the MPD put the same segments 11.989 s apart
+      seg_5_00044.m4s is at 2:39.936 in the playlist and at 2:51.925 in the MPD (audio (id 5)). Between it and the shared segment before, the MPD lists 3 segments (2:39.936 to 2:51.925) that the playlist does not: the playlist has a hole there, with no tag that says so.

@@ -1,0 +1,11 @@
+https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_30/master.m3u8
+https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_30/dash.mpd
+5 HLS playlists, 5 DASH tracks in 1 Period: 5 paired
+  ok    v0 480p                    24 seg    46.667 s  |  video 480p (id video-av01-dav1-db4h-1)   24 seg    46.667 s  (shares 24 segment addresses)
+  ok    v1 720p                    24 seg    46.667 s  |  video 720p (id video-av01-dav1-db4h-2)   24 seg    46.667 s  (shares 24 segment addresses)
+  ok    v2 1080p                   24 seg    46.667 s  |  video 1080p (id video-av01-dav1-db4h-3)   24 seg    46.667 s  (shares 24 segment addresses)
+  ok    v3 2160p                   24 seg    46.667 s  |  video 2160p (id video-av01-dav1-db4h-4)   24 seg    46.667 s  (shares 24 segment addresses)
+  ok    audio audio/mp4a/2ch/Unknown   24 seg    46.741 s  |  audio (id audio-und-mp4a)      24 seg    46.741 s  (shares 24 segment addresses)
+0 errors, 0 warnings, 0 notes
+ok    5 renditions agree with the MPD
+      Same lengths; 5 of the pairs share their segments, each at the same time in both.

@@ -1,0 +1,15 @@
+[INFO]  ConformProbe: https://media.axprod.net/TestVectors/MultiKey/Hls_h264_1080p_cenc/manifest.m3u8 — 8 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 1.3 MB in 121.2 s: 0 errors, 0 warnings
+
+alignment: 11 playlists, 0 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes
+[tls @ 0xbc2c10300] Error in the pull function.
+[tls @ 0xbc2c10300] IO error: Operation timed out
+[tls @ 0xbc2c10280] Error in the pull function.
+[tls @ 0xbc2c10280] IO error: Operation timed out
+[https @ 0xbc201c540] Error reading HTTP response: Operation timed out
+[tls @ 0xbc2c10300] Error in the pull function.
+[tls @ 0xbc2c10300] IO error: Operation timed out
+[https @ 0xbc15dccc0] Error reading HTTP response: Operation timed out
+[tls @ 0xbc2c10580] Error in the pull function.
+[tls @ 0xbc2c10580] IO error: Operation timed out
+[https @ 0xbc187a880] Error reading HTTP response: Operation timed out

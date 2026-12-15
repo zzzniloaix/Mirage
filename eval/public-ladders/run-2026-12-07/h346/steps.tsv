@@ -1,0 +1,5 @@
+started_utc 2026-12-07T21:24:45Z
+ladder	0	176.0	mirage_vmaf --ladder https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8 --jobs 2 --out report.json
+timeline	0	71.5	mirage_vmaf timeline --report report.json --out timeline.json --threshold 6 --window 50 --min-points 12
+attribute	0	0.1	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --out drops.txt
+attribute-json	0	0.1	mirage_vmaf attribute --timeline timeline.json --auto --threshold 6 --window 50 --min-points 12 --format json --out drops.json

@@ -1,0 +1,9 @@
+The starved segment is main segment 50 of v540, program frames 5568 to 5663, at QP 46.
+Main segment 50: its first picture, program frame 5568, has 114463 bytes in none and 114433 in starved (100.0%); the segment's pictures have 867882 bytes in none and 201313 in starved.
+  the first picture of it with less than half its size in none: program frame 5573; pictures 0 to 15 as a share of none's: 1.00 0.58 0.63 0.61 0.58 0.48 0.44 0.42 0.49 0.29 0.27 0.29 0.16 0.19 0.23 0.24
+Main segment 51: its first picture, program frame 5664, has 123038 bytes in none and 10015 in starved (8.1%); the segment's pictures have 917749 bytes in none and 836814 in starved.
+  the first picture of it with less than half its size in none: program frame 5664; pictures 0 to 15 as a share of none's: 0.08 0.17 0.12 0.09 0.17 0.22 0.13 0.08 0.87 0.25 0.16 0.27 1.45 0.61 0.60 0.65
+The cut packets are in main segment 60 of v540, program frames 6528 to 6623: 20 packets, bytes 586372 to 590131 of a file of 1172368 bytes.
+In none the segment's largest picture that is not a key frame is program frame 6577, 186916 bytes, starting at byte 505908 of 1159960.
+In packetloss before the cut, the first byte cut lies in the picture of program frame 6577, 186669 bytes, which starts at byte 508164; the segment's largest picture that is not a key frame is program frame 6577, 186669 bytes.
+The picture stored before it in the file is that of program frame 6572, 395 bytes, which starts at byte 507600.

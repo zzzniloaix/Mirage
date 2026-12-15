@@ -1,0 +1,10 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/360Lighthouse/mvp.m3u8 — 4 playlists, 0 segments read, 0 sized, 2.1 MB in 23.2 s: 0 errors, 0 warnings
+
+alignment: 4 playlists, 8 segment starts read, reference v0 3840p
+0 errors, 3 warnings, 0 notes
+warn  v1 3840p segment boundaries differ from v0 3840p by up to 334 ms
+      6 of 9 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 334 ms.
+warn  v2 2880p segment boundaries differ from v0 3840p by up to 434 ms
+      6 of 9 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 434 ms.
+warn  v3 2048p segment boundaries differ from v0 3840p by up to 334 ms
+      7 of 9 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 334 ms.

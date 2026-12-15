@@ -1,0 +1,894 @@
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,pix_fmt,nb_frames,duration -of json ../../src-bbb/bbb_1080p24_first7200.y4m
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate,pix_fmt,nb_frames,duration -of json ../../src/sintel_trailer_2k_1080p24.y4m
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 0.0 -t 120.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=1920:1080:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 6000k -maxrate 6600k -bufsize 12000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 10.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v1080/main_a_%03d.ts v1080/main_a.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 10.0 -t 32.0 -i ../../src/sintel_trailer_2k_1080p24.y4m -map 0:v:0 -an -sn -vf scale=1920:1080:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 6000k -maxrate 6600k -bufsize 12000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 130.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v1080/ad_%03d.ts v1080/ad.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 120.0 -t 180.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=1920:1080:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 6000k -maxrate 6600k -bufsize 12000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 162.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 30 -hls_segment_filename v1080/main_b_%03d.ts v1080/main_b.m3u8
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_008.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_009.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_010.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_011.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_012.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_013.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_014.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_015.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_016.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_017.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_018.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_019.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_020.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_021.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_022.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_023.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_024.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_025.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_026.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_027.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_028.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_029.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/ad_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_030.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_031.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_032.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_033.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_034.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_035.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_036.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_037.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_038.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_039.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_040.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_041.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_042.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_043.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_044.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_045.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_046.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_047.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_048.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_049.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_050.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_051.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_052.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_053.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_054.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_055.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_056.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_057.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_058.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_059.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_060.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_061.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_062.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_063.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_064.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_065.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_066.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_067.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_068.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_069.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_070.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_071.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_072.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_073.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v1080/main_074.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,r_frame_rate -of json v1080/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v1080/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v1080/ad_000.ts
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 0.0 -t 120.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=1280:720:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 3000k -maxrate 3300k -bufsize 6000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 10.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v720/main_a_%03d.ts v720/main_a.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 10.0 -t 32.0 -i ../../src/sintel_trailer_2k_1080p24.y4m -map 0:v:0 -an -sn -vf scale=1280:720:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 3000k -maxrate 3300k -bufsize 6000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 130.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v720/ad_%03d.ts v720/ad.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 120.0 -t 180.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=1280:720:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 3000k -maxrate 3300k -bufsize 6000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 162.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 30 -hls_segment_filename v720/main_b_%03d.ts v720/main_b.m3u8
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_008.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_009.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_010.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_011.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_012.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_013.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_014.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_015.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_016.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_017.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_018.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_019.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_020.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_021.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_022.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_023.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_024.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_025.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_026.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_027.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_028.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_029.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/ad_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_030.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_031.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_032.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_033.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_034.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_035.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_036.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_037.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_038.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_039.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_040.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_041.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_042.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_043.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_044.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_045.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_046.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_047.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_048.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_049.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_050.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_051.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_052.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_053.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_054.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_055.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_056.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_057.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_058.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_059.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_060.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_061.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_062.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_063.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_064.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_065.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_066.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_067.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_068.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_069.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_070.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_071.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_072.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_073.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v720/main_074.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,r_frame_rate -of json v720/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v720/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v720/ad_000.ts
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 0.0 -t 120.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=960:540:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 2000k -maxrate 2200k -bufsize 4000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 10.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v540/main_a_%03d.ts v540/main_a.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 10.0 -t 32.0 -i ../../src/sintel_trailer_2k_1080p24.y4m -map 0:v:0 -an -sn -vf scale=960:540:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 2000k -maxrate 2200k -bufsize 4000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 130.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v540/ad_%03d.ts v540/ad.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 120.0 -t 180.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=960:540:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 2000k -maxrate 2200k -bufsize 4000k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 162.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 30 -hls_segment_filename v540/main_b_%03d.ts v540/main_b.m3u8
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_008.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_009.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_010.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_011.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_012.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_013.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_014.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_015.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_016.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_017.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_018.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_019.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_020.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_021.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_022.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_023.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_024.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_025.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_026.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_027.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_028.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_029.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/ad_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_030.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_031.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_032.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_033.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_034.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_035.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_036.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_037.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_038.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_039.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_040.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_041.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_042.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_043.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_044.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_045.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_046.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_047.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_048.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_049.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_050.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_051.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_052.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_053.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_054.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_055.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_056.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_057.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_058.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_059.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_060.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_061.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_062.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_063.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_064.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_065.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_066.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_067.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_068.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_069.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_070.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_071.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_072.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_073.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v540/main_074.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,r_frame_rate -of json v540/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v540/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v540/ad_000.ts
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 0.0 -t 120.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=640:360:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 730k -maxrate 803k -bufsize 1460k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 10.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v360/main_a_%03d.ts v360/main_a.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 10.0 -t 32.0 -i ../../src/sintel_trailer_2k_1080p24.y4m -map 0:v:0 -an -sn -vf scale=640:360:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 730k -maxrate 803k -bufsize 1460k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 130.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v360/ad_%03d.ts v360/ad.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 120.0 -t 180.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=640:360:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 730k -maxrate 803k -bufsize 1460k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 162.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 30 -hls_segment_filename v360/main_b_%03d.ts v360/main_b.m3u8
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_008.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_009.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_010.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_011.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_012.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_013.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_014.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_015.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_016.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_017.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_018.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_019.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_020.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_021.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_022.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_023.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_024.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_025.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_026.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_027.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_028.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_029.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/ad_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_030.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_031.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_032.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_033.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_034.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_035.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_036.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_037.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_038.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_039.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_040.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_041.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_042.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_043.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_044.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_045.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_046.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_047.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_048.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_049.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_050.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_051.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_052.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_053.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_054.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_055.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_056.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_057.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_058.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_059.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_060.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_061.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_062.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_063.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_064.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_065.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_066.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_067.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_068.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_069.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_070.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_071.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_072.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_073.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v360/main_074.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,r_frame_rate -of json v360/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v360/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v360/ad_000.ts
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 0.0 -t 120.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=416:234:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 145k -maxrate 159k -bufsize 290k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 10.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v234/main_a_%03d.ts v234/main_a.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 10.0 -t 32.0 -i ../../src/sintel_trailer_2k_1080p24.y4m -map 0:v:0 -an -sn -vf scale=416:234:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 145k -maxrate 159k -bufsize 290k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 130.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 0 -hls_segment_filename v234/ad_%03d.ts v234/ad.m3u8
+  exit 0
+ffmpeg -hide_banner -nostdin -y -v error -ss 120.0 -t 180.0 -i ../../src-bbb/bbb_1080p24_first7200.y4m -map 0:v:0 -an -sn -vf scale=416:234:flags=lanczos,setsar=1 -r 24/1 -fps_mode cfr -c:v libx264 -preset medium -profile:v high -b:v 145k -maxrate 159k -bufsize 290k -x264-params keyint=96:min-keyint=96:scenecut=0:open-gop=0 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -output_ts_offset 162.0 -f hls -hls_time 4.0 -hls_list_size 0 -hls_playlist_type vod -hls_segment_type mpegts -start_number 30 -hls_segment_filename v234/main_b_%03d.ts v234/main_b.m3u8
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_008.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_009.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_010.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_011.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_012.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_013.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_014.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_015.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_016.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_017.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_018.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_019.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_020.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_021.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_022.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_023.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_024.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_025.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_026.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_027.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_028.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_029.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_001.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_002.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_003.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_004.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_005.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_006.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/ad_007.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_030.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_031.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_032.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_033.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_034.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_035.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_036.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_037.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_038.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_039.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_040.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_041.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_042.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_043.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_044.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_045.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_046.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_047.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_048.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_049.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_050.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_051.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_052.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_053.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_054.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_055.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_056.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_057.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_058.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_059.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_060.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_061.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_062.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_063.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_064.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_065.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_066.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_067.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_068.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_069.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_070.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_071.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_072.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_073.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -count_packets -show_entries stream=nb_read_packets -of csv=p=0 v234/main_074.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,profile,level,width,height,r_frame_rate -of json v234/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v234/main_000.ts
+  exit 0
+ffprobe -v error -select_streams v:0 -show_entries stream=start_time -of csv=p=0 v234/ad_000.ts
+  exit 0

@@ -1,13 +1,13 @@
 #pragma once
 
-// Which HLS media playlist a stream of a master-playlist context is read
+// Which HLS media playlist a stream of a multivariant playlist-playlist context is read
 // from, so the background helpers (thumbnails, scrubbing) can open just the
-// playlist they decode. Opening the master again costs what the playback
+// playlist they decode. Opening the multivariant playlist again costs what the playback
 // open does: FFmpeg's hls demuxer fetches every variant / rendition playlist
 // (once per EXT-X-STREAM-INF — it does not merge entries that share a URI)
 // and probes the first segment of each.
 //
-// FFmpeg exposes one AVProgram per EXT-X-STREAM-INF, in master order (the
+// FFmpeg exposes one AVProgram per EXT-X-STREAM-INF, in multivariant playlist order (the
 // order ManifestParser::variants() has too), tagged "variant_bitrate" =
 // BANDWIDTH. Each entry gets its own playlist and streams, so a variant's
 // own video stream belongs to exactly one program and carries that
@@ -34,7 +34,7 @@ struct ProgramInfo {
 // `stream_bitrate`, -1 = absent), or -1 when that cannot be established:
 //  * fewer than two variants (nothing to save; single-variant masters are
 //    also where renditions share the only program),
-//  * the master declares alternative video renditions (EXT-X-MEDIA
+//  * the multivariant playlist declares alternative video renditions (EXT-X-MEDIA
 //    TYPE=VIDEO with a URI), whose streams could pass for a variant's own,
 //  * the programs do not match the variants one for one (count, BANDWIDTH),
 //  * the stream is in no program or in several (a shared rendition),
@@ -45,7 +45,7 @@ int variant_of_stream(const std::vector<ProgramInfo>& programs, int stream,
                       const std::vector<MediaRendition>& renditions);
 
 // The variants FFmpeg was given, in program order: `variants` itself, or —
-// playback opened a deduplicated copy of the master (HlsMaster.h) — the
+// playback opened a deduplicated copy of the multivariant playlist (HlsMaster.h) — the
 // entries `kept` lists. Empty if `kept` has an index out of range.
 std::vector<VariantStream> opened_variants(const std::vector<VariantStream>& variants,
                                            const std::vector<int>& kept);
@@ -62,7 +62,7 @@ int playing_variant(int video_variant, int audio, const std::vector<ProgramInfo>
 // The EXT-X-STREAM-INF being played with video stream `video` and audio
 // stream `audio` (-1 = none) routed, from the structure gathered at open:
 // `programs` (programs_of) and `video_variant` (variant_index_for of every
-// stream). Master opened as served (`kept` empty, a program per variant):
+// stream). Multivariant playlist opened as served (`kept` empty, a program per variant):
 // the first program carrying both, else playing_variant() — which also
 // covers a deduplicated copy. -1 = unknown.
 int current_variant(const std::vector<ProgramInfo>& programs, const std::vector<int>& video_variant,
@@ -79,7 +79,7 @@ struct MediaPlaylist {
     bool independent   = false;        // EXT-X-INDEPENDENT-SEGMENTS
 };
 // `text` as a media playlist; durations empty if it is not one (no #EXTM3U
-// header, a master playlist, no segments, an EXTINF without a duration).
+// header, a multivariant playlist, no segments, an EXTINF without a duration).
 MediaPlaylist parse_media_playlist(const std::string& text);
 
 // ── FFmpeg glue ──────────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 #!/bin/sh
-# A small HLS package whose master playlist declares what its media does not
+# A small HLS package whose multivariant playlist declares what its media does not
 # hold, one mistake of each kind the conformance check (src/HlsConform.h)
 # looks for, and mirage_hlscheck's report on it. The media is generated
 # (FFmpeg test patterns), so the package is the same on every machine but

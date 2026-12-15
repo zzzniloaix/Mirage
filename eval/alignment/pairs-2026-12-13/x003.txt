@@ -1,0 +1,27 @@
+https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths-hls/hls.m3u8
+https://storage.googleapis.com/shaka-demo-assets/bbb-dark-truths/dash.mpd
+7 HLS playlists, 14 DASH tracks in 1 Period: 7 paired
+  ok    v0 144p                    94 seg   372.333 s  |  video 144p (id 0)              94 seg   372.333 s  (same picture height)
+  ok    v1 240p                    94 seg   372.333 s  |  video 240p (id 2)              94 seg   372.333 s  (same picture height)
+  ok    v2 576p                    94 seg   372.333 s  |  video 576p (id 11)             94 seg   372.333 s  (same picture height)
+  ok    v3 720p                    94 seg   372.333 s  |  video 720p (id 13)             94 seg   372.333 s  (same picture height)
+  ok    v4 480p                    94 seg   372.333 s  |  video 480p (id 9)              94 seg   372.333 s  (same picture height)
+  ok    v5 360p                    94 seg   372.333 s  |  video 360p (id 7)              94 seg   372.333 s  (same picture height)
+  ok    audio default-audio-group/stream_0   94 seg   372.352 s  |  audio en (id 1)                94 seg   372.352 s  (same language)
+0 errors, 0 warnings, 7 notes
+note  video 144p (id 3): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 240p (id 4): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 360p (id 5): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 480p (id 8): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 576p (id 10): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  video 720p (id 12): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+note  audio en (id 6): the MPD's addressing of its segments is not read here
+      It is paired with no rendition.
+ok    7 renditions agree with the MPD
+      Same lengths.

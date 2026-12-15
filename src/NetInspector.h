@@ -7,7 +7,7 @@
 // timeline tags, an "Alignment" tab checking that the renditions played
 // together line up (HlsAlign.h): playlist timelines, discontinuities and the
 // start timestamps inside the segments, on a timeline per rendition — and a
-// "Conformance" tab checking that the master declares what its media holds
+// "Conformance" tab checking that the multivariant playlist declares what its media holds
 // (HlsConform.h): BANDWIDTH, CODECS, RESOLUTION, FRAME-RATE, VIDEO-RANGE and
 // the segments, read on request by its own probe (HlsConformProbe.h) — or,
 // in its DASH mode, an MPD given by URL (DashConform.h, DashConformProbe.h),
@@ -79,14 +79,14 @@ public:
     // HTML report), "marker_tags=<A+B>" (tags for the marker check, '+'
     // between), "markers_only=1", "marker_open=<n>" (expand the n-th splice
     // point's card, 0-based as finding=), "dash=<MPD URL or path>" (the tab's
-    // DASH mode, checking that MPD at once) or "hls=<master URL or path>" (the
-    // HLS check of that master, whatever is playing, or with nothing playing);
+    // DASH mode, checking that MPD at once) or "hls=<multivariant playlist URL or path>" (the
+    // HLS check of that multivariant playlist, whatever is playing, or with nothing playing);
     // dash= and hls= last, as the URL may hold commas. With no media given,
     // the player applies the spec on its launcher (conform=1 then has no
-    // master to check: use hls=).
+    // multivariant playlist to check: use hls=).
     void qa_apply(const std::string& spec);
 
-    // The Conformance tab on `url`, an HLS master (or an MPD when `dash`),
+    // The Conformance tab on `url`, an HLS multivariant playlist (or an MPD when `dash`),
     // checked at once: what hls= and dash= do, and the launcher's "Check it"
     // after an open that failed.
     void check_url(const std::string& url, bool dash);
@@ -96,7 +96,7 @@ public:
 
     // QA: nothing left to wait for before a capture. No check pending or
     // running, and the last result taken in. conform=1 is not waited for: it
-    // needs a playing master.
+    // needs a playing multivariant playlist.
     bool qa_idle() const;
 
     // QA: the alignment report as text (findings, then one line per rendition).
@@ -142,6 +142,12 @@ private:
     // ── Alignment model (NetInspectorAlign.cpp) ──────────────────────────────
     void update_alignment(const Inputs& in);
     void plan_probes(const Inputs& in);
+    // After the probes plan_probes asked for: where two segments read in one
+    // period put the media a different distance from the playlist's times,
+    // the segment halfway between them, and so on down to two neighbours
+    // (as ConformProbe does for mirage_hlscheck --align). False: nothing
+    // left to ask for.
+    bool plan_refinement();
     double playlist_time_now(const Inputs& in) const;   // playhead on the reference timeline, NaN if unknown
     struct AlignModel;
     void follow_live_window(const AlignModel& was, const AlignModel& now);
@@ -207,6 +213,8 @@ private:
     Scope         scope_ = Scope::InUse;
     NetProbe      probe_;
     bool          qa_probe_ = false;
+    bool          refine_probes_ = false;          // plan_refinement() once the probes are in
+    std::set<std::string> refine_tried_;           // "uri@offset" of the segments it asked for
     int           qa_finding_ = -1;
     std::unordered_map<std::uint64_t, std::shared_ptr<const hls::MediaTimeline>> tl_cache_;
     std::unordered_map<std::uint64_t, hls::InitInfo>     init_cache_;
@@ -221,7 +229,7 @@ private:
     int           hover_finding_ = -1;
 
     // Conformance (NetInspectorConform.cpp)
-    bool conform_ready(const Inputs& in) const;   // an HLS master the check can read
+    bool conform_ready(const Inputs& in) const;   // an HLS multivariant playlist the check can read
     void start_conform(const Inputs& in);
     void conform_tick(const Inputs& in);           // QA start / report, the cached result
     ConformProbe         conform_;
@@ -233,7 +241,7 @@ private:
     int                  conform_open_ = -1;      // finding expanded
     bool                 qa_conform_ = false, qa_conform_started_ = false;
     std::string          qa_conform_out_, qa_conform_html_;
-    // A master given by URL or path instead of the one playing: what cannot
+    // A multivariant playlist given by URL or path instead of the one playing: what cannot
     // be played (DRM) can still be checked. Kept across media sessions.
     char                 hls_url_[2048] = {};
     bool                 conform_from_url_ = false;   // the result is hls_url_'s

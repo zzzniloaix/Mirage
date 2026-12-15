@@ -1,6 +1,6 @@
 #pragma once
 
-// A copy of an HLS master playlist for playback to open instead of the
+// A copy of an HLS multivariant playlist for playback to open instead of the
 // original, listing every variant playlist once.
 //
 // Masters often list each video playlist once per audio group (Apple's
@@ -14,10 +14,10 @@
 // does: FFmpeg only reads a rendition that belongs to some variant (AVProgram),
 // so every rendition stays playable. Every playlist and rendition is still
 // exposed, the variant FFmpeg starts on keeps its own audio group, and kept
-// entries stay in master order (programs follow it).
+// entries stay in multivariant playlist order (programs follow it).
 //
 // The copy is opened as a data: URL, so every URI in it is made absolute
-// against where the master was served from. Masters with anything the
+// against where the multivariant playlist was served from. Masters with anything the
 // rewrite is unsure about are left alone (see dedupe_master).
 
 #include <optional>
@@ -33,7 +33,7 @@ struct MasterCopy {
 
 // `text` (served from `base_url`, after redirects) as a deduplicated copy,
 // or nullopt when it should be opened as it is:
-//  * base_url is not http(s), or the text is not a master playlist
+//  * base_url is not http(s), or the text is not a multivariant playlist
 //    (no EXT-X-STREAM-INF, or media-playlist tags such as EXTINF),
 //  * no URI is listed twice (nothing to save),
 //  * a tag outside the ones this knows (EXTM3U, VERSION, INDEPENDENT-SEGMENTS,

@@ -357,6 +357,28 @@ target_link_libraries(mirage_dashcheck PRIVATE
     pugixml
 )
 
+# mirage_crosscheck: an HLS master playlist against a DASH MPD of the same
+# presentation (src/CrossManifest.h), the manifests only. Links FFmpeg (the
+# requests) and pugixml.
+add_executable(mirage_crosscheck
+    tools/mirage_crosscheck.cpp
+    src/CrossManifest.cpp
+    src/DashMpd.cpp
+    src/HlsConform.cpp
+    src/HlsConformProbe.cpp
+    src/HlsAlign.cpp
+    src/HlsMarkers.cpp
+    src/NetworkLogger.cpp
+    src/JsonText.cpp
+)
+
+target_include_directories(mirage_crosscheck PRIVATE src)
+
+target_link_libraries(mirage_crosscheck PRIVATE
+    PkgConfig::FFMPEG
+    pugixml
+)
+
 # ── Unit tests ────────────────────────────────────────────────────────────────
 
 include(CTest)
@@ -398,6 +420,7 @@ add_executable(mirage_tests
     tests/test_hls_report_html.cpp
     tests/test_hls_conform.cpp
     tests/test_dash_conform.cpp
+    tests/test_cross_manifest.cpp
     tests/test_frame_scan.cpp
     tests/test_loudness_meter.cpp
     tests/test_json_text.cpp
@@ -464,6 +487,7 @@ add_executable(mirage_tests
     src/DashMpd.cpp
     src/DashConform.cpp
     src/DashConformProbe.cpp
+    src/CrossManifest.cpp
     src/DemuxRetry.cpp
     src/TrackGroups.cpp
     src/PipelineState.cpp

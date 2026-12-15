@@ -1,0 +1,12 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/wfovCausewayWalk/mvp.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.6 MB in 28.5 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 10 segment starts read, reference v0 3840p
+0 errors, 4 warnings, 0 notes
+warn  v1 3840p segment boundaries differ from v0 3840p by up to 601 ms
+      13 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 601 ms.
+warn  v2 2880p segment boundaries differ from v0 3840p by up to 534 ms
+      9 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 534 ms.
+warn  v3 2880p segment boundaries differ from v0 3840p by up to 534 ms
+      16 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 534 ms.
+warn  v4 2048p segment boundaries differ from v0 3840p by up to 400 ms
+      10 of 20 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 400 ms.

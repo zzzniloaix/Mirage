@@ -1,0 +1,4 @@
+d092	dash	1	487.8	0	1	      @bandwidth 300 kb/s is 1.79 × the 167 kb/s that holds even if every segment had to be in before it starts playing (they need 159 kb/s): players wait for a faster link than this Representation ne	shaka,dash.js	https://livesim2.dashif.org/vod/testpic_2s/cea608.mpd
+d109	dash	1	777.1	0	1	      Short by no more than 1% of the bit rate their segments need with @minBufferTime, as close as a @bandwidth taken from the encoder's bit rate, without the bytes of the segments' boxes, can come. 	shaka	https://livesim2.dashif.org/vod/testpic_2s/Manifest_trickmode.mpd
+d271	dash	1	608.1	0	1	note  segments not read: text  [sub_eng, sub_eng_cap, sub_swe, sub_ttml_qbb, sub_nor]	dash.js	https://livesim2.dashif.org/vod/testpic_2s/multi_subs.mpd
+d311	dash	1	5.9	0	1	      Segments addressed by @duration are the ones available then, at most the last 60 of each Representation.	dash.js	https://livesim2.dashif.org/livesim2/testpic_2s/audio.mpd

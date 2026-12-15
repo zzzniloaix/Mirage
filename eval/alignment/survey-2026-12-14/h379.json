@@ -1,0 +1,25 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/index.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/audio.m3u8",
+     "declared": {"bandwidth": 176000, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/audio.m3u8", "error": null, "target_duration": 7, "segments": 204, "sized": 204, "bytes": 30786692, "duration": 1425.0154789999954, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 204, "duration": 1425.0154789999954, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 101, "playlist_time": 707.0702229999989, "media_time": 708.4011777777778}, {"sequence": 203, "playlist_time": 1421.1535569999953, "media_time": 1422.4147888888888}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "v0: playlist consistent", "detail": "Only one playlist to compare: no other rendition is in scope.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8 — 2 playlists, 0 segments read, 0 sized, 1.2 MB in 45.3 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 3 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes

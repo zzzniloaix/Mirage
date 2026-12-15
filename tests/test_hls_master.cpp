@@ -1,5 +1,5 @@
-// HLS master deduplication (HlsMaster.h): which entries a copy keeps, the
-// URI forms it resolves, and what makes it leave a master alone. Plus the
+// HLS multivariant playlist deduplication (HlsMaster.h): which entries a copy keeps, the
+// URI forms it resolves, and what makes it leave a multivariant playlist alone. Plus the
 // playing-variant lookup through such a copy (HlsVariants.h) and the
 // --net-report summary.
 
@@ -77,7 +77,7 @@ TEST_CASE("dedupe_master: one entry per playlist, every audio group still refere
     CHECK(count(copy->text, "#EXT-X-STREAM-INF:") == 4);
     CHECK(count(copy->text, "AUDIO=\"aud2\"") == 1);
     CHECK(copy->text.find("BANDWIDTH=763555") != std::string::npos);
-    // Every rendition kept, URIs absolute against the master's directory
+    // Every rendition kept, URIs absolute against the multivariant playlist's directory
     // (its query string is not inherited).
     CHECK(copy->text.find("URI=\"" + kDir + "a1/prog_index.m3u8\"") != std::string::npos);
     CHECK(copy->text.find("URI=\"" + kDir + "a2/prog_index.m3u8\"") != std::string::npos);
@@ -86,7 +86,7 @@ TEST_CASE("dedupe_master: one entry per playlist, every audio group still refere
     // FFmpeg ignores I-frame playlists: dropped.
     CHECK(copy->text.find("I-FRAME") == std::string::npos);
 
-    // Entries keep master order and each URI line follows its tag.
+    // Entries keep multivariant playlist order and each URI line follows its tag.
     const auto ls = lines_of(copy->text);
     REQUIRE_FALSE(ls.empty());
     CHECK(ls.front() == "#EXTM3U");
@@ -204,7 +204,7 @@ TEST_CASE("playing_variant: the entry with the video's playlist and the audio's 
     const auto& vars = mp.variants();
     REQUIRE(vars.size() == 6);
 
-    SECTION("master opened as served: programs are the 6 entries") {
+    SECTION("multivariant playlist opened as served: programs are the 6 entries") {
         // Streams: 0..5 = the entries' own video, 6 = a1, 7 = a2.
         std::vector<hls::ProgramInfo> progs;
         for (int p = 0; p < 6; ++p)
@@ -253,7 +253,7 @@ TEST_CASE("current_variant: the program with both streams, else the playlist + g
         CHECK(hls::current_variant(progs, video_variant, 1, 7, vars, {}) == 4);   // v9/aud1's video + a2
         CHECK(hls::current_variant(progs, video_variant, 1, -1, vars, {}) == 1);
     }
-    SECTION("single-variant master: the one program, though nothing maps") {
+    SECTION("single-variant multivariant playlist: the one program, though nothing maps") {
         ManifestParser one;
         REQUIRE(one.parse_hls_text("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=5,AUDIO=\"a\"\nv.m3u8\n"
                                    "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"x\",URI=\"a.m3u8\"\n", kBase));

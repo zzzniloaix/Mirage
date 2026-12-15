@@ -1,0 +1,11 @@
+[INFO]  ConformProbe: https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_4_25/master.m3u8 — 5 playlists, 0 segments read, 0 sized, 1.5 MB in 26.3 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 8 segment starts read, reference v0 480p
+0 errors, 0 warnings, 1 note
+note  audio audio/mp4a/2ch/Unknown: no segment start could be read (2 probed)
+      No fragment or packet header was found in their first bytes (tfdt 0 — timescale unknown without the init segment): a format that is not read here, or addresses that are off. The rendition's timestamps are not compared.
+[tls @ 0xc9907c600] Error in the pull function.
+[tls @ 0xc9907c600] IO error: Operation timed out
+[https @ 0xc9a698200] Error reading HTTP response: Operation timed out
+[tls @ 0xc9907c580] Error in the pull function.
+[tls @ 0xc9907c580] IO error: Operation timed out

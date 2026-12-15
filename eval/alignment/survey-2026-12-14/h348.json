@@ -1,0 +1,27 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/master.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 5, "uri": "https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/manifest0/out.m3u8",
+     "declared": {"bandwidth": 14492000, "average_bandwidth": null, "codecs": ["avc1.640028", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/hls-webvtt/manifest0/out.m3u8", "error": null, "target_duration": 11, "segments": 17, "sized": 0, "bytes": 0, "duration": 165.38455900000002, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 1080p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 1080p", "kind": "video", "segments": 17, "duration": 165.38455900000002, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4834222222222222, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4834222222222222}, {"sequence": 16, "playlist_time": 160.29580300000003, "media_time": 161.76854444444444}]},
+      {"label": "subtitles subs/English", "kind": "subtitles", "segments": 16, "duration": 165.38455599999995, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 5.005332999999997,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -357,7 +357,7 @@ private:
         return true;
     }
 
-    // A list of master entries' indices, each one of the master's `n`.
+    // A list of multivariant playlist entries' indices, each one of the multivariant playlist's `n`.
     bool entry_list(const json::Value& obj, const Path& at, std::size_t n,
                     std::vector<std::size_t>& out)
     {
@@ -369,7 +369,7 @@ private:
         for (std::size_t k = 0; k < a->size(); ++k) {
             if (!count((*a)[k], list.item(k), out[k])) return false;
             if (out[k] >= n)
-                return fail(std::format("{} is {}, not an entry of the master, which has {}",
+                return fail(std::format("{} is {}, not an entry of the multivariant playlist, which has {}",
                                         text_of(list.item(k)), out[k], n));
         }
         return true;
@@ -396,7 +396,7 @@ private:
                 !opt_str(e, "frame_rate", at, m.frame_rate) || !boolean(e, "video", at, m.video))
                 return false;
             if (m.index != k)
-                return fail(std::format("{} is {}, not its position in the master's entries, {}",
+                return fail(std::format("{} is {}, not its position in the multivariant playlist's entries, {}",
                                         text_of(at, "index"), m.index, k));
         }
         return true;

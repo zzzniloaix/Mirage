@@ -273,7 +273,9 @@ each EXT-X-STREAM-INF declares with what its media holds:
   bit rate of any run of segments lasting 0.5 to 1.5 target durations) of
   the variant's playlist plus its largest audio rendition — §4.3.4.2 makes
   BANDWIDTH the largest sum of the renditions' peaks — and
-  AVERAGE-BANDWIDTH against the average likewise;
+  AVERAGE-BANDWIDTH against the average likewise; for a variant without
+  video the larger of the two, since a rendition of its group plays in its
+  place (P-098);
 - CODECS against the codec strings built from each stream's decoder
   configuration (avcC / hvcC / av1C, the SPS of an MPEG-TS stream, the
   Dolby Vision configuration record): a format the media has that CODECS

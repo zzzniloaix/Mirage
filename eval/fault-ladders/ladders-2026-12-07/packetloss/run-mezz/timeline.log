@@ -1,0 +1,9 @@
+mirage_vmaf timeline: variant 0 (1 of 6), ../mezzanine.mkv: 7968 frames, not a playlist
+mirage_vmaf timeline: variant 1 (2 of 6), ../v1080/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 2 (3 of 6), ../v720/out.m3u8: 7968 frames in 83 segments
+[mpegts @ 0x8aac9c280] Packet corrupt (stream = 0, dts = 25671000).
+[hls @ 0x8aac9c000] Packet corrupt (stream = 0, dts = 25667250).
+mirage_vmaf timeline: variant 3 (4 of 6), ../v540/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 4 (5 of 6), ../v360/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: variant 5 (6 of 6), ../v234/out.m3u8: 7968 frames in 83 segments
+mirage_vmaf timeline: 888 events on 7968 reference frames, offsets in seconds on the frame grid, each frame at its index times the frame duration; 81 drops on 5 curves; 0 warnings; document written to timeline.json

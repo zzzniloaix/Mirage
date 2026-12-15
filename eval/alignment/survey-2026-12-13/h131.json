@@ -1,0 +1,75 @@
+{
+  "source": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8",
+  "summary": {"variants": 6, "playlists": 7, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 17, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8",
+     "declared": {"bandwidth": 263851, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d400d"], "resolution": "416x234", "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null},
+    {"index": 1, "line": 21, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear2/prog_index.m3u8",
+     "declared": {"bandwidth": 577610, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401e"], "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null},
+    {"index": 2, "line": 25, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear3/prog_index.m3u8",
+     "declared": {"bandwidth": 915905, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401f"], "resolution": "960x540", "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null},
+    {"index": 3, "line": 29, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear4/prog_index.m3u8",
+     "declared": {"bandwidth": 1030138, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401f"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null},
+    {"index": 4, "line": 33, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear5/prog_index.m3u8",
+     "declared": {"bandwidth": 1924009, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.4d401f"], "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null},
+    {"index": 5, "line": 37, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear0/prog_index.m3u8",
+     "declared": {"bandwidth": 41457, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "bipbop_audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 181, "sized": 181, "bytes": 59366640, "duration": 1800.0452999999964, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear2/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 181, "sized": 181, "bytes": 124275520, "duration": 1800.0118999999963, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear3/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 181, "sized": 181, "bytes": 195786960, "duration": 1800.0118999999963, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear4/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 181, "sized": 181, "bytes": 221630380, "duration": 1800.0118999999963, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear5/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 181, "sized": 181, "bytes": 410529020, "duration": 1800.0118999999963, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear0/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 180, "sized": 180, "bytes": 9284145, "duration": 1799.919099999998, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/alternate_audio_aac/prog_index.m3u8", "error": null, "target_duration": 11, "segments": 180, "sized": 180, "bytes": 4495837, "duration": 1790.2131999999979, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 234p", "errors": 0, "warnings": 2,
+    "renditions": [
+      {"label": "v0 234p", "kind": "video", "segments": 181, "duration": 1800.0452999999964, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7967999999964, "media_time": 1805.7624333333333}]},
+      {"label": "v1 360p", "kind": "video", "segments": 181, "duration": 1800.0118999999963, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0.03340000000002874,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7967999999964, "media_time": 1805.7958}]},
+      {"label": "v2 540p", "kind": "video", "segments": 181, "duration": 1800.0118999999963, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0.03340000000002874,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7967999999964, "media_time": 1805.7958}]},
+      {"label": "v3 720p", "kind": "video", "segments": 181, "duration": 1800.0118999999963, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0.03340000000002874,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7967999999964, "media_time": 1805.7958}]},
+      {"label": "v4 1080p", "kind": "video", "segments": 181, "duration": 1800.0118999999963, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 0.03340000000002874,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 180, "playlist_time": 1795.7967999999964, "media_time": 1805.7958}]},
+      {"label": "v5", "kind": "video", "segments": 180, "duration": 1799.919099999998, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 4.152900000001409,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 179, "playlist_time": 1789.980999999998, "media_time": 1799.9798666666666}]},
+      {"label": "audio bipbop_audio/BipBop Audio 2", "kind": "audio", "segments": 180, "duration": 1790.2131999999979, "discontinuities": 0, "worst": "warning", "media_minus_playlist": 10, "against_reference": 0, "largest_boundary_distance": 4.152900000001409,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10}, {"sequence": 179, "playlist_time": 1789.980999999998, "media_time": 1799.9798666666666}]},
+      {"label": "subtitles subs/English", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/English (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/Français", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/Français (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/Español", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/Español (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/\u65e5\u672c\u8a9e", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []},
+      {"label": "subtitles subs/\u65e5\u672c\u8a9e (Forced)", "kind": "subtitles", "segments": 60, "duration": 1799, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 4.09980000000337,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v5 segment boundaries differ from v0 234p by up to 4.153 s", "detail": "176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.153 s.", "renditions": ["v5", "v0 234p"], "time": null},
+      {"severity": "warning", "title": "audio bipbop_audio/BipBop Audio 2 is 9.832 s shorter than v0 234p", "detail": "audio bipbop_audio/BipBop Audio 2 lasts 29:50.213 (180 segments), v0 234p 30:00.045 (181 segments). The last 9.832 s of the video play without sound.", "renditions": ["audio bipbop_audio/BipBop Audio 2", "v0 234p"], "time": 1790.2131999999979}
+    ]
+  }
+}

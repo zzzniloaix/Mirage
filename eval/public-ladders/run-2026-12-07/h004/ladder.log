@@ -1,0 +1,11 @@
+[INFO]  VMAFAnalyzer: 7650 frames  mean=40.67  min=0.00  p5=0.51  [Analysis]
+mirage_vmaf: pair 1 of 5, https://test-streams.mux.dev/test_001/stream_110k_48k_416x234.m3u8: 7650 frame pairs scored
+[INFO]  VMAFAnalyzer: 12750 frames  mean=73.75  min=4.18  p5=31.60  [Analysis]
+mirage_vmaf: pair 2 of 5, https://test-streams.mux.dev/test_001/stream_200k_48k_416x234.m3u8: 12750 frame pairs scored
+[INFO]  VMAFAnalyzer: 12750 frames  mean=82.91  min=25.43  p5=54.22  [Analysis]
+mirage_vmaf: pair 3 of 5, https://test-streams.mux.dev/test_001/stream_400k_48k_416x234.m3u8: 12750 frame pairs scored
+[INFO]  VMAFAnalyzer: 12750 frames  mean=89.30  min=19.61  p5=62.64  [Analysis]
+mirage_vmaf: pair 4 of 5, https://test-streams.mux.dev/test_001/stream_600k_48k_640x360.m3u8: 12750 frame pairs scored
+[INFO]  VMAFAnalyzer: 12750 frames  mean=91.90  min=33.02  p5=72.80  [Analysis]
+mirage_vmaf: pair 5 of 5, https://test-streams.mux.dev/test_001/stream_800k_48k_640x360.m3u8: 12750 frame pairs scored
+mirage_vmaf: 5 of 5 pairs of the ladder scored against https://test-streams.mux.dev/test_001/stream_1000k_48k_640x360.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

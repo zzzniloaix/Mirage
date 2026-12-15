@@ -90,7 +90,7 @@ struct MediaTimeline {
 };
 
 // `text` as a media playlist served from `base_url` (URIs made absolute
-// against it). ok = false for a master playlist or text that is not a playlist.
+// against it). ok = false for a multivariant playlist or text that is not a playlist.
 // Every EXT-X-DATERANGE is kept in `markers`, and so is every tag named in
 // `marker_tags` (without '#', "EXT-X-CUE-OUT").
 MediaTimeline parse_media_timeline(const std::string& text, const std::string& base_url,
@@ -173,6 +173,10 @@ struct RenditionIn {
     bool          in_use = false;   // what is played now (video variant, audio, subtitles)
     MediaTimeline tl;
     std::map<std::int64_t, SegmentStart> starts;   // read from segments, by media sequence number
+    // Segments whose first bytes were fetched and hold no start time, by media
+    // sequence number: why (SegmentStart::error). The bytes a playlist gives
+    // for a segment that do not begin with one.
+    std::map<std::int64_t, std::string> unread;
 };
 
 enum class Severity : std::uint8_t { Error, Warning, Info, Ok };
@@ -208,6 +212,17 @@ inline constexpr double kAlignOk  = 0.100;
 inline constexpr double kAlignBad = 0.500;
 
 AlignReport analyze_alignment(const std::vector<RenditionIn>& in);
+
+// The search for the two segments a jump lies between, one step of it. Where
+// two segments of `r` that were read in one period put the media a different
+// distance (more than kAlignOk) from the playlist's times, and are not
+// neighbours, the index of the segment halfway between them: what to read
+// next. In playlist order, one index per such pair; a segment marked as a
+// gap is not asked for. None for a subtitle rendition or a playlist that did
+// not parse. Called again with what it asked for read, it ends at two
+// neighbours (the player's alignment view, src/NetInspectorAlign.cpp;
+// ConformProbe searches the same way for mirage_hlscheck --align).
+std::vector<int> refinement_segments(const RenditionIn& r);
 
 // Media times from here on are wall-clock: seconds since 1970 (2001-09-09
 // on) — live CMAF timestamps such as Unified Streaming's.

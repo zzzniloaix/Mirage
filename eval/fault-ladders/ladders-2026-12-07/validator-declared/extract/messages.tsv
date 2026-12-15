@@ -1,0 +1,25 @@
+id	where	level	code	domain	comment	detail	ref_data_id
+h001	root	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h001	variant 0	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h001	variant 1	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h001	variant 2	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h001	variant 3	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h001	variant 4	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	root	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	variant 0	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	variant 1	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	variant 2	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	variant 3	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h002	variant 4	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	root	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	variant 0	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	variant 1	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	variant 2	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	variant 3	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h003	variant 4	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	root	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	variant 0	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	variant 1	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	variant 2	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	variant 3	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	
+h004	variant 4	1	-50024	ValidatorErrorDomain	Illegal MIME type	MIME type: application/x-mpegurl	

@@ -1,0 +1,8 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/spatialLighthouseFlowersWaves/mvp.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.5 MB in 91.2 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 6 segment starts read, reference v0 1280p
+0 errors, 0 warnings, 1 note
+note  v0 1280p: no segment start could be read (2 probed)
+      No fragment or packet header was found in their first bytes (tfdt 300000 — timescale unknown without the init segment): a format that is not read here, or addresses that are off. The rendition's timestamps are not compared.
+[tls @ 0xa12c07980] Error in the pull function.
+[tls @ 0xa12c07980] IO error: Operation timed out

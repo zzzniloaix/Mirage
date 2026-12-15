@@ -63,7 +63,8 @@ double Counts::failure_rate() const
 
 bool Counts::exceeded() const { return failure_rate() > kFailureThreshold; }   // false for NaN
 
-Aligner::Aligner(const Clock& reference, const Clock& distorted)
+Aligner::Aligner(const Clock& reference, const Clock& distorted, bool common_origin)
+    : common_origin_(common_origin)
 {
     ref_.clock = reference;
     dis_.clock = distorted;
@@ -149,13 +150,16 @@ void Aligner::push(Input in, int64_t timestamp)
             // In 128 bits: two saturated times are 2^63 ticks apart.
             if (e.t < s.last_t || static_cast<i128>(e.t) - s.last_t > jump_) {
                 // The input's next discontinuity sequence, measured from this
-                // frame (D-046).
+                // frame (D-046), or with a common origin from that origin
+                // still, so that equal timestamps go on pairing (D-133 (a)).
                 ++counts_.discontinuities;
                 s.ends.push_back(s.last_t);
-                e.seq       = ++s.seq;
-                s.seq_start = timestamp;
-                e.t         = 0;
-                e.repeats   = false;
+                e.seq = ++s.seq;
+                if (!common_origin_) {
+                    s.seq_start = timestamp;
+                    e.t         = 0;
+                }
+                e.repeats = false;
             }
         }
         s.has_last = true;

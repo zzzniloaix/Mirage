@@ -1,0 +1,68 @@
+== control (control)
+   apple old: 25 message and issue titles
+   apple new: 33 message and issue titles
+== cmaf-control (control)
+   mirage   conformance error: media_0.m3u8: BANDWIDTH 6.05 Mb/s is 21.7% below the measured peak 7.73 Mb/s
+   mirage   conformance error: media_1.m3u8: BANDWIDTH 2.88 Mb/s is 26.6% below the measured peak 3.91 Mb/s
+   mirage   conformance error: media_2.m3u8: BANDWIDTH 2.03 Mb/s is 24.1% below the measured peak 2.68 Mb/s
+   mirage   conformance error: media_3.m3u8: BANDWIDTH 796 kb/s is 25.8% below the measured peak 1.07 Mb/s
+   mirage   conformance error: media_4.m3u8: BANDWIDTH 172 kb/s is 46.7% below the measured peak 324 kb/s
+   apple old: 28 message and issue titles
+   apple new: 37 message and issue titles
+== marker-early (against control)
+   mirage   markers error: ad-1: #EXT-X-CUE-MARKER in audio aud/Tone is one segment early
+   mirage   alignment error: Discontinuity 1 is 3.989 s apart in audio aud/Tone and v0 1080p
+   apple old + hlsreport: Different content duration detected between discontinuities
+   apple old + hlsreport: Program date-time tags are too far apart
+   apple old + hlsreport: Segment timestamps are too far apart
+   apple old + validator: Different content duration detected between discontinuities
+        detail: Playlist: v1080.m3u8, duration: 120.000s vs Playlist: audio.m3u8, duration: 116.011s | source: v1080.m3u8
+   apple old + validator: Program date-time tags are too far apart
+        detail: the two playlists' dates, in the machine's local time: not copied here | source: v1080.m3u8
+   apple old + validator: Segment timestamps are too far apart
+        detail: Playlist: v1080.m3u8, timestamp: 131.317s vs Playlist: audio.m3u8, timestamp: 127.389s | source: v1080.m3u8
+   apple new + hlsreport: Different content duration detected between discontinuities
+   apple new + hlsreport: Program date-time tags are too far apart
+   apple new + hlsreport: Segment timestamps are too far apart
+   apple new + validator: Different content duration detected between discontinuities
+        detail: PlaylistA:/M01/P02, discoDomain:0, DurationA:120, PlaylistB:/M01/P01, DurationB:116.010667 | source: v1080.m3u8
+   apple new + validator: Program date-time tags are too far apart
+        detail: PlaylistA:/M01/P02, discoDomain:1, Date-TimeA:2024-03-01T12:02:00.000+00:00, PlaylistB:/M01/P01, Date-TimeB:2024-03-01T12:01:56.011+00:00 | source: v1080.m3u8
+   apple new + validator: Segment timestamps are too far apart
+        detail: PlaylistA:/M01/P02, discoDomain:1, PlaylistB:/M01/P01, TimestampB:127.38933333333334, TimestampA:131.40000000000001 | source: v1080.m3u8
+== marker-only (against control)
+   mirage   markers error: ad-1: #EXT-X-CUE-MARKER in audio aud/Tone is one segment early
+   apple old: the same titles as its control
+   apple new: the same titles as its control
+== audio-short (against control)
+   mirage   alignment error: audio aud/Tone is 12.000 s shorter than v0 1080p
+   mirage   alignment error: audio aud/Tone: timestamps jump 12.011 s at segment #40 without a discontinuity
+   mirage   alignment error: audio aud/Tone: audio timestamps 11.989 s later than v0 1080p after discontinuity 2
+   apple old + hlsreport: (Segment) Playlist vs segment duration mismatch
+   apple old + hlsreport: Different content duration detected between discontinuities
+   apple old + validator: Different content duration detected between discontinuities
+        detail: Playlist: v1080.m3u8, duration: 180.000s vs Playlist: audio.m3u8, duration: 168.000s | source: v1080.m3u8
+   apple old + validator: Playlist vs segment duration mismatch
+        detail: Segment duration 16.0000, Playlist duration: 3.9893 | source: audio.m3u8 - ../media-audio/a_039.ts
+   apple new + hlsreport: Different content duration detected between discontinuities
+   apple new + validator: Different content duration detected between discontinuities
+        detail: PlaylistA:/M01/P02, discoDomain:2, DurationA:180, PlaylistB:/M01/P01, DurationB:168 | source: v1080.m3u8
+== cmaf-audio-short (against cmaf-control)
+   mirage   alignment error: audio group_A1/audio_5 is 11.957 s shorter than v0 1080p
+   mirage   alignment error: audio group_A1/audio_5: timestamps jump 11.989 s at segment #41 without a discontinuity
+   mirage   alignment error: audio group_A1/audio_5: audio timestamps 11.989 s later than v0 1080p
+   mirage   alignment warning: audio group_A1/audio_5: PROGRAM-DATE-TIME jumps 11.989 s at segment #41
+   mirage   crosscheck error: audio group_A1/audio_5 is 11.989 s shorter in the playlist than in the MPD
+   mirage   crosscheck error: audio group_A1/audio_5: from seg_5_00044.m4s on, the playlist and the MPD put the same segments 11.989 s apart
+   apple old + hlsreport: (Segment) Playlist vs segment duration mismatch
+   apple old + hlsreport: Different content duration detected between discontinuities
+   apple old + validator: Different content duration detected between discontinuities
+        detail: Playlist: media_1.m3u8, duration: 332.000s vs Playlist: media_5.m3u8, duration: 320.043s | source: media_1.m3u8
+   apple old + validator: Playlist vs segment duration mismatch
+        detail: Segment duration 16.0000, Playlist duration: 4.0107 | source: media_5.m3u8 - ../cmaf-control/seg_5_00040.m4s
+   apple new + hlsreport: (Segment) Playlist vs segment duration mismatch
+   apple new + hlsreport: Different content duration detected between discontinuities
+   apple new + validator: Different content duration detected between discontinuities
+        detail: PlaylistA:/M01/P02, discoDomain:0, DurationA:332, PlaylistB:/M01/P01, DurationB:320.04266699999999 | source: media_0.m3u8
+   apple new + validator: Playlist vs segment duration mismatch
+        detail: Segment duration:16, Playlist duration:4.0106669999999998 | source: ../cmaf-control/seg_5_00040.m4s

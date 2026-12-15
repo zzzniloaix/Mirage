@@ -1,0 +1,15 @@
+h025 variant 0: peak 370736 (info) -> 185744 (info)
+h025: errors 0 -> 0; error findings gone 0, new 0
+h026 variant 0: peak 264478 (info) -> 132352 (info)
+h026: errors 0 -> 0; error findings gone 0, new 0
+h131 variant 5: peak 83167 (error) -> 41709 (info)
+h131: errors 6 -> 5; error findings gone 1, new 0
+h344 variant 5: peak 162859 (error) -> 121402 (error)
+h344: errors 7 -> 7; error findings gone 1, new 1
+h366 variant 0: peak 144917 (error) -> 72458 (error)
+h366 variant 1: peak 144917 (error) -> 72458 (ok)
+h366 variant 2: peak 144917 (error) -> 72458 (info)
+h366: errors 3 -> 1; error findings gone 3, new 1
+h367 variant 5: peak 144917 (error) -> 72458 (info)
+h367: errors 6 -> 5; error findings gone 1, new 0
+{"after": "scan-2026-12-05-fix", "before": ["scan-2026-12-04", "scan-2026-12-04-pass2"], "error_findings_gone": 6, "error_findings_new": 2, "manifests": ["h025", "h026", "h131", "h344", "h366", "h367"], "manifests_rerun": 6, "manifests_with_a_changed_peak": 6, "variants_with_a_changed_peak": 8}

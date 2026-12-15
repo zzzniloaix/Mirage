@@ -2,6 +2,7 @@
 
 #include "JsonText.h"
 
+#include <cmath>
 #include <ctime>
 #include <format>
 
@@ -353,7 +354,7 @@ if (checked) {
               x.measured ? ["measured ", h("b", {}, x.measured)] : null),
             x.note ? h("div", { class: "note" }, x.note) : null);
         }),
-        h("div", { class: "faint" }, "Playlist ", h("code", {}, v.uri), " · master playlist line " + v.line,
+        h("div", { class: "faint" }, "Playlist ", h("code", {}, v.uri), " · multivariant playlist line " + v.line,
           v.measured ? " · " + v.measured.segments_read + " segments read" : ""))));
     const toggle = open => {
       open = open === undefined ? more.hidden : open;
@@ -537,6 +538,47 @@ std::string with_markers(std::string text, const std::vector<MarkerIn>& in, cons
         text.resize(text.size() - 3);
         text += ",\n  \"markers\": " + markers_json(in, r) + "\n}\n";
     }
+    return text;
+}
+
+std::string with_alignment(std::string text, const std::vector<RenditionIn>& in, const AlignReport& r)
+{
+    if (in.empty() || !text.ends_with("\n}\n")) return text;
+    const auto num = [](double v) { return std::isnan(v) ? std::string("null") : json::number(v); };
+    std::string o = std::format("{{\n    \"reference\": {}, \"errors\": {}, \"warnings\": {},\n    \"renditions\": [",
+                                r.reference >= 0 ? json::quote(in[static_cast<std::size_t>(r.reference)].label) : "null",
+                                r.errors, r.warnings);
+    for (std::size_t i = 0; i < in.size(); ++i) {
+        const RenditionRow row = i < r.rows.size() ? r.rows[i] : RenditionRow{};
+        std::string probed;
+        for (const auto& [seq, ss] : in[i].starts) {
+            const int si = in[i].tl.index_of(seq);
+            const double at = si >= 0 ? in[i].tl.segments[static_cast<std::size_t>(si)].start : kNaN;
+            double t = ss.start(in[i].kind);
+            for (std::size_t k = 0; std::isnan(t) && k < ss.tracks.size(); ++k) t = ss.tracks[k].start;
+            probed += std::format("{}{{\"sequence\": {}, \"playlist_time\": {}, \"media_time\": {}}}", probed.empty() ? "" : ", ",
+                                  seq, num(at), num(t));
+        }
+        o += std::format("{}\n      {{\"label\": {}, \"kind\": {}, \"segments\": {}, \"duration\": {}, \"discontinuities\": {}, "
+                         "\"worst\": {}, \"media_minus_playlist\": {}, \"against_reference\": {}, "
+                         "\"largest_boundary_distance\": {},\n       \"probed\": [{}]}}",
+                         i ? "," : "", json::quote(in[i].label), json::quote(track_name(in[i].kind)), in[i].tl.segments.size(),
+                         num(in[i].tl.total), in[i].tl.discontinuities, json::quote(severity_name(row.worst)), num(row.offset),
+                         num(row.offset_vs_ref), num(row.max_boundary_delta), probed);
+    }
+    o += "\n    ],\n    \"findings\": [";
+    for (std::size_t i = 0; i < r.findings.size(); ++i) {
+        const Finding& f = r.findings[i];
+        std::string who;
+        for (const int k : f.renditions)
+            who += (who.empty() ? "" : ", ") + json::quote(in[static_cast<std::size_t>(k)].label);
+        o += std::format("{}\n      {{\"severity\": {}, \"title\": {}, \"detail\": {}, \"renditions\": [{}], \"time\": {}}}",
+                         i ? "," : "", json::quote(severity_name(f.sev)), json::quote(f.title), json::quote(f.detail), who,
+                         num(f.time));
+    }
+    o += "\n    ]\n  }";
+    text.resize(text.size() - 3);
+    text += ",\n  \"alignment\": " + o + "\n}\n";
     return text;
 }
 

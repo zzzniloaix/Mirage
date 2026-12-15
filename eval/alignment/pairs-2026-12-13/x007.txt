@@ -1,0 +1,17 @@
+https://media.axprod.net/TestVectors/MultiKey/Hls_h264_1080p_cenc/manifest.m3u8
+https://media.axprod.net/TestVectors/MultiKey/Dash_h264_1080p_cenc/manifest.mpd
+11 HLS playlists, 11 DASH tracks in 1 Period: 11 paired
+  ok    v0 1080p                  184 seg   734.167 s  |  video 1080p (id 9)            184 seg   734.167 s  (same picture height)
+  ok    v1 288p                   184 seg   734.167 s  |  video 288p (id 6)             184 seg   734.167 s  (same picture height)
+  ok    v2 360p                   184 seg   734.167 s  |  video 360p (id 7)             184 seg   734.167 s  (same picture height)
+  ok    v3 480p                   184 seg   734.167 s  |  video 480p (id 8)             184 seg   734.167 s  (same picture height)
+  ok    v4 720p                   184 seg   734.167 s  |  video 720p (id 10)            184 seg   734.167 s  (same picture height)
+  ok    audio audio/English       184 seg   734.210 s  |  audio en (id 0)               184 seg   734.167 s  (same language)
+  ok    audio audio/English-low   184 seg   734.210 s  |  audio en-low (id 1)           184 seg   734.167 s  (same language)
+  ok    audio audio/English-high  184 seg   734.210 s  |  audio en-high (id 2)          184 seg   734.167 s  (same language)
+  ok    subtitles subtitle/French  184 seg   736.000 s  |  subtitles fr (id 5)           184 seg   736.000 s  (same language)
+  ok    subtitles subtitle/German  184 seg   736.000 s  |  subtitles de (id 4)           184 seg   736.000 s  (same language)
+  ok    subtitles subtitle/English  184 seg   736.000 s  |  subtitles en (id 3)           184 seg   736.000 s  (same language)
+0 errors, 0 warnings, 0 notes
+ok    11 renditions agree with the MPD
+      Same lengths.

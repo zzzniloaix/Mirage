@@ -1,10 +1,10 @@
-// The HLS conformance check: the master's declarations, codec strings
+// The HLS conformance check: the multivariant playlist's declarations, codec strings
 // (parsed, and built from avcC / hvcC / av1C records and Annex B parameter
 // sets), first pictures from NAL units, RFC 8216 peak / average segment bit
 // rates, and the verdict on hand-built measurements with known numbers; then
 // segments encoded here (libx264 / libx265 through libavformat, in the run's
 // temporary directory) read from memory, and a whole local HLS package —
-// two variant playlists cut by the hls muxer, a master written with wrong
+// two variant playlists cut by the hls muxer, a multivariant playlist written with wrong
 // declarations — checked end to end by ConformProbe.
 
 #include <catch2/catch_approx.hpp>
@@ -102,7 +102,7 @@ std::string finding_list(const ConformReport& r)
 
 } // namespace
 
-// ── Master playlist ──────────────────────────────────────────────────────────
+// ── Multivariant playlist ──────────────────────────────────────────────────────────
 
 TEST_CASE("parse_attribute_list keeps commas inside quoted strings", "[hls_conform]")
 {
@@ -163,7 +163,7 @@ TEST_CASE("parse_master_decl reads every declaration and resolves URIs", "[hls_c
                                                     "https://example.com/streams/bipbop/a1/prog_index.m3u8" });
 }
 
-TEST_CASE("parse_master_decl reports what the master gets wrong", "[hls_conform]")
+TEST_CASE("parse_master_decl reports what the multivariant playlist gets wrong", "[hls_conform]")
 {
     const MasterDecl m = parse_master_decl("#EXTM3U\n#EXT-X-STREAM-INF:CODECS=\"avc1.640020\",AUDIO=\"missing\"\nv.m3u8\n"
                                            "#EXT-X-STREAM-INF:BANDWIDTH=1\n",
@@ -405,6 +405,72 @@ TEST_CASE("segment_bitrates follows RFC 8216's peak segment bit rate", "[hls_con
     CHECK(format_bitrate(845'000.0) == "845 kb/s");
 }
 
+TEST_CASE("frame_rate_of: the median of half-segment spans", "[hls_conform]")
+{
+    const double tick = 1.0 / 90000.0;
+    const auto rate_of = [](std::vector<std::int64_t> pts, double t) { return frame_rate_of(std::move(pts), t).rate; };
+    const auto regular = [](int n, std::int64_t step, std::int64_t from = 0) {
+        std::vector<std::int64_t> p;
+        for (int i = 0; i < n; ++i) p.push_back(from + i * step);
+        return p;
+    };
+    // A regular cadence, in any order, from any origin.
+    CHECK(rate_of(regular(50, 3600), tick) == Approx(25.0).epsilon(1e-12));
+    CHECK(rate_of(regular(120, 3003, 900000), tick) == Approx(30000.0 / 1001.0).epsilon(1e-12));
+    std::vector<std::int64_t> reordered = regular(48, 3750);
+    for (std::size_t i = 0; i + 2 < reordered.size(); i += 3) std::swap(reordered[i + 1], reordered[i + 2]);
+    CHECK(rate_of(reordered, tick) == Approx(24.0).epsilon(1e-12));
+
+    // 59.94 fps in ticks of 1/90000 s: a frame is 1501.5 ticks, written as 1501 and 1502 in
+    // turn. One interval would give 59.960 or 59.920; a span of many gives the rate.
+    std::vector<std::int64_t> ntsc60;
+    for (int i = 0; i < 120; ++i) ntsc60.push_back(i * 3003 / 2);
+    CHECK(rate_of(ntsc60, tick) == Approx(60000.0 / 1001.0).epsilon(1e-4));
+    CHECK(std::fabs(rate_of(ntsc60, tick) - 60000.0 / 1001.0) < kRateSlack);
+    // 30 is told from 30000/1001.
+    CHECK(std::fabs(rate_of(regular(120, 3003), tick) - 30.0) > 10 * kRateSlack);
+
+    // The first frame 8 ms late, as an encoder's delay leaves it: over the whole segment the
+    // rate would read 24.05, the cadence is 24.
+    std::vector<std::int64_t> late_first = regular(96, 3750);
+    late_first[0] += 747;
+    CHECK(static_cast<double>(late_first.size() - 1)
+              / (static_cast<double>(late_first.back() - late_first.front()) * tick) > 24.04);
+    CHECK(rate_of(late_first, tick) == Approx(24.0).epsilon(1e-12));
+    // Three leading pictures a little off before the first frame, and the last frame early.
+    std::vector<std::int64_t> edges = regular(252, 1000, 3000);
+    edges.push_back(2950);
+    edges.push_back(1960);
+    edges.push_back(940);
+    edges[251] -= 40;
+    CHECK(rate_of(edges, tick) == Approx(90.0).epsilon(1e-12));
+    // One timestamp off in the middle is the end of two spans only.
+    std::vector<std::int64_t> middle = regular(100, 3600);
+    middle[40] += 1200;
+    CHECK(rate_of(middle, tick) == Approx(25.0).epsilon(1e-12));
+
+    // Few frames: one interval, then spans of one; a repeated timestamp counts once.
+    CHECK(rate_of({ 0, 3600 }, tick) == Approx(25.0));
+    CHECK(rate_of({ 0, 3600, 7200 }, tick) == Approx(25.0));
+    CHECK(rate_of({ 0, 0, 3600, 3600, 7200 }, tick) == Approx(25.0));
+    CHECK(rate_of({}, tick) == 0.0);
+    CHECK(rate_of({ 7 }, tick) == 0.0);
+    CHECK(rate_of({ 7, 7 }, tick) == 0.0);
+    CHECK(rate_of(regular(10, 3600), 0.0) == 0.0);
+
+    // What the time base lets the rate be known to: one tick on the median span. Far below
+    // kRateSlack at 1/90000 s; at 1/600 s, where a frame of 90 fps is 6 or 7 ticks, a tenth of a
+    // frame per second over a second and a half, and the estimate lies within it of 90.
+    CHECK(frame_rate_of(regular(120, 3003), tick).resolution < kRateSlack);
+    std::vector<std::int64_t> coarse;
+    for (int i = 0; i < 277; ++i) coarse.push_back((i * 20 + (i % 7 == 3 ? 2 : 0)) / 3);   // 20/3 ticks a frame, unevenly rounded
+    const FrameRate c = frame_rate_of(coarse, 1.0 / 600.0);
+    CHECK(c.resolution > 0.05);
+    CHECK(c.resolution < 0.15);
+    CHECK(std::fabs(c.rate - 90.0) <= c.resolution);
+    CHECK(frame_rate_of({}, tick).resolution == 0.0);
+}
+
 // ── The verdict ──────────────────────────────────────────────────────────────
 
 namespace {
@@ -594,6 +660,85 @@ TEST_CASE("analyze_conformance: target durations, CHANNELS, missing CODECS", "[h
     const ConformReport r3 = analyze_conformance(m, {});
     CHECK(find_finding(r3, Severity::Info, "v.m3u8: not read"));
     CHECK(r3.errors == 0);
+}
+
+TEST_CASE("analyze_conformance: an audio-only variant and its audio group are not added up", "[hls_conform]")
+{
+    // The shape of video.js's audio-only test streams: an audio-only variant whose playlist is
+    // listed again as the rendition of the group it names, beside a video variant of that group.
+    const MasterDecl m = parse_master_decl(
+        "#EXTM3U\n"
+        "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"en\",DEFAULT=YES,URI=\"a.m3u8\"\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=140000,CODECS=\"mp4a.40.2\",AUDIO=\"a\"\n"
+        "a.m3u8\n"
+        "#EXT-X-STREAM-INF:BANDWIDTH=540000,CODECS=\"avc1.64001f,mp4a.40.2\",AUDIO=\"a\"\n"
+        "v.m3u8\n",
+        "https://example.com/z/master.m3u8");
+    // 96 000 bytes per 6 s segment: 128 kb/s; 300 000 bytes: 400 kb/s.
+    PlaylistRead a = playlist("https://example.com/z/a.m3u8", 3, 6.0, { 96'000, 96'000, 96'000 });
+    a.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    PlaylistRead v = playlist("https://example.com/z/v.m3u8", 3, 6.0, { 300'000, 300'000, 300'000 });
+    v.reads.push_back(video_read(0, "h264", "avc1.64001f", 1280, 720, 25.0, 1, FirstPicture::Idr, 6.0));
+    const ConformReport r = analyze_conformance(m, { a, v });
+    INFO(finding_list(r));
+    // The audio-only variant is its playlist alone, under its BANDWIDTH; counted twice it would be
+    // 256 kb/s and an error.
+    CHECK(r.rows[0].peak == Approx(128'000.0));
+    CHECK(r.rows[0].average == Approx(128'000.0));
+    CHECK(r.rows[0].rates_complete);
+    CHECK(r.rows[0].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r.rows[0].cell(Check::Bandwidth).note.find("audio rendition") == std::string::npos);
+    // The video variant still carries the group's rendition: 400 + 128 kb/s, under 540 kb/s.
+    CHECK(r.rows[1].peak == Approx(400'000.0 + 128'000.0));
+    CHECK(r.rows[1].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r.rows[1].cell(Check::Bandwidth).note.find("+ 128 kb/s its largest audio rendition") != std::string::npos);
+
+    // Another rendition in the group plays in place of an audio-only variant, not on top of it:
+    // the larger of the two counts. A smaller one leaves the variant's own rate, a larger one is it.
+    const auto master_with = [](const char* bandwidth, const char* average) {
+        return parse_master_decl(std::format("#EXTM3U\n"
+                                             "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"en\",DEFAULT=YES\n"
+                                             "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"fr\",URI=\"b.m3u8\"\n"
+                                             "#EXT-X-STREAM-INF:BANDWIDTH={},AVERAGE-BANDWIDTH={},CODECS=\"mp4a.40.2\","
+                                             "AUDIO=\"a\"\n"
+                                             "a.m3u8\n", bandwidth, average),
+                                 "https://example.com/z/master.m3u8");
+    };
+    PlaylistRead small = playlist("https://example.com/z/b.m3u8", 3, 6.0, { 48'000, 48'000, 48'000 });    // 64 kb/s
+    small.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    const ConformReport r2 = analyze_conformance(master_with("140000", "128000"), { a, small });
+    INFO(finding_list(r2));
+    CHECK(r2.rows[0].peak == Approx(128'000.0));
+    CHECK(r2.rows[0].average == Approx(128'000.0));
+    CHECK(r2.rows[0].cell(Check::Bandwidth).sev == Severity::Ok);
+    CHECK(r2.rows[0].cell(Check::AverageBandwidth).sev == Severity::Ok);
+    CHECK(r2.rows[0].cell(Check::Bandwidth).note.find("the larger of 128 kb/s the variant's playlist and 64 kb/s its "
+                                                       "largest audio rendition") != std::string::npos);
+
+    PlaylistRead large = playlist("https://example.com/z/b.m3u8", 3, 6.0, { 144'000, 144'000, 144'000 });  // 192 kb/s
+    large.reads.push_back(audio_read(0, "mp4a.40.2", 2));
+    const ConformReport r3 = analyze_conformance(master_with("140000", "128000"), { a, large });
+    INFO(finding_list(r3));
+    CHECK(r3.rows[0].peak == Approx(192'000.0));          // not 128 + 192
+    CHECK(r3.rows[0].average == Approx(192'000.0));
+    CHECK(r3.rows[0].cell(Check::Bandwidth).sev == Severity::Error);
+    CHECK(find_finding(r3, Severity::Error, "z/a.m3u8: BANDWIDTH 140 kb/s is 27.1% below the measured peak 192 kb/s"));
+    CHECK(find_finding(r3, Severity::Warning, "z/a.m3u8: AVERAGE-BANDWIDTH -33% off the measured average"));
+
+    // No segment read: a CODECS of audio formats alone says the same; without it the two are
+    // added, as for a variant that may hold video.
+    PlaylistRead a_unread = playlist("https://example.com/z/a.m3u8", 3, 6.0, { 96'000, 96'000, 96'000 });
+    const ConformReport r4 = analyze_conformance(master_with("140000", "128000"), { a_unread, large });
+    INFO(finding_list(r4));
+    CHECK(r4.rows[0].peak == Approx(192'000.0));
+    const MasterDecl bare = parse_master_decl("#EXTM3U\n"
+                                              "#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID=\"a\",NAME=\"fr\",URI=\"b.m3u8\"\n"
+                                              "#EXT-X-STREAM-INF:BANDWIDTH=140000,AUDIO=\"a\"\n"
+                                              "a.m3u8\n",
+                                              "https://example.com/z/master.m3u8");
+    const ConformReport r5 = analyze_conformance(bare, { a_unread, large });
+    INFO(finding_list(r5));
+    CHECK(r5.rows[0].peak == Approx(128'000.0 + 192'000.0));
 }
 
 TEST_CASE("analyze_conformance notes BANDWIDTHs a hair under the peak once", "[hls_conform]")
@@ -789,4 +934,130 @@ TEST_CASE("ConformProbe checks a local HLS package end to end", "[hls_conform][p
     // The hls muxer writes EXT-X-TARGETDURATION:0 for these half-second segments.
     CHECK(find_finding(r, Severity::Warning, "a/index.m3u8: EXT-X-TARGETDURATION is 0"));
     CHECK_FALSE(find_finding(r, Severity::Error, "no EXT-X-TARGETDURATION"));
+}
+
+// ── The alignment check from the probe (mirage_hlscheck --align, --align-only) ──
+
+namespace {
+
+ConformProbe::Result run_probe(const fs::path& master, ConformProbe::Options o)
+{
+    ConformProbe probe;
+    probe.start(master.string(), std::move(o));
+    const auto t0 = std::chrono::steady_clock::now();
+    while (probe.running() && std::chrono::steady_clock::now() - t0 < std::chrono::seconds(60))
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+    REQUIRE(probe.state() == ConformProbe::State::Done);
+    return probe.result();
+}
+
+std::string align_titles(const hls::AlignReport& r)
+{
+    std::string s;
+    for (const auto& f : r.findings) s += f.title + "\n";
+    return s;
+}
+
+bool align_has(const hls::AlignReport& r, hls::Severity sev, const std::string& part)
+{
+    for (const auto& f : r.findings)
+        if (f.sev == sev && f.title.find(part) != std::string::npos) return true;
+    return false;
+}
+
+} // namespace
+
+TEST_CASE("ConformProbe runs the alignment check over a local HLS package", "[hls_conform][probe][align]")
+{
+    if (!avcodec_find_encoder_by_name("libx264")) SKIP("no H.264 encoder (libx264)");
+    const fs::path dir = testtemp::path("conform_align_package");
+    fs::create_directories(dir / "a");
+    fs::create_directories(dir / "b");
+    // Two variants cut alike, a GOP (0.5 s) per segment: four segments each.
+    static std::string names[2];
+    const auto hls_opts = [&](const char* sub) {
+        names[sub[0] - 'a'] = (dir / sub / "s%d.ts").string();
+        return std::vector<std::pair<const char*, const char*>>{ { "hls_time", "0.5" }, { "hls_list_size", "0" },
+                                                                 { "hls_playlist_type", "vod" },
+                                                                 { "hls_segment_filename", names[sub[0] - 'a'].c_str() } };
+    };
+    REQUIRE(encode(dir / "a" / "index.m3u8", { .format = "hls", .codec_opts = { { "x264-params", kX264 } }, .mux_opts = hls_opts("a") }));
+    REQUIRE(encode(dir / "b" / "index.m3u8", { .format = "hls", .codec_opts = { { "x264-params", kX264 } }, .mux_opts = hls_opts("b") }));
+    {
+        std::ofstream out(dir / "master.m3u8");
+        out << "#EXTM3U\n#EXT-X-INDEPENDENT-SEGMENTS\n"
+            << "#EXT-X-STREAM-INF:BANDWIDTH=200000,RESOLUTION=64x64\na/index.m3u8\n"
+            << "#EXT-X-STREAM-INF:BANDWIDTH=100000,RESOLUTION=64x64\nb/index.m3u8\n";
+    }
+
+    SECTION("--align: the conformance check and the alignment check, and the two variants agree")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .segments = 0, .workers = 2, .align = true });
+        INFO(align_titles(res.align));
+        CHECK(res.aligned);
+        REQUIRE(res.align_in.size() == 2);
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.errors == 0);
+        CHECK(res.align.rows[0].probed >= 2);   // the first and the last segment of the one period
+        CHECK(res.align.rows[1].probed >= 2);
+        CHECK(res.report.rows.size() == 2);     // the conformance check ran too
+        REQUIRE(res.playlists.size() == 2);
+        CHECK(res.playlists[0].reads.size() == res.playlists[0].tl.segments.size());
+    }
+    SECTION("--align-only: no segment is read in full, and the conformance report is empty")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(res.aligned);
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.errors == 0);
+        CHECK(res.align.rows[0].probed >= 2);
+        CHECK(res.report.rows.empty());
+        REQUIRE(res.playlists.size() == 2);
+        CHECK(res.playlists[0].reads.empty());
+        CHECK(res.playlists[1].reads.empty());
+    }
+    SECTION("without --align the alignment check is not run")
+    {
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .segments = 0, .workers = 2 });
+        CHECK_FALSE(res.aligned);
+        CHECK(res.align.rows.empty());
+    }
+    SECTION("segments missing from one playlist: the timestamps jump where they are missing")
+    {
+        // b lists its first and its last segment only: 1 s of media has no entry.
+        std::ifstream in(dir / "b" / "index.m3u8");
+        std::string line, text;
+        int uris = 0;
+        std::string held;
+        while (std::getline(in, line)) {
+            if (line.starts_with("#EXTINF")) { held = line + "\n"; continue; }
+            if (!line.empty() && line[0] != '#') {
+                const int i = uris++;
+                if (i == 0 || i == 3) text += held + line + "\n";
+                held.clear();
+                continue;
+            }
+            text += line + "\n";
+        }
+        in.close();
+        REQUIRE(uris == 4);
+        { std::ofstream out(dir / "b" / "index.m3u8"); out << text; }
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(res.align.errors >= 1);
+        CHECK(align_has(res.align, hls::Severity::Error, "timestamps jump"));
+        CHECK(align_has(res.align, hls::Severity::Error, "at segment #1"));
+    }
+    SECTION("a segment file that does not start a segment: reported as an address that is off")
+    {
+        const auto size = fs::file_size(dir / "b" / "s3.ts");
+        { std::ofstream out(dir / "b" / "s3.ts", std::ios::binary | std::ios::trunc); out << std::string(size, '\0'); }
+        const ConformProbe::Result res = run_probe(dir / "master.m3u8", { .workers = 2, .align_only = true });
+        INFO(align_titles(res.align));
+        CHECK(align_has(res.align, hls::Severity::Error, "do not begin where the playlist says (#3)"));
+        // The other variant is still read and has no such finding.
+        REQUIRE(res.align.rows.size() == 2);
+        CHECK(res.align.rows[0].probed >= 2);
+    }
 }

@@ -1,0 +1,20 @@
+id	scored	in_totals	reason	note
+h001	yes	yes		
+h002	yes	yes		
+h004	yes	yes		
+h016	yes	yes		
+h024	yes	yes		
+h028	yes	yes		a time code on black, the same in every rung
+h033	yes	no	rungs show their own names	each rung is a black card with its name (540p, 720p, 1080p), so its pairs' means are 0.98 and 1.13; scored on 2026-12-04 and again on 2026-12-07 before its pictures were looked at; the run is kept in run-2026-12-07/h033/
+h034	no	no	a copy of another ladder	names the four video playlists of h024 and a copy of each under media_b/
+h037	yes	yes		Apple's Bip Bop pattern in HEVC, the same in both rungs
+h131	no	no	rungs show their own names	Apple's Bip Bop pattern, 16x9, 30 minutes; each rung's title line gives its size and its name (GEAR 5 on the top rung, GEAR 1 on the bottom one)
+h133	no	no	a copy of another ladder	the variants of h136 on another host, attribute for attribute; the frames looked at are the same bytes
+h136	yes	yes		Apple's Bip Bop pattern, the advanced example in MPEG-TS, the same in every rung
+h152	yes	yes		an LCEVC stream ('Tears of Steel LCEVC H264' in Shaka Player's list): the playlists declare the enhanced picture's size, 1920x800 on the top rung, and the decoder of these runs gives the H.264 base layer, 960x400; noticed on 2026-12-10 (P-104)
+h153	yes	yes		an LCEVC stream ('eSports LCEVC H264 (HLS, TS)' in Shaka Player's list): 1920x1080 declared on the top rung, 960x540 decoded, the H.264 base layer; noticed on 2026-12-10 (P-104)
+h167	yes	yes		
+h338	no	no	rungs show their own names	Apple's Bip Bop pattern, 4x3, 30 minutes; each rung's title line gives its name (Gear 4 on the top rung, Gear 1 on the bottom one)
+h344	no	no	a copy of another ladder	the variants of h131 on another host, attribute for attribute; the frames looked at are the same bytes
+h346	yes	yes		
+h352	yes	yes		

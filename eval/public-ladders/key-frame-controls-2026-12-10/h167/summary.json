@@ -1,0 +1,73 @@
+{
+ "cases": {
+  "h167": {
+   "distorted": "https://demo.theoplayer.com/hubfs/videos/natgeo/1080p/index.m3u8",
+   "distorted_first_pts": 1.423222,
+   "distorted_frame_rate": "30000/1001",
+   "offset_of_equal_timestamps": 0,
+   "offset_with_the_highest_mean": 0,
+   "pairing": "the rung's frame k against the reference's frame k + o",
+   "reference": "https://demo.theoplayer.com/hubfs/videos/natgeo/2048p/index.m3u8",
+   "reference_first_pts": 1.423222,
+   "reference_frame_rate": "30000/1001",
+   "runs": [
+    {
+     "below_5": 199,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 32.979453010385754,
+     "min": 0.0,
+     "o": -2,
+     "reference_first_frame": 0,
+     "rung_first_frame": 2
+    },
+    {
+     "below_5": 97,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 46.68148312982196,
+     "min": 0.0,
+     "o": -1,
+     "reference_first_frame": 0,
+     "rung_first_frame": 1
+    },
+    {
+     "below_5": 0,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 81.23347773219585,
+     "min": 48.195876,
+     "o": 0,
+     "reference_first_frame": 0,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 96,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 45.342170996290804,
+     "min": 0.0,
+     "o": 1,
+     "reference_first_frame": 1,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 204,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 31.781869741839763,
+     "min": 0.0,
+     "o": 2,
+     "reference_first_frame": 2,
+     "rung_first_frame": 0
+    }
+   ],
+   "seconds": 45
+  }
+ },
+ "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "finished_utc": "2026-12-10T14:53:16Z",
+ "mirage_vmaf_sha256": {},
+ "model": "vmaf_v0.6.1",
+ "started_utc": "2026-12-10T14:47:58Z"
+}

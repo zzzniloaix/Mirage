@@ -62,7 +62,7 @@ public:
     Demuxer(const Demuxer&) = delete;
     Demuxer& operator=(const Demuxer&) = delete;
 
-    // `master` (HLS, optional): the text of a master playlist to open in
+    // `master` (HLS, optional): the text of a multivariant playlist to open in
     // place of fetching url_or_path's — a deduplicated copy with absolute
     // URIs (HlsMaster.h). If it fails to open, url_or_path is opened as is.
     [[nodiscard]] bool open(const std::string& url_or_path, const std::string& master = {});
@@ -261,7 +261,7 @@ private:
     std::atomic<int>    audio_idx_{ -1 };
     bool                is_network_   = false;   // set by open(); enables read retries
     bool                is_hls_       = false;   // set by open()
-    bool                opened_copy_  = false;   // open() used the given master copy
+    bool                opened_copy_  = false;   // open() used the given multivariant playlist copy
     KeyframeIndex*      kf_index_     = nullptr; // video packets read are reported here (set_keyframe_index)
     std::function<void()> on_audio_flush_;       // set_on_audio_flush
     // Set when read_loop's stop is requested; FFmpeg's interrupt callback then

@@ -1,0 +1,46 @@
+{
+  "source": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/master.m3u8",
+  "summary": {"variants": 4, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 12, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-1.m3u8",
+     "declared": {"bandwidth": 3207536, "average_bandwidth": 1750714, "codecs": ["hvc1.2.4.L90.b0", "mp4a.40.2"], "resolution": "854x480", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 1, "line": 14, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-2.m3u8",
+     "declared": {"bandwidth": 7811292, "average_bandwidth": 3412006, "codecs": ["hvc1.2.4.L93.b0", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 2, "line": 16, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-3.m3u8",
+     "declared": {"bandwidth": 9380824, "average_bandwidth": 5358966, "codecs": ["hvc1.2.4.L120.b0", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null},
+    {"index": 3, "line": 18, "uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-4.m3u8",
+     "declared": {"bandwidth": 16208372, "average_bandwidth": 10172534, "codecs": ["hvc1.2.4.L150.b0", "mp4a.40.2"], "resolution": "3840x2160", "frame_rate": 25, "video_range": "PQ", "audio": "audio/mp4a/2ch"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-1.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 9439523, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-2.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 19133161, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-3.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 30493676, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P8_1_25/video-hvc1-dvh1-db1p-4.m3u8", "error": null, "target_duration": 2, "segments": 24, "sized": 24, "bytes": 58580842, "duration": 46.68, "key": null, "reads": []},
+    {"uri": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/audio/clear/audio-und-mp4a.m3u8", "error": null, "target_duration": 3, "segments": 24, "sized": 24, "bytes": 776270, "duration": 46.74133333333334, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 480p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 480p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 46, "media_time": 46}]},
+      {"label": "v1 720p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 46, "media_time": 46}]},
+      {"label": "v2 1080p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 46, "media_time": 46}]},
+      {"label": "v3 2160p", "kind": "video", "segments": 24, "duration": 46.68, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 46, "media_time": 46}]},
+      {"label": "audio audio/mp4a/2ch/Unknown", "kind": "audio", "segments": 24, "duration": 46.74133333333334, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": 0, "largest_boundary_distance": 0.010666666666667268,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 23, "playlist_time": 45.99466666666667, "media_time": 45.99466666666667}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "5 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 480p.", "renditions": [], "time": null}
+    ]
+  }
+}

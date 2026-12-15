@@ -1,0 +1,11 @@
+[INFO]  ConformProbe: https://stream.mux.com/v69RSHhFelSm4701snP22dYz2jICy4E4FUyk02rW4gxRM.m3u8 — 6 playlists, 0 segments read, 0 sized, 2.9 MB in 49.3 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 4 segment starts read, reference v0 720p
+0 errors, 0 warnings, 1 note
+note  v1 540p: no segment start could be read (2 probed)
+      No fragment or packet header was found in their first bytes (tfdt 3804300000 — timescale unknown without the init segment): a format that is not read here, or addresses that are off. The rendition's timestamps are not compared.
+[tls @ 0xc6fc000a0] Error in the pull function.
+[tls @ 0xc6fc000a0] IO error: Operation timed out
+[tls @ 0xc6fc00000] Error in the pull function.
+[tls @ 0xc6fc00000] IO error: Operation timed out
+[tls @ 0xc6fc00000] The specified session has been invalidated for some reason.

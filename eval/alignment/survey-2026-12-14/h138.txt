@@ -1,0 +1,21 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/av1-sample/av1-sample.m3u8 — 23 playlists (and 13 subtitle, for the markers), 0 segments read, 0 sized, 7.5 MB in 160.6 s: 0 errors, 0 warnings
+
+alignment: 36 playlists, 19 segment starts read, reference v0 270p
+0 errors, 0 warnings, 0 notes
+[tls @ 0xa84c84000] Error in the pull function.
+[tls @ 0xa84c84000] IO error: Operation timed out
+[https @ 0xa84c7c140] Error reading HTTP response: Operation timed out
+[tls @ 0xa84c84140] Error in the pull function.
+[tls @ 0xa84c84140] IO error: Operation timed out
+[https @ 0xa84c7c000] Error reading HTTP response: Operation timed out
+[https @ 0xa84c7c280] Unexpected offset: expected 123871, got 0
+[tls @ 0xa84c840a0] Error in the pull function.
+[tls @ 0xa84c840a0] IO error: Operation timed out
+[tls @ 0xa84c84000] Error in the pull function.
+[tls @ 0xa84c84000] IO error: Operation timed out
+[https @ 0xa84c7c140] Error reading HTTP response: Operation timed out
+[tls @ 0xa84c84140] Error in the pull function.
+[tls @ 0xa84c84140] IO error: Operation timed out
+[tls @ 0xa84c84000] Error in the pull function.
+[tls @ 0xa84c84000] IO error: Operation timed out
+[https @ 0xa84c7c140] Error reading HTTP response: Operation timed out

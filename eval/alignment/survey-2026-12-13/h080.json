@@ -1,0 +1,67 @@
+{
+  "source": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/manifest.m3u8",
+  "summary": {"variants": 5, "playlists": 8, "errors": 0, "warnings": 0},
+  "independent_segments": true,
+  "variants": [
+    {"index": 0, "line": 13, "uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-1080-3000k.m3u8",
+     "declared": {"bandwidth": 3983148, "average_bandwidth": 3052101, "codecs": ["hvc1.1.6.L120.90", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 1, "line": 15, "uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-288-400k.m3u8",
+     "declared": {"bandwidth": 649958, "average_bandwidth": 526971, "codecs": ["hvc1.1.6.L63.90", "mp4a.40.2"], "resolution": "512x288", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 2, "line": 17, "uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-720-2100k.m3u8",
+     "declared": {"bandwidth": 2835239, "average_bandwidth": 2180362, "codecs": ["hvc1.1.6.L93.90", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 3, "line": 19, "uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-480-1200k.m3u8",
+     "declared": {"bandwidth": 1671030, "average_bandwidth": 1306086, "codecs": ["hvc1.1.6.L90.90", "mp4a.40.2"], "resolution": "852x480", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 4, "line": 21, "uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-360-800k.m3u8",
+     "declared": {"bandwidth": 1177574, "average_bandwidth": 915582, "codecs": ["hvc1.1.6.L63.90", "mp4a.40.2"], "resolution": "640x360", "frame_rate": 24, "video_range": null, "audio": "audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-1080-3000k.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1610000000005, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-288-400k.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1719999999999, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-720-2100k.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1599999999997, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-480-1200k.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1589999999999, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/video-H265-360-800k.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1610000000002, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/audio-en.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1870000000031, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/audio-de.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1870000000031, "key": null, "reads": []},
+    {"uri": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_multikey/audio-fr.m3u8", "error": null, "target_duration": 5, "segments": 184, "sized": 0, "bytes": 0, "duration": 734.1870000000031, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 1080p", "errors": 0, "warnings": 4,
+    "renditions": [
+      {"label": "v0 1080p", "kind": "video", "segments": 184, "duration": 734.1610000000005, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "v1 288p", "kind": "video", "segments": 184, "duration": 734.1719999999999, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.1769999999993388,
+       "probed": []},
+      {"label": "v2 720p", "kind": "video", "segments": 184, "duration": 734.1599999999997, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.16799999999983584,
+       "probed": []},
+      {"label": "v3 480p", "kind": "video", "segments": 184, "duration": 734.1589999999999, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.16600000000016735,
+       "probed": []},
+      {"label": "v4 360p", "kind": "video", "segments": 184, "duration": 734.1610000000002, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.16799999999989268,
+       "probed": []},
+      {"label": "audio audio/English", "kind": "audio", "segments": 184, "duration": 734.1870000000031, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.21400000000232922,
+       "probed": []},
+      {"label": "audio audio/English-low", "kind": "audio", "segments": 184, "duration": 734.1870000000031, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.21400000000232922,
+       "probed": []},
+      {"label": "audio audio/English-high", "kind": "audio", "segments": 184, "duration": 734.1870000000031, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.21400000000232922,
+       "probed": []},
+      {"label": "subtitles subtitle/English", "kind": "subtitles", "segments": 184, "duration": 736, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.17199999999945703,
+       "probed": []},
+      {"label": "subtitles subtitle/French", "kind": "subtitles", "segments": 184, "duration": 736, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.17199999999945703,
+       "probed": []},
+      {"label": "subtitles subtitle/German", "kind": "subtitles", "segments": 184, "duration": 736, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.17199999999945703,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "v1 288p segment boundaries differ from v0 1080p by up to 177 ms", "detail": "70 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 177 ms.", "renditions": ["v1 288p", "v0 1080p"], "time": null},
+      {"severity": "warning", "title": "v2 720p segment boundaries differ from v0 1080p by up to 168 ms", "detail": "31 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 168 ms.", "renditions": ["v2 720p", "v0 1080p"], "time": null},
+      {"severity": "warning", "title": "v3 480p segment boundaries differ from v0 1080p by up to 166 ms", "detail": "46 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 166 ms.", "renditions": ["v3 480p", "v0 1080p"], "time": null},
+      {"severity": "warning", "title": "v4 360p segment boundaries differ from v0 1080p by up to 168 ms", "detail": "48 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 168 ms.", "renditions": ["v4 360p", "v0 1080p"], "time": null}
+    ]
+  }
+}

@@ -1,0 +1,1018 @@
+{
+ "bit_rate_errors": {
+  "dash": {
+   "entries": 659,
+   "entries_above": {
+    "1%": 659,
+    "10%": 222,
+    "25%": 146,
+    "50%": 136
+   },
+   "entries_by_track": {
+    "audio": 78,
+    "unknown": 4,
+    "video": 577
+   },
+   "largest_excess_over_declared_above": {
+    "1%": 136,
+    "10%": 68,
+    "25%": 24,
+    "50%": 19
+   },
+   "largest_excess_where_only_audio_falls_short": 0.25425,
+   "manifests_where_only_audio_falls_short": 46,
+   "manifests_with_the_error": 136,
+   "manifests_without_a_listed_shortfall": [],
+   "median_excess_where_only_audio_falls_short": 0.068312
+  },
+  "hls": {
+   "entries": 101,
+   "entries_above": {
+    "1%": 101,
+    "10%": 67,
+    "25%": 42,
+    "50%": 24
+   },
+   "largest_excess_over_declared_above": {
+    "1%": 28,
+    "10%": 20,
+    "25%": 15,
+    "50%": 12
+   },
+   "manifests_with_the_error": 28,
+   "manifests_without_a_listed_shortfall": []
+  }
+ },
+ "categories": [
+  {
+   "category": "BANDWIDTH below the measured peak",
+   "hosts": 10,
+   "hosts_with_an_error": 10,
+   "kind": "hls",
+   "manifests": 28,
+   "manifests_with_an_error": 28,
+   "manifests_with_no_error_of_another_category": 16
+  },
+  {
+   "category": "target durations differ between playlists",
+   "hosts": 7,
+   "hosts_with_an_error": 7,
+   "kind": "hls",
+   "manifests": 27,
+   "manifests_with_an_error": 27,
+   "manifests_with_no_error_of_another_category": 21
+  },
+  {
+   "category": "CODECS is not the media's",
+   "hosts": 5,
+   "hosts_with_an_error": 4,
+   "kind": "hls",
+   "manifests": 11,
+   "manifests_with_an_error": 9,
+   "manifests_with_no_error_of_another_category": 3
+  },
+  {
+   "category": "no CODECS",
+   "hosts": 4,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 6,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "RESOLUTION is not the video's",
+   "hosts": 3,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 9,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "FRAME-RATE is not the video's",
+   "hosts": 1,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 1,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "AVERAGE-BANDWIDTH off the measured average",
+   "hosts": 5,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 6,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "a segment does not start on a key frame",
+   "hosts": 3,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 6,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "a segment's pictures do not span its EXTINF",
+   "hosts": 3,
+   "hosts_with_an_error": 0,
+   "kind": "hls",
+   "manifests": 3,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "@bandwidth below what the segments need",
+   "hosts": 17,
+   "hosts_with_an_error": 17,
+   "kind": "dash",
+   "manifests": 136,
+   "manifests_with_an_error": 136,
+   "manifests_with_no_error_of_another_category": 121
+  },
+  {
+   "category": "@codecs is not the media's",
+   "hosts": 4,
+   "hosts_with_an_error": 4,
+   "kind": "dash",
+   "manifests": 10,
+   "manifests_with_an_error": 8,
+   "manifests_with_no_error_of_another_category": 4
+  },
+  {
+   "category": "no @codecs",
+   "hosts": 4,
+   "hosts_with_an_error": 0,
+   "kind": "dash",
+   "manifests": 14,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "@width, @height or @sar is not the video's",
+   "hosts": 2,
+   "hosts_with_an_error": 0,
+   "kind": "dash",
+   "manifests": 4,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "@frameRate is not the video's",
+   "hosts": 3,
+   "hosts_with_an_error": 0,
+   "kind": "dash",
+   "manifests": 6,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "a segment longer than @maxSegmentDuration",
+   "hosts": 7,
+   "hosts_with_an_error": 4,
+   "kind": "dash",
+   "manifests": 10,
+   "manifests_with_an_error": 7,
+   "manifests_with_no_error_of_another_category": 5
+  },
+  {
+   "category": "segments are not where or as long as the MPD says",
+   "hosts": 10,
+   "hosts_with_an_error": 0,
+   "kind": "dash",
+   "manifests": 25,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "the segments end before the Period does",
+   "hosts": 11,
+   "hosts_with_an_error": 0,
+   "kind": "dash",
+   "manifests": 36,
+   "manifests_with_an_error": 0,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "PQ video without a TransferCharacteristics descriptor",
+   "hosts": 1,
+   "hosts_with_an_error": 1,
+   "kind": "dash",
+   "manifests": 8,
+   "manifests_with_an_error": 8,
+   "manifests_with_no_error_of_another_category": 0
+  },
+  {
+   "category": "the Segment Index's SAP flags differ from the segments",
+   "hosts": 2,
+   "hosts_with_an_error": 2,
+   "kind": "dash",
+   "manifests": 2,
+   "manifests_with_an_error": 2,
+   "manifests_with_no_error_of_another_category": 1
+  }
+ ],
+ "category_by_host": {
+  "dash: @bandwidth below what the segments need": [
+   {
+    "host": "livesim2.dashif.org",
+    "manifests": 42,
+    "reports": 51
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 21,
+    "reports": 47
+   },
+   {
+    "host": "media.axprod.net",
+    "manifests": 18,
+    "reports": 37
+   },
+   {
+    "host": "ott.dolby.com",
+    "manifests": 18,
+    "reports": 25
+   },
+   {
+    "host": "rdmedia.bbc.co.uk",
+    "manifests": 9,
+    "reports": 16
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 4,
+    "reports": 17
+   },
+   {
+    "host": "download.tsi.telecom-paristech.fr",
+    "manifests": 3,
+    "reports": 3
+   },
+   {
+    "host": "content.uplynk.com",
+    "manifests": 3,
+    "reports": 6
+   },
+   {
+    "host": "test.playready.microsoft.com",
+    "manifests": 3,
+    "reports": 4
+   },
+   {
+    "host": "livesim.dashif.org",
+    "manifests": 3,
+    "reports": 3
+   },
+   {
+    "host": "demo.unified-streaming.com",
+    "manifests": 3,
+    "reports": 4
+   },
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "s3.eu-west-1.amazonaws.com",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "refapp.hbbtv.org",
+    "manifests": 2,
+    "reports": 6
+   },
+   {
+    "host": "akamaibroadcasteruseast.akamaized.net",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "yt-dash-mse-test.commondatastorage.googleapis.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 1,
+    "reports": 4
+   }
+  ],
+  "dash: @codecs is not the media's": [
+   {
+    "host": "rdmedia.bbc.co.uk",
+    "manifests": 5,
+    "reports": 16
+   },
+   {
+    "host": "test.playready.microsoft.com",
+    "manifests": 3,
+    "reports": 4
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 1,
+    "reports": 17
+   },
+   {
+    "host": "yt-dash-mse-test.commondatastorage.googleapis.com",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "dash: @frameRate is not the video's": [
+   {
+    "host": "media.axprod.net",
+    "manifests": 4,
+    "reports": 37
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 1,
+    "reports": 17
+   },
+   {
+    "host": "content.uplynk.com",
+    "manifests": 1,
+    "reports": 6
+   }
+  ],
+  "dash: @width, @height or @sar is not the video's": [
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 2,
+    "reports": 47
+   }
+  ],
+  "dash: PQ video without a TransferCharacteristics descriptor": [
+   {
+    "host": "ott.dolby.com",
+    "manifests": 8,
+    "reports": 25
+   }
+  ],
+  "dash: a segment longer than @maxSegmentDuration": [
+   {
+    "host": "livesim2.dashif.org",
+    "manifests": 2,
+    "reports": 51
+   },
+   {
+    "host": "refapp.hbbtv.org",
+    "manifests": 2,
+    "reports": 6
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 2,
+    "reports": 47
+   },
+   {
+    "host": "akamaibroadcasteruseast.akamaized.net",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "explo.broadpeak.tv:8343",
+    "manifests": 1,
+    "reports": 2
+   },
+   {
+    "host": "cmafref.akamaized.net",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 1,
+    "reports": 17
+   }
+  ],
+  "dash: no @codecs": [
+   {
+    "host": "d24rwxnt7vw9qb.cloudfront.net",
+    "manifests": 8,
+    "reports": 8
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 4,
+    "reports": 17
+   },
+   {
+    "host": "livesim2.dashif.org",
+    "manifests": 1,
+    "reports": 51
+   },
+   {
+    "host": "d10gktn8v7end7.cloudfront.net",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "dash: segments are not where or as long as the MPD says": [
+   {
+    "host": "d24rwxnt7vw9qb.cloudfront.net",
+    "manifests": 8,
+    "reports": 8
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 6,
+    "reports": 47
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 3,
+    "reports": 17
+   },
+   {
+    "host": "livesim2.dashif.org",
+    "manifests": 2,
+    "reports": 51
+   },
+   {
+    "host": "explo.broadpeak.tv:8343",
+    "manifests": 1,
+    "reports": 2
+   },
+   {
+    "host": "d10gktn8v7end7.cloudfront.net",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "content.uplynk.com",
+    "manifests": 1,
+    "reports": 6
+   },
+   {
+    "host": "demo.unified-streaming.com",
+    "manifests": 1,
+    "reports": 4
+   },
+   {
+    "host": "yt-dash-mse-test.commondatastorage.googleapis.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 1,
+    "reports": 4
+   }
+  ],
+  "dash: the Segment Index's SAP flags differ from the segments": [
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 1,
+    "reports": 2
+   },
+   {
+    "host": "media.axprod.net",
+    "manifests": 1,
+    "reports": 37
+   }
+  ],
+  "dash: the segments end before the Period does": [
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 18,
+    "reports": 47
+   },
+   {
+    "host": "ott.dolby.com",
+    "manifests": 4,
+    "reports": 25
+   },
+   {
+    "host": "dash.akamaized.net",
+    "manifests": 3,
+    "reports": 17
+   },
+   {
+    "host": "demo.unified-streaming.com",
+    "manifests": 3,
+    "reports": 4
+   },
+   {
+    "host": "s3.eu-west-1.amazonaws.com",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "cf-sf-video.wmspanel.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "test.playready.microsoft.com",
+    "manifests": 1,
+    "reports": 4
+   },
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 1,
+    "reports": 2
+   },
+   {
+    "host": "refapp.hbbtv.org",
+    "manifests": 1,
+    "reports": 6
+   },
+   {
+    "host": "yt-dash-mse-test.commondatastorage.googleapis.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 1,
+    "reports": 4
+   }
+  ],
+  "hls: AVERAGE-BANDWIDTH off the measured average": [
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 1,
+    "reports": 9
+   },
+   {
+    "host": "stream.mux.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "devoldemar.github.io",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "rdmedia.bbc.co.uk",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "hls: BANDWIDTH below the measured peak": [
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 10,
+    "reports": 12
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 4,
+    "reports": 9
+   },
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "manifests": 4,
+    "reports": 14
+   },
+   {
+    "host": "test-streams.mux.dev",
+    "manifests": 3,
+    "reports": 3
+   },
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "cdn.jwplayer.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "stream.mux.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "cf-sf-video.wmspanel.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "demo.theoplayer.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "rdmedia.bbc.co.uk",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "hls: CODECS is not the media's": [
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 4,
+    "reports": 12
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 3,
+    "reports": 9
+   },
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "manifests": 2,
+    "reports": 14
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 1,
+    "reports": 11
+   },
+   {
+    "host": "test.playready.microsoft.com",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "hls: FRAME-RATE is not the video's": [
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "manifests": 1,
+    "reports": 14
+   }
+  ],
+  "hls: RESOLUTION is not the video's": [
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 6,
+    "reports": 12
+   },
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "manifests": 2,
+    "reports": 2
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 1,
+    "reports": 9
+   }
+  ],
+  "hls: a segment does not start on a key frame": [
+   {
+    "host": "ott.dolby.com",
+    "manifests": 3,
+    "reports": 18
+   },
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "manifests": 2,
+    "reports": 14
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 1,
+    "reports": 12
+   }
+  ],
+  "hls: a segment's pictures do not span its EXTINF": [
+   {
+    "host": "test-streams.mux.dev",
+    "manifests": 1,
+    "reports": 3
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 1,
+    "reports": 9
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 1,
+    "reports": 12
+   }
+  ],
+  "hls: no CODECS": [
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 3,
+    "reports": 12
+   },
+   {
+    "host": "test-streams.mux.dev",
+    "manifests": 1,
+    "reports": 3
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 1,
+    "reports": 9
+   },
+   {
+    "host": "demo.theoplayer.com",
+    "manifests": 1,
+    "reports": 1
+   }
+  ],
+  "hls: target durations differ between playlists": [
+   {
+    "host": "ott.dolby.com",
+    "manifests": 18,
+    "reports": 18
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "manifests": 3,
+    "reports": 12
+   },
+   {
+    "host": "storage.googleapis.com",
+    "manifests": 2,
+    "reports": 11
+   },
+   {
+    "host": "test-streams.mux.dev",
+    "manifests": 1,
+    "reports": 3
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "manifests": 1,
+    "reports": 9
+   },
+   {
+    "host": "demo.theoplayer.com",
+    "manifests": 1,
+    "reports": 1
+   },
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "manifests": 1,
+    "reports": 14
+   }
+  ]
+ },
+ "errors_and_warnings_in_no_category": [
+  {
+   "kind": "dash",
+   "manifests": 1,
+   "severity": "warning",
+   "title": "AudioChannelConfiguration says <n> channels, the audio decodes to <n>"
+  },
+  {
+   "kind": "dash",
+   "manifests": 1,
+   "severity": "warning",
+   "title": "@audioSamplingRate <n>, the audio decodes at <n> Hz"
+  },
+  {
+   "kind": "hls",
+   "manifests": 1,
+   "severity": "warning",
+   "title": "no FRAME-RATE"
+  },
+  {
+   "kind": "hls",
+   "manifests": 1,
+   "severity": "warning",
+   "title": "line <n>: PROGRAM-DATE-TIME \"TEST<n>\" does not parse"
+  }
+ ],
+ "hosts": {
+  "all": 47,
+  "dash": 29,
+  "hls": 32
+ },
+ "limit_findings_with_severity_error": {
+  "dash": 0,
+  "hls": 0
+ },
+ "limits_of_the_check": [
+  {
+   "kind": "dash",
+   "manifests": 15,
+   "title": "@codecs format \"vp<n>\" is not one this check knows"
+  },
+  {
+   "kind": "dash",
+   "manifests": 11,
+   "title": "segment #<n> could not be read"
+  },
+  {
+   "kind": "dash",
+   "manifests": 6,
+   "title": "@codecs format \"vorbis\" is not one this check knows"
+  },
+  {
+   "kind": "dash",
+   "manifests": 3,
+   "title": "segment at <n> s could not be read"
+  },
+  {
+   "kind": "dash",
+   "manifests": 2,
+   "title": "@codecs \"lvc<n>\" does not parse"
+  },
+  {
+   "kind": "dash",
+   "manifests": 2,
+   "title": "@codecs format \"lvc<n>\" is not one this check knows"
+  },
+  {
+   "kind": "dash",
+   "manifests": 2,
+   "title": "the Segment Index points to further sidx boxes, whose subsegments are not listed"
+  },
+  {
+   "kind": "dash",
+   "manifests": 2,
+   "title": "@codecs \"jpeg\" does not parse"
+  },
+  {
+   "kind": "dash",
+   "manifests": 2,
+   "title": "@codecs format \"jpeg\" is not one this check knows"
+  }
+ ],
+ "manifests": {
+  "all": 379,
+  "dash": 255,
+  "hls": 124
+ },
+ "outcomes": {
+  "dash": {
+   "report": 242,
+   "time limit": 1,
+   "unreachable: HTTP 403": 3,
+   "unreachable: HTTP 404": 5,
+   "unreachable: HTTP 4XX": 2,
+   "unreachable: HTTP 5XX": 1,
+   "unreachable: timed out": 1
+  },
+  "hls": {
+   "not a master playlist": 22,
+   "report": 85,
+   "unreachable: HTTP 403": 8,
+   "unreachable: HTTP 404": 4,
+   "unreachable: HTTP 4XX": 3,
+   "unreachable: HTTP 5XX": 1,
+   "unreachable: timed out": 1
+  }
+ },
+ "report_hosts": {
+  "all": 33,
+  "dash": 22,
+  "hls": 19
+ },
+ "reports": {
+  "all": 327,
+  "dash": 242,
+  "hls": 85
+ },
+ "scans": [
+  "scan-2026-12-04",
+  "scan-2026-12-04-pass2",
+  "scan-2026-12-05-fix",
+  "scan-2026-12-07-retry429",
+  "scan-2026-12-08-retry429"
+ ],
+ "what_the_count_of_reports_with_an_error_rests_on": {
+  "hosts_by_reports_with_an_error": [
+   {
+    "host": "livesim2.dashif.org",
+    "reports_with_an_error": 43
+   },
+   {
+    "host": "ott.dolby.com",
+    "reports_with_an_error": 36
+   },
+   {
+    "host": "storage.googleapis.com",
+    "reports_with_an_error": 25
+   },
+   {
+    "host": "media.axprod.net",
+    "reports_with_an_error": 19
+   },
+   {
+    "host": "rdmedia.bbc.co.uk",
+    "reports_with_an_error": 12
+   },
+   {
+    "host": "d2zihajmogu5jn.cloudfront.net",
+    "reports_with_an_error": 11
+   },
+   {
+    "host": "playertest.longtailvideo.com",
+    "reports_with_an_error": 6
+   },
+   {
+    "host": "dash.akamaized.net",
+    "reports_with_an_error": 5
+   },
+   {
+    "host": "test.playready.microsoft.com",
+    "reports_with_an_error": 5
+   },
+   {
+    "host": "devstreaming-cdn.apple.com",
+    "reports_with_an_error": 5
+   },
+   {
+    "host": "d3mfda3gpj3dw1.cloudfront.net",
+    "reports_with_an_error": 4
+   },
+   {
+    "host": "refapp.hbbtv.org",
+    "reports_with_an_error": 4
+   },
+   {
+    "host": "download.tsi.telecom-paristech.fr",
+    "reports_with_an_error": 3
+   },
+   {
+    "host": "content.uplynk.com",
+    "reports_with_an_error": 3
+   },
+   {
+    "host": "livesim.dashif.org",
+    "reports_with_an_error": 3
+   },
+   {
+    "host": "demo.unified-streaming.com",
+    "reports_with_an_error": 3
+   },
+   {
+    "host": "test-streams.mux.dev",
+    "reports_with_an_error": 3
+   },
+   {
+    "host": "s3.eu-west-1.amazonaws.com",
+    "reports_with_an_error": 2
+   },
+   {
+    "host": "akamaibroadcasteruseast.akamaized.net",
+    "reports_with_an_error": 1
+   },
+   {
+    "host": "yt-dash-mse-test.commondatastorage.googleapis.com",
+    "reports_with_an_error": 1
+   },
+   {
+    "host": "cdn.jwplayer.com",
+    "reports_with_an_error": 1
+   },
+   {
+    "host": "stream.mux.com",
+    "reports_with_an_error": 1
+   },
+   {
+    "host": "cf-sf-video.wmspanel.com",
+    "reports_with_an_error": 1
+   },
+   {
+    "host": "demo.theoplayer.com",
+    "reports_with_an_error": 1
+   }
+  ],
+  "of_them_with_no_excess_above_10%": 68,
+  "reports_for_which_no_segment_was_read": {
+   "all": 54,
+   "dash": 52,
+   "hls": 2
+  },
+  "reports_with_an_error": 198,
+  "the_bit_rate_is_their_only_error": 137,
+  "with_an_error_when_the_bit_rate_rule_allows_10%": 130,
+  "with_an_error_without_the_bit_rate_rule": 61
+ },
+ "with_error": {
+  "all": 198,
+  "dash": 146,
+  "hls": 52
+ },
+ "with_error_hosts": {
+  "all": 24,
+  "dash": 17,
+  "hls": 13
+ },
+ "with_error_or_warning": {
+  "all": 230,
+  "dash": 174,
+  "hls": 56
+ }
+}

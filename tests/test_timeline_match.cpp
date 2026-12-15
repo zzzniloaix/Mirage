@@ -8,14 +8,14 @@
 // rungs of eight 25-frame segments at 25 fps, the reference v360 and the
 // pairs v270 and v180, the ad in segments 3 and 4 restarting its timestamps
 // at the main content's origin), whose builder this copies:
-// - the match: the master's SHA-256, entries by their order, the top rung
+// - the match: the multivariant playlist's SHA-256, entries by their order, the top rung
 //   on screen the reference; the same bytes served from elsewhere; changed
 //   bytes at the same address, by URL, with a warning; a blank line between
 //   EXT-X-STREAM-INF and its URI, which VMAFLadder reads and ManifestParser
 //   drops, refusing the order, the URLs matching there and from another
 //   host; a URI the two parsers resolve apart; a mezzanine reference and a
-//   variant's playlist opened alone; another stream's master. The report's
-//   entries are VMAFLadder's own reading of the master
+//   variant's playlist opened alone; another stream's multivariant playlist. The report's
+//   entries are VMAFLadder's own reading of the multivariant playlist
 //   (vmafladder::parse_master), the player's ManifestParser's;
 // - a variant's playlist opened alone from another address among variants
 //   whose playlists have its bytes (D-121 (d), Q89 (b)): each of D-069's
@@ -29,20 +29,20 @@
 //   matched to the rung by that path made absolute (D-124 (g) 2, Q97 2 (b)),
 //   another rung's through .., a URL and an absolute path compared as they
 //   were given, and from a directory that names no rung the first of all;
-//   with the rungs and the master named by absolute local paths, as a
-//   document names them whose ladder was scored from its master's absolute
+//   with the rungs and the multivariant playlist named by absolute local paths, as a
+//   document names them whose ladder was scored from its multivariant playlist's absolute
 //   path, a relative open path matched by its address made absolute as the
 //   absolute path is (D-125 (a), Q98 (b)): a rung's with no warning, and
-//   once its bytes have changed with the warning that says so, the master's,
+//   once its bytes have changed with the warning that says so, the multivariant playlist's,
 //   changed since it was scored, its entries by their URLs made absolute,
 //   and with the rungs named by a longer path the bytes and the path picking
 //   the rung, the warning naming the open path whole from its root; and with
-//   the rungs and the master named by relative paths, as a document names
+//   the rungs and the multivariant playlist named by relative paths, as a document names
 //   them whose ladder was scored from a relative master path, the same text
 //   matched by its address as given, from a directory where made absolute
 //   it names other files, as D-125 (a) keeps it: a rung's with no warning,
 //   and once its bytes have changed with the warning that says so, and the
-//   master's, changed since it was scored, its entries by their URLs as
+//   multivariant playlist's, changed since it was scored, its entries by their URLs as
 //   given;
 // - the playhead: the player's PTS to the frame of the sequence played,
 //   across the ad's restart of its timestamps, after a seek, at a forward
@@ -154,7 +154,7 @@ const std::string kAdPlaylist =
 
 const std::string kMasterUrl = "http://test.invalid/ladder/master.m3u8";
 
-// The ladder's master, its entries in ad_report()'s order.
+// The ladder's multivariant playlist, its entries in ad_report()'s order.
 const std::string kMaster =
     "#EXTM3U\n"
     "#EXT-X-STREAM-INF:BANDWIDTH=1000000,RESOLUTION=640x360,CODECS=\"avc1.64001e\"\n"
@@ -276,9 +276,9 @@ timeline::Timeline built(const timeline::BuildInputs& in)
     return t;
 }
 
-// ── The master on either side ────────────────────────────────────────────────
+// ── The multivariant playlist on either side ────────────────────────────────────────────────
 
-// `scores` with the master `text` read from `location` as VMAFLadder reads
+// `scores` with the multivariant playlist `text` read from `location` as VMAFLadder reads
 // it, its entries as the ladder report lists them.
 timeline::LadderScores with_master(timeline::LadderScores s, const std::string& text, const std::string& location)
 {
@@ -366,7 +366,7 @@ private:
 
 // ── The match (ui.md §2.3) ───────────────────────────────────────────────────
 
-TEST_CASE("timeline::match_stream: the master's SHA-256, its entries by their order, the top rung on "
+TEST_CASE("timeline::match_stream: the multivariant playlist's SHA-256, its entries by their order, the top rung on "
           "screen the reference; the same bytes served from elsewhere",
           "[timeline][timeline_match]")
 {
@@ -408,7 +408,7 @@ TEST_CASE("timeline::match_stream: changed bytes at the same address, by URL wit
     CHECK(any_warning(m, "has changed since it was scored"));
     CHECK(any_warning(m, filehash::sha256_hex(changed)));
 
-    // ladder.url is what the player opened, but the master came from another
+    // ladder.url is what the player opened, but the multivariant playlist came from another
     // host after a redirect: its URLs are that host's, and none matches.
     const std::string other = "http://other.invalid/ladder/master.m3u8";
     m = timeline::match_stream(t, scores, opened(kMasterUrl, changed, other));
@@ -446,7 +446,7 @@ TEST_CASE("timeline::match_stream: a blank line between EXT-X-STREAM-INF and its
     CHECK_FALSE(any_warning(m, "no entry of the report"));
 
     // The same bytes from another host: the report's URIs resolved by the
-    // player's parser against where the player read the master match its
+    // player's parser against where the player read the multivariant playlist match its
     // entries, as the order check resolves them.
     const std::string elsewhere = "http://cdn.invalid/copy/master.m3u8";
     const StreamMatch e = timeline::match_stream(t, scores, opened(elsewhere, blank, elsewhere));
@@ -462,8 +462,8 @@ TEST_CASE("timeline::match_stream: a URI the two parsers resolve apart: by its o
           "are the same, unmatched by URL when they aren't",
           "[timeline][timeline_match]")
 {
-    // A local master whose third URI has a scheme of its own: VMAFLadder
-    // keeps it as it is, ManifestParser puts the master's directory before it.
+    // A local multivariant playlist whose third URI has a scheme of its own: VMAFLadder
+    // keeps it as it is, ManifestParser puts the multivariant playlist's directory before it.
     const timeline::Timeline t = built(ad_inputs());
     const std::string local = "/data/ladder/master.m3u8";
     const std::string text =
@@ -515,7 +515,7 @@ TEST_CASE("timeline::match_stream: a URI the two parsers resolve apart: by its o
 }
 
 TEST_CASE("timeline::match_stream: a mezzanine reference, a variant's playlist opened alone, and "
-          "another stream's master",
+          "another stream's multivariant playlist",
           "[timeline][timeline_match]")
 {
     // Mezzanine mode: every rung a pair's, the reference a file of its own.
@@ -692,15 +692,15 @@ TEST_CASE("timeline::match_stream: a rung's playlist opened by a path relative t
     }
 }
 
-TEST_CASE("timeline::match_stream: rungs and a master named by absolute local paths, opened by paths relative "
+TEST_CASE("timeline::match_stream: rungs and a multivariant playlist named by absolute local paths, opened by paths relative "
           "to the current directory, matched by their addresses made absolute (D-125 (a))",
           "[timeline][timeline_match]")
 {
     // D-069's shape as a document names it whose ladder was scored from its
-    // master's absolute path: its master and its three rungs of one playlist
+    // multivariant playlist's absolute path: its multivariant playlist and its three rungs of one playlist
     // text by their absolute paths, <ladder>/master.m3u8 and
     // <ladder>/<rung>/index.m3u8, the report's entries resolved against the
-    // master's path, as VMAFLadder resolves them. The ladder's directories
+    // multivariant playlist's path, as VMAFLadder resolves them. The ladder's directories
     // are made, with no file in them, and named by their canonical path, as
     // the current directory gives it back once set there, so that the open
     // path made absolute is its rung's: nothing is looked up on disk.
@@ -790,17 +790,17 @@ TEST_CASE("timeline::match_stream: rungs and a master named by absolute local pa
                                 "whose URL ends with the open playlist's {}, is taken", k, local(k)) });
     }
 
-    // The master likewise, changed since it was scored: by its absolute path
+    // The multivariant playlist likewise, changed since it was scored: by its absolute path
     // by its address, its entries by URL; by master.m3u8, ./master.m3u8, and
     // ../master.m3u8 from a rung's directory, made absolute, the same, the
-    // open master's entries, which ManifestParser resolves against the
+    // open multivariant playlist's entries, which ManifestParser resolves against the
     // relative final URL, made absolute the same way before they are
     // matched to the report's (D-125 (a), Q98 (b)), where WP12c's address
     // match compared the relative path as given and the document counted as
     // another stream's.
     const std::string changed = kMaster + "#EXT-X-INDEPENDENT-SEGMENTS\n";
     auto master_changed = [&](const std::string& path) {
-        return std::format("the master at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
+        return std::format("the multivariant playlist at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
                            "its entries are matched by URL", path, filehash::sha256_hex(changed), scores.master_sha256);
     };
     {
@@ -848,14 +848,14 @@ TEST_CASE("timeline::match_stream: rungs and a master named by absolute local pa
     CHECK(elsewhere.variant_of == std::vector<int>{ -1, -1, -1 });
 }
 
-TEST_CASE("timeline::match_stream: rungs and a master that the document names by relative paths, opened by the "
+TEST_CASE("timeline::match_stream: rungs and a multivariant playlist that the document names by relative paths, opened by the "
           "same text, matched by their addresses as given (D-125 (a))",
           "[timeline][timeline_match]")
 {
     // D-069's shape as a document names it whose ladder was scored from a
-    // relative master path, ladder/master.m3u8: its master by that path and
+    // relative master path, ladder/master.m3u8: its multivariant playlist by that path and
     // its three rungs of one playlist text by ladder/<rung>/index.m3u8, the
-    // report's entries resolved against the master's path, as VMAFLadder
+    // report's entries resolved against the multivariant playlist's path, as VMAFLadder
     // resolves them. The player is given the same text, from a current
     // directory where, made absolute, it names other files than the ones
     // the ladder was scored from, which the document doesn't name: the
@@ -902,7 +902,7 @@ TEST_CASE("timeline::match_stream: rungs and a master that the document names by
                                 path, filehash::sha256_hex(edited), sha256) });
     }
 
-    // The master, changed since it was scored, by the document's text: by
+    // The multivariant playlist, changed since it was scored, by the document's text: by
     // its address, its entries by their URLs as given, ManifestParser's and
     // VMAFLadder's, each resolved against the same relative path; by its
     // address made absolute alone it would be another stream's.
@@ -916,7 +916,7 @@ TEST_CASE("timeline::match_stream: rungs and a master that the document names by
     CHECK(m.entries == StreamMatch::Entries::Url);
     CHECK(m.variant_of == std::vector<int>{ 0, 1, 2 });
     CHECK(m.warnings == std::vector<std::string>{ std::format(
-                            "the master at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
+                            "the multivariant playlist at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
                             "its entries are matched by URL", master, filehash::sha256_hex(changed),
                             scores.master_sha256) });
 }

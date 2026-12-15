@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.2 MB in 8.8 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 0 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes

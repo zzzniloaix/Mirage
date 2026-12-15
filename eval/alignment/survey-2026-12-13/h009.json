@@ -1,0 +1,61 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes.m3u8",
+  "summary": {"variants": 7, "playlists": 7, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 4, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=236000.m3u8",
+     "declared": {"bandwidth": 319060, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "304x128", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 1, "line": 6, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=370000.m3u8",
+     "declared": {"bandwidth": 461100, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "384x160", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 2, "line": 8, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=571000.m3u8",
+     "declared": {"bandwidth": 674160, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "544x224", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 3, "line": 10, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=878000.m3u8",
+     "declared": {"bandwidth": 999580, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "736x304", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 4, "line": 12, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=1340000.m3u8",
+     "declared": {"bandwidth": 1489300, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.30"], "resolution": "960x400", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 5, "line": 14, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=2042000.m3u8",
+     "declared": {"bandwidth": 2233420, "average_bandwidth": null, "codecs": ["mp4a.40.2", "avc1.66.31"], "resolution": "1264x528", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null},
+    {"index": 6, "line": 16, "uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000.m3u8",
+     "declared": {"bandwidth": 68900, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=236000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=370000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=571000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=878000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=1340000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=2042000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000.m3u8", "error": null, "target_duration": 11, "segments": 15, "sized": 0, "bytes": 0, "duration": 118, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 128p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 128p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "v1 160p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v2 224p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v3 304p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v4 400p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v5 528p", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v6", "kind": "video", "segments": 15, "duration": 118, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "7 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

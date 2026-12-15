@@ -1,0 +1,19 @@
+[INFO]  ConformProbe: https://na-fps.ezdrm.com/demo/ezdrm/master.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.5 MB in 67.6 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 2 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes
+[tls @ 0x9c9088080] Error in the pull function.
+[tls @ 0x9c9088080] IO error: Operation timed out
+[tls @ 0x9c9088080] The specified session has been invalidated for some reason.
+[tls @ 0x9c9088000] Error in the pull function.
+[tls @ 0x9c9088000] IO error: Operation timed out
+[tls @ 0x9c9088000] The specified session has been invalidated for some reason.
+[tls @ 0x9c9088000] Error in the pull function.
+[tls @ 0x9c9088000] IO error: Operation timed out
+[tls @ 0x9c9088000] The specified session has been invalidated for some reason.
+[tls @ 0x9c9088000] Error in the pull function.
+[tls @ 0x9c9088000] IO error: Operation timed out
+[tls @ 0x9c9088000] The specified session has been invalidated for some reason.
+[tls @ 0x9c9088000] Error in the pull function.
+[tls @ 0x9c9088000] IO error: Operation timed out
+[tls @ 0x9c9088000] The specified session has been invalidated for some reason.

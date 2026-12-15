@@ -1,0 +1,25 @@
+{
+  "source": "https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/playlist.m3u8",
+  "summary": {"variants": 1, "playlists": 1, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/chunk.m3u8?nimblesessionid=2167269",
+     "declared": {"bandwidth": 1225016, "average_bandwidth": null, "codecs": ["avc1.42c00d", "mp4a.40.2"], "resolution": "320x180", "frame_rate": null, "video_range": null, "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://cf-sf-video.wmspanel.com/local/raw/BigBuckBunny_320x180.mp4/chunk.m3u8?nimblesessionid=2167269", "error": null, "target_duration": 7, "segments": 100, "sized": 0, "bytes": 0, "duration": 596.416, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 180p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 180p", "kind": "video", "segments": 100, "duration": 596.416, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "v0 180p: playlist consistent", "detail": "Only one playlist to compare: no other rendition is in scope. Its segments carry the audio too: in the 1 read, audio and video start within 0 ms of each other.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+[INFO]  ConformProbe: https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.3 MB in 29.7 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 0 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes
+[tls @ 0x91d414000] Error in the pull function.
+[tls @ 0x91d414000] IO error: Operation timed out
+[https @ 0x91d02cb40] Error reading HTTP response: Operation timed out

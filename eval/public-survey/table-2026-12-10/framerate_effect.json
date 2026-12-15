@@ -1,0 +1,204 @@
+{
+ "after": [
+  "scan-2026-12-07-framerate",
+  "scan-2026-12-07-framerate-b"
+ ],
+ "before": [
+  "scan-2026-12-04",
+  "scan-2026-12-04-pass2"
+ ],
+ "findings_after": 4,
+ "findings_after_within_0.25_percent": 1,
+ "findings_before": 22,
+ "findings_before_within_0.25_percent": 19,
+ "manifests": [
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d072",
+   "read_alike": true,
+   "segments_read_after": 45,
+   "segments_read_before": 45
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d073",
+   "read_alike": true,
+   "segments_read_after": 90,
+   "segments_read_before": 90
+  },
+  {
+   "after": [
+    [
+     "30000/1001",
+     "25.000"
+    ]
+   ],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "30000/1001",
+     "25.000"
+    ]
+   ],
+   "id": "d234",
+   "read_alike": true,
+   "segments_read_after": 28,
+   "segments_read_before": 28
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d239",
+   "read_alike": true,
+   "segments_read_after": 33,
+   "segments_read_before": 33
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d240",
+   "read_alike": true,
+   "segments_read_after": 78,
+   "segments_read_before": 78
+  },
+  {
+   "after": [
+    [
+     "15",
+     "14.737"
+    ],
+    [
+     "30",
+     "23.985"
+    ],
+    [
+     "30",
+     "29.970"
+    ]
+   ],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "15",
+     "14.743"
+    ],
+    [
+     "30",
+     "23.978"
+    ],
+    [
+     "30",
+     "29.973"
+    ],
+    [
+     "30",
+     "30.005"
+    ]
+   ],
+   "id": "d308",
+   "read_alike": false,
+   "segments_read_after": 22,
+   "segments_read_before": 38
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate-b",
+   "before": [
+    [
+     "90.000",
+     "90.022"
+    ]
+   ],
+   "id": "h142",
+   "read_alike": true,
+   "segments_read_after": 15,
+   "segments_read_before": 15
+  }
+ ],
+ "manifests_rerun": 7,
+ "manifests_with_a_finding_after": 2,
+ "manifests_with_a_finding_before": 7,
+ "read_alike": {
+  "findings_after": 1,
+  "findings_after_within_0.25_percent": 0,
+  "findings_before": 18,
+  "findings_before_within_0.25_percent": 17,
+  "manifests_rerun": 6,
+  "manifests_with_a_finding_after": 1,
+  "manifests_with_a_finding_before": 6
+ }
+}

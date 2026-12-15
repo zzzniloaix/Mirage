@@ -1,0 +1,1359 @@
+{
+ "ladders": 13,
+ "ladders_with_a_clock_run": [
+  {
+   "frame_duration": "1/25",
+   "frames": 4020,
+   "id": "h016",
+   "largest": -2.336,
+   "of": 4080
+  },
+  {
+   "frame_duration": "1001/30000",
+   "frames": 3876,
+   "id": "h167",
+   "largest": -0.023225333333333334,
+   "of": 4025
+  }
+ ],
+ "ladders_with_a_displaced_rung": [
+  "h001"
+ ],
+ "not_in_totals": [
+  "h033"
+ ],
+ "per_ladder": [
+  {
+   "clock_runs": [],
+   "frame_duration": "1/60",
+   "frames": 38074,
+   "id": "h001",
+   "in_totals": true,
+   "reference": "https://test-streams.mux.dev/x36xhzz/url_8/193039199_mp4_h264_aac_fhd_7.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 61,
+       "1": 3
+      },
+      "key_frames": 64,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 64
+     },
+     "displaced": true,
+     "inside_at_another_difference": 104,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 3,
+       "1": 104
+      },
+      "key_frames": 108,
+      "near_a_reference_key_frame": 107
+     },
+     "pair": 0,
+     "url": "https://test-streams.mux.dev/x36xhzz/url_0/193039199_mp4_h264_aac_hd_7.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-2": 60,
+       "0": 1,
+       "2": 3
+      },
+      "key_frames": 64,
+      "most_frequent_difference": -2,
+      "near_a_reference_key_frame": 64
+     },
+     "displaced": true,
+     "inside_at_another_difference": 100,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "0": 2,
+       "1": 31,
+       "2": 67
+      },
+      "key_frames": 106,
+      "near_a_reference_key_frame": 101
+     },
+     "pair": 1,
+     "url": "https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-2": 59,
+       "0": 1,
+       "2": 3
+      },
+      "key_frames": 64,
+      "most_frequent_difference": -2,
+      "near_a_reference_key_frame": 63
+     },
+     "displaced": true,
+     "inside_at_another_difference": 100,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "0": 2,
+       "1": 31,
+       "2": 67
+      },
+      "key_frames": 108,
+      "near_a_reference_key_frame": 101
+     },
+     "pair": 2,
+     "url": "https://test-streams.mux.dev/x36xhzz/url_4/193039199_mp4_h264_aac_7.m3u8",
+     "variant": 3
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 61,
+       "2": 3
+      },
+      "key_frames": 64,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 64
+     },
+     "displaced": true,
+     "inside_at_another_difference": 102,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 3,
+       "2": 102
+      },
+      "key_frames": 108,
+      "near_a_reference_key_frame": 105
+     },
+     "pair": 3,
+     "url": "https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8",
+     "variant": 4
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/30",
+   "frames": 2125,
+   "id": "h002",
+   "in_totals": true,
+   "reference": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=5099752.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 0,
+     "url": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=841568.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 1,
+     "url": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=2462768.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 2,
+     "url": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=1537008.m3u8",
+     "variant": 3
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 3,
+     "url": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=639296.m3u8",
+     "variant": 4
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 4,
+     "url": "https://videos-cloudfront-usp.jwpsrv.com/6b17cb95_676f4125d7129edef86eb514c16db18a02ac5456/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=413600.m3u8",
+     "variant": 5
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/25",
+   "frames": 12750,
+   "id": "h004",
+   "in_totals": true,
+   "reference": "https://test-streams.mux.dev/test_001/stream_1000k_48k_640x360.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 51
+      },
+      "key_frames": 51,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 51
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 0,
+     "url": "https://test-streams.mux.dev/test_001/stream_110k_48k_416x234.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 51
+      },
+      "key_frames": 51,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 51
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 1,
+     "url": "https://test-streams.mux.dev/test_001/stream_200k_48k_416x234.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 51
+      },
+      "key_frames": 51,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 51
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 2,
+     "url": "https://test-streams.mux.dev/test_001/stream_400k_48k_416x234.m3u8",
+     "variant": 3
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 51
+      },
+      "key_frames": 51,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 51
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 3,
+     "url": "https://test-streams.mux.dev/test_001/stream_600k_48k_640x360.m3u8",
+     "variant": 4
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 51
+      },
+      "key_frames": 51,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 51
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 0,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 4,
+     "url": "https://test-streams.mux.dev/test_001/stream_800k_48k_640x360.m3u8",
+     "variant": 5
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [
+    {
+     "first": 60,
+     "frames": 4020,
+     "largest": -2.336,
+     "largest_at": 60,
+     "last": 4079,
+     "test": "clocks"
+    }
+   ],
+   "frame_duration": "1/25",
+   "frames": 4080,
+   "id": "h016",
+   "in_totals": true,
+   "reference": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000pb.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 0,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000p.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 1,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000pb.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 2,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000p.m3u8",
+     "variant": 3
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 3,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000pb.m3u8",
+     "variant": 4
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 4,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000p.m3u8",
+     "variant": 5
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 5,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000pb.m3u8",
+     "variant": 6
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 41
+      },
+      "key_frames": 41,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 41
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 27
+      },
+      "key_frames": 27,
+      "near_a_reference_key_frame": 27
+     },
+     "pair": 6,
+     "url": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000p.m3u8",
+     "variant": 7
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/24",
+   "frames": 15552,
+   "id": "h024",
+   "in_totals": true,
+   "reference": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 108
+      },
+      "key_frames": 108,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 108
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 216
+      },
+      "key_frames": 216,
+      "near_a_reference_key_frame": 216
+     },
+     "pair": 0,
+     "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 108
+      },
+      "key_frames": 108,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 108
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 216
+      },
+      "key_frames": 216,
+      "near_a_reference_key_frame": 216
+     },
+     "pair": 1,
+     "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 108
+      },
+      "key_frames": 108,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 108
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 216
+      },
+      "key_frames": 216,
+      "near_a_reference_key_frame": 216
+     },
+     "pair": 2,
+     "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/25",
+   "frames": 1750,
+   "id": "h028",
+   "in_totals": true,
+   "reference": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 7
+      },
+      "key_frames": 7,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 7
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 28
+      },
+      "key_frames": 28,
+      "near_a_reference_key_frame": 28
+     },
+     "pair": 0,
+     "url": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 7
+      },
+      "key_frames": 7,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 7
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 28
+      },
+      "key_frames": 28,
+      "near_a_reference_key_frame": 28
+     },
+     "pair": 1,
+     "url": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 7
+      },
+      "key_frames": 7,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 7
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 28
+      },
+      "key_frames": 28,
+      "near_a_reference_key_frame": 28
+     },
+     "pair": 2,
+     "url": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1001/24000",
+   "frames": 1440,
+   "id": "h033",
+   "in_totals": false,
+   "reference": "https://mtoczko.github.io/hls-test-streams/test-group/video-1080/playlist.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 10
+      },
+      "key_frames": 10,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 10
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 38
+      },
+      "key_frames": 38,
+      "near_a_reference_key_frame": 38
+     },
+     "pair": 0,
+     "url": "https://mtoczko.github.io/hls-test-streams/test-group/video-540/playlist.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 10
+      },
+      "key_frames": 10,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 10
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 38
+      },
+      "key_frames": 38,
+      "near_a_reference_key_frame": 38
+     },
+     "pair": 1,
+     "url": "https://mtoczko.github.io/hls-test-streams/test-group/video-720/playlist.m3u8",
+     "variant": 2
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/60",
+   "frames": 901,
+   "id": "h037",
+   "in_totals": true,
+   "reference": "https://dvdport.net/samples/hevc/bipbop/1080p/index.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "1": 1
+      },
+      "key_frames": 3,
+      "most_frequent_difference": 1,
+      "near_a_reference_key_frame": 1
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {},
+      "key_frames": 3,
+      "near_a_reference_key_frame": 0
+     },
+     "pair": 0,
+     "url": "https://dvdport.net/samples/hevc/bipbop/360p/index.m3u8",
+     "variant": 1
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/60",
+   "frames": 36000,
+   "id": "h136",
+   "in_totals": true,
+   "reference": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v9/prog_index.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 0,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v5/prog_index.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 1,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v8/prog_index.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 2,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v7/prog_index.m3u8",
+     "variant": 3
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 3,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v6/prog_index.m3u8",
+     "variant": 4
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "1": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 1,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "1": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 4,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v4/prog_index.m3u8",
+     "variant": 5
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "1": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 1,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "1": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 5,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v3/prog_index.m3u8",
+     "variant": 6
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "1": 100
+      },
+      "key_frames": 100,
+      "most_frequent_difference": 1,
+      "near_a_reference_key_frame": 100
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "1": 200
+      },
+      "key_frames": 200,
+      "near_a_reference_key_frame": 200
+     },
+     "pair": 6,
+     "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v2/prog_index.m3u8",
+     "variant": 7
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/24",
+   "frames": 17620,
+   "id": "h152",
+   "in_totals": true,
+   "reference": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_2/lcevc_2.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-3": 1,
+       "0": 73
+      },
+      "key_frames": 74,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 74
+     },
+     "displaced": false,
+     "inside_at_another_difference": 6,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-3": 6,
+       "0": 356
+      },
+      "key_frames": 369,
+      "near_a_reference_key_frame": 362
+     },
+     "pair": 0,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_3/lcevc_3.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-1": 1,
+       "0": 72
+      },
+      "key_frames": 74,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 73
+     },
+     "displaced": false,
+     "inside_at_another_difference": 10,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-1": 4,
+       "-2": 4,
+       "-3": 1,
+       "0": 343,
+       "2": 1
+      },
+      "key_frames": 362,
+      "near_a_reference_key_frame": 353
+     },
+     "pair": 1,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_4/lcevc_4.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-3": 1,
+       "0": 71
+      },
+      "key_frames": 74,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 72
+     },
+     "displaced": false,
+     "inside_at_another_difference": 14,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-1": 2,
+       "-2": 4,
+       "-3": 7,
+       "0": 338,
+       "1": 1
+      },
+      "key_frames": 363,
+      "near_a_reference_key_frame": 352
+     },
+     "pair": 2,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_5/lcevc_5.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1/30",
+   "frames": 4803,
+   "id": "h153",
+   "in_totals": true,
+   "reference": "https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_2/lcevc_2.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "0": 15
+      },
+      "key_frames": 16,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 16
+     },
+     "displaced": false,
+     "inside_at_another_difference": 6,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-2": 3,
+       "-3": 1,
+       "0": 67,
+       "2": 2
+      },
+      "key_frames": 77,
+      "near_a_reference_key_frame": 73
+     },
+     "pair": 0,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_3/lcevc_3.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 15,
+       "1": 1
+      },
+      "key_frames": 16,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 16
+     },
+     "displaced": false,
+     "inside_at_another_difference": 6,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-1": 2,
+       "-2": 2,
+       "0": 57,
+       "1": 2
+      },
+      "key_frames": 77,
+      "near_a_reference_key_frame": 63
+     },
+     "pair": 1,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_4/lcevc_4.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 15,
+       "1": 1
+      },
+      "key_frames": 16,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 16
+     },
+     "displaced": false,
+     "inside_at_another_difference": 8,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-1": 2,
+       "0": 59,
+       "1": 5,
+       "2": 1
+      },
+      "key_frames": 78,
+      "near_a_reference_key_frame": 67
+     },
+     "pair": 2,
+     "url": "https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_5/lcevc_5.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [
+    {
+     "first": 149,
+     "frames": 3876,
+     "largest": -0.023225333333333334,
+     "largest_at": 3985,
+     "last": 4024,
+     "test": "clocks"
+    }
+   ],
+   "frame_duration": "1001/30000",
+   "frames": 4025,
+   "id": "h167",
+   "in_totals": true,
+   "reference": "https://demo.theoplayer.com/hubfs/videos/natgeo/2048p/index.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-3": 1,
+       "0": 3,
+       "1": 1,
+       "2": 1,
+       "3": 1
+      },
+      "key_frames": 34,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 7
+     },
+     "displaced": false,
+     "inside_at_another_difference": 1,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 3,
+       "2": 1
+      },
+      "key_frames": 11,
+      "near_a_reference_key_frame": 4
+     },
+     "pair": 0,
+     "url": "https://demo.theoplayer.com/hubfs/videos/natgeo/480p/index.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "-3": 1,
+       "0": 5,
+       "2": 1
+      },
+      "key_frames": 34,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 8
+     },
+     "displaced": false,
+     "inside_at_another_difference": 1,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "0": 5
+      },
+      "key_frames": 14,
+      "near_a_reference_key_frame": 6
+     },
+     "pair": 1,
+     "url": "https://demo.theoplayer.com/hubfs/videos/natgeo/720p/index.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "-3": 1,
+       "0": 6,
+       "1": 1
+      },
+      "key_frames": 34,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 8
+     },
+     "displaced": false,
+     "inside_at_another_difference": 4,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "-2": 1,
+       "0": 7,
+       "1": 1,
+       "2": 1,
+       "3": 1
+      },
+      "key_frames": 21,
+      "near_a_reference_key_frame": 11
+     },
+     "pair": 2,
+     "url": "https://demo.theoplayer.com/hubfs/videos/natgeo/1080p/index.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1001/30000",
+   "frames": 4293,
+   "id": "h346",
+   "in_totals": true,
+   "reference": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 36,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 54
+      },
+      "key_frames": 54,
+      "near_a_reference_key_frame": 54
+     },
+     "pair": 0,
+     "url": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/360p/360p.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 18,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 72
+      },
+      "key_frames": 72,
+      "near_a_reference_key_frame": 72
+     },
+     "pair": 1,
+     "url": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/480p/480p.m3u8",
+     "variant": 2
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 18
+      },
+      "key_frames": 36,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 18
+     },
+     "displaced": false,
+     "inside_at_another_difference": 0,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 54
+      },
+      "key_frames": 54,
+      "near_a_reference_key_frame": 54
+     },
+     "pair": 2,
+     "url": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8",
+     "variant": 3
+    }
+   ],
+   "seconds": "playlist-time"
+  },
+  {
+   "clock_runs": [],
+   "frame_duration": "1001/24000",
+   "frames": 3965,
+   "id": "h352",
+   "in_totals": true,
+   "reference": "https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest0/out.m3u8",
+   "rungs": [
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 15,
+       "1": 1
+      },
+      "key_frames": 34,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 16
+     },
+     "displaced": false,
+     "inside_at_another_difference": 5,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 92,
+       "1": 4,
+       "2": 1
+      },
+      "key_frames": 104,
+      "near_a_reference_key_frame": 97
+     },
+     "pair": 0,
+     "url": "https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest1/out.m3u8",
+     "variant": 1
+    },
+    {
+     "at_segment_starts": {
+      "difference_in_reference_frames": {
+       "0": 4
+      },
+      "key_frames": 24,
+      "most_frequent_difference": 0,
+      "near_a_reference_key_frame": 4
+     },
+     "displaced": false,
+     "inside_at_another_difference": 5,
+     "inside_segments": {
+      "difference_in_reference_frames": {
+       "0": 90,
+       "1": 5
+      },
+      "key_frames": 113,
+      "near_a_reference_key_frame": 95
+     },
+     "pair": 1,
+     "url": "https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/manifest2/out.m3u8",
+     "variant": 2
+    }
+   ],
+   "seconds": "playlist-time"
+  }
+ ],
+ "rungs": 49,
+ "rungs_displaced": 4,
+ "rungs_with_key_frames_inside_segments": 38
+}

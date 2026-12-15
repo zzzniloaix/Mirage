@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://test-streams.mux.dev/test_001/stream.m3u8 — 6 playlists, 0 segments read, 0 sized, 3.1 MB in 14.3 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 10 segment starts read, reference v0 234p
+0 errors, 0 warnings, 0 notes

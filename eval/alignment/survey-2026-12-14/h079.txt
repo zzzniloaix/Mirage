@@ -1,0 +1,14 @@
+[INFO]  ConformProbe: https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_singlekey/manifest.m3u8 — 8 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 0.9 MB in 113.2 s: 0 errors, 0 warnings
+
+alignment: 11 playlists, 0 segment starts read, reference v0 288p
+0 errors, 4 warnings, 0 notes
+warn  v1 480p segment boundaries differ from v0 288p by up to 180 ms
+      61 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 180 ms.
+warn  v2 1080p segment boundaries differ from v0 288p by up to 177 ms
+      70 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 177 ms.
+warn  v3 360p segment boundaries differ from v0 288p by up to 175 ms
+      66 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 175 ms.
+warn  v4 720p segment boundaries differ from v0 288p by up to 178 ms
+      64 of 184 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 178 ms.
+[tls @ 0x7ef090300] Error in the pull function.
+[tls @ 0x7ef090300] IO error: Operation timed out

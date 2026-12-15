@@ -1,0 +1,37 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/prog_index.m3u8",
+  "summary": {"variants": 3, "playlists": 3, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 4, "uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest0/stream.m3u8",
+     "declared": {"bandwidth": 70400, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "audio-0"},
+     "measured": null},
+    {"index": 1, "line": 7, "uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest1/stream.m3u8",
+     "declared": {"bandwidth": 105600, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "audio-1"},
+     "measured": null},
+    {"index": 2, "line": 10, "uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest2/stream.m3u8",
+     "declared": {"bandwidth": 139700, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "audio-2"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest0/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66.00533300000001, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest1/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66.00533300000001, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest2/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66.00533300000001, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 7, "duration": 66.00533300000001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "v1", "kind": "video", "segments": 7, "duration": 66.00533300000001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v2", "kind": "video", "segments": 7, "duration": 66.00533300000001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "3 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

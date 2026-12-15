@@ -1,0 +1,73 @@
+{
+ "cases": {
+  "h346": {
+   "distorted": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8",
+   "distorted_first_pts": 1.466733,
+   "distorted_frame_rate": "30000/1001",
+   "offset_of_equal_timestamps": 0,
+   "offset_with_the_highest_mean": 0,
+   "pairing": "the rung's frame k against the reference's frame k + o",
+   "reference": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8",
+   "reference_first_pts": 1.466733,
+   "reference_frame_rate": "30000/1001",
+   "runs": [
+    {
+     "below_5": 114,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 20.541284116468844,
+     "min": 0.0,
+     "o": -2,
+     "reference_first_frame": 0,
+     "rung_first_frame": 2
+    },
+    {
+     "below_5": 29,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 39.46522619732938,
+     "min": 0.0,
+     "o": -1,
+     "reference_first_frame": 0,
+     "rung_first_frame": 1
+    },
+    {
+     "below_5": 0,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 80.83839527299703,
+     "min": 62.160078,
+     "o": 0,
+     "reference_first_frame": 0,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 30,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 39.07732996439169,
+     "min": 0.0,
+     "o": 1,
+     "reference_first_frame": 1,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 119,
+     "exit": 0,
+     "frames": 1348,
+     "mean": 20.325517167655786,
+     "min": 0.0,
+     "o": 2,
+     "reference_first_frame": 2,
+     "rung_first_frame": 0
+    }
+   ],
+   "seconds": 45
+  }
+ },
+ "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "finished_utc": "2026-12-10T14:47:58Z",
+ "mirage_vmaf_sha256": {},
+ "model": "vmaf_v0.6.1",
+ "started_utc": "2026-12-10T14:45:53Z"
+}

@@ -381,7 +381,7 @@ inline timeline::LadderScores ad_report()
     s.model          = "vmaf_v0.6.1";
     s.model_source   = "built-in";
     s.master_url     = "http://test.invalid/ladder/master.m3u8";
-    s.master_sha256  = filehash::sha256_hex("the master's bytes");
+    s.master_sha256  = filehash::sha256_hex("the multivariant playlist's bytes");
     const std::int64_t bandwidth[] = { 1000000, 600000, 350000 };
     for (int k = 0; k < 3; ++k) {
         timeline::MasterEntry e;

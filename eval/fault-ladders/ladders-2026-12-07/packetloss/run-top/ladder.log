@@ -1,0 +1,13 @@
+[mpegts @ 0xbb2841680] Packet corrupt (stream = 0, dts = 25671000).
+[hls @ 0xbb2841900] Packet corrupt (stream = 0, dts = 25667250).
+[h264 @ 0xbb2cc4000] Reference 4 >= 4
+[h264 @ 0xbb2cc4000] error while decoding MB 50 12, bytestream 102454
+[INFO]  VMAFAnalyzer: 7968 frames  mean=92.30  min=75.91  p5=84.96  [Analysis]
+mirage_vmaf: pair 1 of 4, ../v720/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=87.08  min=8.39  p5=76.70  [Analysis]
+mirage_vmaf: pair 2 of 4, ../v540/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=73.19  min=42.86  p5=56.69  [Analysis]
+mirage_vmaf: pair 3 of 4, ../v360/out.m3u8: 7968 frame pairs scored
+[INFO]  VMAFAnalyzer: 7968 frames  mean=35.76  min=5.49  p5=14.22  [Analysis]
+mirage_vmaf: pair 4 of 4, ../v234/out.m3u8: 7968 frame pairs scored
+mirage_vmaf: 4 of 4 pairs of the ladder scored against ../v1080/out.m3u8 (top-rung), 0 entries skipped, 3 at a time; the run is complete; report written to report.json

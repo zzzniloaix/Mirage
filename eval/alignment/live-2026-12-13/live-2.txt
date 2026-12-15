@@ -1,0 +1,22 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-live-assets/player-source.m3u8 — 12 playlists, 0 segments read, 0 sized, 4.1 MB in 35.2 s: 0 errors, 0 warnings
+
+markers: none (no EXT-X-DATERANGE)
+
+alignment: 12 playlists, 9 segment starts read, reference v0 720p
+  ok    v0 720p                     901 segments   3604.000 s  0 discontinuities  media - playlist 12340.000 s
+  ok    v1 480p                     901 segments   3604.000 s  0 discontinuities  media - playlist 12340.000 s
+  ok    v2 720p                     901 segments   3604.000 s  0 discontinuities  media - playlist 12340.000 s
+  ok    v3 480p                     901 segments   3604.000 s  0 discontinuities  media - playlist 12340.000 s
+  ok    v4 720p                     901 segments   3604.000 s  0 discontinuities  media - playlist 12344.000 s
+  ok    v5 480p                     901 segments   3604.000 s  0 discontinuities  media - playlist -
+  ok    v6 720p                     901 segments   3604.000 s  0 discontinuities  media - playlist -
+  ok    v7 480p                     901 segments   3604.000 s  0 discontinuities  media - playlist -
+  ok    audio aac/und               901 segments   3604.011 s  0 discontinuities  media - playlist -
+  ok    audio opus/und              901 segments   3604.001 s  0 discontinuities  media - playlist -
+  ok    audio ac3/und               902 segments   3607.989 s  0 discontinuities  media - playlist -
+  ok    audio flac/und              902 segments   3607.989 s  0 discontinuities  media - playlist 12340.054 s
+0 errors, 0 warnings, 1 note
+note  Live playlists without PROGRAM-DATE-TIME are placed by media sequence number
+      Their sliding windows are lined up on a segment both list, assuming the same sequence number holds the same moment in each — packagers usually number renditions together, but RFC 8216 does not promise it.
+ok    12 renditions aligned
+      Same durations and discontinuities at the same times; media timestamps within 54 ms of v0 720p.

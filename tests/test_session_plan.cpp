@@ -6,7 +6,7 @@
 // (attribute(), D-078); the work order's example on a hand-built timeline;
 // its drops under design §6.3's three rules (D-077); and its fetch's files
 // in their order (D-104 (a)), on a fetch base at their paths from the
-// master's directory (D-108 (c)), their dot segments resolved (D-113 (d)),
+// multivariant playlist's directory (D-108 (c)), their dot segments resolved (D-113 (d)),
 // and their events on the media axis (D-105 (c)), on rows the test builds
 // by hand (the fetch itself is tests/test_session_fetch.cpp's).
 // Mostly on a five-rung version of testgen's ad ladder
@@ -126,7 +126,7 @@ double score(int pair, std::int64_t i)
 }
 
 // The ladder report as timeline::read_ladder_report() would give it: the
-// master's five entries, the reference v720 and four complete pairs that
+// multivariant playlist's five entries, the reference v720 and four complete pairs that
 // pair every frame, the reference's sequences as the aligner finds them.
 timeline::LadderScores ladder_report()
 {
@@ -140,7 +140,7 @@ timeline::LadderScores ladder_report()
     s.libvmaf_package_version = "1.2.4";
     s.master_url              = kMaster;
     s.master_location         = kMaster;
-    s.master_sha256           = filehash::sha256_hex("the master's bytes");
+    s.master_sha256           = filehash::sha256_hex("the multivariant playlist's bytes");
     for (int k = 0; k < kEntries; ++k) {
         timeline::MasterEntry e;
         e.index      = static_cast<std::size_t>(k);
@@ -381,7 +381,7 @@ std::vector<std::string> names_of(const timeline::Payload& p)
 
 // A rung (D-075), an object of its own or the first members of a
 // variant_span's payload: entry, uri, bandwidth, resolution and both ranks
-// of master entry `entry`.
+// of multivariant playlist entry `entry`.
 void check_rung(const Value::Object& rung, int entry, int from_top, int from_bottom)
 {
     INFO("entry " << entry);
@@ -627,9 +627,9 @@ TEST_CASE("session plan: a plan that names what the ladder doesn't have, or whos
     CHECK(refusal(t, plan_of({})) == "the session plan has no span: a session plays one span at least");
     CHECK(refusal(t, plan_of({ main, { .entry = 9, .first_seq = 3, .last_seq = 4 } })) ==
           "the session plan's spans[1] (entry 9, segments 3 to 4) plays entry 9, which isn't one of the "
-          "master's 5 entries");
+          "multivariant playlist's 5 entries");
 
-    // A sixth entry of the master that no pair scored (as a pair that failed
+    // A sixth entry of the multivariant playlist that no pair scored (as a pair that failed
     // would leave it): it has no variant on the timeline.
     std::vector<timeline::MasterEntry> six = ladder_report().entries;
     six.push_back({ .index = 5, .line = 13, .uri = "v144/index.m3u8", .url = "http://test.invalid/ladder/v144/index.m3u8",
@@ -765,7 +765,7 @@ TEST_CASE("session plan: a variant_span over each span and a variant_switch at e
     CHECK((halves[0]->ref_index == 0 && halves[0]->ref_end == 100));
     CHECK((halves[1]->ref_index == 100 && halves[1]->ref_end == 200));
 
-    // Two entries that name one playlist still switch, the master's entry
+    // Two entries that name one playlist still switch, the multivariant playlist's entry
     // being what changes (D-108 (b)): entry 5, a second entry of v360's
     // playlist at another BANDWIDTH, names variant 2 as entry 2 does, and a
     // switch from one to the other is placed on that variant.
@@ -1176,7 +1176,7 @@ TEST_CASE("session plan: the fetch's files in play order, each played variant's 
     const std::vector<Request> files = timeline::fetch_files(t, 0, kMaster, "", err);
     CHECK(err.empty());
 
-    // The master; v540's playlist and segments 0 to 2; v270's playlist and
+    // The multivariant playlist; v540's playlist and segments 0 to 2; v270's playlist and
     // segments 3 and 4; v540's segments 5 to 7, its playlist not again
     // (D-104 (a)).
     struct Want {
@@ -1211,7 +1211,7 @@ TEST_CASE("session plan: the fetch's files in play order, each played variant's 
         CHECK(files[k].error.empty());
     }
 
-    // The same paths from the master's directory, on a fetch base (design
+    // The same paths from the multivariant playlist's directory, on a fetch base (design
     // §5.7), with or without its '/'.
     const std::vector<Request> rebased = timeline::fetch_files(t, 0, kMaster, "http://127.0.0.1:9", err);
     CHECK(err.empty());
@@ -1231,15 +1231,15 @@ TEST_CASE("session plan: the fetch's files in play order, each played variant's 
     CHECK(top[1].url == url_of(0));
     CHECK(top[3].url == segment_url(0, 7));
 
-    // Refusals: no session; a URL that isn't under the master's directory.
+    // Refusals: no session; a URL that isn't under the multivariant playlist's directory.
     CHECK(timeline::fetch_files(t, 1, kMaster, "", err).empty());
     CHECK(err == "the timeline has no session 1: it has 1 session");
     CHECK(timeline::fetch_files(t, 0, "http://test.invalid/other/master.m3u8", "http://127.0.0.1:9", err).empty());
-    CHECK(err == "http://test.invalid/ladder/v540/index.m3u8 isn't under the master's directory "
+    CHECK(err == "http://test.invalid/ladder/v540/index.m3u8 isn't under the multivariant playlist's directory "
                  "http://test.invalid/other/, so it has no path to fetch from http://127.0.0.1:9 (design §5.7)");
 }
 
-TEST_CASE("session plan: fetch_url, the same path from the master's directory on a fetch base",
+TEST_CASE("session plan: fetch_url, the same path from the multivariant playlist's directory on a fetch base",
           "[timeline][session][session_plan]")
 {
     std::string err;
@@ -1249,32 +1249,32 @@ TEST_CASE("session plan: fetch_url, the same path from the master's directory on
     CHECK(err.empty());
     CHECK(timeline::fetch_url("/data/ladder/v180/ad_000.ts", "/data/ladder/master.m3u8", "", err) ==
           "/data/ladder/v180/ad_000.ts");
-    // A master's query and fragment aren't part of its directory; a
+    // A multivariant playlist's query and fragment aren't part of its directory; a
     // segment's are kept.
     CHECK(timeline::fetch_url("https://cdn.test.invalid/a/v1/s.ts?t=1", "https://cdn.test.invalid/a/m.m3u8?t=1/x",
                               base + "/", err) == "http://127.0.0.1:8080/v1/s.ts?t=1");
-    // A master in the current directory: only relative paths are under it.
+    // A multivariant playlist in the current directory: only relative paths are under it.
     CHECK(timeline::fetch_url("v1/index.m3u8", "master.m3u8", base, err) == "http://127.0.0.1:8080/v1/index.m3u8");
     CHECK(timeline::fetch_url("/abs/v1/index.m3u8", "master.m3u8", base, err).empty());
-    CHECK(err == "/abs/v1/index.m3u8 isn't under the master's directory (the current directory), so it has no "
+    CHECK(err == "/abs/v1/index.m3u8 isn't under the multivariant playlist's directory (the current directory), so it has no "
                  "path to fetch from http://127.0.0.1:8080 (design §5.7)");
     CHECK(timeline::fetch_url("/data/other/x.ts", "/data/ladder/master.m3u8", base, err).empty());
-    CHECK(contains(err, "isn't under the master's directory /data/ladder/"));
+    CHECK(contains(err, "isn't under the multivariant playlist's directory /data/ladder/"));
     CHECK(timeline::fetch_url("/data/ladder/", "/data/ladder/master.m3u8", base, err).empty());
 }
 
-TEST_CASE("session plan: fetch_url compares a URL with the master's directory once the dot segments of both "
+TEST_CASE("session plan: fetch_url compares a URL with the multivariant playlist's directory once the dot segments of both "
           "are resolved, so that one that leaves it through ../ refuses the whole fetch (D-108 (c))",
           "[timeline][session][session_plan]")
 {
     std::string err;
     const std::string base = "http://127.0.0.1:8080";
     // Where a URL holds dot segments, the checks below of its fetch at its
-    // path from the master's directory with them resolved, and of a
+    // path from the multivariant playlist's directory with them resolved, and of a
     // refusal's message that gives it resolved, pin WP11b's choice, which
     // the owner kept (D-113 (d); fetch_url(), src/SessionPlan.cpp); those of
     // a refusal alone rest on D-108 (c).
-    // A media playlist that leaves the master's directory through "../": the
+    // A media playlist that leaves the multivariant playlist's directory through "../": the
     // URL mirage_vmaf --ladder gives the entry ../other/v180/index.m3u8 of a
     // master given by an absolute path, joined to its directory as text
     // (vmafladder::resolve(), src/VMAFLadder.h), while its segments' URLs
@@ -1284,7 +1284,7 @@ TEST_CASE("session plan: fetch_url compares a URL with the master's directory on
     CHECK(timeline::fetch_url("/data/ladder/../other/v180/index.m3u8", "/data/ladder/master.m3u8", base, err)
               .empty());
     CHECK(err == "/data/ladder/../other/v180/index.m3u8 (/data/other/v180/index.m3u8 with its dot segments "
-                 "resolved) isn't under the master's directory /data/ladder/, so it has no path to fetch from "
+                 "resolved) isn't under the multivariant playlist's directory /data/ladder/, so it has no path to fetch from "
                  "http://127.0.0.1:8080 (design §5.7)");
     // One that leaves and comes back, or names a directory by ".": under it,
     // fetched at its path from it with its dot segments resolved, as the
@@ -1294,11 +1294,11 @@ TEST_CASE("session plan: fetch_url compares a URL with the master's directory on
     CHECK(err.empty());
     CHECK(timeline::fetch_url("/data/ladder/../ladder/v180/ad_000.ts", "/data/ladder/master.m3u8", base, err) ==
           "http://127.0.0.1:8080/v180/ad_000.ts");
-    // The master's own: its directory is the resolved one.
+    // The multivariant playlist's own: its directory is the resolved one.
     CHECK(timeline::fetch_url("/data/ladder/v180/ad_000.ts", "/data/x/../ladder/./master.m3u8", base, err) ==
           "http://127.0.0.1:8080/v180/ad_000.ts");
     CHECK(timeline::fetch_url("/data/x/v180/ad_000.ts", "/data/x/../ladder/master.m3u8", base, err).empty());
-    CHECK(err == "/data/x/v180/ad_000.ts isn't under the master's directory /data/ladder/, so it has no path to "
+    CHECK(err == "/data/x/v180/ad_000.ts isn't under the multivariant playlist's directory /data/ladder/, so it has no path to "
                  "fetch from http://127.0.0.1:8080 (design §5.7)");
     // An http URL's path; its host and query as they are, and a "../" at
     // the root removed, the path staying at the root (RFC 3986 §5.2.4).
@@ -1308,7 +1308,7 @@ TEST_CASE("session plan: fetch_url compares a URL with the master's directory on
                               base, err) == "http://127.0.0.1:8080/v2/s.ts?u=../x");
     CHECK(timeline::fetch_url("http://cdn.test.invalid/../a/s.ts", "http://cdn.test.invalid/a/m.m3u8", base, err) ==
           "http://127.0.0.1:8080/s.ts");
-    // Relative paths: a "../" that leaves the master's directory, the
+    // Relative paths: a "../" that leaves the multivariant playlist's directory, the
     // current directory among them, and one that stays in a directory above
     // the current one.
     CHECK(timeline::fetch_url("../v1/index.m3u8", "master.m3u8", base, err).empty());
@@ -1318,32 +1318,32 @@ TEST_CASE("session plan: fetch_url compares a URL with the master's directory on
           "http://127.0.0.1:8080/v1/index.m3u8");
     CHECK(timeline::fetch_url("../ladder/v1/s.ts", "../ladder/master.m3u8", base, err) ==
           "http://127.0.0.1:8080/v1/s.ts");
-    // A master given by a relative path whose entry leaves its directory:
+    // A multivariant playlist given by a relative path whose entry leaves its directory:
     // the entry's media playlist and its segments, which keep their dot
     // segments, its URL being a relative path (hls::resolve_uri()), start
-    // with the master's directory as text, and are outside it all the same.
+    // with the multivariant playlist's directory as text, and are outside it all the same.
     CHECK(timeline::fetch_url("beside/../ladder/v270/index.m3u8", "beside/master.m3u8", base, err).empty());
     CHECK(err == "beside/../ladder/v270/index.m3u8 (ladder/v270/index.m3u8 with its dot segments resolved) isn't "
-                 "under the master's directory beside/, so it has no path to fetch from http://127.0.0.1:8080 "
+                 "under the multivariant playlist's directory beside/, so it has no path to fetch from http://127.0.0.1:8080 "
                  "(design §5.7)");
     CHECK(timeline::fetch_url("beside/../ladder/v270/main_000.ts", "beside/master.m3u8", base, err).empty());
     // One that resolves to the current directory itself, which names no
-    // file under the master's.
+    // file under the multivariant playlist's.
     CHECK(timeline::fetch_url("a/..", "master.m3u8", base, err).empty());
-    CHECK(err == "a/.. (the current directory with its dot segments resolved) isn't under the master's directory "
+    CHECK(err == "a/.. (the current directory with its dot segments resolved) isn't under the multivariant playlist's directory "
                  "(the current directory), so it has no path to fetch from http://127.0.0.1:8080 (design §5.7)");
     // Without a fetch base, the URL as the report gives it.
     CHECK(timeline::fetch_url("/data/ladder/../other/x.ts", "/data/ladder/master.m3u8", "", err) ==
           "/data/ladder/../other/x.ts");
     CHECK(err.empty());
 
-    // Through fetch_files(): a played variant's playlist outside the master's
+    // Through fetch_files(): a played variant's playlist outside the multivariant playlist's
     // directory refuses the whole fetch, though its segments are under it.
     timeline::Timeline t = with_session(example_plan());
     t.variants[1].url = "http://test.invalid/ladder/../outside/v540/index.m3u8";
     CHECK(timeline::fetch_files(t, 0, kMaster, "http://127.0.0.1:9", err).empty());
     CHECK(err == "http://test.invalid/ladder/../outside/v540/index.m3u8 (http://test.invalid/outside/v540/index.m3u8 "
-                 "with its dot segments resolved) isn't under the master's directory http://test.invalid/ladder/, so "
+                 "with its dot segments resolved) isn't under the multivariant playlist's directory http://test.invalid/ladder/, so "
                  "it has no path to fetch from http://127.0.0.1:9 (design §5.7)");
 }
 
@@ -1402,7 +1402,7 @@ TEST_CASE("session plan: one event per fetched file on the media axis, its wall 
     timeline::Timeline t = with_session(example_plan());
     std::vector<Request> files = example_fetch(t);
     REQUIRE(files.size() == 11);
-    // The master redirected once: a row of its 302 and one of the 200 from
+    // The multivariant playlist redirected once: a row of its 302 and one of the 200 from
     // the place it was sent to, the second starting where the first ended.
     files[0].chain = { row(kMaster, 1000, 1500, 302, "Found", -1),
                        row("http://test.invalid/elsewhere/master.m3u8", 2500, 1500) };
@@ -1419,7 +1419,7 @@ TEST_CASE("session plan: one event per fetched file on the media axis, its wall 
     CHECK(net.warnings.empty());
     REQUIRE(net.events.size() == 11);
 
-    // Placed on the media axis (D-105 (c)): the master at the session's
+    // Placed on the media axis (D-105 (c)): the multivariant playlist at the session's
     // first frame; a playlist at the first frame of the first span that
     // plays its variant; a segment over its own frames.
     const std::int64_t at[]  = { 0, 0, 0, 25, 50, 75, 75, 100, 125, 150, 175 };

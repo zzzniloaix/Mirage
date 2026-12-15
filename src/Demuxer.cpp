@@ -1068,7 +1068,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
     };
     const auto t_open = Clock::now();
 
-    // HLS: a deduplicated copy of the master (HlsMaster.h), handed to the
+    // HLS: a deduplicated copy of the multivariant playlist (HlsMaster.h), handed to the
     // hls demuxer as a data: URL — its URIs are absolute, and request options
     // (rw_timeout) still reach every playlist / segment request.
     int ret = AVERROR_EXIT;   // what an open aborted before it starts reports
@@ -1080,7 +1080,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
         if (ret < 0 && !abort_io_.load()) {
             char errbuf[256];
             av_strerror(ret, errbuf, sizeof(errbuf));
-            logger::warn("Demuxer: deduplicated master failed to open ({}) — opening {} as is", errbuf, url_or_path);
+            logger::warn("Demuxer: deduplicated multivariant playlist failed to open ({}) — opening {} as is", errbuf, url_or_path);
         }
     }
     if (!opened_copy_ && !abort_io_.load())
@@ -1095,7 +1095,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
     const double open_ms = ms_since(t_open);
     logger::info("Demuxer: avformat_open_input {:.0f} ms ({} streams, {} programs{}) (t={:.3f})",
                  open_ms, fmt_ctx_->nb_streams, fmt_ctx_->nb_programs,
-                 opened_copy_ ? ", deduplicated master" : "", logger::uptime());
+                 opened_copy_ ? ", deduplicated multivariant playlist" : "", logger::uptime());
 
     const auto t_probe = Clock::now();
     ret = avformat_find_stream_info(fmt_ctx_, nullptr);
@@ -1135,7 +1135,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
 
 // Discard every stream we are not routing. HLS/DASH expose each variant as
 // its own stream, and the demuxer downloads segments for every non-discarded
-// one in parallel — without this a 24-variant master playlist fetches all
+// one in parallel — without this a 24-variant multivariant playlist fetches all
 // renditions at once and starves the selected one. The HLS demuxer re-checks
 // discard flags on each read, so updating them after a track switch is enough.
 void Demuxer::apply_stream_discard()

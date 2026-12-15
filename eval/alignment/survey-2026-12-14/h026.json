@@ -1,0 +1,48 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/angel-one.m3u8",
+  "summary": {"variants": 1, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 17, "uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-eng-0128k-aac-2c.mp4.m3u8",
+     "declared": {"bandwidth": 482170, "average_bandwidth": 282170, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "default-audio-group"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-eng-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-deu-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 59.221, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-ita-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-fra-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []},
+    {"uri": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-spa-0128k-aac-2c.mp4.m3u8", "error": null, "target_duration": 5, "segments": 15, "sized": 0, "bytes": 0, "duration": 60, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 4,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "subtitles default-text-group/English", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "subtitles default-text-group/Greek", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "subtitles default-text-group/French", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "subtitles default-text-group/Brazilian Portuguese", "kind": "subtitles", "segments": 16, "duration": 64, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.011000000000002785,
+       "probed": []},
+      {"label": "audio default-audio-group/German", "kind": "audio", "segments": 15, "duration": 59.221, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.7680000000000007,
+       "probed": []},
+      {"label": "audio default-audio-group/Italian", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio default-audio-group/French", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio default-audio-group/Spanish, Castilian", "kind": "audio", "segments": 15, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "subtitles default-text-group/English is 4.000 s longer than v0", "detail": "subtitles default-text-group/English lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/English", "v0"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/Greek is 4.000 s longer than v0", "detail": "subtitles default-text-group/Greek lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/Greek", "v0"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/French is 4.000 s longer than v0", "detail": "subtitles default-text-group/French lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/French", "v0"], "time": 60},
+      {"severity": "warning", "title": "subtitles default-text-group/Brazilian Portuguese is 4.000 s longer than v0", "detail": "subtitles default-text-group/Brazilian Portuguese lasts 1:04.000 (16 segments), v0 1:00.000 (15 segments). The end of the presentation differs by 4.000 s.", "renditions": ["subtitles default-text-group/Brazilian Portuguese", "v0"], "time": 60}
+    ]
+  }
+}

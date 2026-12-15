@@ -1,0 +1,5 @@
+mirage_vmaf timeline: variant 0 (1 of 4), https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_2/lcevc_2.m3u8: 4803 frames in 16 segments
+mirage_vmaf timeline: variant 1 (2 of 4), https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_3/lcevc_3.m3u8: 4803 frames in 16 segments
+mirage_vmaf timeline: variant 2 (3 of 4), https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_4/lcevc_4.m3u8: 4803 frames in 16 segments
+mirage_vmaf timeline: variant 3 (4 of 4), https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_5/lcevc_5.m3u8: 4803 frames in 16 segments
+mirage_vmaf timeline: 437 events on 4803 reference frames, offsets in seconds on the reference's playlist time; 50 drops on 3 curves; 0 warnings; document written to timeline.json

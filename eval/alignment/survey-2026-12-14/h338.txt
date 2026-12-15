@@ -1,0 +1,7 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/bipbop_4x3_variant.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.1 MB in 39.4 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 7 segment starts read, reference v0
+0 errors, 1 warning, 0 notes
+warn  v4 segment boundaries differ from v0 by up to 4.159 s
+      176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.159 s.
+[https @ 0x9f5dfcb40] Unexpected offset: expected 7131, got 0

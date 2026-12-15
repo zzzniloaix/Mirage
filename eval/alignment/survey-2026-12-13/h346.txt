@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8 — 4 playlists, 0 segments read, 0 sized, 2.1 MB in 7.1 s: 0 errors, 0 warnings
+
+alignment: 4 playlists, 8 segment starts read, reference v0 360p
+0 errors, 0 warnings, 0 notes

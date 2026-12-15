@@ -512,7 +512,12 @@ Report analyze_conformance(const Mpd& m, const std::vector<RepRead>& reads)
             Cell& c = row.cell(Check::FrameRate);
             c.declared = r.frame_rate > 0.0 ? r.frame_rate_text : "absent";
             double fps = 0.0;
-            for (const SegmentSeen* s : seen) fps = std::max(fps, s->read.frame_rate);
+            double resolution = 0.0;   // of the rate taken: what its timestamps' time base gives it to
+            for (const SegmentSeen* s : seen)
+                if (s->read.frame_rate > fps) {
+                    fps        = s->read.frame_rate;
+                    resolution = s->read.frame_rate_resolution;
+                }
             if (fps > 0.0) c.measured = std::format("{:.3f}", fps);
             if (fps <= 0.0) {
                 c.note = "No frame rate was measured.";
@@ -520,7 +525,7 @@ Report analyze_conformance(const Mpd& m, const std::vector<RepRead>& reads)
                 c.note = "Not declared.";
             } else {
                 c.checked = true;
-                const bool off = std::fabs(r.frame_rate - fps) > hls::kRateSlack;
+                const bool off = std::fabs(r.frame_rate - fps) > hls::kRateSlack + resolution;
                 c.sev = off ? Severity::Warning : Severity::Ok;
                 c.note = std::format("@frameRate {} ({:.3f}); the segments run at {:.3f}.", r.frame_rate_text, r.frame_rate, fps);
                 if (off)

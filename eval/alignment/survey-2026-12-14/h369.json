@@ -1,0 +1,28 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/master.m3u8",
+  "summary": {"variants": 1, "playlists": 2, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 5, "uri": "https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/video/stream.m3u8",
+     "declared": {"bandwidth": 351536, "average_bandwidth": null, "codecs": null, "resolution": "340x192", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/video/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/audio/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66.096, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 192p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 192p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0}, {"sequence": 6, "playlist_time": 60, "media_time": 60}]},
+      {"label": "audio audio/audio_und", "kind": "audio", "segments": 7, "duration": 66.096, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.021, "against_reference": 0.021, "largest_boundary_distance": 0.08000000000000007,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.021}, {"sequence": 6, "playlist_time": 60.00000000000001, "media_time": 60.021}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 21 ms of v0 192p.", "renditions": [], "time": null}
+    ]
+  }
+}

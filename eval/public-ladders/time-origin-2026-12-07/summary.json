@@ -1,0 +1,250 @@
+{
+ "cases": {
+  "pts_shift": {
+   "distorted": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000p.m3u8",
+   "ffmpeg": {
+    "below_5": 0,
+    "exit": 0,
+    "frames": 4080,
+    "mean": 97.71280750343136,
+    "min": 97.427765
+   },
+   "ladder_report_pair": {
+    "below_5": 0,
+    "failed": 0,
+    "frames": 4080,
+    "index": 2,
+    "largest_difference_from_ffmpeg": 4.999142788619793e-07,
+    "mean": 97.7128075022435,
+    "min": 97.42776500367788,
+    "paired": 4080,
+    "timestamp_origin": "common"
+   },
+   "mirage_after": {
+    "below_5": 0,
+    "distorted_start_from": "video-stream",
+    "exit": 0,
+    "failed": 0,
+    "first_pair": [
+     0,
+     0
+    ],
+    "frames": 4080,
+    "largest_difference_from_ffmpeg": 4.999142788619793e-07,
+    "mean": 97.7128075022435,
+    "min": 97.42776500367788,
+    "paired": 4080,
+    "reference_start_from": "video-stream",
+    "timestamp_origin": "input-start"
+   },
+   "mirage_before": {
+    "below_5": 5,
+    "distorted_start_from": "container",
+    "exit": 0,
+    "failed": 22,
+    "first_pair": [
+     0,
+     11
+    ],
+    "frames": 4069,
+    "largest_difference_from_ffmpeg": null,
+    "mean": 79.06046579956858,
+    "min": 0,
+    "paired": 4069,
+    "reference_start_from": "container",
+    "timestamp_origin": "input-start"
+   },
+   "reference": "https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000pb.m3u8"
+  },
+  "synthetic": {
+   "clips": "ref.ts: video alone; dis.ts: the same pictures at QP 30, its audio starting 0.48 s before its video",
+   "ffmpeg": {
+    "below_5": 0,
+    "exit": 0,
+    "frames": 100,
+    "mean": 95.99887848,
+    "min": 94.4275
+   },
+   "mirage_after": {
+    "below_5": 0,
+    "distorted_start_from": "video-stream",
+    "exit": 0,
+    "failed": 0,
+    "first_pair": [
+     0,
+     0
+    ],
+    "frames": 100,
+    "largest_difference_from_ffmpeg": 4.982935593034199e-07,
+    "mean": 95.99887848800117,
+    "min": 94.42749996014732,
+    "paired": 100,
+    "reference_start_from": "container",
+    "timestamp_origin": "input-start"
+   },
+   "mirage_before": {
+    "below_5": 6,
+    "distorted_start_from": "container",
+    "exit": 0,
+    "failed": 26,
+    "first_pair": [
+     13,
+     0
+    ],
+    "frames": 87,
+    "largest_difference_from_ffmpeg": null,
+    "mean": 12.29978182034877,
+    "min": 3.3594558110515687,
+    "paired": 87,
+    "reference_start_from": "container",
+    "timestamp_origin": "input-start"
+   }
+  },
+  "x36_hd": {
+   "distorted": "https://test-streams.mux.dev/x36xhzz/url_0/193039199_mp4_h264_aac_hd_7.m3u8",
+   "distorted_first_pts": 10.033322,
+   "distorted_frame_rate": "60",
+   "offset_of_equal_timestamps": 0,
+   "offset_with_the_highest_mean": -1,
+   "pairing": "the rung's frame k against the reference's frame k + o",
+   "reference": "https://test-streams.mux.dev/x36xhzz/url_8/193039199_mp4_h264_aac_fhd_7.m3u8",
+   "reference_first_pts": 10.033322,
+   "reference_frame_rate": "60",
+   "runs": [
+    {
+     "below_5": 4,
+     "exit": 0,
+     "frames": 2700,
+     "mean": 70.08737852666667,
+     "min": 0.0,
+     "o": -2,
+     "reference_first_frame": 0,
+     "rung_first_frame": 2
+    },
+    {
+     "below_5": 0,
+     "exit": 0,
+     "frames": 2700,
+     "mean": 85.10151909925926,
+     "min": 74.52228,
+     "o": -1,
+     "reference_first_frame": 0,
+     "rung_first_frame": 1
+    },
+    {
+     "below_5": 4,
+     "exit": 0,
+     "frames": 2700,
+     "mean": 70.13121790148149,
+     "min": 0.0,
+     "o": 0,
+     "reference_first_frame": 0,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 280,
+     "exit": 0,
+     "frames": 2700,
+     "mean": 60.50267685666666,
+     "min": 0.0,
+     "o": 1,
+     "reference_first_frame": 1,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 386,
+     "exit": 0,
+     "frames": 2700,
+     "mean": 54.08109891481482,
+     "min": 0.0,
+     "o": 2,
+     "reference_first_frame": 2,
+     "rung_first_frame": 0
+    }
+   ],
+   "seconds": 45
+  },
+  "x36_low": {
+   "distorted": "https://test-streams.mux.dev/x36xhzz/url_4/193039199_mp4_h264_aac_7.m3u8",
+   "distorted_first_pts": 10.0,
+   "distorted_frame_rate": "30",
+   "offset_of_equal_timestamps": -1.99932,
+   "offset_with_the_highest_mean": -3,
+   "pairing": "the rung's frame j against the reference's frame 2 j + o",
+   "reference": "https://test-streams.mux.dev/x36xhzz/url_8/193039199_mp4_h264_aac_fhd_7.m3u8",
+   "reference_first_pts": 10.033322,
+   "reference_frame_rate": "60",
+   "runs": [
+    {
+     "below_5": 0,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 36.14093850222222,
+     "min": 5.056226,
+     "o": -4,
+     "reference_first_frame": 0,
+     "rung_first_frame": 2
+    },
+    {
+     "below_5": 0,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 41.474472416296294,
+     "min": 21.713412,
+     "o": -3,
+     "reference_first_frame": 1,
+     "rung_first_frame": 2
+    },
+    {
+     "below_5": 6,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 35.39995616666666,
+     "min": 0.0,
+     "o": -2,
+     "reference_first_frame": 0,
+     "rung_first_frame": 1
+    },
+    {
+     "below_5": 154,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 31.26111434222222,
+     "min": 0.0,
+     "o": -1,
+     "reference_first_frame": 1,
+     "rung_first_frame": 1
+    },
+    {
+     "below_5": 203,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 28.598782857777778,
+     "min": 0.0,
+     "o": 0,
+     "reference_first_frame": 0,
+     "rung_first_frame": 0
+    },
+    {
+     "below_5": 233,
+     "exit": 0,
+     "frames": 1350,
+     "mean": 26.566250003703704,
+     "min": 0.0,
+     "o": 1,
+     "reference_first_frame": 1,
+     "rung_first_frame": 0
+    }
+   ],
+   "seconds": 45
+  }
+ },
+ "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "finished_utc": "2026-12-07T21:03:38Z",
+ "mirage_vmaf_sha256": {
+  "after": "003325737c6449723bc6a7d86181b2492c5b11fd67a3b2ffa93c0393363c199c",
+  "before": "2cf8df0d9b73948297cf9790fbf219dc711754b66eaf3f8910ffefd9cc7e8ed6"
+ },
+ "model": "vmaf_v0.6.1",
+ "started_utc": "2026-12-07T20:53:49Z"
+}

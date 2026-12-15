@@ -1,0 +1,13 @@
+ladder	mode	fault	margin_s	drops_with_a_fault_frame	events
+starved	top	starved	0.0	1	decoder/keyframe 2, playlist/segment 4
+starved	top	starved	0.5	1	decoder/keyframe 4, playlist/segment 6
+starved	mezz	starved	0.0	1	decoder/keyframe 1, playlist/segment 2
+starved	mezz	starved	0.5	1	decoder/keyframe 2, playlist/segment 3
+adlow	top	ad-low	0.0	7	decoder/keyframe 16, playlist/discontinuity 4, playlist/segment 18, scte35/ad_break 2, scte35/cue_in 2, scte35/cue_out 2
+adlow	top	ad-low	0.5	7	decoder/keyframe 18, playlist/discontinuity 4, playlist/segment 20, scte35/ad_break 2, scte35/cue_in 2, scte35/cue_out 2
+adlow	mezz	ad-low	0.0	7	decoder/keyframe 11, playlist/discontinuity 2, playlist/segment 9, scte35/ad_break 1, scte35/cue_in 1, scte35/cue_out 1
+adlow	mezz	ad-low	0.5	7	decoder/keyframe 12, playlist/discontinuity 2, playlist/segment 10, scte35/ad_break 1, scte35/cue_in 1, scte35/cue_out 1
+packetloss	top	packet-loss	0.0	1	playlist/segment 2
+packetloss	top	packet-loss	0.5	1	decoder/corrupt_packet 1, decoder/keyframe 2, playlist/segment 4
+packetloss	mezz	packet-loss	0.0	1	playlist/segment 1
+packetloss	mezz	packet-loss	0.5	1	decoder/corrupt_packet 1, decoder/keyframe 1, playlist/segment 2

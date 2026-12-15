@@ -1,0 +1,4 @@
+id	exit	seconds	stopped_at_limit	data_file	page	layout	playlist_kind	url	fetch_count	parsed_segments	processed_segments	variants
+h011	0	11.9	0	1	1	1	multivariant	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/manifest.m3u8				2
+h077	0	300.1	0	1	1	1	multivariant	https://media.axprod.net/TestVectors/Hls/protected_hls_1080p_h264_singlekey/manifest.m3u8				11
+h143	0	300.1	0	1	1	1	multivariant	https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/mvp.m3u8				10

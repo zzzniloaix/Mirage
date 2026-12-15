@@ -177,10 +177,10 @@ TEST_CASE("vmafcli::usage: lists every option", "[vmafcli]")
     CHECK(contains(u, "Exit status"));
     CHECK(contains(u, "Config file: --config FILE"));
     CHECK(contains(u, "Pairing: "));   // by timestamp (D-028)
-    CHECK(contains(u, "Ladder: --ladder reads an HLS master playlist"));   // D-029
+    CHECK(contains(u, "Ladder: --ladder reads an HLS multivariant playlist"));   // D-029
     // Which masters --ladder refuses, and their exit status.
-    CHECK(contains(u, "A master playlist is refused when its"));
-    CHECK(contains(u, "so is a master with nothing to"));
+    CHECK(contains(u, "A multivariant playlist is refused when"));
+    CHECK(contains(u, "so is a multivariant\nplaylist with nothing to"));
     CHECK(contains(u, "couldn't be read or was refused"));
     CHECK(contains(u, "The pool: --jobs pairs are scored at a time"));   // D-043 to D-047
     CHECK_FALSE(contains(u, "in the order the decoders output them"));

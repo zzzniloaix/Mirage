@@ -1,0 +1,10 @@
+none: 8 messages of the validator (4 distinct), 20 issues of hlsreport
+starved: 8 messages, 20 issues; messages that differ from none's: 0; issues that differ: 0
+adlow: 8 messages, 20 issues; messages that differ from none's: 0; issues that differ: 0
+packetloss: 8 messages, 20 issues; messages that differ from none's: 0; issues that differ: 0
+measured by the validator, per variant: peak and mean in bits per second, segments read
+  v1080/out.m3u8: none 7783952 5921103 83; starved 7833208 5919123 83; adlow 7804632 5920690 83; packetloss 7953528 5923227 83
+  v234/out.m3u8: none 219584 166536 83; starved 222592 166545 83; adlow 220336 166649 83; packetloss 220336 166509 83
+  v360/out.m3u8: none 985872 734966 83; starved 978728 735057 83; adlow 985872 735179 83; packetloss 980608 735437 83
+  v540/out.m3u8: none 2626736 1973306 83; starved 2627488 1971639 83; adlow 2666968 1810254 83; packetloss 2621472 1977442 83
+  v720/out.m3u8: none 3888968 2948723 83; starved 3930704 2951663 83; adlow 3903632 2954082 83; packetloss 3850992 2952673 83

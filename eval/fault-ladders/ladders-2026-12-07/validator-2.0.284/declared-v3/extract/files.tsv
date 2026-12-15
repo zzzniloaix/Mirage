@@ -1,0 +1,5 @@
+id	exit	seconds	stopped_at_limit	data_file	data_version	validator_version	playlist_kind	url	variants	playlists	segments	processed_segments
+h001	0	1.0	0	1	3.1	2.0.284 (2.0.284-260930)	multivariant	http://127.0.0.1:8765/none/master.m3u8	5	5	415	415
+h002	0	0.9	0	1	3.1	2.0.284 (2.0.284-260930)	multivariant	http://127.0.0.1:8765/starved/master_as_none.m3u8	5	5	415	415
+h003	0	0.9	0	1	3.1	2.0.284 (2.0.284-260930)	multivariant	http://127.0.0.1:8765/adlow/master_as_none.m3u8	5	5	415	415
+h004	0	0.9	0	1	3.1	2.0.284 (2.0.284-260930)	multivariant	http://127.0.0.1:8765/packetloss/master_as_none.m3u8	5	5	415	415

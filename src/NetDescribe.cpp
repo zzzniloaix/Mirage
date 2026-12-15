@@ -230,7 +230,7 @@ const NetRendition* NetCatalog::match(const std::string& url) const
     const NetRendition* best = nullptr;
     std::size_t best_len = 0;
     for (const auto& r : renditions) {
-        // A shared directory (all playlists next to the master) says nothing.
+        // A shared directory (all playlists next to the multivariant playlist) says nothing.
         if (r.dir.empty() || r.dir == dir_of(manifest_url)) continue;
         if (u.starts_with(r.dir) && r.dir.size() > best_len) {
             best = &r;

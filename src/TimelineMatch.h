@@ -1,6 +1,6 @@
 #pragma once
 
-// The timeline panel's document matched to the open master, its playhead, its seek decision and
+// The timeline panel's document matched to the open multivariant playlist, its playhead, its seek decision and
 // the interval a click queries, ImGui-free (eval/phase3-survey/design.md §10; DECISIONS.md
 // D-114 (b), (d)): written by WP12, the path among a playlist's equal bytes by WP12b (D-121 (d)),
 // a relative open path made absolute there by WP12c (D-124 (g) 2), the playhead not known where
@@ -13,19 +13,19 @@
 // of what the player and the document give, and for the match of a relative
 // open path the current directory, so that mirage_tests tests them (D-031):
 //
-// - The match (eval/phase3-survey/ui.md §2.3). The document's master is the
+// - The match (eval/phase3-survey/ui.md §2.3). The document's multivariant playlist is the
 //   open one when the SHA-256 of the bytes the player's ManifestParser read
 //   is the report's ladder.sha256. Its entries then correspond by their order
 //   of EXT-X-STREAM-INF when both lists are as long and each entry agrees on
 //   its BANDWIDTH and on its URL, the report's URI resolved by the player's
-//   own parser against where the player read the master, so that the same
+//   own parser against where the player read the multivariant playlist, so that the same
 //   bytes served from elsewhere still correspond; else they correspond by
 //   that URL, with a warning, the match staying one of bytes, so that the
 //   same bytes served from elsewhere match there too. ManifestParser drops
 //   an entry whose URI line doesn't follow its EXT-X-STREAM-INF at once
 //   (src/ManifestParser.cpp), where VMAFLadder allows blank lines and
 //   comments between them (src/VMAFLadder.h), so the order alone can mislead.
-//   Otherwise the master is the open one by its address, the report's
+//   Otherwise the multivariant playlist is the open one by its address, the report's
 //   ladder.location being where the player read it from or its ladder.url
 //   what the player opened; it has changed since it was scored, which a
 //   warning says, and the entries correspond by URL, each resolved by its own
@@ -51,18 +51,18 @@
 //   rung's playlist opened by a path relative to its own directory,
 //   index.m3u8 or ./index.m3u8 given to a player started there, names its
 //   rung (D-124 (g) 2, Q97 2 (b)); and the address matches above, the
-//   master's and the variant's, compare the open path and its final URL
+//   multivariant playlist's and the variant's, compare the open path and its final URL
 //   made absolute so too, besides as they were given, which a document that
 //   names a relative path matches, so that one file matches the same way
 //   whether the player was given its absolute path or a relative one
-//   (D-125 (a), Q98 (b)). So a master or a rung that the document names by
+//   (D-125 (a), Q98 (b)). So a multivariant playlist or a rung that the document names by
 //   an absolute local path, as it does where the ladder was scored from its
-//   master's absolute path, opened by a path relative to the current
+//   multivariant playlist's absolute path, opened by a path relative to the current
 //   directory, is matched by its address as by its absolute path: a rung
 //   with no warning while its bytes are unchanged and with the warning that
-//   says so once they change; the master, which its bytes match first while
+//   says so once they change; the multivariant playlist, which its bytes match first while
 //   they are unchanged, with the warning that says so once they change, its
-//   entries by URL, the open master's, which ManifestParser resolved
+//   entries by URL, the open multivariant playlist's, which ManifestParser resolved
 //   against the relative final URL, made absolute the same way before they
 //   are matched to the report's. The current directory is all the match
 //   asks of the system: nothing is looked up on disk, and a URL is compared
@@ -149,10 +149,10 @@
 //
 // What wasn't measured, and so rests on the reading above (ui.md §2.4, rule
 // 4): a discontinuity whose timestamps jump forward, fMP4 segments, and a
-// master with several variants, where the demuxer finds the segment in its
+// multivariant playlist with several variants, where the demuxer finds the segment in its
 // default stream's playlist, taken here to line up with the playing
 // variant's, as the rungs of D-069's ladders do: MEASUREMENT PENDING. So is
-// whether the player's PTS through the master equal mirage_vmaf's through
+// whether the player's PTS through the multivariant playlist equal mirage_vmaf's through
 // the media playlist, which the playhead and the seek take them to (the
 // design's R16).
 //
@@ -191,7 +191,7 @@ struct OpenStream {
     // comparing it as given, where it compares addresses (D-125 (a),
     // Q98 (b); this file's head).
     std::string path;
-    // What its ManifestParser read (src/ManifestParser.h): where the master was
+    // What its ManifestParser read (src/ManifestParser.h): where the multivariant playlist was
     // read from, after HTTP redirects, its bytes, and its EXT-X-STREAM-INF
     // entries in the parser's order, which MediaSession::playing_hls_variant()
     // indexes. All empty for an input that isn't a manifest.
@@ -204,8 +204,8 @@ struct OpenStream {
 // variants each of the player's entries plays.
 struct StreamMatch {
     enum class By : std::uint8_t {
-        MasterBytes,   // the master's bytes are the report's (ladder.sha256)
-        Address,       // the master's address is the report's, its bytes not: changed since scored
+        MasterBytes,   // the multivariant playlist's bytes are the report's (ladder.sha256)
+        Address,       // the multivariant playlist's address is the report's, its bytes not: changed since scored
         Variant,       // the open stream is one variant's own input: opened_variant
         None,          // another stream's document: the panel shows it only on the user's word
     };

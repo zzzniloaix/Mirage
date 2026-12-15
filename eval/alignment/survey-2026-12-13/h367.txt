@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/master.m3u8 — 6 playlists, 0 segments read, 0 sized, 2.8 MB in 14.8 s: 0 errors, 0 warnings
+
+alignment: 6 playlists, 10 segment starts read, reference v0 192p
+0 errors, 0 warnings, 0 notes

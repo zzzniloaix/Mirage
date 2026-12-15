@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8 — 2 playlists, 0 segments read, 0 sized, 1.0 MB in 14.2 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 3 segment starts read, reference v0 1080p
+0 errors, 1 warning, 0 notes
+warn  v1 360p segment boundaries differ from v0 1080p by up to 667 ms
+      2 of 3 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 667 ms.

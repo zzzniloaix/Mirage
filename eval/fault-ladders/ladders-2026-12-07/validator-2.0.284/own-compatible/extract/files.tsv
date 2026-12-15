@@ -1,0 +1,5 @@
+id	exit	seconds	stopped_at_limit	data_file	page	layout	playlist_kind	url	fetch_count	parsed_segments	processed_segments	variants
+h001	0	1.0	0	1	1	1	multivariant	http://127.0.0.1:8765/none/master.m3u8				7
+h002	0	1.0	0	1	1	1	multivariant	http://127.0.0.1:8765/starved/master.m3u8				7
+h003	0	1.0	0	1	1	1	multivariant	http://127.0.0.1:8765/adlow/master.m3u8				7
+h004	0	1.0	0	1	1	1	multivariant	http://127.0.0.1:8765/packetloss/master.m3u8				7

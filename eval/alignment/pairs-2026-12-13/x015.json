@@ -1,0 +1,13 @@
+{
+  "hls": "https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8",
+  "dash": "https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0", "dash": "audio eng (id en-lossless-2_0)", "paired_by": "shares 938 segment addresses", "worst": "ok", "hls_segments": 938, "dash_segments": 938, "hls_duration": 3600.0000000000396, "dash_duration": 3600.0000000000396, "shared": 938, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "ok", "title": "1 rendition agree with the MPD", "detail": "Same lengths; 1 of the pairs share their segments, each at the same time in both.", "hls": null, "dash": null, "time": null}
+  ]
+}

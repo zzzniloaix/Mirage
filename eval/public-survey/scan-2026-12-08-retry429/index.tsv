@@ -1,0 +1,8 @@
+d273	dash	1	485.2	0	1	note  segments not read: text  [ttml_eng, ttml_swe]	dash.js	https://livesim2.dashif.org/vod/testpic_2s/ttml_subs.mpd
+d304	dash	1	26.9	0	1	note  segments not read: encrypted (urn:mpeg:dash:mp4protection:2011, urn:uuid:e2719d58-a985-b3c9-781a-b030af78d30e): their contents are not decoded, the init segment's sample entries are  [A48, V300]	dash.js	https://livesim2.dashif.org/livesim2/eccp_cbcs/testpic_2s/Manifest.mpd
+d305	dash	1	27.7	0	1	note  segments not read: encrypted (urn:mpeg:dash:mp4protection:2011, urn:uuid:e2719d58-a985-b3c9-781a-b030af78d30e): their contents are not decoded, the init segment's sample entries are  [A48, V300]	dash.js	https://livesim2.dashif.org/livesim2/eccp_cenc/testpic_2s/Manifest.mpd
+d312	dash	1	698.1	0	1	      With @minBufferTime 2.000 s, delivered at 48 kb/s from the start of segment #1, segments #1–#1800 (23.66 MB, 3600.000 s of media) are not all in until 341.74 s after the last of them has finishe	dash.js	https://livesim2.dashif.org/vod/testpic_2s/audio.mpd
+d275	dash	1	797.6	0	1	note  segments not read: text  [3]	dash.js	https://livesim2.dashif.org/vod/testpic_2s/cea608_and_segs.mpd
+d271	dash	1	792.9	0	1	note  segments not read: text  [sub_eng, sub_eng_cap, sub_swe, sub_ttml_qbb, sub_nor]	dash.js	https://livesim2.dashif.org/vod/testpic_2s/multi_subs.mpd
+d276	dash	1	16.2	0	1	note  segments not read: text  [3]	dash.js	https://livesim2.dashif.org/livesim2/testpic_2s/cea608_and_segs.mpd
+d109	dash	1	1222.6	0	1	      Short by no more than 1% of the bit rate their segments need with @minBufferTime, as close as a @bandwidth taken from the encoder's bit rate, without the bytes of the segments' boxes, can come. 	shaka	https://livesim2.dashif.org/vod/testpic_2s/Manifest_trickmode.mpd

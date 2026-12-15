@@ -34,7 +34,7 @@ extern "C" {
 struct MediaSessionOptions {
     bool try_hw          = true;    // VideoToolbox HW decode (--no-hw clears it)
     bool test_bitmap_sub = false;   // QA: inject a synthetic bitmap subtitle event
-    // HLS over HTTP(S): open a copy of the master that lists each variant
+    // HLS over HTTP(S): open a copy of the multivariant playlist that lists each variant
     // playlist once when the served one repeats them (HlsMaster.h);
     // --hls-as-is clears it.
     bool hls_dedupe      = true;
@@ -65,7 +65,7 @@ public:
     // open() in two halves, so a slow (network) open can run off the render
     // thread while the current media keeps playing:
     //  * open_media — any thread: container, manifest, decoders, audio
-    //    device. Blocking (an HLS master playlist can take many seconds).
+    //    device. Blocking (an HLS multivariant playlist can take many seconds).
     //  * start — main thread, GL context current: renderer, thumbnails,
     //    scrub decoder, panel info, and the playback threads.
     // On failure either returns false with a user-facing message in `err`.
@@ -115,11 +115,11 @@ public:
     double     video_start_s = 0.0;   // video stream start_time (sidecar cue offset)
     double     timeline_start_s = 0.0;   // where the positions the UI shows count from (UiFormat.h)
     double     timeline_dur_s   = -1.0;  // the duration the UI shows, from there to the end (timeline_duration)
-    // HLS: playback opened a deduplicated copy of the master — the hls
+    // HLS: playback opened a deduplicated copy of the multivariant playlist — the hls
     // demuxer's program p is EXT-X-STREAM-INF hls_kept[p] of `manifest`.
-    // Empty: the master as served (program p = variant p).
+    // Empty: the multivariant playlist as served (program p = variant p).
     std::vector<int> hls_kept;
-    // The master copy playback opened (empty: as served), for helpers that
+    // The multivariant playlist copy playback opened (empty: as served), for helpers that
     // open the input again and must see the same stream indices.
     const std::string& hls_master() const { return hls_master_; }
     std::chrono::steady_clock::time_point started_at{};   // start(): opened, threads running
@@ -208,7 +208,7 @@ private:
     bool try_hw_ = true;
     std::atomic<bool> cancelled_{ false };
     std::atomic<bool> manifest_abort_{ false };   // the manifest fetch gives up (cancel / failed open)
-    std::string       hls_master_;                // the master copy playback opened (hls_kept), for the helpers
+    std::string       hls_master_;                // the multivariant playlist copy playback opened (hls_kept), for the helpers
     std::vector<hls::ProgramInfo> hls_programs_;  // programs of the HLS context, at start()
     std::vector<int>  hls_video_variant_;         // per stream: hls::variant_index_for, at start()
     bool              is_hls_        = false;

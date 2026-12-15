@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/first-pmt-only/index.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.4 MB in 9.4 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 3 segment starts read, reference v0
+0 errors, 0 warnings, 0 notes

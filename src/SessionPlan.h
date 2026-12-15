@@ -21,7 +21,7 @@
 //   where its last segment's ends, so that a span of a pair's distorted
 //   variant covers the reference frames its segments' frames are paired
 //   with, and a span of the reference in top-rung mode its segments' own
-//   frames. Its entry must be one of the master's and name a variant of the
+//   frames. Its entry must be one of the multivariant playlist's and name a variant of the
 //   timeline, the reference or a complete pair's distorted playlist, whose
 //   segment map wasn't refused (D-081 (c)), and every segment from its first
 //   to its last must be on the timeline; each span must start where the one
@@ -32,15 +32,15 @@
 //   `variant_span` over each span, and a `variant_switch` at the first frame
 //   of each span after the first that plays another entry than the span
 //   before it (D-108 (b)), from the rung played before to the one played
-//   from there, origin "plan". A rung is named by its master entry and URI
+//   from there, origin "plan". A rung is named by its multivariant playlist entry and URI
 //   with both BANDWIDTH ranks (D-075).
 // - Its fetch's files (fetch_files()), in the fetch's order (D-104 (a)):
-//   the master; the media playlist of each span's variant, the first time a
+//   the multivariant playlist; the media playlist of each span's variant, the first time a
 //   span plays it; and each span's segments, from its first to its last.
-//   URLs are the ladder report's, the master's and the variants' as it
+//   URLs are the ladder report's, the multivariant playlist's and the variants' as it
 //   gives them, a segment's as its playlist gives it, made absolute against
 //   where that playlist was read from; or, given a fetch base, the same
-//   paths taken from the master's directory onto it (design §5.7), so that
+//   paths taken from the multivariant playlist's directory onto it (design §5.7), so that
 //   a ladder scored from local files is fetched from a server of those files.
 //   src/SessionFetch.h fetches them.
 // - Its requests (request_events()), of the network source (design §5.7):
@@ -49,7 +49,7 @@
 //   and the chain of rows in its payload (D-104 (a)); placed on the media
 //   axis (D-105 (c)): a `segment_request` over its segment's span, a
 //   `playlist_request` at the first frame of the first span that plays its
-//   variant, the master's at the session's first frame. Its wall clock is its
+//   variant, the multivariant playlist's at the session's first frame. Its wall clock is its
 //   first row's start, in microseconds from the session's start, when its
 //   UTC anchor was sampled (D-073).
 // - Its curve and its scope (src/TimelineModel.cpp, src/TimelineQuery.cpp):
@@ -70,7 +70,7 @@
 // doesn't have (make_session()); the payloads' members and units
 // (session_events(), request_events()), which
 // docs/schema/mirage-timeline-1.schema.json types and docs/TIMELINE_FORMAT.md
-// describes; and the rebasing onto a fetch base, a URL outside the master's
+// describes; and the rebasing onto a fetch base, a URL outside the multivariant playlist's
 // directory refusing the whole fetch (fetch_url()).
 //
 // The events made here have no id yet: the caller adds them to the
@@ -92,8 +92,8 @@
 
 namespace timeline {
 
-// One span of a session's plan (D-105 (a)): a master entry, by its index
-// among the master's entries from 0 as the ladder report numbers them
+// One span of a session's plan (D-105 (a)): a multivariant playlist entry, by its index
+// among the multivariant playlist's entries from 0 as the ladder report numbers them
 // (MasterEntry::index, src/LadderReportRead.h), and the first and the last
 // media sequence numbers it plays, both included, of the media playlist
 // that entry names.
@@ -147,13 +147,13 @@ struct RequestRow {
 };
 
 // What a fetched file is to its session, which places its request on the
-// media axis (D-105 (c)): the master, at the session's first frame; a
+// media axis (D-105 (c)): the multivariant playlist, at the session's first frame; a
 // variant's media playlist, fetched once, the first time a span plays it
 // (D-104 (a)), at that span's first frame; a segment, over its own media
 // span.
 enum class FetchedFile : std::uint8_t { Master, MediaPlaylist, Segment };
 
-// One file of a session's fetch, in the fetch's order: the master, then for
+// One file of a session's fetch, in the fetch's order: the multivariant playlist, then for
 // each span of the plan its variant's media playlist, the first time a span
 // plays it, and the span's segments, one file at a time and unpaced
 // (D-104 (a)). Every row NetworkLogger made while the file was fetched is
@@ -164,7 +164,7 @@ enum class FetchedFile : std::uint8_t { Master, MediaPlaylist, Segment };
 struct Request {
     FetchedFile  kind    = FetchedFile::Master;
     int          variant = -1;           // index into Timeline::variants of a media playlist's or a
-                                         // segment's variant; -1: the master
+                                         // segment's variant; -1: the multivariant playlist
     std::optional<std::int64_t> segment; // a segment's media sequence number
     std::string  url;                    // as fetched: from the report's URLs, or the same path
                                          // rebased onto --fetch-base (design §5.7)
@@ -193,8 +193,8 @@ inline constexpr int              kPlanVersion = 1;
 //   "schema_version": 1
 //   "name": a string, the session's name (Session::name), which may be empty
 //   "spans": its spans in play order, one or more, each an object with three
-//            members, each required and no other: "entry", the master entry
-//            it plays, by its index among the master's entries from 0, as the
+//            members, each required and no other: "entry", the multivariant playlist entry
+//            it plays, by its index among the multivariant playlist's entries from 0, as the
 //            ladder report's ladder.entries[].index numbers them; "first_seq"
 //            and "last_seq", the media sequence numbers of the first and the
 //            last segment it plays, both included: integers from 0, the first
@@ -217,7 +217,7 @@ SessionPlan parse_session_plan(std::string_view text, std::string& err);
 // ── The session on the reference's frames (D-105 (a), (b)) ───────────────────
 
 // The session of `plan` on `timeline`, a ladder's timeline as build() gives
-// it, whose master's entries are `entries` (LadderScores::entries): one Span
+// it, whose multivariant playlist's entries are `entries` (LadderScores::entries): one Span
 // per span of the plan, in its order, as this file's head says, its name
 // the plan's. Its id, by which a document and --curve session:<id> name it
 // (design §7, §8), is left empty for the caller to give, and its wall clock
@@ -242,13 +242,13 @@ inline constexpr std::string_view kTypeSegmentRequest  = "segment_request";    /
 inline constexpr std::string_view kTypePlaylistRequest = "playlist_request";   // network
 
 // The player events of session `session` of `timeline` (design §5.6), the
-// master's entries being `entries`, in play order: a variant_span over each
+// multivariant playlist's entries being `entries`, in play order: a variant_span over each
 // span, and before each span after the first that plays another entry than
 // the span before it a variant_switch at its first frame (D-108 (b)). Each
 // carries the session's index, no segment, and the media key of
 // the frame it starts at; a variant_span the variant it plays, a
 // variant_switch the variant played from it. Payloads, in order, a rung
-// being an object of its entry, its URI as the master gives it, its
+// being an object of its entry, its URI as the multivariant playlist gives it, its
 // BANDWIDTH and RESOLUTION (null when absent), and the ranks of its
 // variant from the top and from the bottom (D-075; null for a variant
 // without one):
@@ -260,7 +260,7 @@ inline constexpr std::string_view kTypePlaylistRequest = "playlist_request";   /
 // No switch is made at a boundary between two spans of one entry, where
 // nothing changes, so that an attribution of the session lists no player
 // event there; two entries that name one playlist still switch, the
-// master's entry being what changes, `from` and `to` then naming the same
+// multivariant playlist's entry being what changes, `from` and `to` then naming the same
 // variant (D-108 (b)). These forms, a rung's members flat in a variant_span,
 // whose first_seq, last_seq and scored are written always, and as objects
 // in a variant_switch, a switch's Event::variant the variant played from it
@@ -275,17 +275,17 @@ std::vector<Event> session_events(const Timeline& timeline, const std::vector<Ma
 // Where the session fetch reads `url`, one of the ladder's: `url` itself
 // with an empty `fetch_base`; otherwise its part after the directory of
 // `master_url` (up to its last '/' before any '?' or '#') added to
-// `fetch_base`, with a '/' between them: with the master at /data/ladder/
+// `fetch_base`, with a '/' between them: with the multivariant playlist at /data/ladder/
 // master.m3u8 and the base http://127.0.0.1:8080, /data/ladder/v180/
 // ad_000.ts is fetched from http://127.0.0.1:8080/v180/ad_000.ts. Both URLs
 // are taken with their dot segments resolved (RFC 3986 §5.2.4), a relative
-// path keeping a leading '..', so that a URL that leaves the master's
+// path keeping a leading '..', so that a URL that leaves the multivariant playlist's
 // directory through '../' isn't under it whatever its text starts with. A
 // URL that isn't under that directory can't be rebased: `err` says so, and
 // the result is empty; otherwise `err` is empty. This rule is WP07's
 // reading of design §5.7's paths rebased onto --fetch-base, which the owner
 // kept (D-108 (c)): a ladder whose segments are on another host, or beside
-// the master's directory, can't be fetched from a base, fetch_files()
+// the multivariant playlist's directory, can't be fetched from a base, fetch_files()
 // refusing its whole fetch. The path rebased is the resolved one, and a
 // refusal's text gives the resolved URL beside the URL where the two
 // differ: both WP11b's, which the owner kept (D-113 (d);
@@ -294,7 +294,7 @@ std::string fetch_url(const std::string& url, const std::string& master_url,
                       const std::string& fetch_base, std::string& err);
 
 // The files of session `session`'s fetch, in its order, as this file's head
-// says, the rows of none of them yet: the master at `master_url`
+// says, the rows of none of them yet: the multivariant playlist at `master_url`
 // (LadderScores::master_url), each variant's media playlist at its
 // Variant::url, and each segment at its `segment` event's url, with its
 // byte range where it has one, each through fetch_url() with `fetch_base`.
@@ -314,7 +314,7 @@ struct RequestEvents {
 // One event per file of `files` (D-104 (a)), placed as this file's head says
 // (D-105 (c)), with the session's index, a segment_request its segment's
 // variant and media sequence number, a playlist_request its variant, -1 for
-// the master's, and its wall clock its first row's start. A file without a
+// the multivariant playlist's, and its wall clock its first row's start. A file without a
 // row, or whose segment, variant or session the timeline doesn't have, makes
 // no event and a warning. Times in the payloads are seconds from the
 // session's start, null where a row didn't reach them. Payloads, in order:

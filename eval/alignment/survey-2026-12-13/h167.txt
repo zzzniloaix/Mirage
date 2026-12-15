@@ -1,0 +1,10 @@
+[INFO]  ConformProbe: https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8 — 4 playlists, 0 segments read, 0 sized, 1.1 MB in 9.5 s: 0 errors, 0 warnings
+
+alignment: 4 playlists, 4 segment starts read, reference v0 480p
+0 errors, 3 warnings, 0 notes
+warn  v1 720p segment boundaries differ from v0 480p by up to 2.102 s
+      18 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.102 s.
+warn  v2 1080p segment boundaries differ from v0 480p by up to 2.069 s
+      31 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.069 s.
+warn  v3 2048p segment boundaries differ from v0 480p by up to 2.035 s
+      30 of 34 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.035 s.

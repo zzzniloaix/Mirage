@@ -1,0 +1,41 @@
+usage: mirage_hlscheck [options] <master playlist URL or path>
+
+Checks each EXT-X-STREAM-INF of an HLS master playlist against its media:
+BANDWIDTH / AVERAGE-BANDWIDTH against the peak / average segment bit rate
+(RFC 8216), CODECS against the streams' decoder configurations, RESOLUTION,
+FRAME-RATE and VIDEO-RANGE against the decoded video, CHANNELS of the audio
+renditions, and the first picture and duration of every segment read.
+Then the break markers of every variant, audio and subtitle playlist:
+EXT-X-DATERANGE, and the tags named by --marker-tag, matched by ID; a tag
+should come before the segment nearest the break, an interstitial's
+START-DATE should fall on a segment boundary.
+Encrypted segments: SAMPLE-AES / SAMPLE-AES-CTR are read without the key
+(container and timestamps, nothing decoded); AES-128 ones are only sized.
+
+options:
+  --segments N|all        segments read in full per variant playlist (default 3:
+                          the first, the last and evenly between)
+  --audio-segments N|all  per audio rendition playlist (default 1)
+  --no-sizes              size only the segments read: no request per segment,
+                          BANDWIDTH is then checked against a lower bound
+  --workers N             requests at a time (default 4)
+  --marker-tag NAME       also match this tag as a marker (without '#', e.g.
+                          EXT-X-CUE-OUT); its ID attribute, else its value,
+                          pairs it with the others; repeatable
+  --markers-only          the marker check only: playlists, no segment request
+  --align                 also check that the renditions line up: each playlist's
+                          segment timeline, discontinuities and dates against the
+                          first video playlist's, and the start timestamps in the
+                          segments against where the playlists put them (the first
+                          bytes of two segments per period, more where they differ)
+  --align-only            that check and the markers only: no segment read in full,
+                          none sized
+  --json FILE             write the report as JSON
+  --html FILE             write the report as an HTML page: self-contained, no
+                          request, opens offline in any browser
+  --quiet                 the findings only
+  --help
+
+exit status: 0 no error found, 1 errors found, 2 not checked
+Scripts should read the exit status and --json. The table and the summary
+line ("1 error, 2 warnings, ...") are for reading and may change.

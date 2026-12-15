@@ -1,0 +1,174 @@
+{
+ "after": [
+  "scan-2026-12-07-framerate",
+  "scan-2026-12-07-framerate-b"
+ ],
+ "before": [
+  "scan-2026-12-04",
+  "scan-2026-12-04-pass2"
+ ],
+ "findings_after": 4,
+ "findings_after_within_0.25_percent": 1,
+ "findings_before": 22,
+ "findings_before_within_0.25_percent": 19,
+ "manifests": [
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d072"
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d073"
+  },
+  {
+   "after": [
+    [
+     "30000/1001",
+     "25.000"
+    ]
+   ],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "30000/1001",
+     "25.000"
+    ]
+   ],
+   "id": "d234"
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d239"
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "24",
+     "24.010"
+    ],
+    [
+     "24",
+     "24.020"
+    ],
+    [
+     "24",
+     "24.040"
+    ],
+    [
+     "24",
+     "24.050"
+    ]
+   ],
+   "id": "d240"
+  },
+  {
+   "after": [
+    [
+     "15",
+     "14.737"
+    ],
+    [
+     "30",
+     "23.985"
+    ],
+    [
+     "30",
+     "29.970"
+    ]
+   ],
+   "after_scan": "scan-2026-12-07-framerate",
+   "before": [
+    [
+     "15",
+     "14.743"
+    ],
+    [
+     "30",
+     "23.978"
+    ],
+    [
+     "30",
+     "29.973"
+    ],
+    [
+     "30",
+     "30.005"
+    ]
+   ],
+   "id": "d308"
+  },
+  {
+   "after": [],
+   "after_scan": "scan-2026-12-07-framerate-b",
+   "before": [
+    [
+     "90.000",
+     "90.022"
+    ]
+   ],
+   "id": "h142"
+  }
+ ],
+ "manifests_rerun": 7,
+ "manifests_with_a_finding_after": 2,
+ "manifests_with_a_finding_before": 7
+}

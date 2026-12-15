@@ -1,0 +1,10 @@
+# The mirage_vmaf of the run in this directory (defaults-full-3ef0a5d): the program of the paper's ladder runs
+# (eval/public-ladders/run-2026-12-07/build.txt, eval/fault-ladders/ladders-2026-12-07/run_modes.txt),
+# built from 3ef0a5d95d61a542b9561cdf0a67a300cc47455d. It is the program of defaults-3000-3ef0a5d/.
+
+mirage_vmaf sha256 003325737c6449723bc6a7d86181b2492c5b11fd67a3b2ffa93c0393363c199c, built from 3ef0a5d95d61a542b9561cdf0a67a300cc47455d
+
+# The run was started from a worktree at b7bb3a7c420830af93e03a9c009eb34e4a14bda8, clean at its start and at its
+# end (plain/environment.txt, which has the same SHA-256 for the program). Between the two commits the sources
+# differ in comments alone:
+#   git diff 3ef0a5d95d61a542b9561cdf0a67a300cc47455d b7bb3a7c420830af93e03a9c009eb34e4a14bda8 -- src/

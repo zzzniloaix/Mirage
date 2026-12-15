@@ -1,0 +1,19 @@
+Apple's HTTP Live Streaming validation tools, release 2.0.284, as run on 2026-12-10
+
+disk image   HTTPLiveStreamingTools_2.0.284_Validation.dmg
+             sha256 84fa5d2a4237c5c6e791c3b94e7f0d654b537ea119f96334e4fc63adc758e8fe
+package      HTTPLiveStreamingValidationTools-2.0.284.23.pkg, in the disk image
+             pkgutil --check-signature: signed by a developer certificate issued by Apple for distribution,
+             Developer ID Installer: Apple Inc. - IS&T CST Developer (P9Z4AN7VHQ); trusted by the Apple notary
+             service; signed with a trusted timestamp on 2026-10-02 00:39:26 +0000
+tools        from the package's payload, unpacked with pkgutil --expand-full; the package was not installed,
+             and msv.py took the tools from the payload's usr/local/bin with --tool-dir
+             mediastreamvalidator  sha256 eeeefaf2fb0a9da72b25d2ab74d25f311f755259a69dde017fde88ffc8463dd3
+                                   'mediastreamvalidator: Version 2.0.284 (2.0.284-260930)'
+             hlsreport             sha256 e7d1c11d6ddf4036300cb99efe28c0e8c57e751beb9fd943b8992e274cef542e
+                                   'hlsreport: Version 2.0.284 (2.0.284-260930)'
+             msvsummary            sha256 0c7d24ba71c2d5b156e389904a26c8bc0dd815de029d0d1d0eb9d1af66b21950
+                                   'msvsummary: Version 2.0'
+             codesign --verify --strict passes on the two binaries: Developer ID Application: Apple Inc. -
+             IS&T CST Developer (P9Z4AN7VHQ)
+system       macOS 26.6.2

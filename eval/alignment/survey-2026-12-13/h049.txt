@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/sintel-fmp4-aes/master.m3u8 — 7 playlists, 0 segments read, 0 sized, 0.1 MB in 12.4 s: 0 errors, 0 warnings
+
+alignment: 7 playlists, 0 segment starts read, reference v0 110p
+0 errors, 0 warnings, 0 notes

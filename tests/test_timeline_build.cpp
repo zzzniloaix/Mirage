@@ -128,7 +128,7 @@ double score(int pair, std::int64_t i)
 }
 
 // The ladder report as timeline::read_ladder_report() would give it: the
-// master's three entries, the reference v360 and two complete pairs that pair
+// multivariant playlist's three entries, the reference v360 and two complete pairs that pair
 // every frame, the reference's sequences as the aligner finds them: a new
 // one at the ad's step back, none at its 3.04 s step forward at frame 125.
 timeline::LadderScores ad_report()
@@ -143,7 +143,7 @@ timeline::LadderScores ad_report()
     s.libvmaf_package_version = "1.2.4";
     s.master_url              = "http://test.invalid/ladder/master.m3u8";
     s.master_location         = s.master_url;
-    s.master_sha256           = filehash::sha256_hex("the master's bytes");
+    s.master_sha256           = filehash::sha256_hex("the multivariant playlist's bytes");
     const std::int64_t bandwidth[] = { 1000000, 600000, 350000 };
     const char* const  resolution[] = { "640x360", "480x270", "320x180" };
     for (int k = 0; k < 3; ++k) {
@@ -965,17 +965,17 @@ TEST_CASE("timeline::build: corrupt packets at their own frames, each with the b
     const Value* none = member(mezz_corrupt[0]->payload, "next_boundary");
     REQUIRE(none);
     CHECK(std::holds_alternative<std::monostate>(none->v));
-    // The rungs keep their ranks among the master's three.
+    // The rungs keep their ranks among the multivariant playlist's three.
     CHECK(z.variants[1].rank_from_top == 2);
     CHECK(z.variants[2].rank_from_bottom == 1);
 }
 
 // ── Variants ─────────────────────────────────────────────────────────────────
 
-TEST_CASE("timeline::build: ranks among the master's video playlists, entries sharing a playlist, "
+TEST_CASE("timeline::build: ranks among the multivariant playlist's video playlists, entries sharing a playlist, "
           "equal BANDWIDTHs (D-075, D-081 (e))", "[timeline][timeline_build]")
 {
-    // A master of seven entries: A the top rung; B named twice, its second
+    // A multivariant playlist of seven entries: A the top rung; B named twice, its second
     // entry's BANDWIDTH the higher, with its own RESOLUTION and CODECS; C and
     // E of equal BANDWIDTH; F, a video playlist whose pair didn't complete,
     // so the report has no pair of it; and an entry without video.
@@ -1883,10 +1883,10 @@ TEST_CASE("timeline::add_session: what it refuses leaves the timeline as it was"
         return err;
     };
     // make_session()'s refusals (src/SessionPlan.h), each naming what it
-    // refuses: an entry the master hasn't got, a gap between two spans
+    // refuses: an entry the multivariant playlist hasn't got, a gap between two spans
     // (D-105 (a)).
     CHECK(refusal(timeline::SessionPlan{ .spans = { { .entry = 7, .first_seq = 0, .last_seq = 7 } } }) ==
-          "the session plan's spans[0] (entry 7, segments 0 to 7) plays entry 7, which isn't one of the master's "
+          "the session plan's spans[0] (entry 7, segments 0 to 7) plays entry 7, which isn't one of the multivariant playlist's "
           "3 entries");
     CHECK(contains(refusal(timeline::SessionPlan{ .spans = { { .entry = 1, .first_seq = 0, .last_seq = 2 },
                                                             { .entry = 2, .first_seq = 4, .last_seq = 7 } } }),

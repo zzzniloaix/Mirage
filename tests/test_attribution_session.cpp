@@ -9,7 +9,7 @@
 //   ad's first segment, at offset 0 frames, and the reference's copy of it,
 //   which a session's curve lists too (D-078, D-081 (f));
 // - player: the session's variant_switch at the drop's first frame, from
-//   the control rung's master entry to the low rung's, each with its URI and
+//   the control rung's multivariant playlist entry to the low rung's, each with its URI and
 //   both its BANDWIDTH ranks (D-075, D-099 (c)), its origin the plan;
 // - network: the segment_request of the low rung's first ad segment, the
 //   file the test's server answers late, by its URL on that server and its
@@ -28,7 +28,7 @@
 // It runs the three programs as WP11a's test does (the design's P-T):
 // mirage_vmaf --ladder in top-rung mode (D-002); mirage_vmaf timeline with
 // the plan, the session's files fetched (D-104 (a)) at their paths from the
-// master's directory (--fetch-base; D-108 (c)) from tests/HttpFileServer.h's
+// multivariant playlist's directory (--fetch-base; D-108 (c)) from tests/HttpFileServer.h's
 // server of the ladder's directory, whose delay rule holds the late
 // segment's response head for kDelay, a delay of the test's own, under the
 // analyzer's 5 s network limit (D-036; the design's P-O and P-S); and
@@ -49,7 +49,7 @@
 //
 // What is asserted rests on decided rules (D-068, D-069, D-072 to D-078,
 // D-081 (f), D-092 (d), D-099 (c), D-104, D-105, D-108): reference frame
-// ranges, URIs, media sequence numbers, master entries and their ranks,
+// ranges, URIs, media sequence numbers, multivariant playlist entries and their ranks,
 // event types, tag lines, a status, a measured duration against the delay,
 // and offsets in frames; never seconds on the axis, scores, ids, a wall
 // clock's value (only that the session has its anchor, D-108 (c)) or
@@ -270,7 +270,7 @@ const SegmentLayout& segment(const Layout& layout, int index)
     return *s;
 }
 
-// A span of the session's plan (D-105 (a)): a master entry, and the first
+// A span of the session's plan (D-105 (a)): a multivariant playlist entry, and the first
 // and last media sequence numbers it plays.
 struct PlanSpan {
     int entry = 0, first_seq = 0, last_seq = 0;
@@ -279,8 +279,8 @@ struct PlanSpan {
 // The session's plan: design §9.3's, the control rung's entry for the
 // segments before the cue-out's, the low rung's for the ad's, from the
 // cue-out's segment to the one before the cue-in's, and the control rung's
-// again from the cue-in's segment to the last. The master lists the rungs in
-// synthladder::kRungs' order, so a rung's master entry is its index: entry 1
+// again from the cue-in's segment to the last. The multivariant playlist lists the rungs in
+// synthladder::kRungs' order, so a rung's multivariant playlist entry is its index: entry 1
 // (v270) for segments 0 to 2, entry 2 (v180) for 3 and 4, entry 1 for 5 to 7.
 std::vector<PlanSpan> plan_spans(const Layout& layout)
 {
@@ -306,9 +306,9 @@ std::string plan_text(const Layout& layout)
                        spans);
 }
 
-// The files the session's fetch asks for, by their paths from the master's
+// The files the session's fetch asks for, by their paths from the multivariant playlist's
 // directory, which a server of the ladder's directory answers (D-108 (c)), in
-// D-104 (a)'s order: the master; then, span by span of the plan, the media
+// D-104 (a)'s order: the multivariant playlist; then, span by span of the plan, the media
 // playlist of the rung the span plays, the first time a span plays it, and
 // the span's segments. For this plan: master.m3u8; v270/index.m3u8 and v270's
 // main_000.ts to main_002.ts; v180/index.m3u8, ad_000.ts and ad_001.ts; and
@@ -332,7 +332,7 @@ std::vector<std::string> fetch_order(const synthladder::Ladder& lad)
 
 // Rung `rung`'s two BANDWIDTH ranks among the ladder's rungs, from the top
 // and from the bottom, 1 the highest and 1 the lowest, equal BANDWIDTHs
-// sharing a rank (D-075, D-099 (c)), from the BANDWIDTHs the master gives.
+// sharing a rank (D-075, D-099 (c)), from the BANDWIDTHs the multivariant playlist gives.
 std::pair<int, int> ranks(const Layout& layout, int rung)
 {
     const std::int64_t b = layout.rungs[static_cast<std::size_t>(rung)].bandwidth;
@@ -345,8 +345,8 @@ std::pair<int, int> ranks(const Layout& layout, int rung)
 }
 
 // The variant of rung `rung` of `layout`, an index into the document's
-// variants: the one variant that the master entry `rung` alone names and
-// whose URL ends with the URI the master gives it, a rung's identity
+// variants: the one variant that the multivariant playlist entry `rung` alone names and
+// whose URL ends with the URI the multivariant playlist gives it, a rung's identity
 // (D-075); -1 when the document has none or more than one.
 int rung_variant(const timeline::Timeline& t, const Layout& layout, int rung)
 {
@@ -442,7 +442,7 @@ void check_cue_out(const Doc& d, const Attribution& a, int variant, const Layout
 }
 
 // A rung of a variant_switch's payload (src/SessionPlan.h; D-108 (c)): rung
-// `rung`'s master entry, its URI as the master gives it and its two ranks.
+// `rung`'s multivariant playlist entry, its URI as the multivariant playlist gives it and its two ranks.
 void check_rung(const Value::Object* o, const Layout& layout, int rung)
 {
     REQUIRE(o);
@@ -572,7 +572,7 @@ TEST_CASE("attribution acceptance: test 3, the work order's example on a scripte
     write_text(plan, plan_text(layout));
 
     // The low rung's first ad segment, v180/ad_000.ts by its path from the
-    // master's directory, answered late; every other file at once.
+    // multivariant playlist's directory, answered late; every other file at once.
     const SegmentLayout& ad   = segment(layout, layout.cue_out_segment);
     const std::string    late = std::format("{}/{}", layout.rungs[static_cast<std::size_t>(layout.low_rung)].name,
                                             ad.file);

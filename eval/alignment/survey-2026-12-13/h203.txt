@@ -1,0 +1,16 @@
+[INFO]  ConformProbe: https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P10_25/master_ec3.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.2 MB in 28.4 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 2 segment starts read, reference v0 480p
+0 errors, 0 warnings, 0 notes
+[tls @ 0x939048000] Error in the pull function.
+[tls @ 0x939048000] IO error: Operation timed out
+[https @ 0x938c6c000] Error reading HTTP response: Operation timed out
+[tls @ 0x939048080] Error in the pull function.
+[tls @ 0x939048080] IO error: Operation timed out
+[https @ 0x938c6c1c0] Error reading HTTP response: Operation timed out
+[tls @ 0x939048200] Error in the pull function.
+[tls @ 0x939048200] IO error: Operation timed out
+[https @ 0x938c6c2a0] Error reading HTTP response: Operation timed out
+[tls @ 0x939048100] Error in the pull function.
+[tls @ 0x939048100] IO error: Operation timed out
+[https @ 0x938c6c0e0] Error reading HTTP response: Operation timed out

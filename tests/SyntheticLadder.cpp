@@ -887,7 +887,7 @@ Ladder write_ladder(const fs::path& dir, const Spec& spec)
     }
     if (!out.error.empty()) return out;
 
-    // Sizes and bandwidths (RFC 8216 §4.3.4.2), media playlists, the master
+    // Sizes and bandwidths (RFC 8216 §4.3.4.2), media playlists, the multivariant playlist
     // once the rungs' BANDWIDTHs are in top-rung order, the layout.
     for (std::size_t r = 0; r < kRungs.size(); ++r) {
         std::vector<std::uint64_t> sizes;

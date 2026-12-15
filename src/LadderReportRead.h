@@ -22,7 +22,7 @@
 // in all, since the aligner counts every frame the analysis read of an input
 // in one of them (src/VMAFAlign.cpp, Aligner::push); each libvmaf context
 // starts at a frame of its pair, after the one before; pairs come in the
-// plan's order; every entry named is one of the master's, whose entries are
+// plan's order; every entry named is one of the multivariant playlist's, whose entries are
 // listed in its order; a failure's input is the reference or the distorted
 // one; time bases are positive; a scored frame has both PTS, as only frames
 // with a timestamp pair. A report that fails one is refused with the value
@@ -89,16 +89,16 @@ struct PairScores {
     std::vector<Sequence>     ref_sequences, dis_sequences;
 };
 
-// One EXT-X-STREAM-INF entry of the ladder's master, as the report lists it
+// One EXT-X-STREAM-INF entry of the ladder's multivariant playlist, as the report lists it
 // (ladder.entries).
 struct MasterEntry {
-    std::size_t  index = 0;                       // among the master's entries, from 0
+    std::size_t  index = 0;                       // among the multivariant playlist's entries, from 0
     std::size_t  line  = 0;                       // of its EXT-X-STREAM-INF, from 1
-    std::string  uri;                             // its URI line, as the master gives it
+    std::string  uri;                             // its URI line, as the multivariant playlist gives it
     std::string  url;                             // resolved
     std::int64_t bandwidth = 0;                   // BANDWIDTH
     std::optional<std::string> average_bandwidth, resolution, codecs,
-                               frame_rate;        // as the master gives them; nullopt: absent
+                               frame_rate;        // as the multivariant playlist gives them; nullopt: absent
     bool         video = false;
 };
 
@@ -137,12 +137,12 @@ inline constexpr int kScoresTextVersion = 1;
 // replace with placeholders before a report is committed
 // (eval/ladder/pool_check.py, eval/consistency/ladder_check.py;
 // eval/phase3-survey/design.md P-Z), so a committed copy has the digest of
-// the report it was made from. Left out: the master's URL and location, its
+// the report it was made from. Left out: the multivariant playlist's URL and location, its
 // entries' URIs and URLs, the reference's URL, each pair's two URLs, and the
 // model unless model_source is "built-in", since a model file is named by
 // its path; its SHA-256 stays. In: status, reference_mode, the model as
 // above, model_source, model_sha256, scaler, n_threads, n_subsample,
-// frame_limit, libvmaf_version, libvmaf_package_version, the master's
+// frame_limit, libvmaf_version, libvmaf_package_version, the multivariant playlist's
 // SHA-256, each entry's index, line, bandwidth, average_bandwidth,
 // resolution, codecs, frame_rate and video, the reference's entries, and for
 // each pair its index, entries, time bases, frame rates, sequences, libvmaf

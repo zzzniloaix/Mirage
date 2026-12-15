@@ -1,4 +1,4 @@
-// Ladder scoring (src/VMAFLadder.h, DECISIONS.md D-029): a master playlist's
+// Ladder scoring (src/VMAFLadder.h, DECISIONS.md D-029): a multivariant playlist's
 // entries, the pairs of each reference mode, the scoring of a synthetic
 // ladder written at run time, whose pairs must have the results of the same
 // pairs scored one by one, its pool (D-043 to D-047), and mirage_vmaf
@@ -182,7 +182,7 @@ std::string make_rung(const fs::path& dir, int w, int h, int frames = 12)
 
 // A synthetic ladder in testtemp::dir()/mirage_test_ladder, made once: rungs
 // low (96x54), mid (128x72, listed twice, with two audio groups) and top
-// (192x108), the top rung in the middle of the master, and an audio-only
+// (192x108), the top rung in the middle of the multivariant playlist, and an audio-only
 // entry whose playlist doesn't exist, since it is never opened.
 struct Ladder {
     fs::path    dir;
@@ -243,7 +243,7 @@ const LongLadder& long_ladder()
     return l;
 }
 
-// A master playlist of `uris` in its order, each a video entry with the
+// A multivariant playlist of `uris` in its order, each a video entry with the
 // BANDWIDTH after it; the highest names the top rung.
 std::string master_of(const std::vector<std::pair<std::string, int>>& uris)
 {
@@ -369,7 +369,7 @@ void check_same_pair(const VMAFResult& got, const VMAFResult& want)
 
 } // namespace
 
-// ── The master playlist ──────────────────────────────────────────────────────
+// ── The multivariant playlist ──────────────────────────────────────────────────────
 
 TEST_CASE("vmafladder::attributes: an attribute list read as fetch_streams.py reads it", "[ladder]")
 {
@@ -479,7 +479,7 @@ TEST_CASE("vmafladder::parse_master: bipbop 16x9's entries", "[ladder]")
     CHECK_FALSE(crlf.entries[0].video);   // neither RESOLUTION nor CODECS
 }
 
-TEST_CASE("vmafladder::parse_master: what isn't a master playlist it reads", "[ladder]")
+TEST_CASE("vmafladder::parse_master: what isn't a multivariant playlist it reads", "[ladder]")
 {
     const std::vector<std::pair<std::string, std::string>> cases = {
         { "", "it is empty, so it isn't an HLS playlist" },
@@ -488,10 +488,10 @@ TEST_CASE("vmafladder::parse_master: what isn't a master playlist it reads", "[l
         { "#EXT-X-STREAM-INF:BANDWIDTH=1\na.m3u8\n",
           "it doesn't start with #EXTM3U, so it isn't an HLS playlist" },
         { "#EXTM3U\n#EXT-X-VERSION:3\n",
-          "it has no EXT-X-STREAM-INF entry, so it isn't a master playlist" },
+          "it has no EXT-X-STREAM-INF entry, so it isn't a multivariant playlist" },
         { "#EXTM3U\n#EXT-X-TARGETDURATION:10\n#EXTINF:9.97,\nseg0.ts\n",
           "line 4: a URI without an EXT-X-STREAM-INF before it: a media playlist's segment? "
-          "--ladder takes a master playlist" },
+          "--ladder takes a multivariant playlist" },
         { "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\n#EXT-X-STREAM-INF:BANDWIDTH=2\nb.m3u8\n",
           "line 3: an EXT-X-STREAM-INF before the URI line of the one on line 2" },
         { "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\na.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2\n\n",
@@ -608,14 +608,14 @@ TEST_CASE("vmafladder::plan: two playlists with the highest BANDWIDTH", "[ladder
         "/d/m.m3u8");
     const Plan p = vmafladder::plan(m, "");
     REQUIRE(p.error.empty());
-    CHECK(p.reference_url == "/d/hevc.m3u8");   // the first of them in the master
+    CHECK(p.reference_url == "/d/hevc.m3u8");   // the first of them in the multivariant playlist
     CHECK(p.reference_entries == std::vector<std::size_t>{ 1 });
     REQUIRE(p.pairs.size() == 2);
     CHECK(p.pairs[1].url == "/d/avc.m3u8");
     REQUIRE(p.warnings.size() == 1);
     CHECK(p.warnings[0] == "entries 1 and 2 both have the highest BANDWIDTH, 900, and name "
                            "different playlists; the top rung is entry 1, the first of them in "
-                           "the master");
+                           "the multivariant playlist");
     CHECK(vmafladder::plan(m, "src.mov").warnings.empty());   // no top rung in mezzanine mode
 }
 
@@ -623,15 +623,15 @@ TEST_CASE("vmafladder::plan: nothing to score", "[ladder]")
 {
     const Master audio = vmafladder::parse_master(
         "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=64000,CODECS=\"mp4a.40.2\"\na.m3u8\n", "/d/m.m3u8");
-    CHECK(vmafladder::plan(audio, "").error == "no entry of the master playlist has video");
-    CHECK(vmafladder::plan(audio, "src.mov").error == "no entry of the master playlist has video");
+    CHECK(vmafladder::plan(audio, "").error == "no entry of the multivariant playlist has video");
+    CHECK(vmafladder::plan(audio, "src.mov").error == "no entry of the multivariant playlist has video");
 
     const Master one = vmafladder::parse_master(
         "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=900,RESOLUTION=2x2\nv.m3u8\n"
         "#EXT-X-STREAM-INF:BANDWIDTH=950,RESOLUTION=2x2,AUDIO=\"b\"\nv.m3u8\n",
         "/d/m.m3u8");
     const Plan top = vmafladder::plan(one, "");
-    CHECK(top.error == "the only video playlist of the master is the top rung (entries 0, 1): "
+    CHECK(top.error == "the only video playlist of the multivariant playlist is the top rung (entries 0, 1): "
                        "there is nothing to score against it");
     const Plan mz = vmafladder::plan(one, "src.mov");
     REQUIRE(mz.error.empty());
@@ -644,7 +644,7 @@ TEST_CASE("vmafladder::plan: nothing to score", "[ladder]")
     CHECK(vmafladder::plan(broken, "").reference_mode == "top-rung");
 }
 
-// ── Reading the master playlist ──────────────────────────────────────────────
+// ── Reading the multivariant playlist ──────────────────────────────────────────────
 
 TEST_CASE("vmafladder::read_master: a local file, and what isn't one to read", "[ladder]")
 {
@@ -712,8 +712,19 @@ TEST_CASE("vmafladder::score: top-rung mode, each pair as it scores on its own",
     }
     CHECK(r.pairs[1].started >= r.pairs[0].ended);   // one after the other
     CHECK(r.pairs[0].result.per_frame.size() == 12);
+    // Against the top rung the rungs pair on a common origin (D-133 (a)): on
+    // rungs that start together, the pairs of each input's own start.
+    VMAFOptions common = opts;
+    common.origin = VMAFTimeOrigin::Common;
+    check_same_pair(r.pairs[0].result, VMAFAnalyzer::analyze(l.top, l.low, common));
+    check_same_pair(r.pairs[1].result, VMAFAnalyzer::analyze(l.top, l.mid, common));
     check_same_pair(r.pairs[0].result, VMAFAnalyzer::analyze(l.top, l.low, opts));
-    check_same_pair(r.pairs[1].result, VMAFAnalyzer::analyze(l.top, l.mid, opts));
+    for (const vmafladder::PairRun& p : r.pairs) {
+        CHECK(p.result.alignment.timestamp_origin == "common");
+        CHECK(p.result.alignment.ref_start == 0.0);
+        CHECK(p.result.alignment.ref_start_from == "zero");
+        CHECK(p.result.alignment.dis_start_from == "zero");
+    }
     CHECK(r.pairs[0].result.per_frame != r.pairs[1].result.per_frame);   // two rungs, two series
 }
 
@@ -735,6 +746,7 @@ TEST_CASE("vmafladder::score: mezzanine mode, the frame limit of each pair", "[l
         INFO(k);
         CHECK(r.pairs[k].result.per_frame.size() == 5);
         CHECK(r.pairs[k].result.settings.scaler == "lanczos");
+        CHECK(r.pairs[k].result.alignment.timestamp_origin == "input-start");   // a file with its own clock
         check_same_pair(r.pairs[k].result, VMAFAnalyzer::analyze(mezzanine, rungs[k], opts));
     }
 }
@@ -772,16 +784,16 @@ TEST_CASE("vmafladder::score: a pair that can't be scored ends the run", "[ladde
     CHECK(calls == 1);
 
     const vmafladder::Result none = vmafladder::score((dir / "none.m3u8").string(), "", {});
-    CHECK(none.error == std::format("cannot read the master playlist {}: No such file or directory",
+    CHECK(none.error == std::format("cannot read the multivariant playlist {}: No such file or directory",
                                     (dir / "none.m3u8").string()));
     CHECK(none.status.empty());   // nothing scored
     CHECK(none.pairs.empty());
 
     write_text(dir / "media.m3u8", "#EXTM3U\n#EXTINF:1,\nseg.ts\n");
     const vmafladder::Result media = vmafladder::score((dir / "media.m3u8").string(), "", {});
-    CHECK(media.error == std::format("the master playlist {}: line 3: a URI without an "
+    CHECK(media.error == std::format("the multivariant playlist {}: line 3: a URI without an "
                                      "EXT-X-STREAM-INF before it: a media playlist's segment? "
-                                     "--ladder takes a master playlist",
+                                     "--ladder takes a multivariant playlist",
                                      (dir / "media.m3u8").string()));
     CHECK(media.status.empty());
     fs::remove_all(dir);
@@ -862,12 +874,12 @@ TEST_CASE("vmafladder::read_master: a server that sends nothing fails at the rea
     CHECK(s < 15.0);
 }
 
-TEST_CASE("vmafladder::score: a cancel ends a read of the master playlist that waits",
+TEST_CASE("vmafladder::score: a cancel ends a read of the multivariant playlist that waits",
           "[ladder][vmafnet]")
 {
     // As above, and a cancel 200 ms after the server has taken the
     // connection: the callback on the run's stop token ends the read, and
-    // the run, without a master to plan by, has nothing to report.
+    // the run, without a multivariant playlist to plan by, has nothing to report.
     SilentServer server;
     REQUIRE(server.ok());
     const std::string url = server.url("master.m3u8");
@@ -885,12 +897,12 @@ TEST_CASE("vmafladder::score: a cancel ends a read of the master playlist that w
     CHECK(s < 2.0);   // well before the read limit
     CHECK(r.status.empty());
     CHECK(r.error ==
-          std::format("cannot read the master playlist {}: Immediate exit requested", url));
+          std::format("cannot read the multivariant playlist {}: Immediate exit requested", url));
     CHECK(r.fetched.text.empty());
     CHECK(r.pairs.empty());
 
     // Cancelled before it starts: the read that waits ends as soon as it has
-    // gone on for 100 ms. A local master is read before a cancel can end it,
+    // gone on for 100 ms. A local multivariant playlist is read before a cancel can end it,
     // as in "a cancel keeps the complete pairs and starts no other".
     std::stop_source early;
     early.request_stop();

@@ -1,0 +1,5114 @@
+{
+ "schema": "mirage-fault-ladder",
+ "schema_version": 1,
+ "frame_rate": "24/1",
+ "segment_seconds": 4.0,
+ "segment_frames": 96,
+ "main": {
+  "start": 0.0,
+  "seconds": 300.0,
+  "segments": 75,
+  "source": "bbb_1080p24_first7200.y4m",
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "fps_num": 24,
+   "fps_den": 1,
+   "pix_fmt": "yuv420p",
+   "nb_frames": null,
+   "duration": "300.000000"
+  }
+ },
+ "ad": {
+  "start": 10.0,
+  "seconds": 32.0,
+  "segments": 8,
+  "after_main_segment": 30,
+  "source": "sintel_trailer_2k_1080p24.y4m",
+  "probe": {
+   "width": 1920,
+   "height": 1080,
+   "fps_num": 24,
+   "fps_den": 1,
+   "pix_fmt": "yuv420p",
+   "nb_frames": null,
+   "duration": "52.208333"
+  }
+ },
+ "preset": "medium",
+ "scaler": "lanczos",
+ "fault": {
+  "kind": "ad-low",
+  "rung": "v540",
+  "factor": 0.1,
+  "frames": [
+   2880,
+   3648
+  ],
+  "ad_kbps": 200
+ },
+ "rungs": [
+  {
+   "name": "v1080",
+   "playlist": "v1080/out.m3u8",
+   "width": 1920,
+   "height": 1080,
+   "kbps": 6000,
+   "target_duration": 4,
+   "bandwidth": 7804632,
+   "average_bandwidth": 5920691,
+   "codecs": "avc1.640028",
+   "main_first_pts": 11.4,
+   "ad_first_pts": 131.4,
+   "segments": [
+    {
+     "file": "main_000.ts",
+     "content": "main",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      0,
+      96
+     ],
+     "bytes": 3130764,
+     "frames_read": 96
+    },
+    {
+     "file": "main_001.ts",
+     "content": "main",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      96,
+      192
+     ],
+     "bytes": 3161596,
+     "frames_read": 96
+    },
+    {
+     "file": "main_002.ts",
+     "content": "main",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      192,
+      288
+     ],
+     "bytes": 3407124,
+     "frames_read": 96
+    },
+    {
+     "file": "main_003.ts",
+     "content": "main",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      288,
+      384
+     ],
+     "bytes": 2352444,
+     "frames_read": 96
+    },
+    {
+     "file": "main_004.ts",
+     "content": "main",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      384,
+      480
+     ],
+     "bytes": 1356796,
+     "frames_read": 96
+    },
+    {
+     "file": "main_005.ts",
+     "content": "main",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      480,
+      576
+     ],
+     "bytes": 2150908,
+     "frames_read": 96
+    },
+    {
+     "file": "main_006.ts",
+     "content": "main",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      576,
+      672
+     ],
+     "bytes": 3184156,
+     "frames_read": 96
+    },
+    {
+     "file": "main_007.ts",
+     "content": "main",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      672,
+      768
+     ],
+     "bytes": 3257664,
+     "frames_read": 96
+    },
+    {
+     "file": "main_008.ts",
+     "content": "main",
+     "index": 8,
+     "extinf": 4.0,
+     "frames": [
+      768,
+      864
+     ],
+     "bytes": 2894824,
+     "frames_read": 96
+    },
+    {
+     "file": "main_009.ts",
+     "content": "main",
+     "index": 9,
+     "extinf": 4.0,
+     "frames": [
+      864,
+      960
+     ],
+     "bytes": 2180988,
+     "frames_read": 96
+    },
+    {
+     "file": "main_010.ts",
+     "content": "main",
+     "index": 10,
+     "extinf": 4.0,
+     "frames": [
+      960,
+      1056
+     ],
+     "bytes": 2685392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_011.ts",
+     "content": "main",
+     "index": 11,
+     "extinf": 4.0,
+     "frames": [
+      1056,
+      1152
+     ],
+     "bytes": 3123056,
+     "frames_read": 96
+    },
+    {
+     "file": "main_012.ts",
+     "content": "main",
+     "index": 12,
+     "extinf": 4.0,
+     "frames": [
+      1152,
+      1248
+     ],
+     "bytes": 3078312,
+     "frames_read": 96
+    },
+    {
+     "file": "main_013.ts",
+     "content": "main",
+     "index": 13,
+     "extinf": 4.0,
+     "frames": [
+      1248,
+      1344
+     ],
+     "bytes": 3616180,
+     "frames_read": 96
+    },
+    {
+     "file": "main_014.ts",
+     "content": "main",
+     "index": 14,
+     "extinf": 4.0,
+     "frames": [
+      1344,
+      1440
+     ],
+     "bytes": 2183056,
+     "frames_read": 96
+    },
+    {
+     "file": "main_015.ts",
+     "content": "main",
+     "index": 15,
+     "extinf": 4.0,
+     "frames": [
+      1440,
+      1536
+     ],
+     "bytes": 3538912,
+     "frames_read": 96
+    },
+    {
+     "file": "main_016.ts",
+     "content": "main",
+     "index": 16,
+     "extinf": 4.0,
+     "frames": [
+      1536,
+      1632
+     ],
+     "bytes": 3266688,
+     "frames_read": 96
+    },
+    {
+     "file": "main_017.ts",
+     "content": "main",
+     "index": 17,
+     "extinf": 4.0,
+     "frames": [
+      1632,
+      1728
+     ],
+     "bytes": 2501152,
+     "frames_read": 96
+    },
+    {
+     "file": "main_018.ts",
+     "content": "main",
+     "index": 18,
+     "extinf": 4.0,
+     "frames": [
+      1728,
+      1824
+     ],
+     "bytes": 3075304,
+     "frames_read": 96
+    },
+    {
+     "file": "main_019.ts",
+     "content": "main",
+     "index": 19,
+     "extinf": 4.0,
+     "frames": [
+      1824,
+      1920
+     ],
+     "bytes": 3902316,
+     "frames_read": 96
+    },
+    {
+     "file": "main_020.ts",
+     "content": "main",
+     "index": 20,
+     "extinf": 4.0,
+     "frames": [
+      1920,
+      2016
+     ],
+     "bytes": 2611132,
+     "frames_read": 96
+    },
+    {
+     "file": "main_021.ts",
+     "content": "main",
+     "index": 21,
+     "extinf": 4.0,
+     "frames": [
+      2016,
+      2112
+     ],
+     "bytes": 2098080,
+     "frames_read": 96
+    },
+    {
+     "file": "main_022.ts",
+     "content": "main",
+     "index": 22,
+     "extinf": 4.0,
+     "frames": [
+      2112,
+      2208
+     ],
+     "bytes": 2840116,
+     "frames_read": 96
+    },
+    {
+     "file": "main_023.ts",
+     "content": "main",
+     "index": 23,
+     "extinf": 4.0,
+     "frames": [
+      2208,
+      2304
+     ],
+     "bytes": 2941448,
+     "frames_read": 96
+    },
+    {
+     "file": "main_024.ts",
+     "content": "main",
+     "index": 24,
+     "extinf": 4.0,
+     "frames": [
+      2304,
+      2400
+     ],
+     "bytes": 3124372,
+     "frames_read": 96
+    },
+    {
+     "file": "main_025.ts",
+     "content": "main",
+     "index": 25,
+     "extinf": 4.0,
+     "frames": [
+      2400,
+      2496
+     ],
+     "bytes": 2986380,
+     "frames_read": 96
+    },
+    {
+     "file": "main_026.ts",
+     "content": "main",
+     "index": 26,
+     "extinf": 4.0,
+     "frames": [
+      2496,
+      2592
+     ],
+     "bytes": 3658480,
+     "frames_read": 96
+    },
+    {
+     "file": "main_027.ts",
+     "content": "main",
+     "index": 27,
+     "extinf": 4.0,
+     "frames": [
+      2592,
+      2688
+     ],
+     "bytes": 3245068,
+     "frames_read": 96
+    },
+    {
+     "file": "main_028.ts",
+     "content": "main",
+     "index": 28,
+     "extinf": 4.0,
+     "frames": [
+      2688,
+      2784
+     ],
+     "bytes": 3098052,
+     "frames_read": 96
+    },
+    {
+     "file": "main_029.ts",
+     "content": "main",
+     "index": 29,
+     "extinf": 4.0,
+     "frames": [
+      2784,
+      2880
+     ],
+     "bytes": 3850428,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_000.ts",
+     "content": "ad",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      2880,
+      2976
+     ],
+     "bytes": 2227612,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_001.ts",
+     "content": "ad",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      2976,
+      3072
+     ],
+     "bytes": 3012512,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_002.ts",
+     "content": "ad",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      3072,
+      3168
+     ],
+     "bytes": 2517884,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_003.ts",
+     "content": "ad",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      3168,
+      3264
+     ],
+     "bytes": 3690440,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_004.ts",
+     "content": "ad",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      3264,
+      3360
+     ],
+     "bytes": 3212732,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_005.ts",
+     "content": "ad",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      3360,
+      3456
+     ],
+     "bytes": 3031124,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_006.ts",
+     "content": "ad",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      3456,
+      3552
+     ],
+     "bytes": 2720172,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_007.ts",
+     "content": "ad",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      3552,
+      3648
+     ],
+     "bytes": 2958556,
+     "frames_read": 96
+    },
+    {
+     "file": "main_030.ts",
+     "content": "main",
+     "index": 30,
+     "extinf": 4.0,
+     "frames": [
+      3648,
+      3744
+     ],
+     "bytes": 2423884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_031.ts",
+     "content": "main",
+     "index": 31,
+     "extinf": 4.0,
+     "frames": [
+      3744,
+      3840
+     ],
+     "bytes": 3091848,
+     "frames_read": 96
+    },
+    {
+     "file": "main_032.ts",
+     "content": "main",
+     "index": 32,
+     "extinf": 4.0,
+     "frames": [
+      3840,
+      3936
+     ],
+     "bytes": 2889372,
+     "frames_read": 96
+    },
+    {
+     "file": "main_033.ts",
+     "content": "main",
+     "index": 33,
+     "extinf": 4.0,
+     "frames": [
+      3936,
+      4032
+     ],
+     "bytes": 3390016,
+     "frames_read": 96
+    },
+    {
+     "file": "main_034.ts",
+     "content": "main",
+     "index": 34,
+     "extinf": 4.0,
+     "frames": [
+      4032,
+      4128
+     ],
+     "bytes": 3306168,
+     "frames_read": 96
+    },
+    {
+     "file": "main_035.ts",
+     "content": "main",
+     "index": 35,
+     "extinf": 4.0,
+     "frames": [
+      4128,
+      4224
+     ],
+     "bytes": 3371404,
+     "frames_read": 96
+    },
+    {
+     "file": "main_036.ts",
+     "content": "main",
+     "index": 36,
+     "extinf": 4.0,
+     "frames": [
+      4224,
+      4320
+     ],
+     "bytes": 2412228,
+     "frames_read": 96
+    },
+    {
+     "file": "main_037.ts",
+     "content": "main",
+     "index": 37,
+     "extinf": 4.0,
+     "frames": [
+      4320,
+      4416
+     ],
+     "bytes": 2829776,
+     "frames_read": 96
+    },
+    {
+     "file": "main_038.ts",
+     "content": "main",
+     "index": 38,
+     "extinf": 4.0,
+     "frames": [
+      4416,
+      4512
+     ],
+     "bytes": 2940884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_039.ts",
+     "content": "main",
+     "index": 39,
+     "extinf": 4.0,
+     "frames": [
+      4512,
+      4608
+     ],
+     "bytes": 2272168,
+     "frames_read": 96
+    },
+    {
+     "file": "main_040.ts",
+     "content": "main",
+     "index": 40,
+     "extinf": 4.0,
+     "frames": [
+      4608,
+      4704
+     ],
+     "bytes": 3376480,
+     "frames_read": 96
+    },
+    {
+     "file": "main_041.ts",
+     "content": "main",
+     "index": 41,
+     "extinf": 4.0,
+     "frames": [
+      4704,
+      4800
+     ],
+     "bytes": 3006308,
+     "frames_read": 96
+    },
+    {
+     "file": "main_042.ts",
+     "content": "main",
+     "index": 42,
+     "extinf": 4.0,
+     "frames": [
+      4800,
+      4896
+     ],
+     "bytes": 2933552,
+     "frames_read": 96
+    },
+    {
+     "file": "main_043.ts",
+     "content": "main",
+     "index": 43,
+     "extinf": 4.0,
+     "frames": [
+      4896,
+      4992
+     ],
+     "bytes": 3395280,
+     "frames_read": 96
+    },
+    {
+     "file": "main_044.ts",
+     "content": "main",
+     "index": 44,
+     "extinf": 4.0,
+     "frames": [
+      4992,
+      5088
+     ],
+     "bytes": 3415960,
+     "frames_read": 96
+    },
+    {
+     "file": "main_045.ts",
+     "content": "main",
+     "index": 45,
+     "extinf": 4.0,
+     "frames": [
+      5088,
+      5184
+     ],
+     "bytes": 3436076,
+     "frames_read": 96
+    },
+    {
+     "file": "main_046.ts",
+     "content": "main",
+     "index": 46,
+     "extinf": 4.0,
+     "frames": [
+      5184,
+      5280
+     ],
+     "bytes": 3759436,
+     "frames_read": 96
+    },
+    {
+     "file": "main_047.ts",
+     "content": "main",
+     "index": 47,
+     "extinf": 4.0,
+     "frames": [
+      5280,
+      5376
+     ],
+     "bytes": 1632968,
+     "frames_read": 96
+    },
+    {
+     "file": "main_048.ts",
+     "content": "main",
+     "index": 48,
+     "extinf": 4.0,
+     "frames": [
+      5376,
+      5472
+     ],
+     "bytes": 3631596,
+     "frames_read": 96
+    },
+    {
+     "file": "main_049.ts",
+     "content": "main",
+     "index": 49,
+     "extinf": 4.0,
+     "frames": [
+      5472,
+      5568
+     ],
+     "bytes": 2573532,
+     "frames_read": 96
+    },
+    {
+     "file": "main_050.ts",
+     "content": "main",
+     "index": 50,
+     "extinf": 4.0,
+     "frames": [
+      5568,
+      5664
+     ],
+     "bytes": 2613388,
+     "frames_read": 96
+    },
+    {
+     "file": "main_051.ts",
+     "content": "main",
+     "index": 51,
+     "extinf": 4.0,
+     "frames": [
+      5664,
+      5760
+     ],
+     "bytes": 2798568,
+     "frames_read": 96
+    },
+    {
+     "file": "main_052.ts",
+     "content": "main",
+     "index": 52,
+     "extinf": 4.0,
+     "frames": [
+      5760,
+      5856
+     ],
+     "bytes": 3802300,
+     "frames_read": 96
+    },
+    {
+     "file": "main_053.ts",
+     "content": "main",
+     "index": 53,
+     "extinf": 4.0,
+     "frames": [
+      5856,
+      5952
+     ],
+     "bytes": 2897644,
+     "frames_read": 96
+    },
+    {
+     "file": "main_054.ts",
+     "content": "main",
+     "index": 54,
+     "extinf": 4.0,
+     "frames": [
+      5952,
+      6048
+     ],
+     "bytes": 2970588,
+     "frames_read": 96
+    },
+    {
+     "file": "main_055.ts",
+     "content": "main",
+     "index": 55,
+     "extinf": 4.0,
+     "frames": [
+      6048,
+      6144
+     ],
+     "bytes": 2304128,
+     "frames_read": 96
+    },
+    {
+     "file": "main_056.ts",
+     "content": "main",
+     "index": 56,
+     "extinf": 4.0,
+     "frames": [
+      6144,
+      6240
+     ],
+     "bytes": 3239428,
+     "frames_read": 96
+    },
+    {
+     "file": "main_057.ts",
+     "content": "main",
+     "index": 57,
+     "extinf": 4.0,
+     "frames": [
+      6240,
+      6336
+     ],
+     "bytes": 2448324,
+     "frames_read": 96
+    },
+    {
+     "file": "main_058.ts",
+     "content": "main",
+     "index": 58,
+     "extinf": 4.0,
+     "frames": [
+      6336,
+      6432
+     ],
+     "bytes": 2947464,
+     "frames_read": 96
+    },
+    {
+     "file": "main_059.ts",
+     "content": "main",
+     "index": 59,
+     "extinf": 4.0,
+     "frames": [
+      6432,
+      6528
+     ],
+     "bytes": 3024920,
+     "frames_read": 96
+    },
+    {
+     "file": "main_060.ts",
+     "content": "main",
+     "index": 60,
+     "extinf": 4.0,
+     "frames": [
+      6528,
+      6624
+     ],
+     "bytes": 3329292,
+     "frames_read": 96
+    },
+    {
+     "file": "main_061.ts",
+     "content": "main",
+     "index": 61,
+     "extinf": 4.0,
+     "frames": [
+      6624,
+      6720
+     ],
+     "bytes": 3506388,
+     "frames_read": 96
+    },
+    {
+     "file": "main_062.ts",
+     "content": "main",
+     "index": 62,
+     "extinf": 4.0,
+     "frames": [
+      6720,
+      6816
+     ],
+     "bytes": 2713028,
+     "frames_read": 96
+    },
+    {
+     "file": "main_063.ts",
+     "content": "main",
+     "index": 63,
+     "extinf": 4.0,
+     "frames": [
+      6816,
+      6912
+     ],
+     "bytes": 2825076,
+     "frames_read": 96
+    },
+    {
+     "file": "main_064.ts",
+     "content": "main",
+     "index": 64,
+     "extinf": 4.0,
+     "frames": [
+      6912,
+      7008
+     ],
+     "bytes": 3023604,
+     "frames_read": 96
+    },
+    {
+     "file": "main_065.ts",
+     "content": "main",
+     "index": 65,
+     "extinf": 4.0,
+     "frames": [
+      7008,
+      7104
+     ],
+     "bytes": 2973220,
+     "frames_read": 96
+    },
+    {
+     "file": "main_066.ts",
+     "content": "main",
+     "index": 66,
+     "extinf": 4.0,
+     "frames": [
+      7104,
+      7200
+     ],
+     "bytes": 2709456,
+     "frames_read": 96
+    },
+    {
+     "file": "main_067.ts",
+     "content": "main",
+     "index": 67,
+     "extinf": 4.0,
+     "frames": [
+      7200,
+      7296
+     ],
+     "bytes": 3406936,
+     "frames_read": 96
+    },
+    {
+     "file": "main_068.ts",
+     "content": "main",
+     "index": 68,
+     "extinf": 4.0,
+     "frames": [
+      7296,
+      7392
+     ],
+     "bytes": 3269132,
+     "frames_read": 96
+    },
+    {
+     "file": "main_069.ts",
+     "content": "main",
+     "index": 69,
+     "extinf": 4.0,
+     "frames": [
+      7392,
+      7488
+     ],
+     "bytes": 2777512,
+     "frames_read": 96
+    },
+    {
+     "file": "main_070.ts",
+     "content": "main",
+     "index": 70,
+     "extinf": 4.0,
+     "frames": [
+      7488,
+      7584
+     ],
+     "bytes": 3416148,
+     "frames_read": 96
+    },
+    {
+     "file": "main_071.ts",
+     "content": "main",
+     "index": 71,
+     "extinf": 4.0,
+     "frames": [
+      7584,
+      7680
+     ],
+     "bytes": 2326688,
+     "frames_read": 96
+    },
+    {
+     "file": "main_072.ts",
+     "content": "main",
+     "index": 72,
+     "extinf": 4.0,
+     "frames": [
+      7680,
+      7776
+     ],
+     "bytes": 2133612,
+     "frames_read": 96
+    },
+    {
+     "file": "main_073.ts",
+     "content": "main",
+     "index": 73,
+     "extinf": 4.0,
+     "frames": [
+      7776,
+      7872
+     ],
+     "bytes": 3786884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_074.ts",
+     "content": "main",
+     "index": 74,
+     "extinf": 4.0,
+     "frames": [
+      7872,
+      7968
+     ],
+     "bytes": 2503784,
+     "frames_read": 96
+    }
+   ]
+  },
+  {
+   "name": "v720",
+   "playlist": "v720/out.m3u8",
+   "width": 1280,
+   "height": 720,
+   "kbps": 3000,
+   "target_duration": 4,
+   "bandwidth": 3903632,
+   "average_bandwidth": 2954083,
+   "codecs": "avc1.64001f",
+   "main_first_pts": 11.4,
+   "ad_first_pts": 131.4,
+   "segments": [
+    {
+     "file": "main_000.ts",
+     "content": "main",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      0,
+      96
+     ],
+     "bytes": 1487832,
+     "frames_read": 96
+    },
+    {
+     "file": "main_001.ts",
+     "content": "main",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      96,
+      192
+     ],
+     "bytes": 1728848,
+     "frames_read": 96
+    },
+    {
+     "file": "main_002.ts",
+     "content": "main",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      192,
+      288
+     ],
+     "bytes": 1670568,
+     "frames_read": 96
+    },
+    {
+     "file": "main_003.ts",
+     "content": "main",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      288,
+      384
+     ],
+     "bytes": 1229144,
+     "frames_read": 96
+    },
+    {
+     "file": "main_004.ts",
+     "content": "main",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      384,
+      480
+     ],
+     "bytes": 723424,
+     "frames_read": 96
+    },
+    {
+     "file": "main_005.ts",
+     "content": "main",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      480,
+      576
+     ],
+     "bytes": 1066148,
+     "frames_read": 96
+    },
+    {
+     "file": "main_006.ts",
+     "content": "main",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      576,
+      672
+     ],
+     "bytes": 1564348,
+     "frames_read": 96
+    },
+    {
+     "file": "main_007.ts",
+     "content": "main",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      672,
+      768
+     ],
+     "bytes": 1598376,
+     "frames_read": 96
+    },
+    {
+     "file": "main_008.ts",
+     "content": "main",
+     "index": 8,
+     "extinf": 4.0,
+     "frames": [
+      768,
+      864
+     ],
+     "bytes": 1527312,
+     "frames_read": 96
+    },
+    {
+     "file": "main_009.ts",
+     "content": "main",
+     "index": 9,
+     "extinf": 4.0,
+     "frames": [
+      864,
+      960
+     ],
+     "bytes": 1237604,
+     "frames_read": 96
+    },
+    {
+     "file": "main_010.ts",
+     "content": "main",
+     "index": 10,
+     "extinf": 4.0,
+     "frames": [
+      960,
+      1056
+     ],
+     "bytes": 1306788,
+     "frames_read": 96
+    },
+    {
+     "file": "main_011.ts",
+     "content": "main",
+     "index": 11,
+     "extinf": 4.0,
+     "frames": [
+      1056,
+      1152
+     ],
+     "bytes": 1598752,
+     "frames_read": 96
+    },
+    {
+     "file": "main_012.ts",
+     "content": "main",
+     "index": 12,
+     "extinf": 4.0,
+     "frames": [
+      1152,
+      1248
+     ],
+     "bytes": 1533140,
+     "frames_read": 96
+    },
+    {
+     "file": "main_013.ts",
+     "content": "main",
+     "index": 13,
+     "extinf": 4.0,
+     "frames": [
+      1248,
+      1344
+     ],
+     "bytes": 1951816,
+     "frames_read": 96
+    },
+    {
+     "file": "main_014.ts",
+     "content": "main",
+     "index": 14,
+     "extinf": 4.0,
+     "frames": [
+      1344,
+      1440
+     ],
+     "bytes": 834720,
+     "frames_read": 96
+    },
+    {
+     "file": "main_015.ts",
+     "content": "main",
+     "index": 15,
+     "extinf": 4.0,
+     "frames": [
+      1440,
+      1536
+     ],
+     "bytes": 1564536,
+     "frames_read": 96
+    },
+    {
+     "file": "main_016.ts",
+     "content": "main",
+     "index": 16,
+     "extinf": 4.0,
+     "frames": [
+      1536,
+      1632
+     ],
+     "bytes": 1644060,
+     "frames_read": 96
+    },
+    {
+     "file": "main_017.ts",
+     "content": "main",
+     "index": 17,
+     "extinf": 4.0,
+     "frames": [
+      1632,
+      1728
+     ],
+     "bytes": 1329912,
+     "frames_read": 96
+    },
+    {
+     "file": "main_018.ts",
+     "content": "main",
+     "index": 18,
+     "extinf": 4.0,
+     "frames": [
+      1728,
+      1824
+     ],
+     "bytes": 1570552,
+     "frames_read": 96
+    },
+    {
+     "file": "main_019.ts",
+     "content": "main",
+     "index": 19,
+     "extinf": 4.0,
+     "frames": [
+      1824,
+      1920
+     ],
+     "bytes": 1948056,
+     "frames_read": 96
+    },
+    {
+     "file": "main_020.ts",
+     "content": "main",
+     "index": 20,
+     "extinf": 4.0,
+     "frames": [
+      1920,
+      2016
+     ],
+     "bytes": 1359052,
+     "frames_read": 96
+    },
+    {
+     "file": "main_021.ts",
+     "content": "main",
+     "index": 21,
+     "extinf": 4.0,
+     "frames": [
+      2016,
+      2112
+     ],
+     "bytes": 986060,
+     "frames_read": 96
+    },
+    {
+     "file": "main_022.ts",
+     "content": "main",
+     "index": 22,
+     "extinf": 4.0,
+     "frames": [
+      2112,
+      2208
+     ],
+     "bytes": 1353788,
+     "frames_read": 96
+    },
+    {
+     "file": "main_023.ts",
+     "content": "main",
+     "index": 23,
+     "extinf": 4.0,
+     "frames": [
+      2208,
+      2304
+     ],
+     "bytes": 1390260,
+     "frames_read": 96
+    },
+    {
+     "file": "main_024.ts",
+     "content": "main",
+     "index": 24,
+     "extinf": 4.0,
+     "frames": [
+      2304,
+      2400
+     ],
+     "bytes": 1593112,
+     "frames_read": 96
+    },
+    {
+     "file": "main_025.ts",
+     "content": "main",
+     "index": 25,
+     "extinf": 4.0,
+     "frames": [
+      2400,
+      2496
+     ],
+     "bytes": 1487268,
+     "frames_read": 96
+    },
+    {
+     "file": "main_026.ts",
+     "content": "main",
+     "index": 26,
+     "extinf": 4.0,
+     "frames": [
+      2496,
+      2592
+     ],
+     "bytes": 1810816,
+     "frames_read": 96
+    },
+    {
+     "file": "main_027.ts",
+     "content": "main",
+     "index": 27,
+     "extinf": 4.0,
+     "frames": [
+      2592,
+      2688
+     ],
+     "bytes": 1666244,
+     "frames_read": 96
+    },
+    {
+     "file": "main_028.ts",
+     "content": "main",
+     "index": 28,
+     "extinf": 4.0,
+     "frames": [
+      2688,
+      2784
+     ],
+     "bytes": 1559460,
+     "frames_read": 96
+    },
+    {
+     "file": "main_029.ts",
+     "content": "main",
+     "index": 29,
+     "extinf": 4.0,
+     "frames": [
+      2784,
+      2880
+     ],
+     "bytes": 1951440,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_000.ts",
+     "content": "ad",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      2880,
+      2976
+     ],
+     "bytes": 1094536,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_001.ts",
+     "content": "ad",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      2976,
+      3072
+     ],
+     "bytes": 1545360,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_002.ts",
+     "content": "ad",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      3072,
+      3168
+     ],
+     "bytes": 1211472,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_003.ts",
+     "content": "ad",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      3168,
+      3264
+     ],
+     "bytes": 1897860,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_004.ts",
+     "content": "ad",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      3264,
+      3360
+     ],
+     "bytes": 1614544,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_005.ts",
+     "content": "ad",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      3360,
+      3456
+     ],
+     "bytes": 1467528,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_006.ts",
+     "content": "ad",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      3456,
+      3552
+     ],
+     "bytes": 1240612,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_007.ts",
+     "content": "ad",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      3552,
+      3648
+     ],
+     "bytes": 1474108,
+     "frames_read": 96
+    },
+    {
+     "file": "main_030.ts",
+     "content": "main",
+     "index": 30,
+     "extinf": 4.0,
+     "frames": [
+      3648,
+      3744
+     ],
+     "bytes": 1172932,
+     "frames_read": 96
+    },
+    {
+     "file": "main_031.ts",
+     "content": "main",
+     "index": 31,
+     "extinf": 4.0,
+     "frames": [
+      3744,
+      3840
+     ],
+     "bytes": 1361496,
+     "frames_read": 96
+    },
+    {
+     "file": "main_032.ts",
+     "content": "main",
+     "index": 32,
+     "extinf": 4.0,
+     "frames": [
+      3840,
+      3936
+     ],
+     "bytes": 1531448,
+     "frames_read": 96
+    },
+    {
+     "file": "main_033.ts",
+     "content": "main",
+     "index": 33,
+     "extinf": 4.0,
+     "frames": [
+      3936,
+      4032
+     ],
+     "bytes": 1729600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_034.ts",
+     "content": "main",
+     "index": 34,
+     "extinf": 4.0,
+     "frames": [
+      4032,
+      4128
+     ],
+     "bytes": 1685044,
+     "frames_read": 96
+    },
+    {
+     "file": "main_035.ts",
+     "content": "main",
+     "index": 35,
+     "extinf": 4.0,
+     "frames": [
+      4128,
+      4224
+     ],
+     "bytes": 1723020,
+     "frames_read": 96
+    },
+    {
+     "file": "main_036.ts",
+     "content": "main",
+     "index": 36,
+     "extinf": 4.0,
+     "frames": [
+      4224,
+      4320
+     ],
+     "bytes": 1218240,
+     "frames_read": 96
+    },
+    {
+     "file": "main_037.ts",
+     "content": "main",
+     "index": 37,
+     "extinf": 4.0,
+     "frames": [
+      4320,
+      4416
+     ],
+     "bytes": 1420340,
+     "frames_read": 96
+    },
+    {
+     "file": "main_038.ts",
+     "content": "main",
+     "index": 38,
+     "extinf": 4.0,
+     "frames": [
+      4416,
+      4512
+     ],
+     "bytes": 1425792,
+     "frames_read": 96
+    },
+    {
+     "file": "main_039.ts",
+     "content": "main",
+     "index": 39,
+     "extinf": 4.0,
+     "frames": [
+      4512,
+      4608
+     ],
+     "bytes": 1071600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_040.ts",
+     "content": "main",
+     "index": 40,
+     "extinf": 4.0,
+     "frames": [
+      4608,
+      4704
+     ],
+     "bytes": 1648384,
+     "frames_read": 96
+    },
+    {
+     "file": "main_041.ts",
+     "content": "main",
+     "index": 41,
+     "extinf": 4.0,
+     "frames": [
+      4704,
+      4800
+     ],
+     "bytes": 1418084,
+     "frames_read": 96
+    },
+    {
+     "file": "main_042.ts",
+     "content": "main",
+     "index": 42,
+     "extinf": 4.0,
+     "frames": [
+      4800,
+      4896
+     ],
+     "bytes": 1514340,
+     "frames_read": 96
+    },
+    {
+     "file": "main_043.ts",
+     "content": "main",
+     "index": 43,
+     "extinf": 4.0,
+     "frames": [
+      4896,
+      4992
+     ],
+     "bytes": 1599128,
+     "frames_read": 96
+    },
+    {
+     "file": "main_044.ts",
+     "content": "main",
+     "index": 44,
+     "extinf": 4.0,
+     "frames": [
+      4992,
+      5088
+     ],
+     "bytes": 1680908,
+     "frames_read": 96
+    },
+    {
+     "file": "main_045.ts",
+     "content": "main",
+     "index": 45,
+     "extinf": 4.0,
+     "frames": [
+      5088,
+      5184
+     ],
+     "bytes": 1771712,
+     "frames_read": 96
+    },
+    {
+     "file": "main_046.ts",
+     "content": "main",
+     "index": 46,
+     "extinf": 4.0,
+     "frames": [
+      5184,
+      5280
+     ],
+     "bytes": 1872668,
+     "frames_read": 96
+    },
+    {
+     "file": "main_047.ts",
+     "content": "main",
+     "index": 47,
+     "extinf": 4.0,
+     "frames": [
+      5280,
+      5376
+     ],
+     "bytes": 836600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_048.ts",
+     "content": "main",
+     "index": 48,
+     "extinf": 4.0,
+     "frames": [
+      5376,
+      5472
+     ],
+     "bytes": 1834316,
+     "frames_read": 96
+    },
+    {
+     "file": "main_049.ts",
+     "content": "main",
+     "index": 49,
+     "extinf": 4.0,
+     "frames": [
+      5472,
+      5568
+     ],
+     "bytes": 1303404,
+     "frames_read": 96
+    },
+    {
+     "file": "main_050.ts",
+     "content": "main",
+     "index": 50,
+     "extinf": 4.0,
+     "frames": [
+      5568,
+      5664
+     ],
+     "bytes": 1370708,
+     "frames_read": 96
+    },
+    {
+     "file": "main_051.ts",
+     "content": "main",
+     "index": 51,
+     "extinf": 4.0,
+     "frames": [
+      5664,
+      5760
+     ],
+     "bytes": 1403984,
+     "frames_read": 96
+    },
+    {
+     "file": "main_052.ts",
+     "content": "main",
+     "index": 52,
+     "extinf": 4.0,
+     "frames": [
+      5760,
+      5856
+     ],
+     "bytes": 1899740,
+     "frames_read": 96
+    },
+    {
+     "file": "main_053.ts",
+     "content": "main",
+     "index": 53,
+     "extinf": 4.0,
+     "frames": [
+      5856,
+      5952
+     ],
+     "bytes": 1488584,
+     "frames_read": 96
+    },
+    {
+     "file": "main_054.ts",
+     "content": "main",
+     "index": 54,
+     "extinf": 4.0,
+     "frames": [
+      5952,
+      6048
+     ],
+     "bytes": 1451924,
+     "frames_read": 96
+    },
+    {
+     "file": "main_055.ts",
+     "content": "main",
+     "index": 55,
+     "extinf": 4.0,
+     "frames": [
+      6048,
+      6144
+     ],
+     "bytes": 1134392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_056.ts",
+     "content": "main",
+     "index": 56,
+     "extinf": 4.0,
+     "frames": [
+      6144,
+      6240
+     ],
+     "bytes": 1660604,
+     "frames_read": 96
+    },
+    {
+     "file": "main_057.ts",
+     "content": "main",
+     "index": 57,
+     "extinf": 4.0,
+     "frames": [
+      6240,
+      6336
+     ],
+     "bytes": 1243244,
+     "frames_read": 96
+    },
+    {
+     "file": "main_058.ts",
+     "content": "main",
+     "index": 58,
+     "extinf": 4.0,
+     "frames": [
+      6336,
+      6432
+     ],
+     "bytes": 1447036,
+     "frames_read": 96
+    },
+    {
+     "file": "main_059.ts",
+     "content": "main",
+     "index": 59,
+     "extinf": 4.0,
+     "frames": [
+      6432,
+      6528
+     ],
+     "bytes": 1418836,
+     "frames_read": 96
+    },
+    {
+     "file": "main_060.ts",
+     "content": "main",
+     "index": 60,
+     "extinf": 4.0,
+     "frames": [
+      6528,
+      6624
+     ],
+     "bytes": 1687864,
+     "frames_read": 96
+    },
+    {
+     "file": "main_061.ts",
+     "content": "main",
+     "index": 61,
+     "extinf": 4.0,
+     "frames": [
+      6624,
+      6720
+     ],
+     "bytes": 1692188,
+     "frames_read": 96
+    },
+    {
+     "file": "main_062.ts",
+     "content": "main",
+     "index": 62,
+     "extinf": 4.0,
+     "frames": [
+      6720,
+      6816
+     ],
+     "bytes": 1368452,
+     "frames_read": 96
+    },
+    {
+     "file": "main_063.ts",
+     "content": "main",
+     "index": 63,
+     "extinf": 4.0,
+     "frames": [
+      6816,
+      6912
+     ],
+     "bytes": 1551188,
+     "frames_read": 96
+    },
+    {
+     "file": "main_064.ts",
+     "content": "main",
+     "index": 64,
+     "extinf": 4.0,
+     "frames": [
+      6912,
+      7008
+     ],
+     "bytes": 1582396,
+     "frames_read": 96
+    },
+    {
+     "file": "main_065.ts",
+     "content": "main",
+     "index": 65,
+     "extinf": 4.0,
+     "frames": [
+      7008,
+      7104
+     ],
+     "bytes": 1376160,
+     "frames_read": 96
+    },
+    {
+     "file": "main_066.ts",
+     "content": "main",
+     "index": 66,
+     "extinf": 4.0,
+     "frames": [
+      7104,
+      7200
+     ],
+     "bytes": 1416204,
+     "frames_read": 96
+    },
+    {
+     "file": "main_067.ts",
+     "content": "main",
+     "index": 67,
+     "extinf": 4.0,
+     "frames": [
+      7200,
+      7296
+     ],
+     "bytes": 1729788,
+     "frames_read": 96
+    },
+    {
+     "file": "main_068.ts",
+     "content": "main",
+     "index": 68,
+     "extinf": 4.0,
+     "frames": [
+      7296,
+      7392
+     ],
+     "bytes": 1557580,
+     "frames_read": 96
+    },
+    {
+     "file": "main_069.ts",
+     "content": "main",
+     "index": 69,
+     "extinf": 4.0,
+     "frames": [
+      7392,
+      7488
+     ],
+     "bytes": 1479184,
+     "frames_read": 96
+    },
+    {
+     "file": "main_070.ts",
+     "content": "main",
+     "index": 70,
+     "extinf": 4.0,
+     "frames": [
+      7488,
+      7584
+     ],
+     "bytes": 1647820,
+     "frames_read": 96
+    },
+    {
+     "file": "main_071.ts",
+     "content": "main",
+     "index": 71,
+     "extinf": 4.0,
+     "frames": [
+      7584,
+      7680
+     ],
+     "bytes": 1146988,
+     "frames_read": 96
+    },
+    {
+     "file": "main_072.ts",
+     "content": "main",
+     "index": 72,
+     "extinf": 4.0,
+     "frames": [
+      7680,
+      7776
+     ],
+     "bytes": 1062952,
+     "frames_read": 96
+    },
+    {
+     "file": "main_073.ts",
+     "content": "main",
+     "index": 73,
+     "extinf": 4.0,
+     "frames": [
+      7776,
+      7872
+     ],
+     "bytes": 1913840,
+     "frames_read": 96
+    },
+    {
+     "file": "main_074.ts",
+     "content": "main",
+     "index": 74,
+     "extinf": 4.0,
+     "frames": [
+      7872,
+      7968
+     ],
+     "bytes": 1224256,
+     "frames_read": 96
+    }
+   ]
+  },
+  {
+   "name": "v540",
+   "playlist": "v540/out.m3u8",
+   "width": 960,
+   "height": 540,
+   "kbps": 2000,
+   "target_duration": 4,
+   "bandwidth": 2666968,
+   "average_bandwidth": 1810255,
+   "codecs": "avc1.64001f",
+   "main_first_pts": 11.4,
+   "ad_first_pts": 131.4,
+   "segments": [
+    {
+     "file": "main_000.ts",
+     "content": "main",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      0,
+      96
+     ],
+     "bytes": 1042836,
+     "frames_read": 96
+    },
+    {
+     "file": "main_001.ts",
+     "content": "main",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      96,
+      192
+     ],
+     "bytes": 1138716,
+     "frames_read": 96
+    },
+    {
+     "file": "main_002.ts",
+     "content": "main",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      192,
+      288
+     ],
+     "bytes": 1108448,
+     "frames_read": 96
+    },
+    {
+     "file": "main_003.ts",
+     "content": "main",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      288,
+      384
+     ],
+     "bytes": 841864,
+     "frames_read": 96
+    },
+    {
+     "file": "main_004.ts",
+     "content": "main",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      384,
+      480
+     ],
+     "bytes": 459848,
+     "frames_read": 96
+    },
+    {
+     "file": "main_005.ts",
+     "content": "main",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      480,
+      576
+     ],
+     "bytes": 728312,
+     "frames_read": 96
+    },
+    {
+     "file": "main_006.ts",
+     "content": "main",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      576,
+      672
+     ],
+     "bytes": 1060132,
+     "frames_read": 96
+    },
+    {
+     "file": "main_007.ts",
+     "content": "main",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      672,
+      768
+     ],
+     "bytes": 1106192,
+     "frames_read": 96
+    },
+    {
+     "file": "main_008.ts",
+     "content": "main",
+     "index": 8,
+     "extinf": 4.0,
+     "frames": [
+      768,
+      864
+     ],
+     "bytes": 1040392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_009.ts",
+     "content": "main",
+     "index": 9,
+     "extinf": 4.0,
+     "frames": [
+      864,
+      960
+     ],
+     "bytes": 847880,
+     "frames_read": 96
+    },
+    {
+     "file": "main_010.ts",
+     "content": "main",
+     "index": 10,
+     "extinf": 4.0,
+     "frames": [
+      960,
+      1056
+     ],
+     "bytes": 912928,
+     "frames_read": 96
+    },
+    {
+     "file": "main_011.ts",
+     "content": "main",
+     "index": 11,
+     "extinf": 4.0,
+     "frames": [
+      1056,
+      1152
+     ],
+     "bytes": 1084384,
+     "frames_read": 96
+    },
+    {
+     "file": "main_012.ts",
+     "content": "main",
+     "index": 12,
+     "extinf": 4.0,
+     "frames": [
+      1152,
+      1248
+     ],
+     "bytes": 1097920,
+     "frames_read": 96
+    },
+    {
+     "file": "main_013.ts",
+     "content": "main",
+     "index": 13,
+     "extinf": 4.0,
+     "frames": [
+      1248,
+      1344
+     ],
+     "bytes": 1214668,
+     "frames_read": 96
+    },
+    {
+     "file": "main_014.ts",
+     "content": "main",
+     "index": 14,
+     "extinf": 4.0,
+     "frames": [
+      1344,
+      1440
+     ],
+     "bytes": 481092,
+     "frames_read": 96
+    },
+    {
+     "file": "main_015.ts",
+     "content": "main",
+     "index": 15,
+     "extinf": 4.0,
+     "frames": [
+      1440,
+      1536
+     ],
+     "bytes": 990384,
+     "frames_read": 96
+    },
+    {
+     "file": "main_016.ts",
+     "content": "main",
+     "index": 16,
+     "extinf": 4.0,
+     "frames": [
+      1536,
+      1632
+     ],
+     "bytes": 1107696,
+     "frames_read": 96
+    },
+    {
+     "file": "main_017.ts",
+     "content": "main",
+     "index": 17,
+     "extinf": 4.0,
+     "frames": [
+      1632,
+      1728
+     ],
+     "bytes": 898828,
+     "frames_read": 96
+    },
+    {
+     "file": "main_018.ts",
+     "content": "main",
+     "index": 18,
+     "extinf": 4.0,
+     "frames": [
+      1728,
+      1824
+     ],
+     "bytes": 1046596,
+     "frames_read": 96
+    },
+    {
+     "file": "main_019.ts",
+     "content": "main",
+     "index": 19,
+     "extinf": 4.0,
+     "frames": [
+      1824,
+      1920
+     ],
+     "bytes": 1291936,
+     "frames_read": 96
+    },
+    {
+     "file": "main_020.ts",
+     "content": "main",
+     "index": 20,
+     "extinf": 4.0,
+     "frames": [
+      1920,
+      2016
+     ],
+     "bytes": 932292,
+     "frames_read": 96
+    },
+    {
+     "file": "main_021.ts",
+     "content": "main",
+     "index": 21,
+     "extinf": 4.0,
+     "frames": [
+      2016,
+      2112
+     ],
+     "bytes": 603668,
+     "frames_read": 96
+    },
+    {
+     "file": "main_022.ts",
+     "content": "main",
+     "index": 22,
+     "extinf": 4.0,
+     "frames": [
+      2112,
+      2208
+     ],
+     "bytes": 948648,
+     "frames_read": 96
+    },
+    {
+     "file": "main_023.ts",
+     "content": "main",
+     "index": 23,
+     "extinf": 4.0,
+     "frames": [
+      2208,
+      2304
+     ],
+     "bytes": 878900,
+     "frames_read": 96
+    },
+    {
+     "file": "main_024.ts",
+     "content": "main",
+     "index": 24,
+     "extinf": 4.0,
+     "frames": [
+      2304,
+      2400
+     ],
+     "bytes": 1037948,
+     "frames_read": 96
+    },
+    {
+     "file": "main_025.ts",
+     "content": "main",
+     "index": 25,
+     "extinf": 4.0,
+     "frames": [
+      2400,
+      2496
+     ],
+     "bytes": 1069908,
+     "frames_read": 96
+    },
+    {
+     "file": "main_026.ts",
+     "content": "main",
+     "index": 26,
+     "extinf": 4.0,
+     "frames": [
+      2496,
+      2592
+     ],
+     "bytes": 1233280,
+     "frames_read": 96
+    },
+    {
+     "file": "main_027.ts",
+     "content": "main",
+     "index": 27,
+     "extinf": 4.0,
+     "frames": [
+      2592,
+      2688
+     ],
+     "bytes": 1071036,
+     "frames_read": 96
+    },
+    {
+     "file": "main_028.ts",
+     "content": "main",
+     "index": 28,
+     "extinf": 4.0,
+     "frames": [
+      2688,
+      2784
+     ],
+     "bytes": 1027044,
+     "frames_read": 96
+    },
+    {
+     "file": "main_029.ts",
+     "content": "main",
+     "index": 29,
+     "extinf": 4.0,
+     "frames": [
+      2784,
+      2880
+     ],
+     "bytes": 1333484,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_000.ts",
+     "content": "ad",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      2880,
+      2976
+     ],
+     "bytes": 84600,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_001.ts",
+     "content": "ad",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      2976,
+      3072
+     ],
+     "bytes": 106972,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_002.ts",
+     "content": "ad",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      3072,
+      3168
+     ],
+     "bytes": 84788,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_003.ts",
+     "content": "ad",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      3168,
+      3264
+     ],
+     "bytes": 136488,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_004.ts",
+     "content": "ad",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      3264,
+      3360
+     ],
+     "bytes": 126712,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_005.ts",
+     "content": "ad",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      3360,
+      3456
+     ],
+     "bytes": 101708,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_006.ts",
+     "content": "ad",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      3456,
+      3552
+     ],
+     "bytes": 82532,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_007.ts",
+     "content": "ad",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      3552,
+      3648
+     ],
+     "bytes": 72380,
+     "frames_read": 96
+    },
+    {
+     "file": "main_030.ts",
+     "content": "main",
+     "index": 30,
+     "extinf": 4.0,
+     "frames": [
+      3648,
+      3744
+     ],
+     "bytes": 770800,
+     "frames_read": 96
+    },
+    {
+     "file": "main_031.ts",
+     "content": "main",
+     "index": 31,
+     "extinf": 4.0,
+     "frames": [
+      3744,
+      3840
+     ],
+     "bytes": 900144,
+     "frames_read": 96
+    },
+    {
+     "file": "main_032.ts",
+     "content": "main",
+     "index": 32,
+     "extinf": 4.0,
+     "frames": [
+      3840,
+      3936
+     ],
+     "bytes": 1024600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_033.ts",
+     "content": "main",
+     "index": 33,
+     "extinf": 4.0,
+     "frames": [
+      3936,
+      4032
+     ],
+     "bytes": 1141348,
+     "frames_read": 96
+    },
+    {
+     "file": "main_034.ts",
+     "content": "main",
+     "index": 34,
+     "extinf": 4.0,
+     "frames": [
+      4032,
+      4128
+     ],
+     "bytes": 1154508,
+     "frames_read": 96
+    },
+    {
+     "file": "main_035.ts",
+     "content": "main",
+     "index": 35,
+     "extinf": 4.0,
+     "frames": [
+      4128,
+      4224
+     ],
+     "bytes": 1159396,
+     "frames_read": 96
+    },
+    {
+     "file": "main_036.ts",
+     "content": "main",
+     "index": 36,
+     "extinf": 4.0,
+     "frames": [
+      4224,
+      4320
+     ],
+     "bytes": 814040,
+     "frames_read": 96
+    },
+    {
+     "file": "main_037.ts",
+     "content": "main",
+     "index": 37,
+     "extinf": 4.0,
+     "frames": [
+      4320,
+      4416
+     ],
+     "bytes": 957484,
+     "frames_read": 96
+    },
+    {
+     "file": "main_038.ts",
+     "content": "main",
+     "index": 38,
+     "extinf": 4.0,
+     "frames": [
+      4416,
+      4512
+     ],
+     "bytes": 948836,
+     "frames_read": 96
+    },
+    {
+     "file": "main_039.ts",
+     "content": "main",
+     "index": 39,
+     "extinf": 4.0,
+     "frames": [
+      4512,
+      4608
+     ],
+     "bytes": 673228,
+     "frames_read": 96
+    },
+    {
+     "file": "main_040.ts",
+     "content": "main",
+     "index": 40,
+     "extinf": 4.0,
+     "frames": [
+      4608,
+      4704
+     ],
+     "bytes": 1143228,
+     "frames_read": 96
+    },
+    {
+     "file": "main_041.ts",
+     "content": "main",
+     "index": 41,
+     "extinf": 4.0,
+     "frames": [
+      4704,
+      4800
+     ],
+     "bytes": 946768,
+     "frames_read": 96
+    },
+    {
+     "file": "main_042.ts",
+     "content": "main",
+     "index": 42,
+     "extinf": 4.0,
+     "frames": [
+      4800,
+      4896
+     ],
+     "bytes": 1013884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_043.ts",
+     "content": "main",
+     "index": 43,
+     "extinf": 4.0,
+     "frames": [
+      4896,
+      4992
+     ],
+     "bytes": 1055620,
+     "frames_read": 96
+    },
+    {
+     "file": "main_044.ts",
+     "content": "main",
+     "index": 44,
+     "extinf": 4.0,
+     "frames": [
+      4992,
+      5088
+     ],
+     "bytes": 1117660,
+     "frames_read": 96
+    },
+    {
+     "file": "main_045.ts",
+     "content": "main",
+     "index": 45,
+     "extinf": 4.0,
+     "frames": [
+      5088,
+      5184
+     ],
+     "bytes": 1184588,
+     "frames_read": 96
+    },
+    {
+     "file": "main_046.ts",
+     "content": "main",
+     "index": 46,
+     "extinf": 4.0,
+     "frames": [
+      5184,
+      5280
+     ],
+     "bytes": 1228204,
+     "frames_read": 96
+    },
+    {
+     "file": "main_047.ts",
+     "content": "main",
+     "index": 47,
+     "extinf": 4.0,
+     "frames": [
+      5280,
+      5376
+     ],
+     "bytes": 572648,
+     "frames_read": 96
+    },
+    {
+     "file": "main_048.ts",
+     "content": "main",
+     "index": 48,
+     "extinf": 4.0,
+     "frames": [
+      5376,
+      5472
+     ],
+     "bytes": 1252832,
+     "frames_read": 96
+    },
+    {
+     "file": "main_049.ts",
+     "content": "main",
+     "index": 49,
+     "extinf": 4.0,
+     "frames": [
+      5472,
+      5568
+     ],
+     "bytes": 886044,
+     "frames_read": 96
+    },
+    {
+     "file": "main_050.ts",
+     "content": "main",
+     "index": 50,
+     "extinf": 4.0,
+     "frames": [
+      5568,
+      5664
+     ],
+     "bytes": 884164,
+     "frames_read": 96
+    },
+    {
+     "file": "main_051.ts",
+     "content": "main",
+     "index": 51,
+     "extinf": 4.0,
+     "frames": [
+      5664,
+      5760
+     ],
+     "bytes": 943948,
+     "frames_read": 96
+    },
+    {
+     "file": "main_052.ts",
+     "content": "main",
+     "index": 52,
+     "extinf": 4.0,
+     "frames": [
+      5760,
+      5856
+     ],
+     "bytes": 1268436,
+     "frames_read": 96
+    },
+    {
+     "file": "main_053.ts",
+     "content": "main",
+     "index": 53,
+     "extinf": 4.0,
+     "frames": [
+      5856,
+      5952
+     ],
+     "bytes": 1017080,
+     "frames_read": 96
+    },
+    {
+     "file": "main_054.ts",
+     "content": "main",
+     "index": 54,
+     "extinf": 4.0,
+     "frames": [
+      5952,
+      6048
+     ],
+     "bytes": 969140,
+     "frames_read": 96
+    },
+    {
+     "file": "main_055.ts",
+     "content": "main",
+     "index": 55,
+     "extinf": 4.0,
+     "frames": [
+      6048,
+      6144
+     ],
+     "bytes": 729440,
+     "frames_read": 96
+    },
+    {
+     "file": "main_056.ts",
+     "content": "main",
+     "index": 56,
+     "extinf": 4.0,
+     "frames": [
+      6144,
+      6240
+     ],
+     "bytes": 1105440,
+     "frames_read": 96
+    },
+    {
+     "file": "main_057.ts",
+     "content": "main",
+     "index": 57,
+     "extinf": 4.0,
+     "frames": [
+      6240,
+      6336
+     ],
+     "bytes": 861228,
+     "frames_read": 96
+    },
+    {
+     "file": "main_058.ts",
+     "content": "main",
+     "index": 58,
+     "extinf": 4.0,
+     "frames": [
+      6336,
+      6432
+     ],
+     "bytes": 982300,
+     "frames_read": 96
+    },
+    {
+     "file": "main_059.ts",
+     "content": "main",
+     "index": 59,
+     "extinf": 4.0,
+     "frames": [
+      6432,
+      6528
+     ],
+     "bytes": 959928,
+     "frames_read": 96
+    },
+    {
+     "file": "main_060.ts",
+     "content": "main",
+     "index": 60,
+     "extinf": 4.0,
+     "frames": [
+      6528,
+      6624
+     ],
+     "bytes": 1176880,
+     "frames_read": 96
+    },
+    {
+     "file": "main_061.ts",
+     "content": "main",
+     "index": 61,
+     "extinf": 4.0,
+     "frames": [
+      6624,
+      6720
+     ],
+     "bytes": 1064456,
+     "frames_read": 96
+    },
+    {
+     "file": "main_062.ts",
+     "content": "main",
+     "index": 62,
+     "extinf": 4.0,
+     "frames": [
+      6720,
+      6816
+     ],
+     "bytes": 945452,
+     "frames_read": 96
+    },
+    {
+     "file": "main_063.ts",
+     "content": "main",
+     "index": 63,
+     "extinf": 4.0,
+     "frames": [
+      6816,
+      6912
+     ],
+     "bytes": 1044340,
+     "frames_read": 96
+    },
+    {
+     "file": "main_064.ts",
+     "content": "main",
+     "index": 64,
+     "extinf": 4.0,
+     "frames": [
+      6912,
+      7008
+     ],
+     "bytes": 1019336,
+     "frames_read": 96
+    },
+    {
+     "file": "main_065.ts",
+     "content": "main",
+     "index": 65,
+     "extinf": 4.0,
+     "frames": [
+      7008,
+      7104
+     ],
+     "bytes": 982864,
+     "frames_read": 96
+    },
+    {
+     "file": "main_066.ts",
+     "content": "main",
+     "index": 66,
+     "extinf": 4.0,
+     "frames": [
+      7104,
+      7200
+     ],
+     "bytes": 966884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_067.ts",
+     "content": "main",
+     "index": 67,
+     "extinf": 4.0,
+     "frames": [
+      7200,
+      7296
+     ],
+     "bytes": 1138152,
+     "frames_read": 96
+    },
+    {
+     "file": "main_068.ts",
+     "content": "main",
+     "index": 68,
+     "extinf": 4.0,
+     "frames": [
+      7296,
+      7392
+     ],
+     "bytes": 1039264,
+     "frames_read": 96
+    },
+    {
+     "file": "main_069.ts",
+     "content": "main",
+     "index": 69,
+     "extinf": 4.0,
+     "frames": [
+      7392,
+      7488
+     ],
+     "bytes": 1051672,
+     "frames_read": 96
+    },
+    {
+     "file": "main_070.ts",
+     "content": "main",
+     "index": 70,
+     "extinf": 4.0,
+     "frames": [
+      7488,
+      7584
+     ],
+     "bytes": 1062764,
+     "frames_read": 96
+    },
+    {
+     "file": "main_071.ts",
+     "content": "main",
+     "index": 71,
+     "extinf": 4.0,
+     "frames": [
+      7584,
+      7680
+     ],
+     "bytes": 743164,
+     "frames_read": 96
+    },
+    {
+     "file": "main_072.ts",
+     "content": "main",
+     "index": 72,
+     "extinf": 4.0,
+     "frames": [
+      7680,
+      7776
+     ],
+     "bytes": 655368,
+     "frames_read": 96
+    },
+    {
+     "file": "main_073.ts",
+     "content": "main",
+     "index": 73,
+     "extinf": 4.0,
+     "frames": [
+      7776,
+      7872
+     ],
+     "bytes": 1315436,
+     "frames_read": 96
+    },
+    {
+     "file": "main_074.ts",
+     "content": "main",
+     "index": 74,
+     "extinf": 4.0,
+     "frames": [
+      7872,
+      7968
+     ],
+     "bytes": 819116,
+     "frames_read": 96
+    }
+   ]
+  },
+  {
+   "name": "v360",
+   "playlist": "v360/out.m3u8",
+   "width": 640,
+   "height": 360,
+   "kbps": 730,
+   "target_duration": 4,
+   "bandwidth": 985872,
+   "average_bandwidth": 735180,
+   "codecs": "avc1.64001e",
+   "main_first_pts": 11.4,
+   "ad_first_pts": 131.4,
+   "segments": [
+    {
+     "file": "main_000.ts",
+     "content": "main",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      0,
+      96
+     ],
+     "bytes": 417172,
+     "frames_read": 96
+    },
+    {
+     "file": "main_001.ts",
+     "content": "main",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      96,
+      192
+     ],
+     "bytes": 410404,
+     "frames_read": 96
+    },
+    {
+     "file": "main_002.ts",
+     "content": "main",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      192,
+      288
+     ],
+     "bytes": 395364,
+     "frames_read": 96
+    },
+    {
+     "file": "main_003.ts",
+     "content": "main",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      288,
+      384
+     ],
+     "bytes": 442928,
+     "frames_read": 96
+    },
+    {
+     "file": "main_004.ts",
+     "content": "main",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      384,
+      480
+     ],
+     "bytes": 140248,
+     "frames_read": 96
+    },
+    {
+     "file": "main_005.ts",
+     "content": "main",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      480,
+      576
+     ],
+     "bytes": 250040,
+     "frames_read": 96
+    },
+    {
+     "file": "main_006.ts",
+     "content": "main",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      576,
+      672
+     ],
+     "bytes": 415480,
+     "frames_read": 96
+    },
+    {
+     "file": "main_007.ts",
+     "content": "main",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      672,
+      768
+     ],
+     "bytes": 415668,
+     "frames_read": 96
+    },
+    {
+     "file": "main_008.ts",
+     "content": "main",
+     "index": 8,
+     "extinf": 4.0,
+     "frames": [
+      768,
+      864
+     ],
+     "bytes": 390852,
+     "frames_read": 96
+    },
+    {
+     "file": "main_009.ts",
+     "content": "main",
+     "index": 9,
+     "extinf": 4.0,
+     "frames": [
+      864,
+      960
+     ],
+     "bytes": 327872,
+     "frames_read": 96
+    },
+    {
+     "file": "main_010.ts",
+     "content": "main",
+     "index": 10,
+     "extinf": 4.0,
+     "frames": [
+      960,
+      1056
+     ],
+     "bytes": 424692,
+     "frames_read": 96
+    },
+    {
+     "file": "main_011.ts",
+     "content": "main",
+     "index": 11,
+     "extinf": 4.0,
+     "frames": [
+      1056,
+      1152
+     ],
+     "bytes": 366600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_012.ts",
+     "content": "main",
+     "index": 12,
+     "extinf": 4.0,
+     "frames": [
+      1152,
+      1248
+     ],
+     "bytes": 397432,
+     "frames_read": 96
+    },
+    {
+     "file": "main_013.ts",
+     "content": "main",
+     "index": 13,
+     "extinf": 4.0,
+     "frames": [
+      1248,
+      1344
+     ],
+     "bytes": 450448,
+     "frames_read": 96
+    },
+    {
+     "file": "main_014.ts",
+     "content": "main",
+     "index": 14,
+     "extinf": 4.0,
+     "frames": [
+      1344,
+      1440
+     ],
+     "bytes": 166192,
+     "frames_read": 96
+    },
+    {
+     "file": "main_015.ts",
+     "content": "main",
+     "index": 15,
+     "extinf": 4.0,
+     "frames": [
+      1440,
+      1536
+     ],
+     "bytes": 342912,
+     "frames_read": 96
+    },
+    {
+     "file": "main_016.ts",
+     "content": "main",
+     "index": 16,
+     "extinf": 4.0,
+     "frames": [
+      1536,
+      1632
+     ],
+     "bytes": 386528,
+     "frames_read": 96
+    },
+    {
+     "file": "main_017.ts",
+     "content": "main",
+     "index": 17,
+     "extinf": 4.0,
+     "frames": [
+      1632,
+      1728
+     ],
+     "bytes": 326180,
+     "frames_read": 96
+    },
+    {
+     "file": "main_018.ts",
+     "content": "main",
+     "index": 18,
+     "extinf": 4.0,
+     "frames": [
+      1728,
+      1824
+     ],
+     "bytes": 420180,
+     "frames_read": 96
+    },
+    {
+     "file": "main_019.ts",
+     "content": "main",
+     "index": 19,
+     "extinf": 4.0,
+     "frames": [
+      1824,
+      1920
+     ],
+     "bytes": 451576,
+     "frames_read": 96
+    },
+    {
+     "file": "main_020.ts",
+     "content": "main",
+     "index": 20,
+     "extinf": 4.0,
+     "frames": [
+      1920,
+      2016
+     ],
+     "bytes": 338964,
+     "frames_read": 96
+    },
+    {
+     "file": "main_021.ts",
+     "content": "main",
+     "index": 21,
+     "extinf": 4.0,
+     "frames": [
+      2016,
+      2112
+     ],
+     "bytes": 214508,
+     "frames_read": 96
+    },
+    {
+     "file": "main_022.ts",
+     "content": "main",
+     "index": 22,
+     "extinf": 4.0,
+     "frames": [
+      2112,
+      2208
+     ],
+     "bytes": 394988,
+     "frames_read": 96
+    },
+    {
+     "file": "main_023.ts",
+     "content": "main",
+     "index": 23,
+     "extinf": 4.0,
+     "frames": [
+      2208,
+      2304
+     ],
+     "bytes": 252108,
+     "frames_read": 96
+    },
+    {
+     "file": "main_024.ts",
+     "content": "main",
+     "index": 24,
+     "extinf": 4.0,
+     "frames": [
+      2304,
+      2400
+     ],
+     "bytes": 397244,
+     "frames_read": 96
+    },
+    {
+     "file": "main_025.ts",
+     "content": "main",
+     "index": 25,
+     "extinf": 4.0,
+     "frames": [
+      2400,
+      2496
+     ],
+     "bytes": 383708,
+     "frames_read": 96
+    },
+    {
+     "file": "main_026.ts",
+     "content": "main",
+     "index": 26,
+     "extinf": 4.0,
+     "frames": [
+      2496,
+      2592
+     ],
+     "bytes": 454584,
+     "frames_read": 96
+    },
+    {
+     "file": "main_027.ts",
+     "content": "main",
+     "index": 27,
+     "extinf": 4.0,
+     "frames": [
+      2592,
+      2688
+     ],
+     "bytes": 399500,
+     "frames_read": 96
+    },
+    {
+     "file": "main_028.ts",
+     "content": "main",
+     "index": 28,
+     "extinf": 4.0,
+     "frames": [
+      2688,
+      2784
+     ],
+     "bytes": 400440,
+     "frames_read": 96
+    },
+    {
+     "file": "main_029.ts",
+     "content": "main",
+     "index": 29,
+     "extinf": 4.0,
+     "frames": [
+      2784,
+      2880
+     ],
+     "bytes": 487108,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_000.ts",
+     "content": "ad",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      2880,
+      2976
+     ],
+     "bytes": 320540,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_001.ts",
+     "content": "ad",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      2976,
+      3072
+     ],
+     "bytes": 387280,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_002.ts",
+     "content": "ad",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      3072,
+      3168
+     ],
+     "bytes": 304560,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_003.ts",
+     "content": "ad",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      3168,
+      3264
+     ],
+     "bytes": 481656,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_004.ts",
+     "content": "ad",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      3264,
+      3360
+     ],
+     "bytes": 396868,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_005.ts",
+     "content": "ad",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      3360,
+      3456
+     ],
+     "bytes": 361900,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_006.ts",
+     "content": "ad",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      3456,
+      3552
+     ],
+     "bytes": 262260,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_007.ts",
+     "content": "ad",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      3552,
+      3648
+     ],
+     "bytes": 316404,
+     "frames_read": 96
+    },
+    {
+     "file": "main_030.ts",
+     "content": "main",
+     "index": 30,
+     "extinf": 4.0,
+     "frames": [
+      3648,
+      3744
+     ],
+     "bytes": 310388,
+     "frames_read": 96
+    },
+    {
+     "file": "main_031.ts",
+     "content": "main",
+     "index": 31,
+     "extinf": 4.0,
+     "frames": [
+      3744,
+      3840
+     ],
+     "bytes": 333136,
+     "frames_read": 96
+    },
+    {
+     "file": "main_032.ts",
+     "content": "main",
+     "index": 32,
+     "extinf": 4.0,
+     "frames": [
+      3840,
+      3936
+     ],
+     "bytes": 350808,
+     "frames_read": 96
+    },
+    {
+     "file": "main_033.ts",
+     "content": "main",
+     "index": 33,
+     "extinf": 4.0,
+     "frames": [
+      3936,
+      4032
+     ],
+     "bytes": 446876,
+     "frames_read": 96
+    },
+    {
+     "file": "main_034.ts",
+     "content": "main",
+     "index": 34,
+     "extinf": 4.0,
+     "frames": [
+      4032,
+      4128
+     ],
+     "bytes": 436348,
+     "frames_read": 96
+    },
+    {
+     "file": "main_035.ts",
+     "content": "main",
+     "index": 35,
+     "extinf": 4.0,
+     "frames": [
+      4128,
+      4224
+     ],
+     "bytes": 423564,
+     "frames_read": 96
+    },
+    {
+     "file": "main_036.ts",
+     "content": "main",
+     "index": 36,
+     "extinf": 4.0,
+     "frames": [
+      4224,
+      4320
+     ],
+     "bytes": 302868,
+     "frames_read": 96
+    },
+    {
+     "file": "main_037.ts",
+     "content": "main",
+     "index": 37,
+     "extinf": 4.0,
+     "frames": [
+      4320,
+      4416
+     ],
+     "bytes": 356636,
+     "frames_read": 96
+    },
+    {
+     "file": "main_038.ts",
+     "content": "main",
+     "index": 38,
+     "extinf": 4.0,
+     "frames": [
+      4416,
+      4512
+     ],
+     "bytes": 359268,
+     "frames_read": 96
+    },
+    {
+     "file": "main_039.ts",
+     "content": "main",
+     "index": 39,
+     "extinf": 4.0,
+     "frames": [
+      4512,
+      4608
+     ],
+     "bytes": 228420,
+     "frames_read": 96
+    },
+    {
+     "file": "main_040.ts",
+     "content": "main",
+     "index": 40,
+     "extinf": 4.0,
+     "frames": [
+      4608,
+      4704
+     ],
+     "bytes": 445560,
+     "frames_read": 96
+    },
+    {
+     "file": "main_041.ts",
+     "content": "main",
+     "index": 41,
+     "extinf": 4.0,
+     "frames": [
+      4704,
+      4800
+     ],
+     "bytes": 329564,
+     "frames_read": 96
+    },
+    {
+     "file": "main_042.ts",
+     "content": "main",
+     "index": 42,
+     "extinf": 4.0,
+     "frames": [
+      4800,
+      4896
+     ],
+     "bytes": 364156,
+     "frames_read": 96
+    },
+    {
+     "file": "main_043.ts",
+     "content": "main",
+     "index": 43,
+     "extinf": 4.0,
+     "frames": [
+      4896,
+      4992
+     ],
+     "bytes": 355696,
+     "frames_read": 96
+    },
+    {
+     "file": "main_044.ts",
+     "content": "main",
+     "index": 44,
+     "extinf": 4.0,
+     "frames": [
+      4992,
+      5088
+     ],
+     "bytes": 424880,
+     "frames_read": 96
+    },
+    {
+     "file": "main_045.ts",
+     "content": "main",
+     "index": 45,
+     "extinf": 4.0,
+     "frames": [
+      5088,
+      5184
+     ],
+     "bytes": 455712,
+     "frames_read": 96
+    },
+    {
+     "file": "main_046.ts",
+     "content": "main",
+     "index": 46,
+     "extinf": 4.0,
+     "frames": [
+      5184,
+      5280
+     ],
+     "bytes": 455712,
+     "frames_read": 96
+    },
+    {
+     "file": "main_047.ts",
+     "content": "main",
+     "index": 47,
+     "extinf": 4.0,
+     "frames": [
+      5280,
+      5376
+     ],
+     "bytes": 208492,
+     "frames_read": 96
+    },
+    {
+     "file": "main_048.ts",
+     "content": "main",
+     "index": 48,
+     "extinf": 4.0,
+     "frames": [
+      5376,
+      5472
+     ],
+     "bytes": 483536,
+     "frames_read": 96
+    },
+    {
+     "file": "main_049.ts",
+     "content": "main",
+     "index": 49,
+     "extinf": 4.0,
+     "frames": [
+      5472,
+      5568
+     ],
+     "bytes": 320916,
+     "frames_read": 96
+    },
+    {
+     "file": "main_050.ts",
+     "content": "main",
+     "index": 50,
+     "extinf": 4.0,
+     "frames": [
+      5568,
+      5664
+     ],
+     "bytes": 348552,
+     "frames_read": 96
+    },
+    {
+     "file": "main_051.ts",
+     "content": "main",
+     "index": 51,
+     "extinf": 4.0,
+     "frames": [
+      5664,
+      5760
+     ],
+     "bytes": 357200,
+     "frames_read": 96
+    },
+    {
+     "file": "main_052.ts",
+     "content": "main",
+     "index": 52,
+     "extinf": 4.0,
+     "frames": [
+      5760,
+      5856
+     ],
+     "bytes": 474324,
+     "frames_read": 96
+    },
+    {
+     "file": "main_053.ts",
+     "content": "main",
+     "index": 53,
+     "extinf": 4.0,
+     "frames": [
+      5856,
+      5952
+     ],
+     "bytes": 372240,
+     "frames_read": 96
+    },
+    {
+     "file": "main_054.ts",
+     "content": "main",
+     "index": 54,
+     "extinf": 4.0,
+     "frames": [
+      5952,
+      6048
+     ],
+     "bytes": 351936,
+     "frames_read": 96
+    },
+    {
+     "file": "main_055.ts",
+     "content": "main",
+     "index": 55,
+     "extinf": 4.0,
+     "frames": [
+      6048,
+      6144
+     ],
+     "bytes": 250792,
+     "frames_read": 96
+    },
+    {
+     "file": "main_056.ts",
+     "content": "main",
+     "index": 56,
+     "extinf": 4.0,
+     "frames": [
+      6144,
+      6240
+     ],
+     "bytes": 412096,
+     "frames_read": 96
+    },
+    {
+     "file": "main_057.ts",
+     "content": "main",
+     "index": 57,
+     "extinf": 4.0,
+     "frames": [
+      6240,
+      6336
+     ],
+     "bytes": 324112,
+     "frames_read": 96
+    },
+    {
+     "file": "main_058.ts",
+     "content": "main",
+     "index": 58,
+     "extinf": 4.0,
+     "frames": [
+      6336,
+      6432
+     ],
+     "bytes": 354568,
+     "frames_read": 96
+    },
+    {
+     "file": "main_059.ts",
+     "content": "main",
+     "index": 59,
+     "extinf": 4.0,
+     "frames": [
+      6432,
+      6528
+     ],
+     "bytes": 367352,
+     "frames_read": 96
+    },
+    {
+     "file": "main_060.ts",
+     "content": "main",
+     "index": 60,
+     "extinf": 4.0,
+     "frames": [
+      6528,
+      6624
+     ],
+     "bytes": 437664,
+     "frames_read": 96
+    },
+    {
+     "file": "main_061.ts",
+     "content": "main",
+     "index": 61,
+     "extinf": 4.0,
+     "frames": [
+      6624,
+      6720
+     ],
+     "bytes": 427888,
+     "frames_read": 96
+    },
+    {
+     "file": "main_062.ts",
+     "content": "main",
+     "index": 62,
+     "extinf": 4.0,
+     "frames": [
+      6720,
+      6816
+     ],
+     "bytes": 348928,
+     "frames_read": 96
+    },
+    {
+     "file": "main_063.ts",
+     "content": "main",
+     "index": 63,
+     "extinf": 4.0,
+     "frames": [
+      6816,
+      6912
+     ],
+     "bytes": 387280,
+     "frames_read": 96
+    },
+    {
+     "file": "main_064.ts",
+     "content": "main",
+     "index": 64,
+     "extinf": 4.0,
+     "frames": [
+      6912,
+      7008
+     ],
+     "bytes": 380136,
+     "frames_read": 96
+    },
+    {
+     "file": "main_065.ts",
+     "content": "main",
+     "index": 65,
+     "extinf": 4.0,
+     "frames": [
+      7008,
+      7104
+     ],
+     "bytes": 335768,
+     "frames_read": 96
+    },
+    {
+     "file": "main_066.ts",
+     "content": "main",
+     "index": 66,
+     "extinf": 4.0,
+     "frames": [
+      7104,
+      7200
+     ],
+     "bytes": 372616,
+     "frames_read": 96
+    },
+    {
+     "file": "main_067.ts",
+     "content": "main",
+     "index": 67,
+     "extinf": 4.0,
+     "frames": [
+      7200,
+      7296
+     ],
+     "bytes": 424316,
+     "frames_read": 96
+    },
+    {
+     "file": "main_068.ts",
+     "content": "main",
+     "index": 68,
+     "extinf": 4.0,
+     "frames": [
+      7296,
+      7392
+     ],
+     "bytes": 385588,
+     "frames_read": 96
+    },
+    {
+     "file": "main_069.ts",
+     "content": "main",
+     "index": 69,
+     "extinf": 4.0,
+     "frames": [
+      7392,
+      7488
+     ],
+     "bytes": 411720,
+     "frames_read": 96
+    },
+    {
+     "file": "main_070.ts",
+     "content": "main",
+     "index": 70,
+     "extinf": 4.0,
+     "frames": [
+      7488,
+      7584
+     ],
+     "bytes": 366412,
+     "frames_read": 96
+    },
+    {
+     "file": "main_071.ts",
+     "content": "main",
+     "index": 71,
+     "extinf": 4.0,
+     "frames": [
+      7584,
+      7680
+     ],
+     "bytes": 260568,
+     "frames_read": 96
+    },
+    {
+     "file": "main_072.ts",
+     "content": "main",
+     "index": 72,
+     "extinf": 4.0,
+     "frames": [
+      7680,
+      7776
+     ],
+     "bytes": 252672,
+     "frames_read": 96
+    },
+    {
+     "file": "main_073.ts",
+     "content": "main",
+     "index": 73,
+     "extinf": 4.0,
+     "frames": [
+      7776,
+      7872
+     ],
+     "bytes": 492936,
+     "frames_read": 96
+    },
+    {
+     "file": "main_074.ts",
+     "content": "main",
+     "index": 74,
+     "extinf": 4.0,
+     "frames": [
+      7872,
+      7968
+     ],
+     "bytes": 326368,
+     "frames_read": 96
+    }
+   ]
+  },
+  {
+   "name": "v234",
+   "playlist": "v234/out.m3u8",
+   "width": 416,
+   "height": 234,
+   "kbps": 145,
+   "target_duration": 4,
+   "bandwidth": 220336,
+   "average_bandwidth": 166650,
+   "codecs": "avc1.64000d",
+   "main_first_pts": 11.4,
+   "ad_first_pts": 131.4,
+   "segments": [
+    {
+     "file": "main_000.ts",
+     "content": "main",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      0,
+      96
+     ],
+     "bytes": 97008,
+     "frames_read": 96
+    },
+    {
+     "file": "main_001.ts",
+     "content": "main",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      96,
+      192
+     ],
+     "bytes": 90616,
+     "frames_read": 96
+    },
+    {
+     "file": "main_002.ts",
+     "content": "main",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      192,
+      288
+     ],
+     "bytes": 85352,
+     "frames_read": 96
+    },
+    {
+     "file": "main_003.ts",
+     "content": "main",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      288,
+      384
+     ],
+     "bytes": 93812,
+     "frames_read": 96
+    },
+    {
+     "file": "main_004.ts",
+     "content": "main",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      384,
+      480
+     ],
+     "bytes": 47000,
+     "frames_read": 96
+    },
+    {
+     "file": "main_005.ts",
+     "content": "main",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      480,
+      576
+     ],
+     "bytes": 68244,
+     "frames_read": 96
+    },
+    {
+     "file": "main_006.ts",
+     "content": "main",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      576,
+      672
+     ],
+     "bytes": 86104,
+     "frames_read": 96
+    },
+    {
+     "file": "main_007.ts",
+     "content": "main",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      672,
+      768
+     ],
+     "bytes": 90616,
+     "frames_read": 96
+    },
+    {
+     "file": "main_008.ts",
+     "content": "main",
+     "index": 8,
+     "extinf": 4.0,
+     "frames": [
+      768,
+      864
+     ],
+     "bytes": 89300,
+     "frames_read": 96
+    },
+    {
+     "file": "main_009.ts",
+     "content": "main",
+     "index": 9,
+     "extinf": 4.0,
+     "frames": [
+      864,
+      960
+     ],
+     "bytes": 76892,
+     "frames_read": 96
+    },
+    {
+     "file": "main_010.ts",
+     "content": "main",
+     "index": 10,
+     "extinf": 4.0,
+     "frames": [
+      960,
+      1056
+     ],
+     "bytes": 98700,
+     "frames_read": 96
+    },
+    {
+     "file": "main_011.ts",
+     "content": "main",
+     "index": 11,
+     "extinf": 4.0,
+     "frames": [
+      1056,
+      1152
+     ],
+     "bytes": 85728,
+     "frames_read": 96
+    },
+    {
+     "file": "main_012.ts",
+     "content": "main",
+     "index": 12,
+     "extinf": 4.0,
+     "frames": [
+      1152,
+      1248
+     ],
+     "bytes": 91556,
+     "frames_read": 96
+    },
+    {
+     "file": "main_013.ts",
+     "content": "main",
+     "index": 13,
+     "extinf": 4.0,
+     "frames": [
+      1248,
+      1344
+     ],
+     "bytes": 95316,
+     "frames_read": 96
+    },
+    {
+     "file": "main_014.ts",
+     "content": "main",
+     "index": 14,
+     "extinf": 4.0,
+     "frames": [
+      1344,
+      1440
+     ],
+     "bytes": 50008,
+     "frames_read": 96
+    },
+    {
+     "file": "main_015.ts",
+     "content": "main",
+     "index": 15,
+     "extinf": 4.0,
+     "frames": [
+      1440,
+      1536
+     ],
+     "bytes": 79712,
+     "frames_read": 96
+    },
+    {
+     "file": "main_016.ts",
+     "content": "main",
+     "index": 16,
+     "extinf": 4.0,
+     "frames": [
+      1536,
+      1632
+     ],
+     "bytes": 88548,
+     "frames_read": 96
+    },
+    {
+     "file": "main_017.ts",
+     "content": "main",
+     "index": 17,
+     "extinf": 4.0,
+     "frames": [
+      1632,
+      1728
+     ],
+     "bytes": 82156,
+     "frames_read": 96
+    },
+    {
+     "file": "main_018.ts",
+     "content": "main",
+     "index": 18,
+     "extinf": 4.0,
+     "frames": [
+      1728,
+      1824
+     ],
+     "bytes": 94940,
+     "frames_read": 96
+    },
+    {
+     "file": "main_019.ts",
+     "content": "main",
+     "index": 19,
+     "extinf": 4.0,
+     "frames": [
+      1824,
+      1920
+     ],
+     "bytes": 100392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_020.ts",
+     "content": "main",
+     "index": 20,
+     "extinf": 4.0,
+     "frames": [
+      1920,
+      2016
+     ],
+     "bytes": 73320,
+     "frames_read": 96
+    },
+    {
+     "file": "main_021.ts",
+     "content": "main",
+     "index": 21,
+     "extinf": 4.0,
+     "frames": [
+      2016,
+      2112
+     ],
+     "bytes": 57716,
+     "frames_read": 96
+    },
+    {
+     "file": "main_022.ts",
+     "content": "main",
+     "index": 22,
+     "extinf": 4.0,
+     "frames": [
+      2112,
+      2208
+     ],
+     "bytes": 85352,
+     "frames_read": 96
+    },
+    {
+     "file": "main_023.ts",
+     "content": "main",
+     "index": 23,
+     "extinf": 4.0,
+     "frames": [
+      2208,
+      2304
+     ],
+     "bytes": 62228,
+     "frames_read": 96
+    },
+    {
+     "file": "main_024.ts",
+     "content": "main",
+     "index": 24,
+     "extinf": 4.0,
+     "frames": [
+      2304,
+      2400
+     ],
+     "bytes": 82908,
+     "frames_read": 96
+    },
+    {
+     "file": "main_025.ts",
+     "content": "main",
+     "index": 25,
+     "extinf": 4.0,
+     "frames": [
+      2400,
+      2496
+     ],
+     "bytes": 84976,
+     "frames_read": 96
+    },
+    {
+     "file": "main_026.ts",
+     "content": "main",
+     "index": 26,
+     "extinf": 4.0,
+     "frames": [
+      2496,
+      2592
+     ],
+     "bytes": 99828,
+     "frames_read": 96
+    },
+    {
+     "file": "main_027.ts",
+     "content": "main",
+     "index": 27,
+     "extinf": 4.0,
+     "frames": [
+      2592,
+      2688
+     ],
+     "bytes": 91368,
+     "frames_read": 96
+    },
+    {
+     "file": "main_028.ts",
+     "content": "main",
+     "index": 28,
+     "extinf": 4.0,
+     "frames": [
+      2688,
+      2784
+     ],
+     "bytes": 92308,
+     "frames_read": 96
+    },
+    {
+     "file": "main_029.ts",
+     "content": "main",
+     "index": 29,
+     "extinf": 4.0,
+     "frames": [
+      2784,
+      2880
+     ],
+     "bytes": 102460,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_000.ts",
+     "content": "ad",
+     "index": 0,
+     "extinf": 4.0,
+     "frames": [
+      2880,
+      2976
+     ],
+     "bytes": 78396,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_001.ts",
+     "content": "ad",
+     "index": 1,
+     "extinf": 4.0,
+     "frames": [
+      2976,
+      3072
+     ],
+     "bytes": 93060,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_002.ts",
+     "content": "ad",
+     "index": 2,
+     "extinf": 4.0,
+     "frames": [
+      3072,
+      3168
+     ],
+     "bytes": 69560,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_003.ts",
+     "content": "ad",
+     "index": 3,
+     "extinf": 4.0,
+     "frames": [
+      3168,
+      3264
+     ],
+     "bytes": 109980,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_004.ts",
+     "content": "ad",
+     "index": 4,
+     "extinf": 4.0,
+     "frames": [
+      3264,
+      3360
+     ],
+     "bytes": 88548,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_005.ts",
+     "content": "ad",
+     "index": 5,
+     "extinf": 4.0,
+     "frames": [
+      3360,
+      3456
+     ],
+     "bytes": 80840,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_006.ts",
+     "content": "ad",
+     "index": 6,
+     "extinf": 4.0,
+     "frames": [
+      3456,
+      3552
+     ],
+     "bytes": 61664,
+     "frames_read": 96
+    },
+    {
+     "file": "ad_007.ts",
+     "content": "ad",
+     "index": 7,
+     "extinf": 4.0,
+     "frames": [
+      3552,
+      3648
+     ],
+     "bytes": 55084,
+     "frames_read": 96
+    },
+    {
+     "file": "main_030.ts",
+     "content": "main",
+     "index": 30,
+     "extinf": 4.0,
+     "frames": [
+      3648,
+      3744
+     ],
+     "bytes": 73884,
+     "frames_read": 96
+    },
+    {
+     "file": "main_031.ts",
+     "content": "main",
+     "index": 31,
+     "extinf": 4.0,
+     "frames": [
+      3744,
+      3840
+     ],
+     "bytes": 78396,
+     "frames_read": 96
+    },
+    {
+     "file": "main_032.ts",
+     "content": "main",
+     "index": 32,
+     "extinf": 4.0,
+     "frames": [
+      3840,
+      3936
+     ],
+     "bytes": 70688,
+     "frames_read": 96
+    },
+    {
+     "file": "main_033.ts",
+     "content": "main",
+     "index": 33,
+     "extinf": 4.0,
+     "frames": [
+      3936,
+      4032
+     ],
+     "bytes": 100392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_034.ts",
+     "content": "main",
+     "index": 34,
+     "extinf": 4.0,
+     "frames": [
+      4032,
+      4128
+     ],
+     "bytes": 90052,
+     "frames_read": 96
+    },
+    {
+     "file": "main_035.ts",
+     "content": "main",
+     "index": 35,
+     "extinf": 4.0,
+     "frames": [
+      4128,
+      4224
+     ],
+     "bytes": 99640,
+     "frames_read": 96
+    },
+    {
+     "file": "main_036.ts",
+     "content": "main",
+     "index": 36,
+     "extinf": 4.0,
+     "frames": [
+      4224,
+      4320
+     ],
+     "bytes": 71628,
+     "frames_read": 96
+    },
+    {
+     "file": "main_037.ts",
+     "content": "main",
+     "index": 37,
+     "extinf": 4.0,
+     "frames": [
+      4320,
+      4416
+     ],
+     "bytes": 88736,
+     "frames_read": 96
+    },
+    {
+     "file": "main_038.ts",
+     "content": "main",
+     "index": 38,
+     "extinf": 4.0,
+     "frames": [
+      4416,
+      4512
+     ],
+     "bytes": 84600,
+     "frames_read": 96
+    },
+    {
+     "file": "main_039.ts",
+     "content": "main",
+     "index": 39,
+     "extinf": 4.0,
+     "frames": [
+      4512,
+      4608
+     ],
+     "bytes": 58280,
+     "frames_read": 96
+    },
+    {
+     "file": "main_040.ts",
+     "content": "main",
+     "index": 40,
+     "extinf": 4.0,
+     "frames": [
+      4608,
+      4704
+     ],
+     "bytes": 102084,
+     "frames_read": 96
+    },
+    {
+     "file": "main_041.ts",
+     "content": "main",
+     "index": 41,
+     "extinf": 4.0,
+     "frames": [
+      4704,
+      4800
+     ],
+     "bytes": 70124,
+     "frames_read": 96
+    },
+    {
+     "file": "main_042.ts",
+     "content": "main",
+     "index": 42,
+     "extinf": 4.0,
+     "frames": [
+      4800,
+      4896
+     ],
+     "bytes": 87608,
+     "frames_read": 96
+    },
+    {
+     "file": "main_043.ts",
+     "content": "main",
+     "index": 43,
+     "extinf": 4.0,
+     "frames": [
+      4896,
+      4992
+     ],
+     "bytes": 78020,
+     "frames_read": 96
+    },
+    {
+     "file": "main_044.ts",
+     "content": "main",
+     "index": 44,
+     "extinf": 4.0,
+     "frames": [
+      4992,
+      5088
+     ],
+     "bytes": 93060,
+     "frames_read": 96
+    },
+    {
+     "file": "main_045.ts",
+     "content": "main",
+     "index": 45,
+     "extinf": 4.0,
+     "frames": [
+      5088,
+      5184
+     ],
+     "bytes": 102272,
+     "frames_read": 96
+    },
+    {
+     "file": "main_046.ts",
+     "content": "main",
+     "index": 46,
+     "extinf": 4.0,
+     "frames": [
+      5184,
+      5280
+     ],
+     "bytes": 100768,
+     "frames_read": 96
+    },
+    {
+     "file": "main_047.ts",
+     "content": "main",
+     "index": 47,
+     "extinf": 4.0,
+     "frames": [
+      5280,
+      5376
+     ],
+     "bytes": 49256,
+     "frames_read": 96
+    },
+    {
+     "file": "main_048.ts",
+     "content": "main",
+     "index": 48,
+     "extinf": 4.0,
+     "frames": [
+      5376,
+      5472
+     ],
+     "bytes": 110168,
+     "frames_read": 96
+    },
+    {
+     "file": "main_049.ts",
+     "content": "main",
+     "index": 49,
+     "extinf": 4.0,
+     "frames": [
+      5472,
+      5568
+     ],
+     "bytes": 69560,
+     "frames_read": 96
+    },
+    {
+     "file": "main_050.ts",
+     "content": "main",
+     "index": 50,
+     "extinf": 4.0,
+     "frames": [
+      5568,
+      5664
+     ],
+     "bytes": 69748,
+     "frames_read": 96
+    },
+    {
+     "file": "main_051.ts",
+     "content": "main",
+     "index": 51,
+     "extinf": 4.0,
+     "frames": [
+      5664,
+      5760
+     ],
+     "bytes": 82344,
+     "frames_read": 96
+    },
+    {
+     "file": "main_052.ts",
+     "content": "main",
+     "index": 52,
+     "extinf": 4.0,
+     "frames": [
+      5760,
+      5856
+     ],
+     "bytes": 106220,
+     "frames_read": 96
+    },
+    {
+     "file": "main_053.ts",
+     "content": "main",
+     "index": 53,
+     "extinf": 4.0,
+     "frames": [
+      5856,
+      5952
+     ],
+     "bytes": 83660,
+     "frames_read": 96
+    },
+    {
+     "file": "main_054.ts",
+     "content": "main",
+     "index": 54,
+     "extinf": 4.0,
+     "frames": [
+      5952,
+      6048
+     ],
+     "bytes": 76892,
+     "frames_read": 96
+    },
+    {
+     "file": "main_055.ts",
+     "content": "main",
+     "index": 55,
+     "extinf": 4.0,
+     "frames": [
+      6048,
+      6144
+     ],
+     "bytes": 59784,
+     "frames_read": 96
+    },
+    {
+     "file": "main_056.ts",
+     "content": "main",
+     "index": 56,
+     "extinf": 4.0,
+     "frames": [
+      6144,
+      6240
+     ],
+     "bytes": 91744,
+     "frames_read": 96
+    },
+    {
+     "file": "main_057.ts",
+     "content": "main",
+     "index": 57,
+     "extinf": 4.0,
+     "frames": [
+      6240,
+      6336
+     ],
+     "bytes": 74448,
+     "frames_read": 96
+    },
+    {
+     "file": "main_058.ts",
+     "content": "main",
+     "index": 58,
+     "extinf": 4.0,
+     "frames": [
+      6336,
+      6432
+     ],
+     "bytes": 80088,
+     "frames_read": 96
+    },
+    {
+     "file": "main_059.ts",
+     "content": "main",
+     "index": 59,
+     "extinf": 4.0,
+     "frames": [
+      6432,
+      6528
+     ],
+     "bytes": 73696,
+     "frames_read": 96
+    },
+    {
+     "file": "main_060.ts",
+     "content": "main",
+     "index": 60,
+     "extinf": 4.0,
+     "frames": [
+      6528,
+      6624
+     ],
+     "bytes": 95128,
+     "frames_read": 96
+    },
+    {
+     "file": "main_061.ts",
+     "content": "main",
+     "index": 61,
+     "extinf": 4.0,
+     "frames": [
+      6624,
+      6720
+     ],
+     "bytes": 100392,
+     "frames_read": 96
+    },
+    {
+     "file": "main_062.ts",
+     "content": "main",
+     "index": 62,
+     "extinf": 4.0,
+     "frames": [
+      6720,
+      6816
+     ],
+     "bytes": 84976,
+     "frames_read": 96
+    },
+    {
+     "file": "main_063.ts",
+     "content": "main",
+     "index": 63,
+     "extinf": 4.0,
+     "frames": [
+      6816,
+      6912
+     ],
+     "bytes": 91368,
+     "frames_read": 96
+    },
+    {
+     "file": "main_064.ts",
+     "content": "main",
+     "index": 64,
+     "extinf": 4.0,
+     "frames": [
+      6912,
+      7008
+     ],
+     "bytes": 87420,
+     "frames_read": 96
+    },
+    {
+     "file": "main_065.ts",
+     "content": "main",
+     "index": 65,
+     "extinf": 4.0,
+     "frames": [
+      7008,
+      7104
+     ],
+     "bytes": 75952,
+     "frames_read": 96
+    },
+    {
+     "file": "main_066.ts",
+     "content": "main",
+     "index": 66,
+     "extinf": 4.0,
+     "frames": [
+      7104,
+      7200
+     ],
+     "bytes": 81780,
+     "frames_read": 96
+    },
+    {
+     "file": "main_067.ts",
+     "content": "main",
+     "index": 67,
+     "extinf": 4.0,
+     "frames": [
+      7200,
+      7296
+     ],
+     "bytes": 92308,
+     "frames_read": 96
+    },
+    {
+     "file": "main_068.ts",
+     "content": "main",
+     "index": 68,
+     "extinf": 4.0,
+     "frames": [
+      7296,
+      7392
+     ],
+     "bytes": 89488,
+     "frames_read": 96
+    },
+    {
+     "file": "main_069.ts",
+     "content": "main",
+     "index": 69,
+     "extinf": 4.0,
+     "frames": [
+      7392,
+      7488
+     ],
+     "bytes": 99640,
+     "frames_read": 96
+    },
+    {
+     "file": "main_070.ts",
+     "content": "main",
+     "index": 70,
+     "extinf": 4.0,
+     "frames": [
+      7488,
+      7584
+     ],
+     "bytes": 73320,
+     "frames_read": 96
+    },
+    {
+     "file": "main_071.ts",
+     "content": "main",
+     "index": 71,
+     "extinf": 4.0,
+     "frames": [
+      7584,
+      7680
+     ],
+     "bytes": 61664,
+     "frames_read": 96
+    },
+    {
+     "file": "main_072.ts",
+     "content": "main",
+     "index": 72,
+     "extinf": 4.0,
+     "frames": [
+      7680,
+      7776
+     ],
+     "bytes": 62040,
+     "frames_read": 96
+    },
+    {
+     "file": "main_073.ts",
+     "content": "main",
+     "index": 73,
+     "extinf": 4.0,
+     "frames": [
+      7776,
+      7872
+     ],
+     "bytes": 109980,
+     "frames_read": 96
+    },
+    {
+     "file": "main_074.ts",
+     "content": "main",
+     "index": 74,
+     "extinf": 4.0,
+     "frames": [
+      7872,
+      7968
+     ],
+     "bytes": 71064,
+     "frames_read": 96
+    }
+   ]
+  }
+ ],
+ "program_frames": 7968,
+ "ad_frames": [
+  2880,
+  3648
+ ],
+ "ffmpeg": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+ "made_utc": "2026-12-07T19:37:52Z"
+}

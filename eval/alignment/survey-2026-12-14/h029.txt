@@ -1,0 +1,33 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8 — 21 playlists (and 1 subtitle, for the markers), 0 segments read, 0 sized, 9.9 MB in 136.2 s: 0 errors, 0 warnings
+
+alignment: 22 playlists, 42 segment starts read, reference v0 540p
+0 errors, 13 warnings, 0 notes
+warn  v5 432p segment boundaries differ from v0 540p by up to 2.650 s
+      75 of 76 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.650 s.
+warn  v6 360p segment boundaries differ from v0 540p by up to 2.650 s
+      75 of 76 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.650 s.
+warn  v7 270p segment boundaries differ from v0 540p by up to 2.650 s
+      75 of 76 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.650 s.
+warn  v8 234p segment boundaries differ from v0 540p by up to 2.650 s
+      75 of 76 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 2.650 s.
+warn  v27 540p segment boundaries differ from v0 540p by up to 3.983 s
+      75 of 77 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.983 s.
+warn  v28 1080p segment boundaries differ from v0 540p by up to 3.983 s
+      75 of 77 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.983 s.
+warn  v29 1080p segment boundaries differ from v0 540p by up to 3.983 s
+      75 of 77 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.983 s.
+warn  v30 1080p segment boundaries differ from v0 540p by up to 3.983 s
+      75 of 77 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.983 s.
+warn  v31 720p segment boundaries differ from v0 540p by up to 3.983 s
+      75 of 77 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.983 s.
+warn  v32 432p segment boundaries differ from v0 540p by up to 3.750 s
+      79 of 80 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.750 s.
+warn  v33 360p segment boundaries differ from v0 540p by up to 3.750 s
+      79 of 80 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.750 s.
+warn  v34 270p segment boundaries differ from v0 540p by up to 3.750 s
+      79 of 80 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.750 s.
+warn  v35 234p segment boundaries differ from v0 540p by up to 3.750 s
+      79 of 80 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 3.750 s.
+[tls @ 0xcaa18dfe0] Error in the pull function.
+[tls @ 0xcaa18dfe0] IO error: Operation timed out
+[https @ 0xcaac5c1c0] Unexpected offset: expected 449, got 0

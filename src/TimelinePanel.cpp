@@ -403,7 +403,7 @@ std::string event_detail(const Event& e)
     return payload_text(p);
 }
 
-// A variant by its identity (D-075): its master entries, or for a variant
+// A variant by its identity (D-075): its multivariant playlist entries, or for a variant
 // without any, the reference's role or its index; as the CLI names one.
 std::string variant_name(const timeline::Timeline& t, int v)
 {
@@ -445,7 +445,7 @@ std::string range_text(const timeline::AxisScale& s, double a, double b)
 std::string found_line(const timeline::Timeline& t, Source source, const timeline::Found& f)
 {
     const Event& e = t.events[f.event];
-    std::string where = e.variant < 0 && e.type == timeline::kTypePlaylistRequest ? std::string("the master")
+    std::string where = e.variant < 0 && e.type == timeline::kTypePlaylistRequest ? std::string("the multivariant playlist")
                                                                                    : variant_name(t, e.variant);
     if (e.segment) where += std::format(", segment {}", *e.segment);
     std::string seconds = offset_text(f.offset_s);

@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://storage.googleapis.com/shaka-demo-assets/apple-advanced-stream-ts/master.m3u8 — 11 playlists (and 1 subtitle, for the markers), 0 segments read, 0 sized, 5.3 MB in 71.9 s: 0 errors, 0 warnings
+
+alignment: 12 playlists, 17 segment starts read, reference v0 540p
+0 errors, 0 warnings, 0 notes
+[tls @ 0xa120fbca0] Error in the pull function.
+[tls @ 0xa120fbca0] IO error: Operation timed out

@@ -1,0 +1,23 @@
+lines in the index: 4
+data files read: 4 ({'multivariant': 4})
+hlsreport pages read: 4
+
+mediastreamvalidator messages: manifests, level, comment
+   4  1  Illegal MIME type
+
+hlsreport issues: manifests, class, title
+   4  must    I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+   4  must    Illegal MIME type
+   4  must    Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+   4  must    Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+   4  must    The server MUST deliver playlists using gzip content-encoding
+   4  should  Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+   4  should  For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+   4  should  For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+   4  should  Key frames (IDRs) SHOULD be present every two seconds
+   4  should  Media playlists SHOULD be delivered using TLS
+   4  should  Media segments SHOULD be delivered over TLS
+   4  should  Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+   4  should  Target durations SHOULD be 6 seconds.
+   4  should  The default video variant(s) SHOULD be the 2000 kb/s variant.
+   4  should  You SHOULD support stream failover

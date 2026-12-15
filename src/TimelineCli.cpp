@@ -338,7 +338,7 @@ const std::array kTimelineOptions = {
     TOption{ "--fetch", "on|off", "with --session: fetch the session's files and time each request "
              "(default on)", Form::Any, false, false, set_fetch },
     TOption{ "--fetch-base", "<url>", "with --fetch on: fetch them from this http or https server, each "
-             "by its path from the master's directory", Form::Any, false, false, set_fetch_base },
+             "by its path from the multivariant playlist's directory", Form::Any, false, false, set_fetch_base },
     TOption{ "--threshold", "T", kThresholdHelp, Form::Any, false, false,
              set_threshold_of<TimelineArgs> },
     TOption{ "--window", "W", kWindowHelp, Form::Any, false, false, set_window_of<TimelineArgs> },
@@ -1000,7 +1000,7 @@ std::string event_detail(const Event& e)
     return payload_text(p);
 }
 
-// A variant by its identity (D-075): its master entries, or for a variant
+// A variant by its identity (D-075): its multivariant playlist entries, or for a variant
 // without any, the reference's role or its index.
 std::string variant_name(const Timeline& t, int v)
 {
@@ -1120,9 +1120,9 @@ std::string answer_block(const Timeline& t, const Attribution& a, std::int64_t n
             if (f.event >= t.events.size()) continue;
             const Event& e = t.events[f.event];
             any = true;
-            // The master's request is of no variant (src/SessionPlan.h).
+            // The multivariant playlist's request is of no variant (src/SessionPlan.h).
             std::string where = e.variant < 0 && e.type == timeline::kTypePlaylistRequest
-                                    ? std::string("the master")
+                                    ? std::string("the multivariant playlist")
                                     : variant_name(t, e.variant);
             if (e.segment) where += std::format(", segment {}", *e.segment);
             std::string seconds = offset_text(f.offset_s);
@@ -1265,12 +1265,12 @@ private:
     std::jthread     watch_;
 };
 
-// What a fetched file is, for a message: "the master", "variant 2's media
+// What a fetched file is, for a message: "the multivariant playlist", "variant 2's media
 // playlist", "segment 3 of variant 2".
 std::string fetched_text(const timeline::Request& r)
 {
     switch (r.kind) {
-    case timeline::FetchedFile::Master:        return "the master";
+    case timeline::FetchedFile::Master:        return "the multivariant playlist";
     case timeline::FetchedFile::MediaPlaylist: return std::format("variant {}'s media playlist", r.variant);
     case timeline::FetchedFile::Segment:
         return r.segment ? std::format("segment {} of variant {}", *r.segment, r.variant)
@@ -1482,8 +1482,8 @@ std::string timeline_usage()
         "frames, half-open, widened by the margins, grouped by source.\n"
         "\n"
         "Session: --session FILE names a scripted session's plan, a JSON file that\n"
-        "lists its spans in play order, each a master entry with the media sequence\n"
-        "numbers of the first and the last segment it plays:\n"
+        "lists its spans in play order, each a multivariant playlist entry with the media\n"
+        "sequence numbers of the first and the last segment it plays:\n"
         "  {{\"schema\": \"mirage-session-plan\", \"schema_version\": 1, \"name\": \"...\",\n"
         "   \"spans\": [{{\"entry\": 1, \"first_seq\": 0, \"last_seq\": 2}}, ...]}}\n"
         "The document records it by its path and SHA-256. Each span covers its\n"
@@ -1491,15 +1491,15 @@ std::string timeline_usage()
         "that plays the reference in top-rung mode has no score. The session's events\n"
         "are a variant_span over each span and a variant_switch where the entry\n"
         "changes. With --fetch on, the default, the session's files are then fetched\n"
-        "one at a time, as quickly as the server answers: the master, each played\n"
-        "variant's media playlist once, and each span's segments, each request timed\n"
-        "by the network logger and written with its wall clock. Files that aren't\n"
+        "one at a time, as quickly as the server answers: the multivariant playlist, each\n"
+        "played variant's media playlist once, and each span's segments, each request\n"
+        "timed by the network logger and written with its wall clock. Files that aren't\n"
         "http or https URLs are refused unless --fetch-base gives a server of the\n"
-        "ladder's files, from which each is fetched by its path from the master's\n"
-        "directory: the logger would time a local file's open alone. With --window\n"
-        "and --min-points, the session's drops are its pairs' drops clipped to the\n"
-        "spans that played them, a piece of N points or fewer no drop, and each lists\n"
-        "the session's own events, the reference's and the played variant's.\n"
+        "ladder's files, from which each is fetched by its path from the multivariant\n"
+        "playlist's directory: the logger would time a local file's open alone. With\n"
+        "--window and --min-points, the session's drops are its pairs' drops clipped to\n"
+        "the spans that played them, a piece of N points or fewer no drop, and each\n"
+        "lists the session's own events, the reference's and the played variant's.\n"
         "\n"
         "SCTE-35: the messages the playlists' tags carry (#EXT-OATCLS-SCTE35, the\n"
         "SCTE35-CMD, SCTE35-OUT and SCTE35-IN of EXT-X-DATERANGE, and a cue tag's\n"
@@ -1535,8 +1535,8 @@ std::string timeline_usage()
         "arguments, a config file or a session plan that can't be read or has an\n"
         "error, a plan that doesn't fit the ladder, a fetch of files that aren't\n"
         "http or https URLs without --fetch-base, or with --fetch-base a fetch of a\n"
-        "file outside the master's directory, which has no path on its server. A\n"
-        "file the fetch can't read is a failed request in the document, not a\n"
+        "file outside the multivariant playlist's directory, which has no path on its\n"
+        "server. A file the fetch can't read is a failed request in the document, not a\n"
         "failure of the build.\n",
         synopsis("timeline", kTimelineOptions), option_rows(kTimelineOptions));
 }
@@ -2053,7 +2053,7 @@ int run_timeline(const std::vector<std::string_view>& argv)
         if (!err.empty())
             return failed(tool, std::format("{} isn't a session plan this reads: {}", args.session, err), 2);
         plan_sha256 = filehash::sha256_hex(text.text);
-        // The fetch's first file is the master: a local one without a fetch
+        // The fetch's first file is the multivariant playlist: a local one without a fetch
         // base is refused here, before the media is read (D-108 (a)).
         const timeline::Request master{ .kind = timeline::FetchedFile::Master, .url = scores.master_url };
         if (const std::string why = fetch ? check_fetch({ master }, args.fetch_base) : std::string();
@@ -2088,7 +2088,7 @@ int run_timeline(const std::vector<std::string_view>& argv)
                    stdout);
         std::fflush(stdout);
         if (fetch) {
-            // With --fetch-base, a URL outside the master's directory refuses
+            // With --fetch-base, a URL outside the multivariant playlist's directory refuses
             // the whole fetch (fetch_url(); D-108 (c)), before anything is
             // fetched: exit status 2, as an argument the fetch can't honour,
             // a status the owner kept (D-111 (c)).

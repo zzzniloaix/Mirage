@@ -1,0 +1,55 @@
+{
+  "source": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/master.m3u8",
+  "summary": {"variants": 6, "playlists": 6, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 5, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#1",
+     "declared": {"bandwidth": 351536, "average_bandwidth": null, "codecs": ["avc1.64000d", "mp4a.40.5"], "resolution": "340x192", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 1, "line": 8, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#2",
+     "declared": {"bandwidth": 709236, "average_bandwidth": null, "codecs": ["avc1.640015", "mp4a.40.5"], "resolution": "384x216", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 2, "line": 11, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#3",
+     "declared": {"bandwidth": 1526836, "average_bandwidth": null, "codecs": ["avc1.64001e", "mp4a.40.5"], "resolution": "704x396", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 3, "line": 14, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#4",
+     "declared": {"bandwidth": 2395536, "average_bandwidth": null, "codecs": ["avc1.64001f", "mp4a.40.5"], "resolution": "960x540", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 4, "line": 17, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#5",
+     "declared": {"bandwidth": 3724136, "average_bandwidth": null, "codecs": ["avc1.64001f", "mp4a.40.5"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null},
+    {"index": 5, "line": 20, "uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/audio/stream.m3u8",
+     "declared": {"bandwidth": 138976, "average_bandwidth": null, "codecs": ["mp4a.40.5"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "audio"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#1", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#2", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#3", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#4", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#5", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66, "key": null, "reads": []},
+    {"uri": "https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/audio/stream.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 66.00533300000001, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 192p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 192p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 6, "playlist_time": 60, "media_time": 61.4}]},
+      {"label": "v1 216p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 6, "playlist_time": 60, "media_time": 61.4}]},
+      {"label": "v2 396p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 6, "playlist_time": 60, "media_time": 61.4}]},
+      {"label": "v3 540p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 6, "playlist_time": 60, "media_time": 61.4}]},
+      {"label": "v4 720p", "kind": "video", "segments": 7, "duration": 66, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 1.4, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 1.4}, {"sequence": 6, "playlist_time": 60, "media_time": 61.4}]},
+      {"label": "v5", "kind": "video", "segments": 7, "duration": 66.00533300000001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.07466699999999094,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "6 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 192p.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -402,7 +402,7 @@ Severity worse(Severity a, Severity b) { return static_cast<int>(a) < static_cas
 
 } // namespace
 
-// ── Attribute lists, the master ──────────────────────────────────────────────
+// ── Attribute lists, the multivariant playlist ──────────────────────────────────────────────
 
 std::vector<std::pair<std::string, std::string>> parse_attribute_list(std::string_view list)
 {
@@ -530,7 +530,7 @@ MasterDecl parse_master_decl(const std::string& text, const std::string& base_ur
     }
     if (pend) m.problems.push_back(std::format("line {}: EXT-X-STREAM-INF without a URI line", pend->line));
     if (m.variants.empty())
-        m.problems.push_back(media_tags ? "a media playlist, not a master playlist: no variant is declared"
+        m.problems.push_back(media_tags ? "a media playlist, not a multivariant playlist: no variant is declared"
                                         : "no EXT-X-STREAM-INF");
     for (const auto& v : m.variants) {
         auto defined = [&](const char* type, const std::string& group) {
@@ -888,6 +888,26 @@ bool hevc_rasl(const std::uint8_t* au, std::size_t n, int nal_length)
     return rasl;
 }
 
+// ── Frame rate ───────────────────────────────────────────────────────────────
+
+FrameRate frame_rate_of(std::vector<std::int64_t> pts, double tick)
+{
+    std::sort(pts.begin(), pts.end());
+    pts.erase(std::unique(pts.begin(), pts.end()), pts.end());
+    if (pts.size() < 2 || !(tick > 0.0)) return {};
+    const std::size_t k = std::max<std::size_t>(1, (pts.size() - 1) / 2);
+    std::vector<std::int64_t> spans;
+    spans.reserve(pts.size() - k);
+    for (std::size_t i = 0; i + k < pts.size(); ++i) spans.push_back(pts[i + k] - pts[i]);
+    std::sort(spans.begin(), spans.end());
+    const std::size_t mid = spans.size() / 2;
+    const double median = spans.size() % 2 ? static_cast<double>(spans[mid])
+                                           : (static_cast<double>(spans[mid - 1]) + static_cast<double>(spans[mid])) / 2.0;
+    if (!(median > 0.0)) return {};
+    const double rate = static_cast<double>(k) / (median * tick);
+    return { .rate = rate, .resolution = rate / median };   // one tick on a span of `median` ticks
+}
+
 // ── Bit rates ────────────────────────────────────────────────────────────────
 
 Bitrates segment_bitrates(const std::vector<SegmentBits>& segs, double target)
@@ -1007,7 +1027,7 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         found.push_back(std::move(f));
     };
 
-    for (const auto& p : m.problems) add(Severity::Error, -1, "The master playlist: " + p, {});
+    for (const auto& p : m.problems) add(Severity::Error, -1, "The multivariant playlist: " + p, {});
 
     // Every variant playlist and audio rendition has one target duration (§6.2.4).
     {
@@ -1073,13 +1093,36 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         row.read = pr ? static_cast<int>(pr->reads.size()) : 0;
 
         // The audio renditions of its group that have playlists of their own.
+        // A rendition whose playlist is the variant's own (an audio-only
+        // variant listed again in its group) is that playlist, which a
+        // player loads once: it is not a second stream to add.
         std::vector<const PlaylistRead*> audio_reads;
         bool audio_missing = false;
         for (const auto& md : m.media) {
             if (md.type != "AUDIO" || v.audio.empty() || md.group_id != v.audio || md.uri.empty()) continue;
+            if (md.uri == v.uri) continue;
             const PlaylistRead* ar = read_of(md.uri);
             if (ar && ar->error.empty() && ar->tl.ok) audio_reads.push_back(ar);
             else audio_missing = true;
+        }
+
+        // A variant without video is itself an audio rendition: a rendition of
+        // its group plays in its place, not on top of it, so the two are not
+        // a combination to add up and the larger one counts. Told from the
+        // segments read; where none says, from a CODECS of audio formats alone.
+        bool audio_only = false;
+        if (pr_ok) {
+            bool seen_video = false, seen_audio = false;
+            for (const auto& s : pr->reads) {
+                seen_video = seen_video || s.video.has_value();
+                seen_audio = seen_audio || s.audio.has_value();
+            }
+            if (seen_video || seen_audio) {
+                audio_only = !seen_video;
+            } else if (!v.codecs.empty()) {
+                audio_only = true;
+                for (const auto& c : v.codecs) audio_only = audio_only && parse_codec(c).kind == Track::Audio;
+            }
         }
 
         // ── Bit rates ────────────────────────────────────────────────────────
@@ -1092,12 +1135,16 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
             aavg  = std::max(aavg, ab.average);
             acomplete = acomplete && ab.complete();
         }
-        row.peak = vb.peak + apeak;
-        row.average = vb.average + aavg;
+        row.peak = audio_only ? std::max(vb.peak, apeak) : vb.peak + apeak;
+        row.average = audio_only ? std::max(vb.average, aavg) : vb.average + aavg;
         row.rates_complete = vb.complete() && acomplete && !audio_missing;
-        const std::string split_text = apeak > 0.0 ? std::format(" ({} the variant's playlist + {} its largest audio rendition)",
-                                                                 format_bitrate(vb.peak), format_bitrate(apeak))
-                                                   : std::string();
+        const std::string split_text =
+            apeak <= 0.0 ? std::string()
+            : audio_only ? std::format(" (the larger of {} the variant's playlist and {} its largest audio rendition, which "
+                                       "plays in its place: the variant has no video)",
+                                       format_bitrate(vb.peak), format_bitrate(apeak))
+                         : std::format(" ({} the variant's playlist + {} its largest audio rendition)",
+                                       format_bitrate(vb.peak), format_bitrate(apeak));
         const std::string scope_text = row.rates_complete ? std::string()
             : std::format(" Over the segments whose size is known ({} of {} in its playlist{}): a lower bound.", vb.sized,
                           vb.total, audio_missing ? ", an audio rendition unread" : "");
@@ -1167,8 +1214,11 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
                 const double off = (static_cast<double>(v.avg_bandwidth) - row.average) / row.average;
                 c.note = std::format("AVERAGE-BANDWIDTH {} is {:+.1f}% off the average segment bit rate {}{}.",
                                      c.declared, off * 100.0, format_bitrate(row.average),
-                                     aavg > 0.0 ? std::format(" ({} + {} audio)", format_bitrate(vb.average), format_bitrate(aavg))
-                                                : std::string());
+                                     aavg <= 0.0 ? std::string()
+                                     : audio_only ? std::format(" (the larger of {} and {} audio)", format_bitrate(vb.average),
+                                                                format_bitrate(aavg))
+                                                  : std::format(" ({} + {} audio)", format_bitrate(vb.average),
+                                                                format_bitrate(aavg)));
                 c.sev = std::fabs(off) > kAverageSlack ? Severity::Warning : Severity::Ok;
                 if (c.sev == Severity::Warning)
                     add(Severity::Warning, idx, std::format("{}: AVERAGE-BANDWIDTH {:+.0f}% off the measured average", name,
@@ -1364,8 +1414,12 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         {
             Cell& c = row.cell(Check::FrameRate);
             c.declared = v.frame_rate > 0.0 ? std::format("{:.3f}", v.frame_rate) : "absent";
-            double fps = 0.0;
-            for (const SegmentRead* s : vreads) fps = std::max(fps, s->frame_rate);
+            double fps = 0.0, resolution = 0.0;
+            for (const SegmentRead* s : vreads)
+                if (s->frame_rate > fps) {
+                    fps        = s->frame_rate;
+                    resolution = s->frame_rate_resolution;
+                }
             if (fps > 0.0) c.measured = std::format("{:.3f}", fps);
             if (fps <= 0.0) {
                 c.note = "No frame rate was measured.";
@@ -1380,9 +1434,12 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
             } else {
                 c.checked = true;
                 const double off = v.frame_rate - fps;
-                const bool ok = std::fabs(off) <= 0.0005 + kRateSlack;
+                const bool ok = std::fabs(off) <= 0.0005 + kRateSlack + resolution;
                 c.sev = ok ? Severity::Ok : Severity::Warning;
-                c.note = std::format("FRAME-RATE {:.3f}; the segments read run at up to {:.3f} fps.", v.frame_rate, fps);
+                c.note = std::format("FRAME-RATE {:.3f}; the segments read run at up to {:.3f} fps{}.", v.frame_rate, fps,
+                                     resolution > kRateSlack
+                                         ? std::format(", which their timestamps' time base gives to {:.3f} fps", resolution)
+                                         : std::string());
                 if (!ok) add(Severity::Warning, idx, std::format("{}: FRAME-RATE {:.3f}, the video is {:.3f} fps", name,
                                                                  v.frame_rate, fps),
                              c.note + " FRAME-RATE is the maximum frame rate, rounded to three decimal places "

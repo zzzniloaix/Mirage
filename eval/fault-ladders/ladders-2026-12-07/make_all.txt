@@ -1,0 +1,11 @@
+started_utc 2026-12-07T19:25:30Z
+ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+python3 -I scripts/make_ladder.py --main src-bbb/bbb_1080p24_first7200.y4m --main-seconds 300 --ad src/sintel_trailer_2k_1080p24.y4m --ad-start 10 --ad-seconds 32 --ad-after 30 --segment 4 --preset medium --out ladders-2026-12-07/none 
+none exit 0
+python3 -I scripts/make_ladder.py --main src-bbb/bbb_1080p24_first7200.y4m --main-seconds 300 --ad src/sintel_trailer_2k_1080p24.y4m --ad-start 10 --ad-seconds 32 --ad-after 30 --segment 4 --preset medium --out ladders-2026-12-07/starved --no-mezzanine --fault starved --fault-rung v540 --fault-segment 50 --fault-qp 46
+starved exit 0
+python3 -I scripts/make_ladder.py --main src-bbb/bbb_1080p24_first7200.y4m --main-seconds 300 --ad src/sintel_trailer_2k_1080p24.y4m --ad-start 10 --ad-seconds 32 --ad-after 30 --segment 4 --preset medium --out ladders-2026-12-07/adlow --no-mezzanine --fault ad-low --fault-rung v540 --fault-factor 0.1
+adlow exit 0
+python3 -I scripts/make_ladder.py --main src-bbb/bbb_1080p24_first7200.y4m --main-seconds 300 --ad src/sintel_trailer_2k_1080p24.y4m --ad-start 10 --ad-seconds 32 --ad-after 30 --segment 4 --preset medium --out ladders-2026-12-07/packetloss --no-mezzanine --fault packet-loss --fault-rung v540 --fault-segment 60 --loss-packets 20 --loss-at 0.5
+packetloss exit 0
+finished_utc 2026-12-07T19:42:05Z

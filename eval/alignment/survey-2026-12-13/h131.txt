@@ -1,0 +1,12 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 — 7 playlists (and 8 subtitle, for the markers), 0 segments read, 0 sized, 2.8 MB in 34.7 s: 0 errors, 0 warnings
+
+alignment: 15 playlists, 14 segment starts read, reference v0 234p
+0 errors, 2 warnings, 0 notes
+warn  v5 segment boundaries differ from v0 234p by up to 4.153 s
+      176 of 180 boundaries do not line up. Variants of one presentation should cut at the same times: a switch at a misaligned boundary skips or repeats up to 4.153 s.
+warn  audio bipbop_audio/BipBop Audio 2 is 9.832 s shorter than v0 234p
+      audio bipbop_audio/BipBop Audio 2 lasts 29:50.213 (180 segments), v0 234p 30:00.045 (181 segments). The last 9.832 s of the video play without sound.
+[https @ 0x8a30200e0] Unexpected offset: expected 1514, got 0
+[https @ 0x8a3020000] Unexpected offset: expected 1647, got 0
+[https @ 0x8a30200e0] Unexpected offset: expected 1625, got 0
+[https @ 0x8a30201c0] Unexpected offset: expected 398, got 0

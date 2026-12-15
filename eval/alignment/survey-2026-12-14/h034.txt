@@ -1,0 +1,6 @@
+[INFO]  ConformProbe: https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/redundant.m3u8 — 14 playlists (and 4 subtitle, for the markers), 0 segments read, 0 sized, 6.9 MB in 194.4 s: 0 errors, 0 warnings
+
+alignment: 18 playlists, 14 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes
+[tls @ 0xae4c68140] Error in the pull function.
+[tls @ 0xae4c68140] IO error: Operation timed out

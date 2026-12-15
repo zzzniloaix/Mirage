@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://media.axprod.net/TestVectors/Hls/protected_hls_1080p_h264_singlekey/manifest.m3u8 — 8 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 0.7 MB in 37.1 s: 0 errors, 0 warnings
+
+alignment: 11 playlists, 0 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes

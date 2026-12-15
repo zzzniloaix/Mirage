@@ -1,0 +1,32 @@
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 36000 frames  mean=99.52  min=95.90  p5=96.92  [Analysis]
+mirage_vmaf: pair 2 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v8/prog_index.m3u8: 36000 frame pairs scored
+[INFO]  VMAFAnalyzer: 36000 frames  mean=85.73  min=79.14  p5=82.13  [Analysis]
+mirage_vmaf: pair 1 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v5/prog_index.m3u8: 36000 frame pairs scored
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 36000 frames  mean=92.67  min=86.41  p5=88.42  [Analysis]
+mirage_vmaf: pair 4 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v6/prog_index.m3u8: 36000 frame pairs scored
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 36000 frames  mean=99.32  min=94.75  p5=96.10  [Analysis]
+mirage_vmaf: pair 3 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v7/prog_index.m3u8: 36000 frame pairs scored
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[WARN]  VMAFAnalyzer: the reference's video starts at 10.016667 s and the distorted input's at 10.033333 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+mime type is not rfc8216 compliant
+[WARN]  VMAFAnalyzer: the reference's video starts at 10.016667 s and the distorted input's at 10.033333 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+[INFO]  VMAFAnalyzer: 18000 frames  mean=66.14  min=45.41  p5=58.05  [Analysis]
+mirage_vmaf: pair 6 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v3/prog_index.m3u8: 18000 frame pairs scored
+[INFO]  VMAFAnalyzer: 18000 frames  mean=72.72  min=50.13  p5=64.22  [Analysis]
+mirage_vmaf: pair 5 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v4/prog_index.m3u8: 18000 frame pairs scored
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[WARN]  VMAFAnalyzer: the reference's video starts at 10.016667 s and the distorted input's at 10.033333 s: frames of equal timestamps are paired (a common origin, DECISIONS.md D-133), and the frames before the later start have no partner
+[INFO]  VMAFAnalyzer: 18000 frames  mean=49.26  min=28.72  p5=41.55  [Analysis]
+mirage_vmaf: pair 7 of 7, https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v2/prog_index.m3u8: 18000 frame pairs scored
+mirage_vmaf: 7 of 7 pairs of the ladder scored against https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/v9/prog_index.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8 — 8 playlists, 0 segments read, 0 sized, 4.0 MB in 50.5 s: 0 errors, 0 warnings
+
+alignment: 8 playlists, 8 segment starts read, reference v0 1080p
+0 errors, 0 warnings, 0 notes

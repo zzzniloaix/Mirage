@@ -1,0 +1,5 @@
+id	n	url	kind	type	declared_peak	measured_peak	measured_mean	parsed_segments	processed_segments	iframe_only	data_id
+h011	0	mp3-in-ts-level/index.m3u8	media	VOD	759977	1274718	809142	16	16	False	3
+h011	1	mp3-in-ts-level/index.m3u8	media	VOD	759977	1274718	809142	16	16	False	4
+h011	2	None	media	None	None	None	None	0	0	None	1
+h011	3	None	media	None	None	None	None	0	0	None	2

@@ -1,5 +1,5 @@
 // Network inspector — the Alignment tab: are the renditions played together
-// (video variant, audio, subtitles — or every rendition of the master)
+// (video variant, audio, subtitles — or every rendition of the multivariant playlist)
 // aligned? Inputs are the playlists and segment heads NetworkLogger kept;
 // "Probe" fetches what is missing (first segment, the playhead's, both
 // sides of each discontinuity) as inspector requests. The checks are
@@ -292,6 +292,9 @@ void NetInspector::update_alignment(const Inputs& in)
         if (c->second.ok()) {
             m.in[k].starts[seq] = c->second;
             ar.seg_req[seq] = row.r.id;
+        } else if (!row.r.body_truncated || row.r.body_bytes >= 4096) {
+            // Bytes were fetched where the playlist puts the segment and are not the start of one.
+            m.in[k].unread[seq] = c->second.error;
         }
     }
 
@@ -329,6 +332,7 @@ void NetInspector::update_alignment(const Inputs& in)
         qa_probe_ = false;
         plan_probes(in);
     }
+    if (refine_probes_ && probe_.pending() == 0 && !align_.in.empty() && !plan_refinement()) refine_probes_ = false;
 }
 
 void NetInspector::follow_live_window(const AlignModel& was, const AlignModel& now)
@@ -405,6 +409,32 @@ void NetInspector::plan_probes(const Inputs& in)
         }
     }
     probe_.request(jobs);
+    refine_probes_ = true;
+    refine_tried_.clear();
+}
+
+bool NetInspector::plan_refinement()
+{
+    std::vector<NetProbe::Job> jobs;
+    for (std::size_t k = 0; k < align_.in.size() && jobs.size() < 24; ++k) {
+        const auto& ri = align_.in[k];
+        const auto& tl = ri.tl;
+        // The segment halfway between two that were read and disagree (hls::refinement_segments).
+        for (const int mid : hls::refinement_segments(ri)) {
+            const auto& sg = tl.segments[static_cast<std::size_t>(mid)];
+            if (!refine_tried_.insert(std::format("{}@{}", sg.uri, sg.range.offset < 0 ? 0 : sg.range.offset)).second) continue;
+            if (sg.map >= 0) {
+                const auto& mp = tl.maps[static_cast<std::size_t>(sg.map)];
+                if (!find_body_row(mp.uri, mp.range.offset)) jobs.push_back({ mp.uri, mp.range.offset, mp.range.length });
+            }
+            const auto head = static_cast<std::int64_t>(NetworkLogger::head_bytes(sg.uri));
+            const std::int64_t len = sg.range.length > 0 ? std::min(sg.range.length, head) : head;
+            jobs.push_back({ sg.uri, sg.range.whole() ? 0 : sg.range.offset, len });
+        }
+    }
+    if (jobs.empty()) return false;
+    probe_.request(jobs);
+    return true;
 }
 
 std::string NetInspector::alignment_text() const
@@ -444,7 +474,7 @@ void NetInspector::draw_alignment(const Inputs& in, Out& out, float w, float h)
         const float cy = p0.y + (kToolbarH - 22.0f) * 0.5f;
         const struct { Scope s; const char* label; const char* tip; } chips[] = {
             { Scope::InUse, "In use", "The video variant, audio and subtitles being played" },
-            { Scope::All,   "All renditions", "Every playlist the master lists" },
+            { Scope::All,   "All renditions", "Every playlist the multivariant playlist lists" },
         };
         for (const auto& c : chips) {
             ImGui::SetCursorScreenPos(ImVec2(cx, cy));
@@ -480,7 +510,7 @@ void NetInspector::draw_alignment(const Inputs& in, Out& out, float w, float h)
     if (n == 0) {
         draw_empty_state(cat_.renditions.empty() ? "Not an HLS stream" : "Nothing to compare yet",
                          cat_.renditions.empty()
-                             ? "Alignment compares the playlists of an HLS master's renditions."
+                             ? "Alignment compares the playlists of an HLS multivariant playlist's renditions."
                              : "Waiting for the player to request a rendition. Pick \"All renditions\" to compare every playlist.",
                          cw, h - kToolbarH - 30.0f);
         ImGui::EndChild();

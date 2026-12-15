@@ -1,0 +1,50 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8",
+  "summary": {"variants": 4, "playlists": 6, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 5, "uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8",
+     "declared": {"bandwidth": 4194304, "average_bandwidth": null, "codecs": ["avc1.640028", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 1, "line": 7, "uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8",
+     "declared": {"bandwidth": 2097152, "average_bandwidth": null, "codecs": ["avc1.640028", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 2, "line": 9, "uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8",
+     "declared": {"bandwidth": 1048576, "average_bandwidth": null, "codecs": ["avc1.4d4020", "mp4a.40.2"], "resolution": "854x480", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null},
+    {"index": 3, "line": 11, "uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8",
+     "declared": {"bandwidth": 500000, "average_bandwidth": null, "codecs": ["avc1.42c01f", "mp4a.40.2"], "resolution": "640x360", "frame_rate": null, "video_range": null, "audio": "aac"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 70, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 70, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 70, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 70, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/AudioStream_UeSzkf3a/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 68.41600000000001, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/AudioStream_mtcXj-Ga/index.m3u8", "error": null, "target_duration": 10, "segments": 7, "sized": 0, "bytes": 0, "duration": 68.41600000000001, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 1080p", "errors": 2, "warnings": 0,
+    "renditions": [
+      {"label": "v0 1080p", "kind": "video", "segments": 7, "duration": 70, "discontinuities": 0, "worst": "error", "media_minus_playlist": 0.08, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.08}, {"sequence": 6, "playlist_time": 60, "media_time": 60.08}]},
+      {"label": "v1 720p", "kind": "video", "segments": 7, "duration": 70, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.08, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.08}, {"sequence": 6, "playlist_time": 60, "media_time": 60.08}]},
+      {"label": "v2 480p", "kind": "video", "segments": 7, "duration": 70, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 0.08, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 0.08}, {"sequence": 6, "playlist_time": 60, "media_time": 60.08}]},
+      {"label": "v3 360p", "kind": "video", "segments": 7, "duration": 70, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "audio aac/birds", "kind": "audio", "segments": 7, "duration": 68.41600000000001, "discontinuities": 0, "worst": "error", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.5999999999999943,
+       "probed": []},
+      {"label": "audio aac/goats", "kind": "audio", "segments": 7, "duration": 68.41600000000001, "discontinuities": 0, "worst": "error", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.5999999999999943,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "error", "title": "PROGRAM-DATE-TIME of audio aac/birds is 1216.313 s off v0 1080p", "detail": "At 0:00.000 the playlists date the same position 1216.313 s apart. Players that pair renditions by date misalign them by that much.", "renditions": ["audio aac/birds", "v0 1080p"], "time": 0},
+      {"severity": "error", "title": "PROGRAM-DATE-TIME of audio aac/goats is 1216.315 s off v0 1080p", "detail": "At 0:00.000 the playlists date the same position 1216.315 s apart. Players that pair renditions by date misalign them by that much.", "renditions": ["audio aac/goats", "v0 1080p"], "time": 0}
+    ]
+  }
+}

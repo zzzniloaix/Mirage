@@ -1,0 +1,13 @@
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 1750 frames  mean=91.32  min=90.84  p5=91.09  [Analysis]
+mirage_vmaf: pair 2 of 3, https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8: 1750 frame pairs scored
+[INFO]  VMAFAnalyzer: 1750 frames  mean=97.68  min=97.28  p5=97.56  [Analysis]
+mirage_vmaf: pair 1 of 3, https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8: 1750 frame pairs scored
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 1750 frames  mean=79.69  min=78.95  p5=79.33  [Analysis]
+mirage_vmaf: pair 3 of 3, https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8: 1750 frame pairs scored
+mirage_vmaf: 3 of 3 pairs of the ladder scored against https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

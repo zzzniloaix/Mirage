@@ -1,0 +1,61 @@
+id	class	number	title
+h001	must	1	Illegal MIME type
+h001	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h001	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h001	must	4	The server MUST deliver playlists using gzip content-encoding
+h001	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h001	should	6	Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+h001	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h001	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h001	should	9	You SHOULD support stream failover
+h001	should	10	Media playlists SHOULD be delivered using TLS
+h001	should	11	Media segments SHOULD be delivered over TLS
+h001	should	12	Target durations SHOULD be 6 seconds.
+h001	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h001	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h001	should	15	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h002	must	1	Illegal MIME type
+h002	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h002	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h002	must	4	The server MUST deliver playlists using gzip content-encoding
+h002	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h002	should	6	Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+h002	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h002	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h002	should	9	You SHOULD support stream failover
+h002	should	10	Media playlists SHOULD be delivered using TLS
+h002	should	11	Media segments SHOULD be delivered over TLS
+h002	should	12	Target durations SHOULD be 6 seconds.
+h002	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h002	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h002	should	15	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h003	must	1	Illegal MIME type
+h003	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h003	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h003	must	4	The server MUST deliver playlists using gzip content-encoding
+h003	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h003	should	6	Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+h003	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h003	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h003	should	9	You SHOULD support stream failover
+h003	should	10	Media playlists SHOULD be delivered using TLS
+h003	should	11	Media segments SHOULD be delivered over TLS
+h003	should	12	Target durations SHOULD be 6 seconds.
+h003	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h003	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h003	should	15	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.
+h004	must	1	Illegal MIME type
+h004	must	2	Stereo audio in AAC-LC, HE-AAC v1, or HE-AAC v2 format MUST be provided
+h004	must	3	I-frame playlists ( EXT-X-I-FRAME-STREAM-INF ) MUST be provided to support scrubbing and scanning UI
+h004	must	4	The server MUST deliver playlists using gzip content-encoding
+h004	should	5	Captions SHOULD be provided with your streams to make content accessible to the deaf or hard of hearing.
+h004	should	6	Multivariant playlists SHOULD be delivered using Transport Layer Security (TLS)
+h004	should	7	Key frames (IDRs) SHOULD be present every two seconds
+h004	should	8	The default video variant(s) SHOULD be the 2000 kb/s variant.
+h004	should	9	You SHOULD support stream failover
+h004	should	10	Media playlists SHOULD be delivered using TLS
+h004	should	11	Media segments SHOULD be delivered over TLS
+h004	should	12	Target durations SHOULD be 6 seconds.
+h004	must	13	Multivariant playlists that are delivered over cellular networks MUST contain a variant whose peak BANDWIDTH is less than or equal to 192kb/s.
+h004	should	14	For WiFi delivery, the default video variant(s) SHOULD be the 2000 kb/s variant.
+h004	should	15	For cellular delivery, the default video variant(s) SHOULD be the 730 kb/s variant.

@@ -1,0 +1,13 @@
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 4293 frames  mean=64.55  min=47.56  p5=56.78  [Analysis]
+mirage_vmaf: pair 2 of 3, https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/480p/480p.m3u8: 4293 frame pairs scored
+mime type is not rfc8216 compliant
+mime type is not rfc8216 compliant
+[INFO]  VMAFAnalyzer: 4293 frames  mean=49.06  min=31.69  p5=41.14  [Analysis]
+mirage_vmaf: pair 1 of 3, https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/360p/360p.m3u8: 4293 frame pairs scored
+[INFO]  VMAFAnalyzer: 4293 frames  mean=81.49  min=62.16  p5=74.50  [Analysis]
+mirage_vmaf: pair 3 of 3, https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8: 4293 frame pairs scored
+mirage_vmaf: 3 of 3 pairs of the ladder scored against https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

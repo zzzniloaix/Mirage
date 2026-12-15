@@ -1,0 +1,21 @@
+The two source clips of the fault ladders (D-133 (b)). Neither is in the repository.
+
+main content: the first 7200 frames (5 minutes) of Big Buck Bunny, 1920x1080, 24 fps, 4:2:0 8-bit
+  from          https://media.xiph.org/video/derf/y4m/big_buck_bunny_1080p24.y4m.xz
+  fetched_utc   2026-12-07T19:10:20Z
+  made by       curl <url> | xz -dc | python3 -I cut_y4m.py 7200 bbb_1080p24_first7200.y4m
+  header: YUV4MPEG2 C420jpeg W1920 H1080 F24:1 Ip A1:1
+  frames copied: 7200 of 7200 asked, 3110400 bytes each
+  sha256        fac114dc2a380a120d5a5849ab4d7a79656dcc88181c646dd6a98b302240cdb1  (the 7200 frames with the stream's header, 22394923245 bytes)
+
+ad: 32 s of the Sintel trailer from its second 10 on, 1920x1080, 24 fps, 4:2:0 8-bit
+  from          https://media.xiph.org/video/derf/y4m/sintel_trailer_2k_1080p24.y4m
+  fetched_utc   2026-12-05T00:14:28Z
+  sha256        5359b4215c4308839d127f46beba972b7458cb03ea507196d6e93fc51b1d5209  (the whole file, 3897338763 bytes)
+
+Both films are licensed under Creative Commons Attribution 3.0, with these attributions
+(https://peach.blender.org/about/ and https://durian.blender.org/sharing/, read 2026-12-07 UTC):
+  (c) copyright 2008, Blender Foundation / www.bigbuckbunny.org
+  (c) copyright Blender Foundation | durian.blender.org
+Both files are in Xiph.org Video Test Media [derf's collection], https://media.xiph.org/video/derf/;
+both addresses answered on 2026-12-07 (UTC), the trailer's with the size above.

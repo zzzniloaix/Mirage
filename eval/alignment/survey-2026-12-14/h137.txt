@@ -1,0 +1,39 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/adv_dv_atmos/main.m3u8 — 60 playlists (and 13 subtitle, for the markers), 0 segments read, 0 sized, 26.0 MB in 355.0 s: 0 errors, 0 warnings
+
+alignment: 73 playlists, 56 segment starts read, reference v0 576p
+1 error, 0 warnings, 0 notes
+ERROR audio aaclc-48-160/English: playlist not readable
+      Operation timed out
+[tls @ 0xbb7bb8780] Error in the pull function.
+[tls @ 0xbb7bb8780] IO error: Operation timed out
+[https @ 0xbb7424640] Unexpected offset: expected 106600, got 0
+[https @ 0xbb7424280] Unexpected offset: expected 239468, got 0
+[https @ 0xbb7424000] Unexpected offset: expected 22852, got 0
+[https @ 0xbb7424780] Unexpected offset: expected 182643, got 0
+[https @ 0xbb7424640] Unexpected offset: expected 122613, got 0
+[tls @ 0xbb7e20fa0] Error in the pull function.
+[tls @ 0xbb7e20fa0] IO error: Operation timed out
+[https @ 0xbb7424500] Error reading HTTP response: Operation timed out
+[https @ 0xbb7424640] Unexpected offset: expected 85627, got 0
+[https @ 0xbb7424000] Unexpected offset: expected 104618, got 0
+[https @ 0xbb7424500] Unexpected offset: expected 206662, got 0
+[https @ 0xbb7424640] Unexpected offset: expected 45616, got 0
+[https @ 0xbb7424500] Unexpected offset: expected 199859, got 0
+[tls @ 0xbb73b26c0] Error in the pull function.
+[tls @ 0xbb73b26c0] IO error: Operation timed out
+[https @ 0xbb7424640] Error reading HTTP response: Operation timed out
+[https @ 0xbb7424500] Unexpected offset: expected 204578, got 0
+[https @ 0xbb7424000] Unexpected offset: expected 38526, got 0
+[https @ 0xbb7424640] Unexpected offset: expected 35585, got 0
+[tls @ 0xbb721c780] Error in the pull function.
+[tls @ 0xbb721c780] IO error: Operation timed out
+[tls @ 0xbb721c780] The specified session has been invalidated for some reason.
+[https @ 0xbb7424000] Unexpected offset: expected 59772, got 0
+[https @ 0xbb7424640] Unexpected offset: expected 27748, got 0
+[tls @ 0xbb73b26c0] Error in the pull function.
+[tls @ 0xbb73b26c0] IO error: Operation timed out
+[https @ 0xbb7424780] Error reading HTTP response: Operation timed out
+[https @ 0xbb7424780] Unexpected offset: expected 58974, got 0
+[tls @ 0xbb85b6120] Error in the pull function.
+[tls @ 0xbb85b6120] IO error: Operation timed out
+[https @ 0xbb7424500] Error reading HTTP response: Operation timed out

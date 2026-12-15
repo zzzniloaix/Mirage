@@ -1,0 +1,9 @@
+[INFO]  ConformProbe: https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8 — 6 playlists (and 3 subtitle, for the markers), 0 segments read, 0 sized, 2.1 MB in 75.4 s: 0 errors, 0 warnings
+
+alignment: 9 playlists, 0 segment starts read, reference v0 540p
+0 errors, 1 warning, 0 notes
+warn  subtitles text-720/Text is 5.942 s longer than v0 540p
+      subtitles text-720/Text lasts 1:06.000 (11 segments), v0 540p 1:00.058 (10 segments). The end of the presentation differs by 5.942 s.
+[tls @ 0x70ec10400] Error in the pull function.
+[tls @ 0x70ec10400] IO error: Operation timed out
+[https @ 0x70d8a5b00] Error reading HTTP response: Operation timed out

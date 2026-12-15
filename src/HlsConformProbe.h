@@ -1,6 +1,6 @@
 #pragma once
 
-// Reads what HlsConform.h compares, for one HLS master playlist: every media
+// Reads what HlsConform.h compares, for one HLS multivariant playlist: every media
 // playlist it lists (variants, then audio renditions), the size of every
 // segment, and some segments of each read in full.
 //  * Sizes: the EXT-X-BYTERANGE length where the playlist gives one, else a
@@ -48,6 +48,13 @@ public:
         // marker check (HlsMarkers.h), a packager's own cue tag.
         std::vector<std::string> marker_tags;
         bool markers_only = false;  // the playlists only: no segment read or sized
+        // The alignment check (HlsAlign.h) over every variant, audio and
+        // subtitle playlist: rendition against rendition, and each segment's
+        // start timestamp against where its playlist puts it. It reads the
+        // first bytes of the first and last segment of every period, and of
+        // the segments between them where the two disagree, to find where.
+        bool align = false;
+        bool align_only = false;    // the alignment check and the markers only: no segment read in full or sized
     };
     enum class State : std::uint8_t { Idle, Running, Done, Failed, Stopped };
 
@@ -59,7 +66,7 @@ public:
     };
 
     struct Result {
-        std::string                    source;      // the master's URL as given
+        std::string                    source;      // the multivariant playlist's URL as given
         hls::MasterDecl                master;
         std::vector<hls::PlaylistRead> playlists;   // in MasterDecl::playlists() order
         hls::ConformReport             report;      // once Done (Stopped: over what was read)
@@ -67,6 +74,10 @@ public:
         // (subtitle playlists are read for it only: no segment, no size).
         std::vector<hls::MarkerIn>     marker_in;
         hls::MarkerReport              markers;
+        // The alignment check (Options::align), over the same playlists.
+        std::vector<hls::RenditionIn>  align_in;
+        hls::AlignReport               align;
+        bool                           aligned = false;   // it was run
         // Tags carrying an ID that are not RFC 8216's, in any playlist read
         // (hls::marker_tag_candidates): what Options::marker_tags could name.
         std::vector<std::string>       tag_candidates;
@@ -79,9 +90,9 @@ public:
     ConformProbe(const ConformProbe&)            = delete;
     ConformProbe& operator=(const ConformProbe&) = delete;
 
-    // Fetch the master at `url` (HTTP(S) or a local path), then check it.
+    // Fetch the multivariant playlist at `url` (HTTP(S) or a local path), then check it.
     void start(const std::string& url, const Options& o);
-    // Check a master already fetched: `text`, served from `final_url` (after
+    // Check a multivariant playlist already fetched: `text`, served from `final_url` (after
     // redirects; relative URIs resolve against it). `source`: as given.
     void start(const std::string& source, const std::string& text, const std::string& final_url, const Options& o);
     // Ends the check and joins its thread; the result keeps what was read.

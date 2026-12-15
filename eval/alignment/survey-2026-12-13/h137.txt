@@ -1,0 +1,22 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/adv_dv_atmos/main.m3u8 — 60 playlists (and 13 subtitle, for the markers), 0 segments read, 0 sized, 18.0 MB in 249.3 s: 0 errors, 0 warnings
+
+alignment: 73 playlists, 54 segment starts read, reference v0 576p
+0 errors, 0 warnings, 0 notes
+[https @ 0xa0844c000] Unexpected offset: expected 98207, got 0
+[tls @ 0xa08c38320] Error in the pull function.
+[tls @ 0xa08c38320] IO error: Operation timed out
+[https @ 0xa08c343c0] Error reading HTTP response: Operation timed out
+[tls @ 0xa08c38320] Error in the pull function.
+[tls @ 0xa08c38320] IO error: Operation timed out
+[tls @ 0xa08c381e0] Error in the pull function.
+[tls @ 0xa08c381e0] IO error: Operation timed out
+[tls @ 0xa08c381e0] The specified session has been invalidated for some reason.
+[tls @ 0xa08c381e0] Error in the pull function.
+[tls @ 0xa08c381e0] IO error: Operation timed out
+[tls @ 0xa08c38460] Error in the pull function.
+[tls @ 0xa08c38460] IO error: Operation timed out
+[https @ 0xa08c34140] Error reading HTTP response: Operation timed out
+[tls @ 0xa08c38320] Error in the pull function.
+[tls @ 0xa08c38320] IO error: Operation timed out
+[tls @ 0xa08c38280] Error in the pull function.
+[tls @ 0xa08c38280] IO error: Operation timed out

@@ -1,0 +1,52 @@
+{
+  "source": "https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8",
+  "summary": {"variants": 3, "playlists": 6, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 10, "uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-540/playlist.m3u8",
+     "declared": {"bandwidth": 240648, "average_bandwidth": 229254, "codecs": ["avc1.64001f", "mp4a.40.2"], "resolution": "960x540", "frame_rate": null, "video_range": null, "audio": "audio-540"},
+     "measured": null},
+    {"index": 1, "line": 12, "uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-720/playlist.m3u8",
+     "declared": {"bandwidth": 273583, "average_bandwidth": 261082, "codecs": ["avc1.64001f", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": null, "video_range": null, "audio": "audio-720"},
+     "measured": null},
+    {"index": 2, "line": 14, "uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-1080/playlist.m3u8",
+     "declared": {"bandwidth": 446911, "average_bandwidth": 416641, "codecs": ["avc1.640028", "mp4a.40.2"], "resolution": "1920x1080", "frame_rate": null, "video_range": null, "audio": "audio-1080"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-540/playlist.m3u8", "error": null, "target_duration": 7, "segments": 10, "sized": 0, "bytes": 0, "duration": 60.058, "key": null, "reads": []},
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-720/playlist.m3u8", "error": null, "target_duration": 7, "segments": 10, "sized": 0, "bytes": 0, "duration": 60.058, "key": null, "reads": []},
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/video-1080/playlist.m3u8", "error": null, "target_duration": 7, "segments": 10, "sized": 0, "bytes": 0, "duration": 60.058, "key": null, "reads": []},
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/audio-540/playlist.m3u8", "error": null, "target_duration": 7, "segments": 11, "sized": 0, "bytes": 0, "duration": 60.11999999999999, "key": null, "reads": []},
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/audio-720/playlist.m3u8", "error": null, "target_duration": 7, "segments": 11, "sized": 0, "bytes": 0, "duration": 60.11999999999999, "key": null, "reads": []},
+    {"uri": "https://mtoczko.github.io/hls-test-streams/test-group/audio-1080/playlist.m3u8", "error": null, "target_duration": 7, "segments": 11, "sized": 0, "bytes": 0, "duration": 60.11999999999999, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 540p", "errors": 0, "warnings": 1,
+    "renditions": [
+      {"label": "v0 540p", "kind": "video", "segments": 10, "duration": 60.058, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "v1 720p", "kind": "video", "segments": 10, "duration": 60.058, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "v2 1080p", "kind": "video", "segments": 10, "duration": 60.058, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []},
+      {"label": "subtitles text-540/Text", "kind": "subtitles", "segments": 10, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.0529999999999973,
+       "probed": []},
+      {"label": "subtitles text-720/Text", "kind": "subtitles", "segments": 11, "duration": 66, "discontinuities": 0, "worst": "warning", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.0529999999999973,
+       "probed": []},
+      {"label": "subtitles text-1080/Text", "kind": "subtitles", "segments": 10, "duration": 60, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 1.0529999999999973,
+       "probed": []},
+      {"label": "audio audio-540/ENGLISH", "kind": "audio", "segments": 11, "duration": 60.11999999999999, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.9920000000000044,
+       "probed": []},
+      {"label": "audio audio-720/ENGLISH", "kind": "audio", "segments": 11, "duration": 60.11999999999999, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.9920000000000044,
+       "probed": []},
+      {"label": "audio audio-1080/ENGLISH", "kind": "audio", "segments": 11, "duration": 60.11999999999999, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0.9920000000000044,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "warning", "title": "subtitles text-720/Text is 5.942 s longer than v0 540p", "detail": "subtitles text-720/Text lasts 1:06.000 (11 segments), v0 540p 1:00.058 (10 segments). The end of the presentation differs by 5.942 s.", "renditions": ["subtitles text-720/Text", "v0 540p"], "time": 60.058}
+    ]
+  }
+}

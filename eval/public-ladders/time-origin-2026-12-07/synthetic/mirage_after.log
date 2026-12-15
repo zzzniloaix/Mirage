@@ -1,0 +1,2 @@
+[INFO]  VMAFAnalyzer: 100 frames  mean=96.00  min=94.43  p5=94.74  [Analysis]
+mirage_vmaf: 100 frame pairs scored, report written to mirage_after.json

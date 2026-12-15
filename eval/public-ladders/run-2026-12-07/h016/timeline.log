@@ -1,0 +1,10 @@
+mirage_vmaf timeline: variant 0 (1 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000pb.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 1 (2 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000p.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 2 (3 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000pb.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 3 (4 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000p.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 4 (5 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000pb.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 5 (6 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000p.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 6 (7 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000pb.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: variant 7 (8 of 8), https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000p.m3u8: 4080 frames in 41 segments
+mirage_vmaf timeline: warning: the axis: reference frames 60 to 4079 (4020 scored): the frame grid's seconds differ from the playlist time by up to -2.336 s, at frame 60
+mirage_vmaf timeline: 872 events on 4080 reference frames, offsets in seconds on the reference's playlist time; 2 drops on 7 curves; 1 warning; document written to timeline.json

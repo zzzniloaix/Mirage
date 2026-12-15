@@ -125,7 +125,7 @@ int h264_ref_idc(const std::uint8_t* data, std::size_t size, int nal_length_size
 // The background scan: start() one input's stream, poll, copy what is new.
 //
 // Network inputs are read like local files — every byte of the stream:
-// scanning an HLS variant downloads all of its segments (the master copy
+// scanning an HLS variant downloads all of its segments (the multivariant playlist copy
 // `master` as for ffopen::open_input, so stream indices match playback's),
 // and a live input reads on until stop(). Progress is by byte position
 // against the file size where both are known (not HLS / DASH), else by pts

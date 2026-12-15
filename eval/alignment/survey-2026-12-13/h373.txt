@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://d2zihajmogu5jn.cloudfront.net/legacy-avc-codec/master.m3u8 — 1 playlists, 0 segments read, 0 sized, 0.5 MB in 9.0 s: 0 errors, 0 warnings
+
+alignment: 1 playlists, 1 segment starts read, reference v0 192p
+0 errors, 0 warnings, 0 notes

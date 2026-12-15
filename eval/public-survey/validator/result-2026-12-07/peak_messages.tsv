@@ -1,0 +1,86 @@
+id	variant	uri	validator_measured	declared	peak_validator	peak_mirage	every_segment_in_both	matched_by
+h001	0	https://test-streams.mux.dev/x36xhzz/url_0/193039199_mp4_h264_aac_hd_7.m3u8	alone	2149280	3675170	3675174	1	playlist and BANDWIDTH
+h001	2	https://test-streams.mux.dev/x36xhzz/url_4/193039199_mp4_h264_aac_7.m3u8	alone	460560	588820	588816	1	playlist and BANDWIDTH
+h001	1	https://test-streams.mux.dev/x36xhzz/url_2/193039199_mp4_h264_aac_ld_7.m3u8	alone	246440	490300	490304	1	playlist and BANDWIDTH
+h001	3	https://test-streams.mux.dev/x36xhzz/url_6/193039199_mp4_h264_aac_hq_7.m3u8	alone	836280	1078970	1078970	1	playlist and BANDWIDTH
+h001	4	https://test-streams.mux.dev/x36xhzz/url_8/193039199_mp4_h264_aac_fhd_7.m3u8	alone	6221600	10827900	10827898	1	playlist and BANDWIDTH
+h002	2	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=2462768.m3u8	alone	2580000	3033160	3033161	1	BANDWIDTH alone
+h002	5	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=413600.m3u8	alone	530000	638060	638057	1	BANDWIDTH alone
+h002	4	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=639296.m3u8	alone	760000	836980	836976	1	BANDWIDTH alone
+h002	3	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=1537008.m3u8	alone	1650000	1937530	1937529	1	BANDWIDTH alone
+h002	1	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=5099752.m3u8	alone	5220000	5835940	5835943	1	BANDWIDTH alone
+h002	0	https://videos-cloudfront-usp.jwpsrv.com/6b140145_87b81e6afe949329d94512363f063fe1aa5aecf5/sites/MDzvJl71/media/pZxWPRg4/versions/pZxWPRg4/manifest.ism/manifest-audio_0_q7BAv3mA_WbaG9LKN=112000-video_0_q7BAv3mA_Uql258jy=841568.m3u8	alone	960000	1139160	1139161	1	BANDWIDTH alone
+h004	3	https://test-streams.mux.dev/test_001/stream_600k_48k_640x360.m3u8	alone	658630	745830	745834	1	playlist and BANDWIDTH
+h004	1	https://test-streams.mux.dev/test_001/stream_200k_48k_416x234.m3u8	alone	274230	312230	312230	1	playlist and BANDWIDTH
+h004	2	https://test-streams.mux.dev/test_001/stream_400k_48k_416x234.m3u8	alone	466430	527450	527453	1	playlist and BANDWIDTH
+h004	4	https://test-streams.mux.dev/test_001/stream_800k_48k_640x360.m3u8	alone	850830	962860	962861	1	playlist and BANDWIDTH
+h004	5	https://test-streams.mux.dev/test_001/stream_1000k_48k_640x360.m3u8	alone	1043030	1177780	1177782	1	playlist and BANDWIDTH
+h004	0	https://test-streams.mux.dev/test_001/stream_110k_48k_416x234.m3u8	alone	187740	208910	208906	1	playlist and BANDWIDTH
+h009	4	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=1340000.m3u8	alone	1489300	2723750	2723755	0	playlist and BANDWIDTH
+h009	3	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=878000.m3u8	alone	999580	1881510	1881515	0	playlist and BANDWIDTH
+h009	6	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000.m3u8	alone	68900	90620	90624	0	playlist and BANDWIDTH
+h009	2	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=571000.m3u8	alone	674160	1316010	1316011	0	playlist and BANDWIDTH
+h009	0	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=236000.m3u8	alone	319060	714410	714411	0	playlist and BANDWIDTH
+h009	5	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=2042000.m3u8	alone	2233420	4059310	4059307	0	playlist and BANDWIDTH
+h009	1	https://playertest.longtailvideo.com/adaptive/oceans_aes/oceans_aes-audio=65000-video=370000.m3u8	alone	461100	947030	947029	0	playlist and BANDWIDTH
+h011	0	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/mp3-in-ts-level/index.m3u8	alone	759980	1274720	1274719	1	playlist and BANDWIDTH
+h011	0	https://playertest.longtailvideo.com/adaptive/vod-with-mp3/mp3-in-ts-level/index.m3u8	alone	759980	1274720	1274719	1	playlist and BANDWIDTH
+h016	1	https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000pb.m3u8	alone	678000	751690	751687	1	playlist and BANDWIDTH
+h016	4	https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000pb.m3u8	alone	198000	239390	239387	1	playlist and BANDWIDTH
+h016	0	https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000p.m3u8	alone	678000	751690	751687	1	playlist and BANDWIDTH
+h016	5	https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000p.m3u8	alone	198000	239390	239387	1	playlist and BANDWIDTH
+h021	0	https://playertest.longtailvideo.com/adaptive/progdatime/interpretation-audio=64000-video=500000.m3u8	alone	597840	48500	48504	1	playlist and BANDWIDTH
+h023	0	https://s3.amazonaws.com/qa.jwplayer.com/~alex/123633/popularteutonia-video/popularteutonia-video/chunklist_w506387179.m3u8	alone	281440	236540	236545	1	playlist and BANDWIDTH
+h024	1	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8	combined	1427000	2103760	2103757	1	playlist and BANDWIDTH
+h024	2	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8	combined	688000	1175040	1175037	1	playlist and BANDWIDTH
+h024	3	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8	combined	331000	646880	646883	1	playlist and BANDWIDTH
+h024	0	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8	combined	2962000	4094300	4094301	1	playlist and BANDWIDTH
+h025	0	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/audio/stereo/en/128kbit.m3u8	combined	831270	185740	185744	1	playlist and BANDWIDTH
+h026	0	https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/playlist_a-eng-0128k-aac-2c.mp4.m3u8	combined	482170	132350	132352	1	playlist and BANDWIDTH
+h028	1	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_jgT8BQfi/index.m3u8	combined	2097150	491330	491327	1	playlist and BANDWIDTH
+h028	3	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_du4wRkhf/index.m3u8	combined	500000	316710	316712	1	playlist and BANDWIDTH
+h028	2	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_oDX6ErL7/index.m3u8	combined	1048580	388900	388904	1	playlist and BANDWIDTH
+h028	0	https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/VideoStream_xXsXv08c/index.m3u8	combined	4194300	491330	491327	1	playlist and BANDWIDTH
+h034	7	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media_b/b331000-video.m3u8	combined	331000	646880	646883	1	playlist and BANDWIDTH
+h034	3	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8	combined	331000	646880	646883	1	playlist and BANDWIDTH
+h034	1	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8	combined	1427000	2103760	2103757	1	playlist and BANDWIDTH
+h034	6	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media_b/b688000-video.m3u8	combined	688000	1175040	1175037	1	playlist and BANDWIDTH
+h034	0	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8	combined	2962000	4094300	4094301	1	playlist and BANDWIDTH
+h034	4	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media_b/b2962000-video.m3u8	combined	2962000	4094300	4094301	1	playlist and BANDWIDTH
+h034	5	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media_b/b1427000-video.m3u8	combined	1427000	2103760	2103757	1	playlist and BANDWIDTH
+h034	2	https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8	combined	688000	1175040	1175037	1	playlist and BANDWIDTH
+h037	1	https://dvdport.net/samples/hevc/bipbop/360p/index.m3u8	alone	901770	670780	670784	0	playlist and BANDWIDTH
+h131	0	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8	combined	263850	309590	309587	1	playlist and BANDWIDTH
+h135	0	https://storage.googleapis.com/shaka-demo-assets/raw-hls-audio-only/stream.m4a.m3u8	alone	41460	6610	6605	1	playlist and BANDWIDTH
+h152	3	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_5/lcevc_5.m3u8	combined	409600	643520	643521	1	playlist and BANDWIDTH
+h152	0	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_2/lcevc_2.m3u8	combined	2867200	3578310	3578312	1	playlist and BANDWIDTH
+h152	1	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_3/lcevc_3.m3u8	combined	1638400	2129440	2129436	1	playlist and BANDWIDTH
+h152	2	https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/lcevc_4/lcevc_4.m3u8	combined	972800	1324650	1324652	1	playlist and BANDWIDTH
+h153	3	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_5/lcevc_5.m3u8	combined	614400	955830	955828	1	playlist and BANDWIDTH
+h153	0	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_2/lcevc_2.m3u8	combined	4096000	4814740	4814736	1	playlist and BANDWIDTH
+h153	1	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_3/lcevc_3.m3u8	combined	2457600	3330930	3330928	1	playlist and BANDWIDTH
+h153	2	https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/lcevc_4/lcevc_4.m3u8	combined	1536000	2007380	2007380	1	playlist and BANDWIDTH
+h167	0	https://demo.theoplayer.com/hubfs/videos/natgeo/480p/index.m3u8	alone	1800000	1982400	1982395	1	playlist and BANDWIDTH
+h184	0	https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-lossless-2_0/audio.m3u8	alone	220000	289730	289727	1	playlist and BANDWIDTH
+h338	4	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear0/prog_index.m3u8	alone	41460	6610	6605	1	playlist and BANDWIDTH
+h338	3	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_4x3/gear4/prog_index.m3u8	alone	1927830	1545660	1545657	1	playlist and BANDWIDTH
+h344	3	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/gear4/prog_index.m3u8	combined	1030140	1146170	1146172	1	playlist and BANDWIDTH
+h344	5	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/gear0/prog_index.m3u8	combined	41460	121400	121402	1	playlist and BANDWIDTH
+h344	0	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/gear1/prog_index.m3u8	combined	263850	389280	389279	1	playlist and BANDWIDTH
+h344	1	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/gear2/prog_index.m3u8	combined	577610	694970	694971	1	playlist and BANDWIDTH
+h344	2	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/gear3/prog_index.m3u8	combined	915900	1027590	1027586	1	playlist and BANDWIDTH
+h346	3	https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/1080p/1080p.m3u8	alone	5000000	5888150	5888152	1	playlist and BANDWIDTH
+h346	0	https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/360p/360p.m3u8	alone	800000	1047370	1047366	1	playlist and BANDWIDTH
+h346	2	https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg4ts/720p/720p.m3u8	alone	2800000	3370920	3370916	1	playlist and BANDWIDTH
+h346	1	https://d2zihajmogu5jn.cloudfront.net/CoitTower/seg8ts/480p/480p.m3u8	alone	1400000	1764330	1764331	1	playlist and BANDWIDTH
+h366	2	https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest2/stream.m3u8	combined	139700	72460	72458	1	playlist and BANDWIDTH
+h366	1	https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/manifest1/stream.m3u8	combined	105600	72460	72458	1	playlist and BANDWIDTH
+h367	2	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#3	combined	1526840	696920	696919	1	playlist and BANDWIDTH
+h367	0	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#1	combined	351540	696920	696919	1	playlist and BANDWIDTH
+h367	3	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#4	combined	2395540	696920	696919	1	playlist and BANDWIDTH
+h367	5	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/audio/stream.m3u8	combined	138980	72460	72458	1	playlist and BANDWIDTH
+h367	4	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/video/stream.m3u8#5	combined	3724140	696920	696919	1	playlist and BANDWIDTH
+h369	0	https://d2zihajmogu5jn.cloudfront.net/fmp4-flac-no-manifest-codecs/video/stream.m3u8	combined	351540	1497940	1497941	1	playlist and BANDWIDTH
+h370	0	https://d2zihajmogu5jn.cloudfront.net/fmp4-opus-no-manifest-codecs/video/stream.m3u8	combined	351540	698590	698587	1	playlist and BANDWIDTH
+h372	0	https://d2zihajmogu5jn.cloudfront.net/ts-one-valid-many-invalid-codecs/video/stream.m3u8	combined	351540	568700	568695	1	playlist and BANDWIDTH
+h373	0	https://d2zihajmogu5jn.cloudfront.net/legacy-avc-codec/muxed/stream.m3u8	alone	351540	496970	496970	1	playlist and BANDWIDTH

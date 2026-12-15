@@ -1,0 +1,6 @@
+h025	hls	0	100.5	0	1	markers: none (no EXT-X-DATERANGE)	hls.js	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8
+h026	hls	0	5.9	0	1	markers: none (no EXT-X-DATERANGE)	hls.js	https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/angel-one.m3u8
+h131	hls	1	3.2	0	1	markers: none (no EXT-X-DATERANGE)	shaka,media3	https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8
+h344	hls	1	2.2	0	1	markers: none (no EXT-X-DATERANGE)	vhs	https://d2zihajmogu5jn.cloudfront.net/bipbop-advanced/bipbop_16x9_variant.m3u8
+h366	hls	1	1.3	0	1	markers: none (no EXT-X-DATERANGE)	vhs	https://d2zihajmogu5jn.cloudfront.net/audio-only-dupe-groups/prog_index.m3u8
+h367	hls	1	2.5	0	1	markers: none (no EXT-X-DATERANGE)	vhs	https://d2zihajmogu5jn.cloudfront.net/demuxed-ts-with-audio-only-rendition/master.m3u8

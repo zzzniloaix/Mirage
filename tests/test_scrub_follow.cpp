@@ -1,5 +1,5 @@
 // Following the playing video stream after a switch, against FFmpeg's hls
-// demuxer on a generated local master: two video variants (64x48, 32x32),
+// demuxer on a generated local multivariant playlist: two video variants (64x48, 32x32),
 // 2 s MPEG-TS segments with a keyframe every 0.4 s and B-frames (pts != dts,
 // first frame at the muxer's ~1.4 s offset, as bipbop's at 10 s).
 //  * Demuxer reports the keyframes it reads, and a forward seek to a
@@ -145,7 +145,7 @@ fs::path make_offset_master()
     return root;
 }
 
-// The master's video streams, as playback's context has them.
+// The multivariant playlist's video streams, as playback's context has them.
 struct Layout {
     int        s0 = -1, s1 = -1;   // 64x48, 32x32
     AVRational tb0{ 1, 1 }, tb1{ 1, 1 };

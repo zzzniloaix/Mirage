@@ -135,7 +135,7 @@ private:
     }
 };
 
-// The master's video playlists, each URL once at the highest BANDWIDTH of
+// The multivariant playlist's video playlists, each URL once at the highest BANDWIDTH of
 // its video entries (D-081 (e)): the rungs a variant's ranks count.
 std::vector<std::int64_t> rung_bandwidths(const LadderScores& s)
 {
@@ -163,7 +163,7 @@ Variant make_variant(int index, int pair, const std::vector<std::size_t>& entrie
     v.playlist_location = read.playlist_location;
     v.playlist_sha256   = read.playlist_sha256;
     // The entry with the highest BANDWIDTH, the first of equal ones in the
-    // master's order, gives the BANDWIDTH (D-081 (e)), RESOLUTION and CODECS.
+    // multivariant playlist's order, gives the BANDWIDTH (D-081 (e)), RESOLUTION and CODECS.
     const MasterEntry* best = nullptr;
     for (std::size_t e : entries) {
         if (e >= s.entries.size()) continue;

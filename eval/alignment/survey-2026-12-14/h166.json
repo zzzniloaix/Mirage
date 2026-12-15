@@ -1,0 +1,28 @@
+{
+  "source": "https://na-fps.ezdrm.com/demo/ezdrm/master.m3u8",
+  "summary": {"variants": 1, "playlists": 2, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 6, "uri": "https://na-fps.ezdrm.com/demo/ezdrm/stream_1.m3u8",
+     "declared": {"bandwidth": 5221194, "average_bandwidth": 2229378, "codecs": ["avc1.64001f", "mp4a.40.2"], "resolution": "1280x720", "frame_rate": 24, "video_range": "SDR", "audio": "default-audio-group"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://na-fps.ezdrm.com/demo/ezdrm/stream_1.m3u8", "error": null, "target_duration": 14, "segments": 17, "sized": 17, "bytes": 31004787, "duration": 120.001, "key": null, "reads": []},
+    {"uri": "https://na-fps.ezdrm.com/demo/ezdrm/stream_0.m3u8", "error": null, "target_duration": 14, "segments": 20, "sized": 20, "bytes": 2435871, "duration": 120.00500000000004, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 720p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 720p", "kind": "video", "segments": 17, "duration": 120.001, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "audio default-audio-group/stream_0", "kind": "audio", "segments": 20, "duration": 120.00500000000004, "discontinuities": 0, "worst": "ok", "media_minus_playlist": -0.021333333333333333, "against_reference": null, "largest_boundary_distance": 4.737000000000009,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": -0.021333333333333333}, {"sequence": 19, "playlist_time": 114.01000000000003, "media_time": 114.00533333333334}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

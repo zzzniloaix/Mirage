@@ -1,0 +1,9 @@
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 0 (1 of 4), https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8: 15552 frames in 108 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 1 (2 of 4), https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8: 15552 frames in 108 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 2 (3 of 4), https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8: 15552 frames in 108 segments
+mime type is not rfc8216 compliant
+mirage_vmaf timeline: variant 3 (4 of 4), https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8: 15552 frames in 108 segments
+mirage_vmaf timeline: 1728 events on 15552 reference frames, offsets in seconds on the reference's playlist time; 115 drops on 3 curves; 0 warnings; document written to timeline.json

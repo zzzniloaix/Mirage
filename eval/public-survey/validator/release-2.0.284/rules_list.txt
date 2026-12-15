@@ -1,0 +1,113 @@
+mediastreamvalidator - Version: 2.0.284 (2.0.284-260930)
+List of supported Rule Sets:
+ID     Defaults    Description
+----------------------------------------
+23087  Enabled    : Parses and verifies
+                    session data with
+                    DATA-ID
+                    'com.apple.hls.chapters'
+23093  Enabled    : Parses and verifies
+                    session data with
+                    DATA-ID
+                    '_hls.media-presentation-settings'
+24060  Enabled    : Verify basic usage
+                    of date ranges
+24062  Enabled    : Verifies
+                    EXT-X-I-FRAMES-ONLY
+                    against the
+                    multivariant
+                    playlist
+                    declarations
+24064  Enabled    : Verify rendition
+                    group definitions
+                    and consistency.
+24066  Enabled    : Validate
+                    STABLE-VARIANT-ID
+                    and
+                    STABLE-RENDITION-ID
+                    uniqueness and
+                    pathway consistency
+33053  Disabled   : Verify custom
+                    requirements for
+                    Audio/Video variant
+                    types (requires
+                    configuration)
+33084  Enabled    : Verify the
+                    completeness and
+                    consistency of
+                    rendition reports
+33087  Disabled   : Checks that
+                    interstitial date
+                    ranges declare the
+                    correct duration
+33088  Enabled    : Check for stream
+                    properties to be in
+                    a configurable range
+35001  Enabled    : Validate codec
+                    attributes against
+                    content in media
+                    segments.
+35006  Enabled    : Verify RESOLUTION
+                    and FRAME-RATE
+                    attributes match the
+                    found video.
+35012  Enabled    : Verify video range
+                    attribute values
+                    match found transfer
+                    functions.
+35017  Enabled    : Verify found
+                    bitrates are within
+                    the expected
+                    tolerance.
+35023  Enabled    : Verify target
+                    durations for
+                    segments and media
+                    playlists.
+35024  Enabled    : Verify parsed
+                    segments against
+                    declared timestamps.
+35032  Enabled    : Validate declared
+                    VIDEO-LAYOUT tag
+                    collections against
+                    content in media
+                    segments.
+35083  Enabled    : Verifies declaration
+                    of
+                    EXT-X-INDEPENDENT-SEGMENTS
+36004  Enabled    : Verify discontinuity
+                    alignment and
+                    consistency
+41001  Enabled    : Verify found values
+                    for parsed media
+                    segments
+41082  Enabled    : Checks mebx tracks
+                    required for
+                    rendering are
+                    correctly marked and
+                    appear before the
+                    video samples
+41088  Enabled    : Validate Apple
+                    Immersive Video
+                    (AIV) requirements
+42507  Disabled   : Checks that there
+                    are no audio/video
+                    muxed variants or
+                    playlists
+42508  Disabled   : Verify configurable
+                    attributes for
+                    Interstitial date
+                    range
+42518  Enabled    : Check for stream
+                    properties to be in
+                    a configurable range
+42550  Disabled   : Validate the query
+                    parameters of the
+                    URLs of a stream
+51001  Enabled    : Verify the usage of
+                    mime types
+51500  Disabled   : Verify HTTP response
+                    headers
+
+* Defaults marked with a star, can not be changed
+
+

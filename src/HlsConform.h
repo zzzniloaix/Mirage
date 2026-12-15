@@ -1,6 +1,6 @@
 #pragma once
 
-// Does an HLS master playlist declare what its media holds? Each
+// Does an HLS multivariant playlist declare what its media holds? Each
 // EXT-X-STREAM-INF tells a player what it gets before anything is
 // downloaded, and players pick variants by it: a BANDWIDTH below the real
 // peak stalls on a link the variant seemed to fit; a CODECS level below the
@@ -12,7 +12,10 @@
 //    the variant's playlist plus its largest audio rendition, against
 //    BANDWIDTH (§4.3.4.2: "the largest sum of peak segment bit rates that is
 //    produced by any playable combination of Renditions"); the average
-//    segment bit rates likewise against AVERAGE-BANDWIDTH;
+//    segment bit rates likewise against AVERAGE-BANDWIDTH; a rendition
+//    whose playlist is the variant's own is not added to it, and for a
+//    variant without video the larger of the two counts, since a rendition
+//    of its group plays in its place;
 //  * codecs — every CODECS format (RFC 6381) against the codec, profile,
 //    tier and level in the stream's decoder configuration; every format in
 //    the media must be listed (§6.2.4); the audio renditions' CHANNELS
@@ -43,7 +46,7 @@
 
 namespace hls {
 
-// ── What the master declares ─────────────────────────────────────────────────
+// ── What the multivariant playlist declares ─────────────────────────────────────────────────
 
 // An attribute list (RFC 8216 §4.2) as (name, value) pairs in order, a
 // quoted-string's quotes removed (its value may hold commas).
@@ -71,11 +74,11 @@ struct MediaDecl {                       // one EXT-X-MEDIA
 };
 
 struct MasterDecl {
-    bool ok = false;                     // a master playlist with an EXT-X-STREAM-INF
+    bool ok = false;                     // a multivariant playlist with an EXT-X-STREAM-INF
     bool independent = false;            // EXT-X-INDEPENDENT-SEGMENTS (for every media playlist)
-    std::vector<VariantDecl> variants;   // in master order — ManifestParser::variants()' order
+    std::vector<VariantDecl> variants;   // in multivariant playlist order — ManifestParser::variants()' order
     std::vector<MediaDecl>   media;
-    std::vector<std::string> problems;   // what is wrong with the master itself
+    std::vector<std::string> problems;   // what is wrong with the multivariant playlist itself
 
     // The media playlists to read: every variant's URI, then every AUDIO
     // rendition's, each once, in that order.
@@ -199,6 +202,29 @@ struct Bitrates {
 // A segment without a size breaks a run: the peak is over what is known.
 Bitrates segment_bitrates(const std::vector<SegmentBits>& segs, double target);
 
+// The frame rate a segment's video runs at, from its packets' presentation
+// timestamps in ticks of `tick` seconds, in any order (D-133 (f)). With the
+// timestamps in presentation order and k half the number of intervals, it is
+// k over the median of the spans of k intervals, one span from each frame
+// that has a frame k places after it. An irregular timestamp is the end of
+// two spans at most, so the first or the last frame coming early or late (a
+// leading picture, an encoder's delay) does not move the median, as it moves
+// the rate over the whole segment; and a span of many intervals keeps the
+// rounding of a coarse time base small, where the median of single intervals
+// would take 1501 or 1502 ticks of 1/90000 s for a frame of 59.94 fps.
+// Timestamps that repeat count once. 0 when fewer than two differ.
+//
+// `resolution` is what the time base lets that rate be known to: one tick on
+// the median span, in frames per second. At 1/90000 s it is far below
+// kRateSlack; at 1/600 s over a second and a half it is a tenth of a frame
+// per second, and a declared rate that far from the measured one is not
+// shown to differ from it.
+struct FrameRate {
+    double rate       = 0.0;
+    double resolution = 0.0;
+};
+FrameRate frame_rate_of(std::vector<std::int64_t> pts, double tick);
+
 // ── What the media holds (HlsConformProbe fills these) ───────────────────────
 
 struct VideoSeen {
@@ -236,7 +262,8 @@ struct SegmentRead {                     // one media segment read in full
     int          rasl      = 0;          // HEVC: those of them that are RASL pictures
     double       media_duration = kNaN;  // video: max(pts + duration) − min(pts), seconds
     double       audio_duration = kNaN;  // the same for the audio stream
-    double       frame_rate = 0.0;       // (frames − 1) / (max pts − min pts); 0 = unknown
+    double       frame_rate = 0.0;       // frame_rate_of() its video packets' timestamps; 0 = unknown
+    double       frame_rate_resolution = 0.0;   // what their time base lets it be known to
     bool         encrypted = false;      // read without its key (SAMPLE-AES, CENC): the container,
                                          // timestamps, keyframe flags and clear NAL headers only —
                                          // nothing decoded, size and transfer from the container
@@ -272,7 +299,8 @@ struct Cell {
 
 struct VariantRow {
     std::array<Cell, static_cast<std::size_t>(Check::Count)> cells;
-    double   peak = 0.0, average = 0.0;  // bit/s, the variant's playlist + its largest audio rendition
+    double   peak = 0.0, average = 0.0;  // bit/s, the variant's playlist + its largest other audio rendition;
+                                         // without video, the larger of the two
     bool     rates_complete = false;     // every segment of them has a size
     int      read = 0;                   // segments of its playlist read
     Severity worst = Severity::Ok;
@@ -288,8 +316,9 @@ struct ConformReport {
 
 // Thresholds. A FRAME-RATE is right when it rounds the measured rate to
 // three decimals (RFC 8216 §4.3.4.2); kRateSlack allows the measured
-// rate's own error. A segment's media may run kDurationSlack past EXTINF
-// before it is reported.
+// rate's own error, and where the timestamps' time base makes that error
+// larger, its resolution is allowed as well (FrameRate::resolution). A
+// segment's media may run kDurationSlack past EXTINF before it is reported.
 inline constexpr double kRateSlack     = 0.002;
 inline constexpr double kDurationSlack = 0.050;
 // A BANDWIDTH below the measured peak is an error when it is short by more
@@ -306,7 +335,7 @@ inline constexpr double kAverageSlack = 0.10;
 ConformReport analyze_conformance(const MasterDecl& m, const std::vector<PlaylistRead>& reads);
 
 // The report as JSON: the declarations, the measurements and the findings
-// per variant, then every playlist read. `source` is the master's URL as given.
+// per variant, then every playlist read. `source` is the multivariant playlist's URL as given.
 std::string conformance_json(const MasterDecl& m, const std::vector<PlaylistRead>& reads,
                              const ConformReport& r, const std::string& source);
 

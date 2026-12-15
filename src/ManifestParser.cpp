@@ -245,7 +245,7 @@ bool ManifestParser::parse_hls_text(const std::string& text, const std::string& 
         // Strip Windows-style CR
         if (!line.empty() && line.back() == '\r') line.pop_back();
 
-        // ── Variant stream (master playlist) ─────────────────────────────────
+        // ── Variant stream (multivariant playlist) ─────────────────────────────────
         if (line.starts_with("#EXT-X-STREAM-INF:")) {
             in_stream_inf   = true;
             stream_inf_attrs = line.substr(18);  // after "#EXT-X-STREAM-INF:"
@@ -280,7 +280,7 @@ bool ManifestParser::parse_hls_text(const std::string& text, const std::string& 
         }
         in_stream_inf = false;
 
-        // ── Alternative renditions / master-only metadata (not timeline events) ─
+        // ── Alternative renditions / multivariant-playlist-only metadata (not timeline events) ─
         if (line.starts_with("#EXT-X-MEDIA:")) {
             const std::string a = line.substr(13);
             MediaRendition mr;

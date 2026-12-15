@@ -316,7 +316,7 @@ TEST_CASE("parse_media_timeline — discontinuities, sequence numbers and PROGRA
     CHECK(tl.has_pdt());
 }
 
-TEST_CASE("parse_media_timeline — spec problems, master playlists, junk", "[hls_align][playlist]")
+TEST_CASE("parse_media_timeline — spec problems, multivariant playlists, junk", "[hls_align][playlist]")
 {
     auto tl = parse_media_timeline("#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:7.2,\na.ts\n#EXTINF:6.4,\nb.ts\n", "");
     REQUIRE(tl.ok);
@@ -325,7 +325,7 @@ TEST_CASE("parse_media_timeline — spec problems, master playlists, junk", "[hl
 
     tl = parse_media_timeline("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nv.m3u8\n", "");
     CHECK_FALSE(tl.ok);
-    CHECK(tl.problems[0].find("master") != std::string::npos);
+    CHECK(tl.problems[0].find("multivariant") != std::string::npos);
 
     tl = parse_media_timeline("<html>not found</html>", "");
     CHECK_FALSE(tl.ok);
@@ -607,4 +607,138 @@ TEST_CASE("analyze_alignment — subtitles and live/VOD mismatch", "[hls_align][
     in[1] = rendition("a1", Track::Audio, live);
     rep = analyze_alignment(in);
     CHECK(has_title(rep, Severity::Error, "a1 is live but v9 is VOD"));
+}
+
+// ── Segments whose first bytes are not a segment start ──────────────────────
+
+namespace {
+
+const Finding* align_finding(const AlignReport& rep, Severity s, const std::string& needle)
+{
+    for (const auto& f : rep.findings)
+        if (f.sev == s && f.title.find(needle) != std::string::npos) return &f;
+    return nullptr;
+}
+
+} // namespace
+
+TEST_CASE("analyze_alignment — heads that hold no segment start, with other segments read: the playlist's address is off",
+          "[hls_align][analyze][unread]")
+{
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, vod(10, 6.0, {}, "v")),
+                                    rendition("a1", Track::Audio, vod(10, 6.0, {}, "a")) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    in[0].starts[9] = av_start(64.0, kNaN);
+    in[0].unread[3] = "";
+    in[0].unread[7] = "no packet header";
+    in[1].starts[0] = av_start(kNaN, 10.0);
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Error, "v9: 2 of the 4 segments probed do not begin where the playlist says (#3, #7)");
+    REQUIRE(f);
+    // The playlist addresses whole files: the finding says so, and names no byte range.
+    CHECK(f->detail.find("their URI") != std::string::npos);
+    CHECK(f->detail.find("EXT-X-BYTERANGE") == std::string::npos);
+    CHECK(rep.errors >= 1);
+    // The rendition that was read stays compared: its own row has no such finding.
+    CHECK_FALSE(align_finding(rep, Severity::Error, "a1: "));
+}
+
+TEST_CASE("analyze_alignment — heads that hold no segment start, with none read: a note, and no comparison",
+          "[hls_align][analyze][unread]")
+{
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, vod(10, 6.0, {}, "v")),
+                                    rendition("a1", Track::Audio, vod(10, 6.0, {}, "a")) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    in[0].starts[9] = av_start(64.0, kNaN);
+    in[1].unread[0] = "not a media segment format";
+    in[1].unread[9] = "not a media segment format";
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Info, "a1: no segment start could be read (2 probed)");
+    REQUIRE(f);
+    CHECK(f->detail.find("timestamps are not compared") != std::string::npos);
+    // Not an error: the format may be one that is not read here.
+    CHECK(rep.errors == 0);
+    CHECK_FALSE(align_finding(rep, Severity::Error, "do not begin where the playlist says"));
+}
+
+TEST_CASE("analyze_alignment — heads that hold no segment start: byte ranges are named, and a long list is cut",
+          "[hls_align][analyze][unread]")
+{
+    std::string text = "#EXTM3U\n#EXT-X-VERSION:7\n#EXT-X-TARGETDURATION:6\n#EXT-X-PLAYLIST-TYPE:VOD\n"
+                       "#EXT-X-MAP:URI=\"f.mp4\",BYTERANGE=\"800@0\"\n";
+    for (int i = 0; i < 12; ++i) text += std::format("#EXTINF:6.000,\n#EXT-X-BYTERANGE:1000@{}\nf.mp4\n", 800 + 1000 * i);
+    text += "#EXT-X-ENDLIST\n";
+    std::vector<RenditionIn> in = { rendition("v9", Track::Video, text) };
+    in[0].starts[0] = av_start(10.0, kNaN);
+    for (int i = 1; i <= 8; ++i) in[0].unread[i] = "";
+    const auto rep = analyze_alignment(in);
+    const Finding* f = align_finding(rep, Severity::Error, "v9: 8 of the 9 segments probed do not begin where the playlist says (#1, #2, #3, #4, #5, #6, ...)");
+    REQUIRE(f);
+    CHECK(f->detail.find("their EXT-X-BYTERANGE") != std::string::npos);
+}
+
+// ── The search for the two segments a jump lies between ─────────────────────
+
+TEST_CASE("refinement_segments — nothing to ask for where the segments read agree", "[hls_align][refine]")
+{
+    RenditionIn r = rendition("v9", Track::Video, vod(10, 6.0, {}, "v"));
+    CHECK(refinement_segments(r).empty());              // nothing read
+    r.starts[0] = av_start(10.0, kNaN);
+    CHECK(refinement_segments(r).empty());              // one segment read
+    r.starts[9] = av_start(64.0, kNaN);                 // 10 + 9 x 6: the same distance from the playlist
+    CHECK(refinement_segments(r).empty());
+    r.starts[9] = av_start(64.09, kNaN);                // within kAlignOk
+    CHECK(refinement_segments(r).empty());
+}
+
+TEST_CASE("refinement_segments — halves the span between two segments that disagree, down to two neighbours",
+          "[hls_align][refine]")
+{
+    // Media 12 s later than the playlist from segment 6 on: segments are missing in front of it.
+    RenditionIn r = rendition("a1", Track::Audio, vod(10, 6.0, {}, "a"));
+    const auto read = [&](int i) { r.starts[i] = av_start(kNaN, 10.0 + 6.0 * i + (i >= 6 ? 12.0 : 0.0)); };
+    read(0);
+    read(9);
+    CHECK(refinement_segments(r) == std::vector<int>{ 4 });   // halfway between 0 and 9
+    read(4);
+    CHECK(refinement_segments(r) == std::vector<int>{ 6 });   // 0 and 4 agree; halfway between 4 and 9
+    read(6);
+    CHECK(refinement_segments(r) == std::vector<int>{ 5 });   // 6 and 9 agree; halfway between 4 and 6
+    read(5);
+    CHECK(refinement_segments(r).empty());                    // 5 and 6 are neighbours: the jump is in front of 6
+}
+
+TEST_CASE("refinement_segments — one index per pair that disagrees, in playlist order", "[hls_align][refine]")
+{
+    RenditionIn r = rendition("v9", Track::Video, vod(20, 6.0, {}, "v"));
+    r.starts[0]  = av_start(10.0, kNaN);
+    r.starts[8]  = av_start(10.0 + 48.0 + 6.0, kNaN);     // a jump between 0 and 8
+    r.starts[19] = av_start(10.0 + 114.0 + 18.0, kNaN);   // another between 8 and 19
+    CHECK(refinement_segments(r) == std::vector<int>{ 4, 13 });
+}
+
+TEST_CASE("refinement_segments — not across a discontinuity, not into a gap, not for subtitles", "[hls_align][refine]")
+{
+    // The two segments read are in different periods: a different distance says nothing.
+    RenditionIn r = rendition("v9", Track::Video, vod(10, 6.0, { 5 }, "v"));
+    r.starts[0] = av_start(10.0, kNaN);
+    r.starts[9] = av_start(500.0, kNaN);
+    CHECK(refinement_segments(r).empty());
+
+    // The segment halfway is marked as a gap: there is nothing to read there.
+    std::string text = "#EXTM3U\n#EXT-X-VERSION:8\n#EXT-X-TARGETDURATION:6\n#EXT-X-PLAYLIST-TYPE:VOD\n";
+    for (int i = 0; i < 10; ++i) text += std::format("#EXTINF:6.000,\n{}v{}.ts\n", i == 4 ? "#EXT-X-GAP\n" : "", i);
+    text += "#EXT-X-ENDLIST\n";
+    RenditionIn g = rendition("v9", Track::Video, text);
+    REQUIRE(g.tl.segments.size() == 10);
+    REQUIRE(g.tl.segments[4].gap);
+    g.starts[0] = av_start(10.0, kNaN);
+    g.starts[9] = av_start(10.0 + 54.0 + 12.0, kNaN);
+    CHECK(refinement_segments(g).empty());
+
+    // A subtitle rendition is not searched.
+    RenditionIn t = rendition("subs", Track::Text, vod(10, 6.0, {}, "t"));
+    t.starts[0] = av_start(10.0, kNaN);
+    t.starts[9] = av_start(10.0 + 54.0 + 12.0, kNaN);
+    CHECK(refinement_segments(t).empty());
 }

@@ -1,0 +1,16 @@
+[INFO]  VMAFAnalyzer: 4080 frames  mean=89.49  min=81.55  p5=88.56  [Analysis]
+mirage_vmaf: pair 1 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000p.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=89.49  min=81.55  p5=88.56  [Analysis]
+mirage_vmaf: pair 2 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@678000pb.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=69.92  min=57.73  p5=67.18  [Analysis]
+mirage_vmaf: pair 4 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000pb.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=97.71  min=97.43  p5=97.51  [Analysis]
+mirage_vmaf: pair 3 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000p.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=69.92  min=57.73  p5=67.18  [Analysis]
+mirage_vmaf: pair 5 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@198000p.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=92.34  min=90.37  p5=91.86  [Analysis]
+mirage_vmaf: pair 6 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000pb.m3u8: 4080 frame pairs scored
+[INFO]  VMAFAnalyzer: 4080 frames  mean=92.34  min=90.37  p5=91.86  [Analysis]
+mirage_vmaf: pair 7 of 7, https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@1756000p.m3u8: 4080 frame pairs scored
+mirage_vmaf: warning: entries 2 and 3 both have the highest BANDWIDTH, 2320000, and name different playlists; the top rung is entry 2, the first of them in the master
+mirage_vmaf: 7 of 7 pairs of the ladder scored against https://test-streams.mux.dev/pts_shift/25774983_7654066_lsid3f54xlucafyahfr_1@2320000pb.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to report.json

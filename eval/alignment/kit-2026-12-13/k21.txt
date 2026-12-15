@@ -1,0 +1,17 @@
+https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/master.m3u8
+https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_25/dash.mpd
+5 HLS playlists, 5 DASH tracks in 1 Period: 5 paired
+  error v0 480p                    24 seg    46.680 s  |  video 480p (id video-av01-dav1-db1p-1)   24 seg    46.680 s  (shares 1 segment address)
+  error v1 720p                    24 seg    46.680 s  |  video 720p (id video-av01-dav1-db1p-2)   24 seg    46.680 s  (shares 1 segment address)
+  error v2 1080p                   24 seg    46.680 s  |  video 1080p (id video-av01-dav1-db1p-3)   24 seg    46.680 s  (shares 1 segment address)
+  error v3 2160p                   24 seg    46.680 s  |  video 2160p (id video-av01-dav1-db1p-4)   24 seg    46.680 s  (shares 1 segment address)
+  ok    audio audio/mp4a/2ch/Unknown   24 seg    46.741 s  |  audio (id audio-und-mp4a)      24 seg    46.741 s  (audio, by order)
+4 errors, 0 warnings, 0 notes
+ERROR v0 480p: the playlist and the MPD do not list the same segments
+      23 segments in the playlist alone, 23 segments in the MPD alone (video 480p (id video-av01-dav1-db1p-1)), at the start or the end: the shared ones are at the same times.
+ERROR v1 720p: the playlist and the MPD do not list the same segments
+      23 segments in the playlist alone, 23 segments in the MPD alone (video 720p (id video-av01-dav1-db1p-2)), at the start or the end: the shared ones are at the same times.
+ERROR v2 1080p: the playlist and the MPD do not list the same segments
+      23 segments in the playlist alone, 23 segments in the MPD alone (video 1080p (id video-av01-dav1-db1p-3)), at the start or the end: the shared ones are at the same times.
+ERROR v3 2160p: the playlist and the MPD do not list the same segments
+      23 segments in the playlist alone, 23 segments in the MPD alone (video 2160p (id video-av01-dav1-db1p-4)), at the start or the end: the shared ones are at the same times.

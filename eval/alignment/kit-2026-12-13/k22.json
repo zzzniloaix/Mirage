@@ -1,0 +1,20 @@
+{
+  "hls": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_30/master.m3u8",
+  "dash": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P10_1_30/dash.mpd",
+  "compared": true, "errors": 4, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 480p", "dash": "video 480p (id video-av01-dav1-db1p-1)", "paired_by": "shares 1 segment address", "worst": "error", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 1, "only_hls": 23, "only_dash": 23},
+    {"hls": "v1 720p", "dash": "video 720p (id video-av01-dav1-db1p-2)", "paired_by": "shares 1 segment address", "worst": "error", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 1, "only_hls": 23, "only_dash": 23},
+    {"hls": "v2 1080p", "dash": "video 1080p (id video-av01-dav1-db1p-3)", "paired_by": "shares 1 segment address", "worst": "error", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 1, "only_hls": 23, "only_dash": 23},
+    {"hls": "v3 2160p", "dash": "video 2160p (id video-av01-dav1-db1p-4)", "paired_by": "shares 1 segment address", "worst": "error", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 1, "only_hls": 23, "only_dash": 23},
+    {"hls": "audio audio/mp4a/2ch/Unknown", "dash": "audio (id audio-und-mp4a)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.74133333333334, "dash_duration": 46.74133333333334, "shared": 24, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "error", "title": "v0 480p: the playlist and the MPD do not list the same segments", "detail": "23 segments in the playlist alone, 23 segments in the MPD alone (video 480p (id video-av01-dav1-db1p-1)), at the start or the end: the shared ones are at the same times.", "hls": "v0 480p", "dash": "video 480p (id video-av01-dav1-db1p-1)", "time": null},
+    {"severity": "error", "title": "v1 720p: the playlist and the MPD do not list the same segments", "detail": "23 segments in the playlist alone, 23 segments in the MPD alone (video 720p (id video-av01-dav1-db1p-2)), at the start or the end: the shared ones are at the same times.", "hls": "v1 720p", "dash": "video 720p (id video-av01-dav1-db1p-2)", "time": null},
+    {"severity": "error", "title": "v2 1080p: the playlist and the MPD do not list the same segments", "detail": "23 segments in the playlist alone, 23 segments in the MPD alone (video 1080p (id video-av01-dav1-db1p-3)), at the start or the end: the shared ones are at the same times.", "hls": "v2 1080p", "dash": "video 1080p (id video-av01-dav1-db1p-3)", "time": null},
+    {"severity": "error", "title": "v3 2160p: the playlist and the MPD do not list the same segments", "detail": "23 segments in the playlist alone, 23 segments in the MPD alone (video 2160p (id video-av01-dav1-db1p-4)), at the start or the end: the shared ones are at the same times.", "hls": "v3 2160p", "dash": "video 2160p (id video-av01-dav1-db1p-4)", "time": null}
+  ]
+}

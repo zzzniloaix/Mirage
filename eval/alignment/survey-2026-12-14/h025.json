@@ -1,0 +1,28 @@
+{
+  "source": "https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/playlist.m3u8",
+  "summary": {"variants": 1, "playlists": 2, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 6, "uri": "https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/audio/stereo/en/128kbit.m3u8",
+     "declared": {"bandwidth": 831270, "average_bandwidth": null, "codecs": ["mp4a.40.2"], "resolution": null, "frame_rate": null, "video_range": null, "audio": "stereo"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/audio/stereo/en/128kbit.m3u8", "error": null, "target_duration": 2, "segments": 453, "sized": 0, "bytes": 0, "duration": 905, "key": null, "reads": []},
+    {"uri": "https://playertest.longtailvideo.com/adaptive/alt-audio-no-video/sintel/audio/stereo/none/128kbit.m3u8", "error": null, "target_duration": 2, "segments": 453, "sized": 0, "bytes": 0, "duration": 905, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0", "kind": "video", "segments": 453, "duration": 905, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": null,
+       "probed": []},
+      {"label": "audio stereo/Dubbing", "kind": "audio", "segments": 453, "duration": 905, "discontinuities": 0, "worst": "ok", "media_minus_playlist": null, "against_reference": null, "largest_boundary_distance": 0,
+       "probed": []}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps not compared yet (no segment of two renditions read).", "renditions": [], "time": null}
+    ]
+  }
+}

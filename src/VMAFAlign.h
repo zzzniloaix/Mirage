@@ -15,11 +15,15 @@
 // DECISIONS.md P-043.
 //
 // - Times. A frame's timestamp is in its input's time base, measured from the
-//   input's start, Clock::start: the container's start time, as `ffmpeg`
-//   shifts each input without -copyts; the input's first timestamped frame
-//   when the container has none. Times are compared exactly, as whole ticks
-//   of a time base that every time base, frame duration and the tolerance
-//   are whole multiples of.
+//   input's start, Clock::start: the start `ffmpeg` shifts each input to
+//   zero by without -copyts, which the caller gives (the container's start
+//   time, or the video stream's in a format whose timestamps may be
+//   discontinuous; D-133 (a)); the input's first timestamped frame when it
+//   has none. With a common origin both inputs' times are measured from one
+//   instant instead, in every discontinuity sequence, so that frames of
+//   equal timestamps pair. Times are compared exactly, as whole ticks of a
+//   time base that every time base, frame duration and the tolerance are
+//   whole multiples of.
 // - Rule A, the reference's timeline. A pair is a reference frame and a
 //   distorted frame whose times differ by at most the tolerance, half the
 //   reference's frame duration, 1 / Clock::frame_rate.
@@ -194,7 +198,14 @@ public:
     // ok() is false, and error() says why, when the reference's frame rate
     // is unknown or a time base isn't positive, or when the times can't be
     // compared exactly within kMaxTicksPerSecond.
-    Aligner(const Clock& reference, const Clock& distorted);
+    //
+    // With common_origin both inputs' times are measured from one instant
+    // through every discontinuity sequence (D-133 (a)): the caller gives both
+    // clocks a start that is the same instant, and a later sequence keeps
+    // it, where otherwise each input's sequence is measured from its own
+    // first frame (D-046). Frames of equal timestamps then pair, in every
+    // sequence.
+    Aligner(const Clock& reference, const Clock& distorted, bool common_origin = false);
 
     bool               ok()    const { return error_.empty(); }
     const std::string& error() const { return error_; }
@@ -254,6 +265,7 @@ private:
         return in == Input::Reference ? Input::Distorted : Input::Reference;
     }
     int64_t ticks(const Side& s, int64_t timestamp) const;
+    bool    common_origin_ = false;
     void    fail(Input in, const Entry& e, Reason r);
     void    unpaired_grid_frame(const Entry& g);
     void    close_interval(std::optional<int64_t> left, std::optional<int64_t> right);

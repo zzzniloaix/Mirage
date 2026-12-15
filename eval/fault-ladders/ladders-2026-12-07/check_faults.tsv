@@ -1,0 +1,7 @@
+ladder	mode	fault	rung	fault_first	fault_end	found	drop_first	drop_end	magnitude	other_drops_same_curve	other_drops_other_curves	drops
+starved	top	starved	v540	5568	5664	1	5577	5677	47.818	28	52	81
+starved	mezz	starved	v540	5568	5664	1	5577	5678	48.333	28	55	84
+adlow	top	ad-low	v540	2880	3648	1	3319	3411	89.727	25	54	86
+adlow	mezz	ad-low	v540	2880	3648	1	3319	3411	90.030	26	54	87
+packetloss	top	packet-loss	v540	6528	6624	1	6577	6615	82.371	26	55	82
+packetloss	mezz	packet-loss	v540	6528	6624	1	6577	6615	82.302	27	53	81

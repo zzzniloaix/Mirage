@@ -1,0 +1,1 @@
+mirage_hlscheck: a media playlist, not a master playlist: no variant is declared

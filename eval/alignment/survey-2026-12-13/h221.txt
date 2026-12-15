@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/cbcs/P5_25/master.m3u8 — 5 playlists, 0 segments read, 0 sized, 2.1 MB in 13.1 s: 0 errors, 0 warnings
+
+alignment: 5 playlists, 10 segment starts read, reference v0 480p
+0 errors, 0 warnings, 0 notes

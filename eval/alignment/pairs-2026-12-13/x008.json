@@ -1,0 +1,23 @@
+{
+  "hls": "https://media.axprod.net/TestVectors/H265/protected_hls_1080p_h265_singlekey/manifest.m3u8",
+  "dash": "https://media.axprod.net/TestVectors/H265/protected_dash_1080p_h265_singlekey/manifest.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 288p", "dash": "video 288p (id 7)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1719999999999, "dash_duration": 734.1666666666666, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 480p", "dash": "video 480p (id 10)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1589999999999, "dash_duration": 734.1666666666669, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 1080p", "dash": "video 1080p (id 6)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1610000000005, "dash_duration": 734.1666666666663, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 360p", "dash": "video 360p (id 8)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1610000000002, "dash_duration": 734.1666666666665, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "v4 720p", "dash": "video 720p (id 9)", "paired_by": "same picture height", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1599999999997, "dash_duration": 734.166666666667, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio audio/English", "dash": "audio en (id 0)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1870000000031, "dash_duration": 734.1670068027188, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio audio/English-low", "dash": "audio en-low (id 1)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1870000000031, "dash_duration": 734.1670068027188, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio audio/English-high", "dash": "audio en-high (id 2)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 734.1870000000031, "dash_duration": 734.1670068027188, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles subtitle/English", "dash": "subtitles en (id 4)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 736, "dash_duration": 736, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles subtitle/German", "dash": "subtitles de (id 5)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 736, "dash_duration": 736, "shared": 0, "only_hls": 0, "only_dash": 0},
+    {"hls": "subtitles subtitle/French", "dash": "subtitles fr (id 3)", "paired_by": "same language", "worst": "ok", "hls_segments": 184, "dash_segments": 184, "hls_duration": 736, "dash_duration": 736, "shared": 0, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "ok", "title": "11 renditions agree with the MPD", "detail": "Same lengths.", "hls": null, "dash": null, "time": null}
+  ]
+}

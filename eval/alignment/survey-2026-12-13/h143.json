@@ -1,0 +1,49 @@
+{
+  "source": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/mvp.m3u8",
+  "summary": {"variants": 5, "playlists": 5, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_1/prog_index.m3u8",
+     "declared": {"bandwidth": 57540546, "average_bandwidth": 56471240, "codecs": ["mp4a.40.2", "hvc1.2.20000000.H180.B0"], "resolution": "4096x4096", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 1, "line": 6, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_2/prog_index.m3u8",
+     "declared": {"bandwidth": 50675548, "average_bandwidth": 50399531, "codecs": ["mp4a.40.2", "hvc1.2.20000000.H180.B0"], "resolution": "4096x4096", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 2, "line": 9, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_3/prog_index.m3u8",
+     "declared": {"bandwidth": 40562582, "average_bandwidth": 38893068, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L153.B0"], "resolution": "2880x2880", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 3, "line": 12, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_4/prog_index.m3u8",
+     "declared": {"bandwidth": 30452975, "average_bandwidth": 29622087, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L153.B0"], "resolution": "2880x2880", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null},
+    {"index": 4, "line": 15, "uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_5/prog_index.m3u8",
+     "declared": {"bandwidth": 20468307, "average_bandwidth": 19533873, "codecs": ["mp4a.40.2", "hvc1.2.20000000.L150.B0"], "resolution": "2048x2048", "frame_rate": 29.97, "video_range": "SDR", "audio": null},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_1/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 8, "sized": 0, "bytes": 0, "duration": 75.07502, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_2/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 8, "sized": 0, "bytes": 0, "duration": 75.07502, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_3/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 8, "sized": 0, "bytes": 0, "duration": 75.07502, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_4/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 8, "sized": 0, "bytes": 0, "duration": 75.07502, "key": null, "reads": []},
+    {"uri": "https://devstreaming-cdn.apple.com/videos/streaming/examples/immersive-media/180Lighthouse/180Lighthouse_Variant_5/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 8, "sized": 0, "bytes": 0, "duration": 75.07502, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 4096p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 4096p", "kind": "video", "segments": 8, "duration": 75.07502, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.066733333333334, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 7, "playlist_time": 65.29858999999999, "media_time": 75.3653}]},
+      {"label": "v1 4096p", "kind": "video", "segments": 8, "duration": 75.07502, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 7, "playlist_time": 65.29858999999999, "media_time": 75.3653}]},
+      {"label": "v2 2880p", "kind": "video", "segments": 8, "duration": 75.07502, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 7, "playlist_time": 65.29858999999999, "media_time": 75.3653}]},
+      {"label": "v3 2880p", "kind": "video", "segments": 8, "duration": 75.07502, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 7, "playlist_time": 65.29858999999999, "media_time": 75.3653}]},
+      {"label": "v4 2048p", "kind": "video", "segments": 8, "duration": 75.07502, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.066733333333334, "against_reference": 0, "largest_boundary_distance": 0,
+       "probed": [{"sequence": 0, "playlist_time": 0, "media_time": 10.066733333333334}, {"sequence": 7, "playlist_time": 65.29858999999999, "media_time": 75.3653}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "5 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 0 ms of v0 4096p.", "renditions": [], "time": null}
+    ]
+  }
+}

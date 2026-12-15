@@ -1,7 +1,7 @@
 #pragma once
 
 // Ladder scoring in mirage_vmaf (work order sections 1.2 and 2; DECISIONS.md
-// D-029, D-043 to D-047): the entries of an HLS master playlist, the pairs a
+// D-029, D-043 to D-047): the entries of an HLS multivariant playlist, the pairs a
 // reference mode scores, and their scoring by a pool of workers, each pair as
 // mirage_vmaf scores a pair given with --ref and --dis.
 //
@@ -12,7 +12,7 @@
 // leaves a value open, the value here is the one named below, recorded for
 // the owner's confirmation in DECISIONS.md P-050.
 //
-// - Entries. The master's EXT-X-STREAM-INF tags, each with the URI line that
+// - Entries. The multivariant playlist's EXT-X-STREAM-INF tags, each with the URI line that
 //   follows it, blank lines, comments and other tags between them allowed,
 //   as FFmpeg's hls demuxer pairs them; each line without the white space
 //   around it, as eval/streams/fetch_streams.py reads it. The first line is
@@ -20,9 +20,9 @@
 //   (EXT-X-I-FRAME-STREAM-INF) and renditions (EXT-X-MEDIA) are no entries.
 //   Every entry needs a BANDWIDTH, RFC 8216's decimal-integer, since the top
 //   rung is chosen by it.
-// - URIs are resolved against where the master was read from, after HTTP
+// - URIs are resolved against where the multivariant playlist was read from, after HTTP
 //   redirects, as FFmpeg's hls demuxer resolves them; a URI in a form
-//   resolve() doesn't resolve makes the master one this doesn't read.
+//   resolve() doesn't resolve makes the multivariant playlist one this doesn't read.
 // - Video. An entry has video when it has a RESOLUTION, or a CODECS entry
 //   whose sample entry name is a video codec's (kVideoCodecs): the rule of
 //   eval/streams/fetch_streams.py, whose committed records say which entries
@@ -32,8 +32,8 @@
 //   which is scored once; each pair lists the video entries that name it.
 // - The top rung is the playlist of the video entry with the highest
 //   BANDWIDTH; of two or more such entries naming different playlists, the
-//   first in the master's order, with a warning.
-// - The pairs, in the master's order of their first entry: in top-rung mode
+//   first in the multivariant playlist's order, with a warning.
+// - The pairs, in the multivariant playlist's order of their first entry: in top-rung mode
 //   every video playlist but the top rung's, against it; in mezzanine mode
 //   every video playlist, the top rung's included, against the mezzanine.
 // - Scoring. A pool of workers (D-043): each takes the next pair in the
@@ -83,19 +83,19 @@ constexpr std::string_view kNoVideo = "no video";
 constexpr std::string_view kTopRung   = "top-rung";
 constexpr std::string_view kMezzanine = "mezzanine";
 
-// One EXT-X-STREAM-INF entry of a master playlist.
+// One EXT-X-STREAM-INF entry of a multivariant playlist.
 struct Entry {
-    std::size_t index = 0;   // its position among the master's entries, from 0
+    std::size_t index = 0;   // its position among the multivariant playlist's entries, from 0
     std::size_t line  = 0;   // the line of its EXT-X-STREAM-INF, from 1
-    std::string uri;         // its URI line, as the master gives it
-    std::string url;         // `uri` resolved against the master's location
+    std::string uri;         // its URI line, as the multivariant playlist gives it
+    std::string url;         // `uri` resolved against the multivariant playlist's location
     int64_t     bandwidth = 0;   // BANDWIDTH
-    // Attributes the report names, as the master gives them; nullopt when absent.
+    // Attributes the report names, as the multivariant playlist gives them; nullopt when absent.
     std::optional<std::string> average_bandwidth, resolution, codecs, frame_rate;
     bool        video = false;   // has_video()
 };
 
-// A master playlist's entries in its order, or why it can't be read as one.
+// A multivariant playlist's entries in its order, or why it can't be read as one.
 struct Master {
     std::vector<Entry> entries;
     std::string        error;   // empty = read
@@ -122,13 +122,13 @@ bool has_video(const std::optional<std::string>& resolution,
 // else `uri` after the part of `location` up to its last '/'.
 std::string resolve(std::string_view location, std::string_view uri);
 
-// The entries of the master playlist `text`, read from `location`.
+// The entries of the multivariant playlist `text`, read from `location`.
 Master parse_master(std::string_view text, std::string_view location);
 
 // The video playlist a pair scores, and the video entries that name it.
 struct Pair {
     std::string              url;
-    std::vector<std::size_t> entries;   // Entry::index, in the master's order
+    std::vector<std::size_t> entries;   // Entry::index, in the multivariant playlist's order
 };
 
 // An entry that isn't scored, and why (kNoVideo).
@@ -143,18 +143,18 @@ struct Plan {
     std::string              reference_url;       // the top rung's playlist, or the mezzanine
     std::vector<std::size_t> reference_entries;   // the video entries naming the top rung
     std::vector<Pair>        pairs;
-    std::vector<Skipped>     skipped;             // in the master's order
+    std::vector<Skipped>     skipped;             // in the multivariant playlist's order
     std::vector<std::string> warnings;            // another playlist with the top rung's BANDWIDTH
     std::string              error;               // why nothing can be scored; empty = a plan
 };
 
 // The plan for `master`: top-rung mode when `mezzanine` is empty, mezzanine
-// mode with it as the reference otherwise. An error when the master has
+// mode with it as the reference otherwise. An error when the multivariant playlist has
 // one, has no entry with video, or, in top-rung mode, no video playlist but
 // the top rung's.
 Plan plan(const Master& master, const std::string& mezzanine);
 
-// A master playlist as read.
+// A multivariant playlist as read.
 struct Fetched {
     std::string text;       // its bytes
     std::string sha256;     // of `text`, lowercase hex (filehash::sha256_hex)
@@ -238,9 +238,9 @@ constexpr std::string_view kComplete  = "complete";
 constexpr std::string_view kCancelled = "cancelled";
 constexpr std::string_view kFailed    = "failed";
 
-// A ladder run: the master, the plan, the pairs and how the pool ran them.
+// A ladder run: the multivariant playlist, the plan, the pairs and how the pool ran them.
 struct Result {
-    std::string          ladder;    // the master playlist as given
+    std::string          ladder;    // the multivariant playlist as given
     Fetched              fetched;
     Master               master;
     Plan                 plan;
@@ -265,10 +265,10 @@ struct Result {
 // and its result.
 using OnPair = std::function<void(std::size_t index, std::size_t count, const VMAFResult&)>;
 
-// Reads the master playlist `ladder`, plans the run (plan()) and scores its
+// Reads the multivariant playlist `ladder`, plans the run (plan()) and scores its
 // pairs with VMAFAnalyzer::analyze() and `opts`, `pool` of them at a time.
-// A stop requested on `cancel` ends the run as cancelled; while the master
-// is read, it ends a read that waits (read_master). When the master can't
+// A stop requested on `cancel` ends the run as cancelled; while the multivariant playlist
+// is read, it ends a read that waits (read_master). When the multivariant playlist can't
 // be read or planned, `status` is empty and `error` says why.
 Result score(const std::string& ladder, const std::string& mezzanine, const VMAFOptions& opts,
              const Pool& pool = {}, std::stop_token cancel = {}, const OnPair& on_pair = {});

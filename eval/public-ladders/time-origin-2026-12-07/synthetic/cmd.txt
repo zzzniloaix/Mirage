@@ -1,0 +1,10 @@
+ffmpeg -hide_banner -nostdin -y -v error -f lavfi -i testsrc2=size=320x180:rate=25:duration=4 -c:v libx264 -preset veryfast -g 25 -pix_fmt yuv420p -qp 18 -f mpegts ref.ts
+  exit 0, 0.1 s, log make_ref.log
+ffmpeg -hide_banner -nostdin -y -v error -f lavfi -i testsrc2=size=320x180:rate=25:duration=4 -f lavfi -i sine=frequency=440:duration=4.48 -filter_complex '[0:v]setpts=PTS+0.48/TB[v]' -map '[v]' -map 1:a -c:v libx264 -preset veryfast -g 25 -pix_fmt yuv420p -qp 30 -c:a aac -b:a 64k -f mpegts dis.ts
+  exit 0, 0.1 s, log make_dis.log
+ffmpeg -hide_banner -nostdin -nostats -v error -i dis.ts -i ref.ts -an -lavfi '[0:v]scale=320:180:flags=bicubic,format=yuv420p[d];[1:v]format=yuv420p[r];[d][r]libvmaf=model=version=vmaf_v0.6.1:n_threads=8:log_fmt=json:log_path=ffmpeg.json' -f null -
+  exit 0, 0.2 s, log ffmpeg.log
+'<mirage_vmaf before>' --ref ref.ts --dis dis.ts --out mirage_before.json
+  exit 0, 0.2 s, log mirage_before.log
+'<mirage_vmaf after>' --ref ref.ts --dis dis.ts --out mirage_after.json
+  exit 0, 0.2 s, log mirage_after.log

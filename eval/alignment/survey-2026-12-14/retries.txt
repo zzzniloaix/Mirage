@@ -1,0 +1,8 @@
+Ids run again because a playlist could not be fetched or the run timed out: the state of each attempt in order; the last complete one is kept, else the last.
+h033	a playlist not readable -> complete
+h030	a playlist not readable -> a playlist not readable -> complete
+h346	a playlist not readable -> complete
+h137	no report (timeout) -> no report (timeout) -> a playlist not readable
+h021	a playlist not readable -> complete
+h049	a playlist not readable -> complete
+h144	a playlist not readable -> complete

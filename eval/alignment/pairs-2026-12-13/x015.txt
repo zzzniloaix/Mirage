@@ -1,0 +1,7 @@
+https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.m3u8
+https://rdmedia.bbc.co.uk/testcard/vod/manifests/radio-flac-en.mpd
+1 HLS playlists, 1 DASH tracks in 1 Period: 1 paired
+  ok    v0                        938 seg  3600.000 s  |  audio eng (id en-lossless-2_0)  938 seg  3600.000 s  (shares 938 segment addresses)
+0 errors, 0 warnings, 0 notes
+ok    1 rendition agree with the MPD
+      Same lengths; 1 of the pairs share their segments, each at the same time in both.

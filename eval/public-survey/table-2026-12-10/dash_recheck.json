@@ -1,0 +1,29 @@
+{
+ "agree_within_0.1_percent": 2572,
+ "bandwidth_below_recomputed": {
+  "manifests": 141,
+  "representations": 706
+ },
+ "bandwidth_below_recomputed_by_more_than_1_percent": {
+  "manifests": 136,
+  "representations": 659
+ },
+ "largest_relative_difference": 0.00011999318487778265,
+ "left_out_for_more_segments_than": {
+  "limit": 3000,
+  "representations": 0
+ },
+ "reports": 242,
+ "representations_recomputed": 2572,
+ "scans": [
+  "scan-2026-12-04",
+  "scan-2026-12-04-pass2",
+  "scan-2026-12-05-fix",
+  "scan-2026-12-07-retry429",
+  "scan-2026-12-08-retry429"
+ ],
+ "with_a_segment_without_size": {
+  "manifests": 23,
+  "representations": 110
+ }
+}

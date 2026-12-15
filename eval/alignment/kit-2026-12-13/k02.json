@@ -1,0 +1,17 @@
+{
+  "hls": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P5_30/master.m3u8",
+  "dash": "https://ott.dolby.com/OnDelKits/Dolby_Vision_Online_Delivery_Kit/v2/test_signals/clear/P5_30/dash.mpd",
+  "compared": true, "errors": 0, "warnings": 0,
+  "pairs": [
+    {"hls": "v0 480p", "dash": "video 480p (id video-dvh1-dvh1-1)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v1 720p", "dash": "video 720p (id video-dvh1-dvh1-2)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v2 1080p", "dash": "video 1080p (id video-dvh1-dvh1-3)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "v3 2160p", "dash": "video 2160p (id video-dvh1-dvh1-4)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.666666666666664, "dash_duration": 46.666666666666664, "shared": 24, "only_hls": 0, "only_dash": 0},
+    {"hls": "audio audio/mp4a/2ch/Unknown", "dash": "audio (id audio-und-mp4a)", "paired_by": "shares 24 segment addresses", "worst": "ok", "hls_segments": 24, "dash_segments": 24, "hls_duration": 46.74133333333334, "dash_duration": 46.74133333333334, "shared": 24, "only_hls": 0, "only_dash": 0}
+  ],
+  "hls_alone": [],
+  "dash_alone": [],
+  "findings": [
+    {"severity": "ok", "title": "5 renditions agree with the MPD", "detail": "Same lengths; 5 of the pairs share their segments, each at the same time in both.", "hls": null, "dash": null, "time": null}
+  ]
+}

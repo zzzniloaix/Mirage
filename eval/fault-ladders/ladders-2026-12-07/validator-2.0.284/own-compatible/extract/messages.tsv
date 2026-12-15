@@ -1,0 +1,33 @@
+id	where	level	code	domain	comment	detail	ref_data_id
+h001	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h001	root	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h001	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h001	variant 0	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h001	variant 1	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h001	variant 2	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h001	variant 3	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h001	variant 4	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h002	root	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h002	variant 0	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	variant 1	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	variant 2	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	variant 3	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h002	variant 4	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h003	root	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h003	variant 0	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	variant 1	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	variant 2	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	variant 3	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h003	variant 4	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	root	2	242528	ValidatorErrorDomain	Stream SHOULD declare either subtitle or caption group attributes for all video variants		
+h004	root	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	root	1	433088	ValidatorErrorDomain	At least one #EXT-X-STREAM-INF MUST declare CLOSED-CAPTIONS=NONE attribute if no subtitle or closed caption renditions have been declared		
+h004	variant 0	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	variant 1	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	variant 2	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	variant 3	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	
+h004	variant 4	2	-50024	ValidatorErrorDomain	Deprecated MIME type	mimeType:application/x-mpegurl	

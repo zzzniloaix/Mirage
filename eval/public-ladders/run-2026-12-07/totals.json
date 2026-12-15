@@ -1,0 +1,295 @@
+{
+ "drops_listed_with": {
+  "decoder/keyframe": 316,
+  "playlist/segment": 779
+ },
+ "ladders": 13,
+ "ladders_with_a_drop": 9,
+ "ladders_with_more_than_half_of_the_curves_in_drops": [
+  "h001",
+  "h024",
+  "h167"
+ ],
+ "not_complete": [],
+ "not_in_totals": [
+  "h033"
+ ],
+ "per_ladder": [
+  {
+   "complete": true,
+   "curve_frames": 152294,
+   "drop_frames": 127025,
+   "drops": 288,
+   "drops_listed_with": {
+    "decoder/keyframe": 122,
+    "playlist/segment": 288
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 114222,
+   "frames_failed": 7,
+   "id": "h001",
+   "in_totals": true,
+   "master": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+   "pairs": 4,
+   "pairs_with_a_warning": 2,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 4
+  },
+  {
+   "complete": true,
+   "curve_frames": 10625,
+   "drop_frames": 138,
+   "drops": 5,
+   "drops_listed_with": {
+    "playlist/segment": 5
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 10625,
+   "frames_failed": 0,
+   "id": "h002",
+   "in_totals": true,
+   "master": "https://cdn.jwplayer.com/manifests/pZxWPRg4.m3u8",
+   "pairs": 5,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 63749,
+   "drop_frames": 25078,
+   "drops": 154,
+   "drops_listed_with": {
+    "decoder/keyframe": 42,
+    "playlist/segment": 154
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 58650,
+   "frames_failed": 0,
+   "id": "h004",
+   "in_totals": true,
+   "master": "https://test-streams.mux.dev/test_001/stream.m3u8",
+   "pairs": 5,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 28560,
+   "drop_frames": 48,
+   "drops": 2,
+   "drops_listed_with": {
+    "playlist/segment": 2
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 28560,
+   "frames_failed": 0,
+   "id": "h016",
+   "in_totals": true,
+   "master": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+   "pairs": 7,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 46656,
+   "drop_frames": 35468,
+   "drops": 115,
+   "drops_listed_with": {
+    "decoder/keyframe": 75,
+    "playlist/segment": 115
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 46656,
+   "frames_failed": 0,
+   "id": "h024",
+   "in_totals": true,
+   "master": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 5250,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 5250,
+   "frames_failed": 0,
+   "id": "h028",
+   "in_totals": true,
+   "master": "https://playertest.longtailvideo.com/adaptive/hls-test-streams/test-audio-pdt/playlist.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 2880,
+   "drop_frames": 2774,
+   "drops": 2,
+   "drops_listed_with": {
+    "decoder/keyframe": 2,
+    "playlist/segment": 2
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 2880,
+   "frames_failed": 0,
+   "id": "h033",
+   "in_totals": false,
+   "master": "https://mtoczko.github.io/hls-test-streams/test-group/playlist.m3u8",
+   "pairs": 2,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 897,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 449,
+   "frames_failed": 2,
+   "id": "h037",
+   "in_totals": true,
+   "master": "https://devoldemar.github.io/streams/hls/bipbop/hevc.m3u8",
+   "pairs": 1,
+   "pairs_with_a_warning": 1,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 251997,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 198000,
+   "frames_failed": 0,
+   "id": "h136",
+   "in_totals": true,
+   "master": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8",
+   "pairs": 7,
+   "pairs_with_a_warning": 3,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 52860,
+   "drop_frames": 9977,
+   "drops": 126,
+   "drops_listed_with": {
+    "decoder/keyframe": 51,
+    "playlist/segment": 126
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 52860,
+   "frames_failed": 0,
+   "id": "h152",
+   "in_totals": true,
+   "master": "https://d3mfda3gpj3dw1.cloudfront.net/vn2LvEps745ShGtQ/master.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 14409,
+   "drop_frames": 2975,
+   "drops": 50,
+   "drops_listed_with": {
+    "decoder/keyframe": 14,
+    "playlist/segment": 50
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 14409,
+   "frames_failed": 0,
+   "id": "h153",
+   "in_totals": true,
+   "master": "https://d3mfda3gpj3dw1.cloudfront.net/vnmITf0oAwlErGf9/master.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 12075,
+   "drop_frames": 11241,
+   "drops": 10,
+   "drops_listed_with": {
+    "decoder/keyframe": 8,
+    "playlist/segment": 10
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 12075,
+   "frames_failed": 0,
+   "id": "h167",
+   "in_totals": true,
+   "master": "https://demo.theoplayer.com/hubfs/videos/natgeo/playlist.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 12879,
+   "drop_frames": 1146,
+   "drops": 29,
+   "drops_listed_with": {
+    "decoder/keyframe": 4,
+    "playlist/segment": 29
+   },
+   "drops_with_another_event": 0,
+   "frame_pairs": 12879,
+   "frames_failed": 0,
+   "id": "h346",
+   "in_totals": true,
+   "master": "https://d2zihajmogu5jn.cloudfront.net/CoitTower/master_ts_segtimes.m3u8",
+   "pairs": 3,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  },
+  {
+   "complete": true,
+   "curve_frames": 7930,
+   "drop_frames": 0,
+   "drops": 0,
+   "drops_listed_with": {},
+   "drops_with_another_event": 0,
+   "frame_pairs": 7930,
+   "frames_failed": 0,
+   "id": "h352",
+   "in_totals": true,
+   "master": "https://d2zihajmogu5jn.cloudfront.net/misaligned-playlists/master.m3u8",
+   "pairs": 2,
+   "pairs_with_a_warning": 0,
+   "reference_mode": "top-rung",
+   "timeline_warnings": 0
+  }
+ ],
+ "totals": {
+  "curve_frames": 660181,
+  "drop_frames": 213096,
+  "drops": 779,
+  "drops_with_another_event": 0,
+  "frame_pairs": 562565,
+  "frames_failed": 9,
+  "pairs": 49,
+  "pairs_with_a_warning": 6
+ }
+}

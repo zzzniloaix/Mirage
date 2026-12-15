@@ -1,0 +1,28 @@
+{
+  "source": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/1080p_alternate.m3u8",
+  "summary": {"variants": 1, "playlists": 2, "errors": 0, "warnings": 0},
+  "independent_segments": false,
+  "variants": [
+    {"index": 0, "line": 3, "uri": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/video/prog_index.m3u8",
+     "declared": {"bandwidth": 10968495, "average_bandwidth": 4333805, "codecs": ["avc1.64002a"], "resolution": "1920x1080", "frame_rate": 60, "video_range": null, "audio": "ac-3"},
+     "measured": null}
+  ],
+  "findings": [
+  ],
+  "playlists": [
+    {"uri": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/video/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 75, "sized": 0, "bytes": 0, "duration": 634.5332800000007, "key": null, "reads": []},
+    {"uri": "https://test.playready.microsoft.com/media/dash/APPLEENC_CBCS_BBB_1080p/audio/prog_index.m3u8", "error": null, "target_duration": 10, "segments": 64, "sized": 0, "bytes": 0, "duration": 634.144, "key": null, "reads": []}
+  ],
+  "alignment": {
+    "reference": "v0 1080p", "errors": 0, "warnings": 0,
+    "renditions": [
+      {"label": "v0 1080p", "kind": "video", "segments": 75, "duration": 634.5332800000007, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10.033333333333333, "against_reference": null, "largest_boundary_distance": null,
+       "probed": [{"sequence": 1, "playlist_time": 0, "media_time": 10.033333333333333}, {"sequence": 75, "playlist_time": 627.0332800000007, "media_time": 637.0666666666667}]},
+      {"label": "audio ac-3/English", "kind": "audio", "segments": 64, "duration": 634.144, "discontinuities": 0, "worst": "ok", "media_minus_playlist": 10, "against_reference": -0.033333333333333215, "largest_boundary_distance": 4.514650000000017,
+       "probed": [{"sequence": 1, "playlist_time": 0, "media_time": 10}]}
+    ],
+    "findings": [
+      {"severity": "ok", "title": "2 renditions aligned", "detail": "Same durations and discontinuities at the same times; media timestamps within 33 ms of v0 1080p.", "renditions": [], "time": null}
+    ]
+  }
+}

@@ -520,7 +520,7 @@ MediaTimeline parse_media_timeline(const std::string& text, const std::string& b
             const std::string_view tag = line.substr(0, colon);
             const std::string_view val = colon == std::string_view::npos ? std::string_view() : line.substr(colon + 1);
             if (tag == "#EXT-X-STREAM-INF" || tag == "#EXT-X-I-FRAME-STREAM-INF" || tag == "#EXT-X-MEDIA") {
-                tl.problems.push_back("a master playlist, not a media playlist");
+                tl.problems.push_back("a multivariant playlist, not a media playlist");
                 tl.segments.clear();
                 return tl;
             }
@@ -1301,6 +1301,32 @@ std::string lag_text(double d)   // d > 0: later
 
 } // namespace
 
+std::vector<int> refinement_segments(const RenditionIn& r)
+{
+    std::vector<int> out;
+    const auto& tl = r.tl;
+    if (!tl.ok || r.kind == Track::Text) return out;
+    // The segments read, in playlist order, with media time less playlist time.
+    std::vector<std::pair<int, double>> read;
+    for (const auto& [seq, ss] : r.starts) {
+        const int i = tl.index_of(seq);
+        if (i < 0) continue;
+        double t = ss.start(r.kind);
+        for (std::size_t n = 0; std::isnan(t) && n < ss.tracks.size(); ++n) t = ss.tracks[n].start;
+        if (!std::isnan(t)) read.emplace_back(i, t - tl.segments[static_cast<std::size_t>(i)].start);
+    }
+    std::sort(read.begin(), read.end());
+    for (std::size_t n = 1; n < read.size(); ++n) {
+        const auto [i1, d1] = read[n - 1];
+        const auto [i2, d2] = read[n];
+        if (i2 - i1 < 2 || std::fabs(d2 - d1) <= kAlignOk) continue;
+        if (tl.segments[static_cast<std::size_t>(i1)].disc_seq != tl.segments[static_cast<std::size_t>(i2)].disc_seq) continue;
+        const int mid = i1 + (i2 - i1) / 2;
+        if (!tl.segments[static_cast<std::size_t>(mid)].gap) out.push_back(mid);
+    }
+    return out;
+}
+
 AlignReport analyze_alignment(const std::vector<RenditionIn>& in)
 {
     AlignReport rep;
@@ -1334,6 +1360,30 @@ AlignReport analyze_alignment(const std::vector<RenditionIn>& in)
         }
         for (const auto& p : r.tl.problems)
             add(Severity::Warning, std::format("{}: {}", r.label, p), "A spec violation (RFC 8216).", { i });
+        // Bytes that were fetched where the playlist puts a segment, and are not the start of one.
+        // With other segments of the rendition read, the format is one that is read here and
+        // the playlist's address is what is off. With none read it may be a format that is not
+        // read: a note, which says how much of the rendition the check saw.
+        if (!r.unread.empty()) {
+            std::string which;
+            int listed = 0;
+            for (const auto& [seq, why] : r.unread)
+                if (listed++ < 6) which += std::format("{}#{}", which.empty() ? "" : ", ", r.tl.index_of(seq) >= 0 ? r.tl.index_of(seq) : static_cast<int>(seq));
+            const bool ranges = std::any_of(r.tl.segments.begin(), r.tl.segments.end(), [](const Segment& s) { return !s.range.whole(); });
+            const std::string why = r.unread.begin()->second.empty() || r.unread.begin()->second.starts_with("not a media segment format")
+                                        ? std::string() : std::format(" ({})", r.unread.begin()->second);
+            if (r.starts.empty())
+                add(Severity::Info, std::format("{}: no segment start could be read ({} probed)", r.label, r.unread.size()),
+                    std::format("No fragment or packet header was found in their first bytes{}: a format that is not read here, or "
+                                "addresses that are off. The rendition's timestamps are not compared.", why), { i });
+            else
+                add(Severity::Error,
+                    std::format("{}: {} of the {} segments probed do not begin where the playlist says ({}{})", r.label, r.unread.size(),
+                                r.starts.size() + r.unread.size(), which, r.unread.size() > 6 ? ", ..." : ""),
+                    std::format("The bytes at {} do not start a segment: no fragment or packet header was found in them{}. A player "
+                                "that starts, seeks or switches to one of them has nothing it can parse there.",
+                                ranges ? "their EXT-X-BYTERANGE" : "their URI", why), { i });
+        }
         int gaps = 0;
         for (const auto& s : r.tl.segments) gaps += s.gap ? 1 : 0;
         if (gaps)

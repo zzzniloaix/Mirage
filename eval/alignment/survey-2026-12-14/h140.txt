@@ -1,0 +1,5 @@
+[INFO]  ConformProbe: https://devstreaming-cdn.apple.com/videos/streaming/examples/historic_planet_content_2023-10-26-3d-video/main.m3u8 — 14 playlists, 0 segments read, 0 sized, 8.0 MB in 78.5 s: 0 errors, 0 warnings
+
+alignment: 14 playlists, 24 segment starts read, reference v0 360p
+0 errors, 0 warnings, 0 notes
+[https @ 0xaacc7c500] Unexpected offset: expected 253799, got 0

@@ -1,0 +1,4 @@
+[INFO]  ConformProbe: https://na-fps.ezdrm.com/demo/ezdrm/master.m3u8 — 2 playlists, 0 segments read, 0 sized, 0.8 MB in 16.6 s: 0 errors, 0 warnings
+
+alignment: 2 playlists, 4 segment starts read, reference v0 720p
+0 errors, 0 warnings, 0 notes

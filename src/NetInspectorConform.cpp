@@ -1,6 +1,6 @@
-// Network inspector — the Conformance tab: does the HLS master declare what
+// Network inspector — the Conformance tab: does the HLS multivariant playlist declare what
 // its media holds? "Check" runs ConformProbe (HlsConformProbe.h) over the
-// master playback opened: every variant and audio playlist, the size of
+// multivariant playlist playback opened: every variant and audio playlist, the size of
 // every segment, a few segments of each read in full — inspector requests,
 // listed in Network. hls::analyze_conformance (HlsConform.h) compares; this
 // draws a row per EXT-X-STREAM-INF with a cell per check, and the findings
@@ -8,7 +8,7 @@
 // MPD given by URL or path, with DashProbe (DashConformProbe.h) and
 // dash::analyze_conformance (DashConform.h), a row per Representation: the
 // player cannot open MPDs itself (FFmpeg as built here has no DASH
-// demuxer), so that check needs nothing playing. An HLS master can be given
+// demuxer), so that check needs nothing playing. An HLS multivariant playlist can be given
 // by URL too, for one the player cannot open (DRM): its playlists and
 // segments are read all the same. Below the variants, the break markers
 // (HlsMarkers.h): each splice point, where every rendition marks it, a seek
@@ -415,7 +415,7 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
     {
         float cx = p0.x + kPad;
         const float cy = p0.y + (kToolbarH - 22.0f) * 0.5f;
-        const struct { bool dash; const char* label; } modes[] = { { false, "HLS master" }, { true, "DASH MPD" } };
+        const struct { bool dash; const char* label; } modes[] = { { false, "HLS multivariant playlist" }, { true, "DASH MPD" } };
         for (const auto& md : modes) {
             ImGui::SetCursorScreenPos(ImVec2(cx, cy));
             ImGui::PushID(md.dash ? 491 : 490);
@@ -426,7 +426,7 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
             ImGui::PopID();
             if (ImGui::IsItemHovered())
                 ui::tooltip(md.dash ? "Check a DASH MPD given by its URL or path: the player cannot open MPDs itself"
-                                    : "Check an HLS master: the one playing, or one given by its URL or path\n"
+                                    : "Check an HLS multivariant playlist: the one playing, or one given by its URL or path\n"
                                       "(one the player cannot open, a DRM stream, is checked all the same)");
             cx = ImGui::GetItemRectMax().x + 4.0f;
         }
@@ -478,7 +478,7 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
                         : dash ? "Fetch the MPD, size every segment, read some of each Representation in full and compare\n"
                                  "with what the MPD declares. Listed in Network as initiator \"inspector\"."
                                : "Read every variant and audio playlist, size their segments, read some in full and\n"
-                                 "compare with the master's declarations. Listed in Network as initiator \"inspector\".");
+                                 "compare with the multivariant playlist's declarations. Listed in Network as initiator \"inspector\".");
 
         const float row2 = p0.y + kToolbarH + (kToolbarH - 22.0f) * 0.5f;
         if (dash) {
@@ -505,11 +505,11 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
                 ImGui::SetKeyboardFocusHere();
                 focus_url_ = false;
             }
-            if (ImGui::InputTextWithHint("##hls_url", "Master URL or path · empty: the one playing (Enter checks it)",
+            if (ImGui::InputTextWithHint("##hls_url", "Multivariant playlist URL or path · empty: the one playing (Enter checks it)",
                                          hls_url_, sizeof(hls_url_), ImGuiInputTextFlags_EnterReturnsTrue))
                 start_conform(in);
             if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-                ui::tooltip("A master playlist to check instead of the one playing, e.g. one the player cannot\n"
+                ui::tooltip("A multivariant playlist to check instead of the one playing, e.g. one the player cannot\n"
                             "open (DRM): SAMPLE-AES segments are read without their key.");
             ImGui::SetCursorScreenPos(ImVec2(p0.x + kPad + url_w + 6.0f, row2));
             if (chip_button("##markers_only", "Markers only", markers_only_)) markers_only_ = !markers_only_;
@@ -541,10 +541,10 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
     };
 
     if (!ready && state == ConformProbe::State::Idle) {
-        draw_empty_state("Not an HLS master playlist",
-                         "Conformance compares what an HLS master playlist declares for each variant — BANDWIDTH, "
+        draw_empty_state("Not an HLS multivariant playlist",
+                         "Conformance compares what an HLS multivariant playlist declares for each variant — BANDWIDTH, "
                          "CODECS, RESOLUTION, FRAME-RATE, VIDEO-RANGE — with what its segments hold, and where each "
-                         "rendition marks its breaks. Type a master's URL above to check one that is not playing; for "
+                         "rendition marks its breaks. Type a multivariant playlist's URL above to check one that is not playing; for "
                          "a DASH MPD, choose DASH MPD.",
                          cw, h - bar_h - 30.0f);
         return end();
@@ -675,7 +675,7 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
     // ── Findings ─────────────────────────────────────────────────────────────
     if (!running && state != ConformProbe::State::Failed) {
         // The breaks before the findings: a few cards, where the findings run
-        // long. Seeking to a break means something only in the master playing.
+        // long. Seeking to a break means something only in the multivariant playlist playing.
         const std::string url = trimmed(hls_url_);
         draw_markers(in, out, cw, !conform_from_url_ || url == in.media_url);
         if (!conform_run_markers_only_) {
