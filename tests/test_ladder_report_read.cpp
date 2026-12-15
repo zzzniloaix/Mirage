@@ -139,7 +139,7 @@ VMAFResult mid_pair()
 }
 
 // A ladder run of two pairs in top-rung mode, as vmafladder::score() leaves
-// it, under the paths `dir` (where the master is) and `uri_dir` (where the
+// it, under the paths `dir` (where the multivariant playlist is) and `uri_dir` (where the
 // middle rung's URI points, absolute when not empty).
 vmafladder::Result sample_ladder(const std::string& dir = "https://cdn.example.com/hls",
                                  const std::string& uri_dir = "")
@@ -641,10 +641,10 @@ TEST_CASE("timeline::read_ladder_report: values the timeline can't use are refus
           "pairs[1].alignment.distorted.frame_rate is \"fast\", not a frame rate, num/den" },
         { "pairs[1].alignment.reference.sequences[0].first_pts", "true",
           "pairs[1].alignment.reference.sequences[0].first_pts is a boolean, not a number or null" },
-        { "pairs[1].entries", "[9]", "pairs[1].entries[0] is 9, not an entry of the master, which has 5" },
-        { "reference.entries", "[1, 5]", "reference.entries[1] is 5, not an entry of the master, which has 5" },
+        { "pairs[1].entries", "[9]", "pairs[1].entries[0] is 9, not an entry of the multivariant playlist, which has 5" },
+        { "reference.entries", "[1, 5]", "reference.entries[1] is 5, not an entry of the multivariant playlist, which has 5" },
         { "ladder.entries[3].index", "7",
-          "ladder.entries[3].index is 7, not its position in the master's entries, 3" },
+          "ladder.entries[3].index is 7, not its position in the multivariant playlist's entries, 3" },
         { "ladder.entries[0].bandwidth", "1.5", "ladder.entries[0].bandwidth is a number, not an integer" },
         { "ladder.entries[0].video", "1", "ladder.entries[0].video is an integer, not true or false" },
         { "ladder.entries[0].codecs", "7", "ladder.entries[0].codecs is an integer, not a string or null" },
@@ -747,7 +747,7 @@ TEST_CASE("timeline::scores_text: a report redacted as the eval scripts redact o
     run.config_sha256 = std::string(64, 'd');
     const std::string report = vmafreport::ladder_to_json(l, run);
 
-    // eval/ladder/pool_check.py: the program, the master and its directory,
+    // eval/ladder/pool_check.py: the program, the multivariant playlist and its directory,
     // and the output directory, as given and as absolute paths, which here
     // are the same; eval/consistency/ladder_check.py: the output directory,
     // the repository, the home and the temporary directory, each also as
@@ -855,8 +855,8 @@ TEST_CASE("timeline::scores_text: what the timeline reads is in the digest, the 
     }
 
     const std::vector<Change> out = {
-        { "the master's URL", [](auto& s) { s.master_url = "<ladder>"; } },
-        { "the master's location", [](auto& s) { s.master_location = "<ladder>"; } },
+        { "the multivariant playlist's URL", [](auto& s) { s.master_url = "<ladder>"; } },
+        { "the multivariant playlist's location", [](auto& s) { s.master_location = "<ladder>"; } },
         { "an entry's URI", [](auto& s) { s.entries[3].uri = "<ladder_dir>/mid/p.m3u8"; } },
         { "an entry's URL", [](auto& s) { s.entries[0].url = "<ladder_dir>/low/p.m3u8"; } },
         { "the reference's URL", [](auto& s) { s.reference_url = "<ladder_dir>/top/p.m3u8"; } },

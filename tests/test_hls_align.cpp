@@ -316,7 +316,7 @@ TEST_CASE("parse_media_timeline — discontinuities, sequence numbers and PROGRA
     CHECK(tl.has_pdt());
 }
 
-TEST_CASE("parse_media_timeline — spec problems, master playlists, junk", "[hls_align][playlist]")
+TEST_CASE("parse_media_timeline — spec problems, multivariant playlists, junk", "[hls_align][playlist]")
 {
     auto tl = parse_media_timeline("#EXTM3U\n#EXT-X-TARGETDURATION:6\n#EXTINF:7.2,\na.ts\n#EXTINF:6.4,\nb.ts\n", "");
     REQUIRE(tl.ok);
@@ -325,7 +325,7 @@ TEST_CASE("parse_media_timeline — spec problems, master playlists, junk", "[hl
 
     tl = parse_media_timeline("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nv.m3u8\n", "");
     CHECK_FALSE(tl.ok);
-    CHECK(tl.problems[0].find("master") != std::string::npos);
+    CHECK(tl.problems[0].find("multivariant") != std::string::npos);
 
     tl = parse_media_timeline("<html>not found</html>", "");
     CHECK_FALSE(tl.ok);

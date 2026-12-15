@@ -520,7 +520,7 @@ MediaTimeline parse_media_timeline(const std::string& text, const std::string& b
             const std::string_view tag = line.substr(0, colon);
             const std::string_view val = colon == std::string_view::npos ? std::string_view() : line.substr(colon + 1);
             if (tag == "#EXT-X-STREAM-INF" || tag == "#EXT-X-I-FRAME-STREAM-INF" || tag == "#EXT-X-MEDIA") {
-                tl.problems.push_back("a master playlist, not a media playlist");
+                tl.problems.push_back("a multivariant playlist, not a media playlist");
                 tl.segments.clear();
                 return tl;
             }

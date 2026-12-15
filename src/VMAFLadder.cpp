@@ -78,14 +78,14 @@ std::string av_error_text(int err)
     return buf;
 }
 
-// How long a read of the master goes on before a cancel ends it: the
+// How long a read of the multivariant playlist goes on before a cancel ends it: the
 // interval at which FFmpeg's network reads check the interrupt callback
 // while they wait (POLLING_TIME of libavformat/network.h). A read that
 // doesn't wait, as a local file's, isn't ended, so that a run cancelled
 // before it starts still has its plan (D-047).
 constexpr auto kMasterReadGrace = std::chrono::milliseconds(100);
 
-// A read of the master, the opaque of its interrupt callback.
+// A read of the multivariant playlist, the opaque of its interrupt callback.
 struct MasterRead {
     std::stop_token                       cancel;
     std::chrono::steady_clock::time_point start;
@@ -218,7 +218,7 @@ Master parse_master(std::string_view text, std::string_view location)
         if (line.starts_with('#')) continue;   // a comment or another tag
         if (!pending)
             return fail(std::format("line {}: a URI without an EXT-X-STREAM-INF before it: a "
-                                    "media playlist's segment? --ladder takes a master playlist",
+                                    "media playlist's segment? --ladder takes a multivariant playlist",
                                     line_no));
         pending->uri = std::string(line);
         pending->url = resolve(location, line);
@@ -233,7 +233,7 @@ Master parse_master(std::string_view text, std::string_view location)
         return fail(std::format("the EXT-X-STREAM-INF on line {} has no URI line after it",
                                 pending->line));
     if (m.entries.empty())
-        return fail("it has no EXT-X-STREAM-INF entry, so it isn't a master playlist");
+        return fail("it has no EXT-X-STREAM-INF entry, so it isn't a multivariant playlist");
     return m;
 }
 
@@ -255,7 +255,7 @@ Plan plan(const Master& master, const std::string& mezzanine)
         if (!top || e.bandwidth > top->bandwidth) top = &e;
     }
     if (!top) {
-        p.error = "no entry of the master playlist has video";
+        p.error = "no entry of the multivariant playlist has video";
         return p;
     }
 
@@ -265,7 +265,7 @@ Plan plan(const Master& master, const std::string& mezzanine)
             if (!e.video || e.bandwidth != top->bandwidth || e.url == top->url) continue;
             p.warnings.push_back(std::format(
                 "entries {} and {} both have the highest BANDWIDTH, {}, and name different "
-                "playlists; the top rung is entry {}, the first of them in the master",
+                "playlists; the top rung is entry {}, the first of them in the multivariant playlist",
                 top->index, e.index, top->bandwidth, top->index));
         }
     } else {
@@ -283,7 +283,7 @@ Plan plan(const Master& master, const std::string& mezzanine)
         else p.pairs.push_back({ e.url, { e.index } });
     }
     if (p.pairs.empty())
-        p.error = std::format("the only video playlist of the master is the top rung ({} {}): "
+        p.error = std::format("the only video playlist of the multivariant playlist is the top rung ({} {}): "
                               "there is nothing to score against it",
                               p.reference_entries.size() == 1 ? "entry" : "entries",
                               entry_list(p.reference_entries));
@@ -364,14 +364,14 @@ Result score(const std::string& ladder, const std::string& mezzanine, const VMAF
     out.settings = vmaf_settings(opts);
     out.fetched = read_master(ladder, cancel);
     if (!out.fetched.error.empty()) {
-        out.error = std::format("cannot read the master playlist {}: {}", ladder,
+        out.error = std::format("cannot read the multivariant playlist {}: {}", ladder,
                                 out.fetched.error);
         return out;
     }
     out.master = parse_master(out.fetched.text, out.fetched.location);
     out.plan   = plan(out.master, mezzanine);
     if (!out.plan.error.empty()) {
-        out.error = std::format("the master playlist {}: {}", ladder, out.plan.error);
+        out.error = std::format("the multivariant playlist {}: {}", ladder, out.plan.error);
         return out;
     }
 

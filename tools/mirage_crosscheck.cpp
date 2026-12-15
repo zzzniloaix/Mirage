@@ -1,4 +1,4 @@
-// mirage_crosscheck — an HLS master playlist against a DASH MPD of the same
+// mirage_crosscheck — an HLS multivariant playlist against a DASH MPD of the same
 // presentation: every rendition paired with a Representation, their lengths,
 // the segments both list and the times each gives them, Period starts
 // against discontinuities (src/CrossManifest.h). The manifests only: no
@@ -34,7 +34,7 @@ extern "C" {
 namespace {
 
 const char* kUsage =
-    "usage: mirage_crosscheck [options] <HLS master playlist> <DASH MPD>\n"
+    "usage: mirage_crosscheck [options] <HLS multivariant playlist> <DASH MPD>\n"
     "\n"
     "Compares the two manifests of one presentation, URL or path each. Every HLS\n"
     "rendition is paired with a Representation of the MPD: by the segment\n"
@@ -103,12 +103,12 @@ int main(int argc, char** argv)
     // ── HLS ──────────────────────────────────────────────────────────────────
     const Fetched mf = fetch(hls_url, -1, -1, max_text, st, received);
     if (!mf.ok()) {
-        std::fprintf(stderr, "mirage_crosscheck: cannot fetch the master playlist: %s\n", mf.error.c_str());
+        std::fprintf(stderr, "mirage_crosscheck: cannot fetch the multivariant playlist: %s\n", mf.error.c_str());
         return 2;
     }
     const hls::MasterDecl master = hls::parse_master_decl(mf.body, mf.final_url.empty() ? hls_url : mf.final_url);
     if (!master.ok) {
-        std::fprintf(stderr, "mirage_crosscheck: %s is not a master playlist\n", hls_url.c_str());
+        std::fprintf(stderr, "mirage_crosscheck: %s is not a multivariant playlist\n", hls_url.c_str());
         return 2;
     }
     std::vector<xman::HlsIn> in;

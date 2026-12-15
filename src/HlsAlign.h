@@ -90,7 +90,7 @@ struct MediaTimeline {
 };
 
 // `text` as a media playlist served from `base_url` (URIs made absolute
-// against it). ok = false for a master playlist or text that is not a playlist.
+// against it). ok = false for a multivariant playlist or text that is not a playlist.
 // Every EXT-X-DATERANGE is kept in `markers`, and so is every tag named in
 // `marker_tags` (without '#', "EXT-X-CUE-OUT").
 MediaTimeline parse_media_timeline(const std::string& text, const std::string& base_url,

@@ -17,7 +17,7 @@ VideoTrackInfo v(int idx, int w, int h, double fps, int64_t br)
 
 } // namespace
 
-TEST_CASE("group_video_tracks: one row per rendition, bipbop-style 8x3 master", "[tracks]")
+TEST_CASE("group_video_tracks: one row per rendition, bipbop-style 8x3 multivariant playlist", "[tracks]")
 {
     // Apple bipbop fMP4: 8 renditions listed once per audio group (3 groups).
     const VideoTrackInfo base[] = {

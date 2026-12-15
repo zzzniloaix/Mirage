@@ -16,14 +16,14 @@ TEST_CASE("NetworkLogger::classify — DASH manifest (.mpd)", "[network_logger][
     CHECK(g > 0.5f);  // greenish
 }
 
-TEST_CASE("NetworkLogger::classify — HLS master playlist", "[network_logger][classify]")
+TEST_CASE("NetworkLogger::classify — HLS multivariant playlist", "[network_logger][classify]")
 {
     float r, g, b;
     auto type = NetworkLogger::classify("https://cdn.example.com/master.m3u8", r, g, b);
     CHECK(type == "manifest");
 }
 
-TEST_CASE("NetworkLogger::classify — HLS variant playlist (no master keyword)", "[network_logger][classify]")
+TEST_CASE("NetworkLogger::classify — HLS variant playlist (no multivariant playlist keyword)", "[network_logger][classify]")
 {
     float r, g, b;
     auto type = NetworkLogger::classify("https://cdn.example.com/720p/stream.m3u8", r, g, b);
@@ -419,7 +419,7 @@ TEST_CASE("NetworkLogger — bounded, change tracking, clear and pause", "[netwo
 
 // ── NetDescribe ──────────────────────────────────────────────────────────────
 
-TEST_CASE("net_describe — HLS kinds and renditions from the master playlist", "[network_logger][describe]")
+TEST_CASE("net_describe — HLS kinds and renditions from the multivariant playlist", "[network_logger][describe]")
 {
     const std::string base = "https://cdn.example.com/bipbop/master.m3u8";
     ManifestParser mp;
@@ -488,7 +488,7 @@ TEST_CASE("net_describe — HLS kinds and renditions from the master playlist", 
 TEST_CASE("NetCatalog::learn — segments of every rendition in one directory find their rendition",
           "[network_logger][describe]")
 {
-    // Unified Streaming's live layout: every playlist next to the master,
+    // Unified Streaming's live layout: every playlist next to the multivariant playlist,
     // the segments of all renditions in "hls/", init segments not named so.
     const std::string base = "https://demo.example.com/live.isml/.m3u8?hls_fmp4";
     ManifestParser mp;
@@ -525,7 +525,7 @@ TEST_CASE("NetCatalog::learn — segments of every rendition in one directory fi
         "#EXTM3U\n#EXT-X-VERSION:6\n#EXT-X-MEDIA-SEQUENCE:933428799\n#EXT-X-TARGETDURATION:2\n"
         "#EXT-X-MAP:URI=\"hls/live-audio_eng=64000.m4s\"\n"
         "#EXTINF:1.92, no desc\nhls/live-audio_eng=64000-933428799.m4s\n";
-    CHECK_FALSE(cat.learn(dir + "elsewhere.m3u8", video));     // not one of the master's playlists
+    CHECK_FALSE(cat.learn(dir + "elsewhere.m3u8", video));     // not one of the multivariant playlist's playlists
     const std::uint64_t before = cat.learned;
     CHECK(cat.learn(dir + "live-video=500000.m3u8?hls_fmp4", video));
     CHECK(cat.learn(dir + "live-audio_eng=64000.m3u8?hls_fmp4", audio));

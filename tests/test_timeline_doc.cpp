@@ -397,7 +397,7 @@ double score(int pair, std::int64_t i)
 }
 
 // The ladder report as timeline::read_ladder_report() would give it: the
-// master's three entries, the reference v360 and two complete pairs that pair
+// multivariant playlist's three entries, the reference v360 and two complete pairs that pair
 // every frame, the reference's sequences as the aligner finds them
 // (src/VMAFAlign.h): a new one at the ad's step back, none at its 3.04 s step
 // forward at frame 125.
@@ -413,7 +413,7 @@ timeline::LadderScores ad_report()
     s.libvmaf_package_version = "1.2.4";
     s.master_url              = "http://test.invalid/ladder/master.m3u8";
     s.master_location         = s.master_url;
-    s.master_sha256           = filehash::sha256_hex("the master's bytes");
+    s.master_sha256           = filehash::sha256_hex("the multivariant playlist's bytes");
     const std::int64_t bandwidth[] = { 1000000, 600000, 350000 };
     const char* const  resolution[] = { "640x360", "480x270", "320x180" };
     for (int k = 0; k < 3; ++k) {
@@ -909,7 +909,7 @@ constexpr std::string_view kAnchor = "2026-11-10T09:30:00.000250Z";
 // segments 0 to 2, entry 2 (v180) for 3 and 4 and entry 1 for 5 to 7,
 // placed by add_session() (src/TimelineBuild.h); with `fetched`, its fetch
 // as fetch_files() lists it, each file given rows by hand one after another
-// from 1 ms on the session's clock, 3 ms each: the master a redirect of two
+// from 1 ms on the session's clock, 3 ms each: the multivariant playlist a redirect of two
 // rows, v270's media playlist a 404, v270's segment 7 a connection refused,
 // and v180's segment 3, the ad's first, the work order's request of 2.3 s;
 // added by add_requests() with kAnchor. Detection on every pair's curve and
@@ -2521,7 +2521,7 @@ TEST_CASE("timeline::to_json: a session's part, checked against the schema file,
           R"("http://test.invalid/ladder/v180/ad_000.ts","start":0.019,"sent":0.0191,"first_byte":2.3185,)"
           R"("end":2.319,"status":200,"status_text":"OK","bytes":12032,"content_length":12032,"failed":false,)"
           R"("error":null}]}})");
-    // The master's, of no variant, at the session's first frame, its two
+    // The multivariant playlist's, of no variant, at the session's first frame, its two
     // rows a redirect's, its status the last's (D-104 (a)).
     const std::size_t master = place_of(doc, "network/playlist_request/-/0");
     CHECK(text_of(at(doc, std::format("timeline[{}].variant", master))) == "null");

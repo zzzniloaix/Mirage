@@ -1,6 +1,6 @@
 #pragma once
 
-// Reads what HlsConform.h compares, for one HLS master playlist: every media
+// Reads what HlsConform.h compares, for one HLS multivariant playlist: every media
 // playlist it lists (variants, then audio renditions), the size of every
 // segment, and some segments of each read in full.
 //  * Sizes: the EXT-X-BYTERANGE length where the playlist gives one, else a
@@ -66,7 +66,7 @@ public:
     };
 
     struct Result {
-        std::string                    source;      // the master's URL as given
+        std::string                    source;      // the multivariant playlist's URL as given
         hls::MasterDecl                master;
         std::vector<hls::PlaylistRead> playlists;   // in MasterDecl::playlists() order
         hls::ConformReport             report;      // once Done (Stopped: over what was read)
@@ -90,9 +90,9 @@ public:
     ConformProbe(const ConformProbe&)            = delete;
     ConformProbe& operator=(const ConformProbe&) = delete;
 
-    // Fetch the master at `url` (HTTP(S) or a local path), then check it.
+    // Fetch the multivariant playlist at `url` (HTTP(S) or a local path), then check it.
     void start(const std::string& url, const Options& o);
-    // Check a master already fetched: `text`, served from `final_url` (after
+    // Check a multivariant playlist already fetched: `text`, served from `final_url` (after
     // redirects; relative URIs resolve against it). `source`: as given.
     void start(const std::string& source, const std::string& text, const std::string& final_url, const Options& o);
     // Ends the check and joins its thread; the result keeps what was read.

@@ -38,7 +38,7 @@ void NetInspector::reset()
     sel_rend_ = -1;
     sel_seq_ = -1;
     open_finding_ = -1;
-    // A master checked by its URL does not depend on what is playing.
+    // A multivariant playlist checked by its URL does not depend on what is playing.
     if (!conform_from_url_) {
         conform_.clear();
         conform_res_ = {};
@@ -56,7 +56,7 @@ void NetInspector::qa_apply(const std::string& spec)
         const std::string item = spec.substr(pos, comma == std::string::npos ? std::string::npos : comma - pos);
         const auto eq = item.find('=');
         const std::string k = item.substr(0, eq), v = eq == std::string::npos ? "" : item.substr(eq + 1);
-        if (k == "hls") {    // the rest of the spec, commas and all: a master URL
+        if (k == "hls") {    // the rest of the spec, commas and all: a multivariant playlist URL
             check_url(spec.substr(pos + 4), false);
             break;
         }
@@ -1080,11 +1080,11 @@ void NetInspector::draw_manifest(const Inputs& in, Out& out, float w, float h)
         ImGui::SameLine();
         if (ImGui::Button("Copy", ImVec2(bw, 0.0f))) ImGui::SetClipboardText(in.media_url.c_str());
         ImGui::PopStyleVar();
-        // The master as it was received.
+        // The multivariant playlist as it was received.
         for (auto it = rows_.rbegin(); it != rows_.rend(); ++it) {
             if (it->d.kind != NetKind::Manifest || it->r.body_bytes <= 0) continue;
             ImGui::Dummy(ImVec2(0.0f, 2.0f));
-            if (ImGui::SmallButton("Show the master playlist as received")) {
+            if (ImGui::SmallButton("Show the multivariant playlist as received")) {
                 selected_ = it->r.id;
                 tab_ = Tab::Network;
                 detail_tab_ = 1;
@@ -1199,7 +1199,7 @@ void NetInspector::draw_manifest(const Inputs& in, Out& out, float w, float h)
     if (tags.empty()) {
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextDisabled("No timeline tags. Discontinuity / cue / date-time tags live in media playlists; "
-                            "a master playlist carries none.");
+                            "a multivariant playlist carries none.");
         ImGui::PopTextWrapPos();
     } else if (ImGui::BeginTable("##tags", 3, kTbl | ImGuiTableFlags_ScrollY,
                                  ImVec2(0.0f, std::max(120.0f, ImGui::GetContentRegionAvail().y - 4.0f)))) {

@@ -326,7 +326,7 @@ Report compare(const std::vector<HlsIn>& in, const dash::Mpd& m)
             add(Severity::Info, std::format("{}: the MPD's addressing of its segments is not read here", d.label),
                 "It is paired with no rendition.", -1, t);
         else
-            add(Severity::Info, std::format("{} has no counterpart in the master playlist", d.label), "", -1, t);
+            add(Severity::Info, std::format("{} has no counterpart in the multivariant playlist", d.label), "", -1, t);
     }
 
     std::stable_sort(rep.findings.begin(), rep.findings.end(), [](const Finding& a, const Finding& b) { return a.sev < b.sev; });

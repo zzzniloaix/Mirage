@@ -72,8 +72,8 @@ AVCodecContext* open_codec(const AVStream* stream)
 }
 
 // Opens playback stream `stream` into `out`: through `variant`'s own media
-// playlist when given and it checks out (HLS — far cheaper than the master,
-// see HlsVariants.h), else `url` as playback opened it (`master`: the master
+// playlist when given and it checks out (HLS — far cheaper than the multivariant playlist,
+// see HlsVariants.h), else `url` as playback opened it (`master`: the multivariant playlist
 // copy playback opened instead). False, `out` empty, if neither works.
 // Network inputs time out, and a stop request aborts blocking I/O so
 // close() can join promptly even while the URL is unreachable.
@@ -103,7 +103,7 @@ bool open_source(Source& out, int stream, const ffopen::VariantInput& variant,
         }
         // Only the video stream is needed. Discard the rest before probing so
         // HLS doesn't fetch every variant's segments (stream indices match the
-        // playback Demuxer's: same URL or master copy, same demuxer).
+        // playback Demuxer's: same URL or multivariant playlist copy, same demuxer).
         if (stream >= 0 && stream < static_cast<int>(fmt->nb_streams)) keep_only(fmt, stream);
         const auto t_probe = Clock::now();
         open_ms = ms_between(t_open, t_probe);

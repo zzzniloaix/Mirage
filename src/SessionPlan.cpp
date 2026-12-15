@@ -189,8 +189,8 @@ MediaKey key_at(const Timeline& t, std::int64_t ref_index)
 
 // ── Its events ───────────────────────────────────────────────────────────────
 
-// A rung as the player events name it (D-075): its master entry, the URI
-// the master gives it, its BANDWIDTH and RESOLUTION, and its variant's two
+// A rung as the player events name it (D-075): its multivariant playlist entry, the URI
+// the multivariant playlist gives it, its BANDWIDTH and RESOLUTION, and its variant's two
 // ranks.
 Payload rung_members(const Timeline& t, const std::vector<MasterEntry>& entries, const Span& span)
 {
@@ -285,11 +285,11 @@ std::string without_dot_segments(std::string_view url)
     return std::string(head.substr(0, at)) + resolved_path(head.substr(at)) + std::string(url.substr(end));
 }
 
-// "the master", "variant 2's media playlist", "segment 3 of variant 2"
+// "the multivariant playlist", "variant 2's media playlist", "segment 3 of variant 2"
 std::string file_text(const Request& r)
 {
     switch (r.kind) {
-    case FetchedFile::Master:        return "the master";
+    case FetchedFile::Master:        return "the multivariant playlist";
     case FetchedFile::MediaPlaylist: return std::format("variant {}'s media playlist", r.variant);
     case FetchedFile::Segment:
         return r.segment ? std::format("segment {} of variant {}", *r.segment, r.variant)
@@ -437,7 +437,7 @@ Session make_session(const Timeline& timeline, const std::vector<MasterEntry>& e
         const PlanSpan&    p     = plan.spans[k];
         const MasterEntry* entry = entry_of(entries, p.entry);
         if (!entry) {
-            err = std::format("the session plan's {} plays entry {}, which isn't one of the master's {}",
+            err = std::format("the session plan's {} plays entry {}, which isn't one of the multivariant playlist's {}",
                               span_text(k, p), p.entry, plural(entries.size(), "entry", "entries"));
             return {};
         }
@@ -524,7 +524,7 @@ std::vector<Event> session_events(const Timeline& timeline, const std::vector<Ma
         // A switch at each span boundary after the first (design §5.6)
         // where the entry played changes: none between two spans of one
         // entry, where nothing changes, while two entries that name one
-        // playlist still switch, the master's entry being what changes
+        // playlist still switch, the multivariant playlist's entry being what changes
         // (D-108 (b)).
         if (k > 0 && s->spans[k - 1].entry != span.entry) {
             Event e = player_event(timeline, kTypeVariantSwitch, session, span.variant, span.ref_index,
@@ -553,19 +553,19 @@ std::string fetch_url(const std::string& url, const std::string& master_url, con
     if (fetch_base.empty()) return url;
     // The rule is WP07's reading of design §5.7's paths rebased onto
     // --fetch-base, which the owner kept (D-108 (c); src/SessionPlan.h): a
-    // URL's part after the master's directory, added to the base; a URL
+    // URL's part after the multivariant playlist's directory, added to the base; a URL
     // outside that directory, on another host or beside it, is refused, and
     // with it the whole of fetch_files().
     // Both URLs are compared with their dot segments resolved (RFC 3986
     // §5.2.4; without_dot_segments()), the paths they name: a URL that
     // leaves the directory through "../" is outside it, whatever its text
     // starts with, and refuses the whole fetch (D-108 (c)). The report's URLs
-    // can hold dot segments: mirage_vmaf --ladder joins a local master's
+    // can hold dot segments: mirage_vmaf --ladder joins a local multivariant playlist's
     // directory and its entries' URIs as text (vmafladder::resolve(),
     // src/VMAFLadder.h); and a playlist's segments come with their dot
     // segments resolved where the playlist's URL is an absolute path or an
     // http or https URL, but keep them where it is a relative local path
-    // (hls::resolve_uri(), src/HlsAlign.cpp). So where the master is given
+    // (hls::resolve_uri(), src/HlsAlign.cpp). So where the multivariant playlist is given
     // by a relative path, a URL's text can start with its directory while
     // the URL leaves it.
     // A URL under the directory is fetched at its resolved path from it, so
@@ -576,8 +576,8 @@ std::string fetch_url(const std::string& url, const std::string& master_url, con
     // file the report names (D-113 (d)).
     const std::string resolved = without_dot_segments(url);
     const std::string master   = without_dot_segments(master_url);
-    // The master's directory: its URL up to its last '/' before any query
-    // or fragment; empty for a master in the current directory, under which
+    // The multivariant playlist's directory: its URL up to its last '/' before any query
+    // or fragment; empty for a multivariant playlist in the current directory, under which
     // only a relative path is.
     const std::string_view head  = std::string_view(master).substr(0, master.find_first_of("?#"));
     const std::size_t      slash = head.rfind('/');
@@ -592,7 +592,7 @@ std::string fetch_url(const std::string& url, const std::string& master_url, con
         // URL resolved, or "the current directory" where that leaves
         // nothing, as of "a/..": a form the owner kept with the rebasing
         // (D-113 (d)).
-        err = std::format("{}{} isn't under the master's directory {}, so it has no path to fetch from {} "
+        err = std::format("{}{} isn't under the multivariant playlist's directory {}, so it has no path to fetch from {} "
                           "(design §5.7)",
                           url,
                           resolved == url ? std::string()

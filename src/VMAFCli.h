@@ -19,7 +19,7 @@ namespace vmafcli {
 struct Args {
     std::string ref;            // --ref: reference, a path or any URL FFmpeg opens
     std::string dis;            // --dis: distorted
-    std::string ladder;         // --ladder: an HLS master playlist whose video playlists are scored
+    std::string ladder;         // --ladder: an HLS multivariant playlist whose video playlists are scored
     std::string mezzanine;      // --mezzanine: with --ladder, the reference instead of the top rung
     std::string out;            // --out: where the JSON report goes
     unsigned    frames = 0;     // --frames: score only the first N pairs; 0 = all

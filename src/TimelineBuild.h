@@ -39,8 +39,8 @@
 //   pairs' numbers. A variant's entries are those the report gives it, none
 //   for a mezzanine; its BANDWIDTH is the highest of theirs (D-081 (e)), and
 //   its RESOLUTION and CODECS are those of the entry with that BANDWIDTH,
-//   the first of equal ones in the master's order. Its two ranks are
-//   counted among the master's video playlists, each URL once at the
+//   the first of equal ones in the multivariant playlist's order. Its two ranks are
+//   counted among the multivariant playlist's video playlists, each URL once at the
 //   highest BANDWIDTH of its video entries, whether or not the run scored
 //   it: from the top, 1 plus the playlists of a higher BANDWIDTH; from the
 //   bottom, 1 plus those of a lower one; so playlists of equal BANDWIDTH
@@ -301,7 +301,7 @@ std::vector<Attribution> attribute_drops(const Timeline& timeline, const std::ve
 // ── A scripted session (design §3.4, step 6; D-068) ──────────────────────────
 
 // Adds the session of `plan` to `timeline`, a ladder's timeline as build()
-// gives it, the master's entries being `entries` (LadderScores::entries):
+// gives it, the multivariant playlist's entries being `entries` (LadderScores::entries):
 // its spans on the reference's frames (make_session(), src/SessionPlan.h;
 // D-105 (a), (b)); its id, its place among the timeline's sessions as text,
 // "0", by which --curve session:<id> names it (design §7), while an event's
@@ -330,7 +330,7 @@ bool add_session(Timeline& timeline, const std::vector<MasterEntry>& entries, co
 // when it is empty. Each file makes one network event (request_events(),
 // src/SessionPlan.h; D-104 (a)), a segment_request over its segment's span
 // or a playlist_request at the first frame of the first span that plays its
-// variant, the master's at the session's first frame (D-105 (c)), with its
+// variant, the multivariant playlist's at the session's first frame (D-105 (c)), with its
 // wall clock, its first row's start; a file whose event can't be made is a
 // warning in Timeline::warnings. With an empty `anchor_utc` no file makes an
 // event, since a request's wall clock counts from its session's anchor and

@@ -725,7 +725,7 @@ vmafladder::Result sample_ladder()
 
 } // namespace
 
-TEST_CASE("vmafreport::ladder_to_json: the run, the master and the plan", "[vmafreport]")
+TEST_CASE("vmafreport::ladder_to_json: the run, the multivariant playlist and the plan", "[vmafreport]")
 {
     const vmafladder::Result l = sample_ladder();
     vmafreport::RunInfo run = kRun;

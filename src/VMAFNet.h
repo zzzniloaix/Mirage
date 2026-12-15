@@ -1,11 +1,11 @@
 #pragma once
 
 // The limits on the VMAF analyzer's network reads (DECISIONS.md D-036,
-// D-056): its inputs and the ladder's master playlist get the I/O timeouts
+// D-056): its inputs and the ladder's multivariant playlist get the I/O timeouts
 // of the player's helpers (src/FfOpen.cpp), so a read that waits longer
 // fails instead of waiting for good, and both an interrupt callback on the
 // run's stop token, so a cancel interrupts a read that waits (the
-// master's: vmafladder::read_master()). Header-only: mirage_vmaf doesn't
+// multivariant playlist's: vmafladder::read_master()). Header-only: mirage_vmaf doesn't
 // link the player's FfOpen; it links the player's network logger for the
 // timeline's session fetch alone (D-104).
 

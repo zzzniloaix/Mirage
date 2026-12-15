@@ -85,7 +85,7 @@ int open_variant(AVFormatContext** out, int* video_idx, const VariantInput& v,
     if (ret < 0) return ret;
     auto reject = [&](const char* why) {
         if (!st.stop_requested())
-            logger::warn("{}: variant playlist {} not usable ({}) — opening the master instead",
+            logger::warn("{}: variant playlist {} not usable ({}) — opening the multivariant playlist instead",
                          net_initiator_name(who), v.url, why);
         avformat_close_input(&ctx);
         return AVERROR(EINVAL);

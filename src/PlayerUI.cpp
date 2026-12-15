@@ -1328,7 +1328,7 @@ PlayerUI::LauncherOut PlayerUI::draw_launcher(const std::vector<std::string>& re
             dl->AddText(lp, hov ? th::kText : th::alpha(th::kAccent, 0.9f), link);
             if (hov) {
                 ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
-                ui::tooltip("The network inspector's Conformance tab: an HLS master or a DASH MPD by its URL or\n"
+                ui::tooltip("The network inspector's Conformance tab: an HLS multivariant playlist or a DASH MPD by its URL or\n"
                             "path, checked without playing it (a DRM stream too)");
             }
         }
@@ -1353,7 +1353,7 @@ PlayerUI::LauncherOut PlayerUI::draw_launcher(const std::vector<std::string>& re
         ImGui::Spacing();
 
         // ── Error banner (only shown after a failed open) ─────────────────────
-        // A playlist that failed (an HLS master the player cannot play, a DRM
+        // A playlist that failed (an HLS multivariant playlist the player cannot play, a DRM
         // one, or any MPD) gets "Check it": the inspector's Conformance tab.
         if (!error_msg.empty()) {
             const ImVec2 etl = ImGui::GetCursorScreenPos();

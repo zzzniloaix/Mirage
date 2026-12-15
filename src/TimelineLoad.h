@@ -113,7 +113,7 @@ struct Snapshot {
     Timeline                 timeline;       // the document's, the report's curves attached
     std::vector<Attribution> attributions;   // the document's, its detected drops among them
     DocInfo                  info;           // the rest of the document: options, detection, margins
-    // The report as read: the master's entries (MasterEntry), which the match
+    // The report as read: the multivariant playlist's entries (MasterEntry), which the match
     // takes (src/TimelineMatch.h), and each complete pair's frames with their
     // PTS, which the playhead and the seek decision take.
     LadderScores             scores;

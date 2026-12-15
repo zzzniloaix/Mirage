@@ -402,7 +402,7 @@ Severity worse(Severity a, Severity b) { return static_cast<int>(a) < static_cas
 
 } // namespace
 
-// ── Attribute lists, the master ──────────────────────────────────────────────
+// ── Attribute lists, the multivariant playlist ──────────────────────────────────────────────
 
 std::vector<std::pair<std::string, std::string>> parse_attribute_list(std::string_view list)
 {
@@ -530,7 +530,7 @@ MasterDecl parse_master_decl(const std::string& text, const std::string& base_ur
     }
     if (pend) m.problems.push_back(std::format("line {}: EXT-X-STREAM-INF without a URI line", pend->line));
     if (m.variants.empty())
-        m.problems.push_back(media_tags ? "a media playlist, not a master playlist: no variant is declared"
+        m.problems.push_back(media_tags ? "a media playlist, not a multivariant playlist: no variant is declared"
                                         : "no EXT-X-STREAM-INF");
     for (const auto& v : m.variants) {
         auto defined = [&](const char* type, const std::string& group) {
@@ -1027,7 +1027,7 @@ ConformReport analyze_conformance(const MasterDecl& m, const std::vector<Playlis
         found.push_back(std::move(f));
     };
 
-    for (const auto& p : m.problems) add(Severity::Error, -1, "The master playlist: " + p, {});
+    for (const auto& p : m.problems) add(Severity::Error, -1, "The multivariant playlist: " + p, {});
 
     // Every variant playlist and audio rendition has one target duration (§6.2.4).
     {

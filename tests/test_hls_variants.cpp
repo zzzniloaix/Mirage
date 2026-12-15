@@ -1,9 +1,9 @@
-// HLS helpers opening one variant's media playlist instead of the master:
+// HLS helpers opening one variant's media playlist instead of the multivariant playlist:
 // the stream → variant mapping (hls::variant_of_stream, pure), and against a
-// generated local HLS master shaped like Apple's bipbop (every video playlist
+// generated local HLS multivariant playlist shaped like Apple's bipbop (every video playlist
 // listed once per audio group, audio as EXT-X-MEDIA renditions) the FFmpeg
 // structure that mapping relies on, ffopen::open_variant's checks, and that
-// the variant playlist yields the same timestamps as the master does.
+// the variant playlist yields the same timestamps as the multivariant playlist does.
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -82,15 +82,15 @@ TEST_CASE("variant_of_stream: renditions and inconsistent lists are not mapped",
         CHECK(hls::variant_of_stream(f.programs, 2, -1, f.variants, f.renditions) == -1);
         CHECK(hls::variant_of_stream(f.programs, 2, 210, f.variants, f.renditions) == -1);
     }
-    SECTION("program count differs from the parsed master") {
+    SECTION("program count differs from the parsed multivariant playlist") {
         f.programs.pop_back();
         CHECK(hls::variant_of_stream(f.programs, 2, 200, f.variants, f.renditions) == -1);
     }
-    SECTION("a program's BANDWIDTH differs from the parsed master's") {
+    SECTION("a program's BANDWIDTH differs from the parsed multivariant playlist's") {
         f.programs[3].variant_bitrate = 111;
         CHECK(hls::variant_of_stream(f.programs, 2, 200, f.variants, f.renditions) == -1);
     }
-    SECTION("single-variant master") {
+    SECTION("single-variant multivariant playlist") {
         f.variants.resize(1);
         f.programs.resize(1);
         CHECK(hls::variant_of_stream(f.programs, 2, 200, f.variants, f.renditions) == -1);
@@ -283,7 +283,7 @@ std::vector<double> packet_times(AVFormatContext* fc, int stream, int n, double 
 
 } // namespace
 
-TEST_CASE("HLS master → variant playlist: FFmpeg structure, open_variant checks, same timeline",
+TEST_CASE("HLS multivariant playlist → variant playlist: FFmpeg structure, open_variant checks, same timeline",
           "[hls_variants][ffmpeg]")
 {
     const fs::path root = make_master();
@@ -386,7 +386,7 @@ TEST_CASE("open_variant rejects what doesn't match the playback stream", "[hls_v
     CHECK(vidx == -1);
 }
 
-TEST_CASE("Demuxer on a deduplicated master copy: fewer playlists, every rendition still read",
+TEST_CASE("Demuxer on a deduplicated multivariant playlist copy: fewer playlists, every rendition still read",
           "[hls_variants][ffmpeg]")
 {
     const fs::path root = make_master();
@@ -398,7 +398,7 @@ TEST_CASE("Demuxer on a deduplicated master copy: fewer playlists, every renditi
     ManifestParser mp;
     REQUIRE(mp.parse(master));
 
-    // The rewrite resolves against an http(s) master; point its URIs back
+    // The rewrite resolves against an http(s) multivariant playlist; point its URIs back
     // at the fixture files. They need a scheme, as the http(s) ones have:
     // FFmpeg resolves a bare "/path" against the data: URL it opened.
     const std::string stand_in = "http://fixture.invalid/";
@@ -432,7 +432,7 @@ TEST_CASE("Demuxer on a deduplicated master copy: fewer playlists, every renditi
         CHECK(mp.variants()[static_cast<std::size_t>(v)].width == par->width);
     }
 
-    // Playback starts on the same rendition pair as with the master as served.
+    // Playback starts on the same rendition pair as with the multivariant playlist as served.
     auto group_of_audio = [&](const AVFormatContext* c, int a, const std::vector<int>& kept) {
         const auto opened = hls::opened_variants(mp.variants(), kept);
         const auto progs  = hls::programs_of(c);
@@ -479,7 +479,7 @@ TEST_CASE("Demuxer on a deduplicated master copy: fewer playlists, every renditi
     CHECK(got_v >= 5);
 }
 
-TEST_CASE("NetworkLogger: a data: URL (master copy) is not a request row, a file open is",
+TEST_CASE("NetworkLogger: a data: URL (multivariant playlist copy) is not a request row, a file open is",
           "[hls_variants][network_logger]")
 {
     const fs::path root = make_master();

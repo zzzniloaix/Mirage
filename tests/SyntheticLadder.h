@@ -30,7 +30,7 @@
 // that continuity counters and timestamps go on from one segment to the next
 // (RFC 8216 §3); each sequence after the first gets a muxer of its own whose
 // first packets carry the discontinuity indicator. The media playlists and
-// the master are written as text; BANDWIDTH and AVERAGE-BANDWIDTH
+// the multivariant playlist are written as text; BANDWIDTH and AVERAGE-BANDWIDTH
 // (RFC 8216 §4.3.4.2) are the peak and the average segment bit rate measured
 // from the segments' sizes. layout.json, written beside them, is the ground
 // truth (P-Q): what each segment is, its first frame, timestamps, tags with
@@ -85,7 +85,7 @@ struct Rung {
     const char* name;
     int         width, height;
 };
-// The rungs, from the top: the master lists them in this order, and every
+// The rungs, from the top: the multivariant playlist lists them in this order, and every
 // per-rung array below is in it.
 inline constexpr std::array<Rung, 3> kRungs = { {
     { "v360", 640, 360 }, { "v270", 480, 270 }, { "v180", 320, 180 },
@@ -165,7 +165,7 @@ struct SegmentLayout {
 struct RungLayout {
     std::string   name;               // v360, v270, v180
     int           width = 0, height = 0;
-    std::string   uri;                // as the master gives it: "v360/index.m3u8"
+    std::string   uri;                // as the multivariant playlist gives it: "v360/index.m3u8"
     std::int64_t  bandwidth = 0;      // BANDWIDTH: the peak segment bit rate; 0 until written
     std::int64_t  average_bandwidth = 0;   // AVERAGE-BANDWIDTH: the average one
     std::string   codecs;             // CODECS, from the first SPS: "avc1.64001e"; empty for MPEG-2
@@ -200,7 +200,7 @@ struct Layout {
 // the BANDWIDTHs, the CODECS and the x264 SEI, which write_ladder() measures.
 Layout plan(const Spec& spec);
 
-// A rung's media playlist, the same text for every rung, and the master
+// A rung's media playlist, the same text for every rung, and the multivariant
 // playlist (the BANDWIDTHs and CODECS of `layout` as they are), as
 // write_ladder() writes them.
 std::string media_playlist(const Layout& layout);
@@ -253,7 +253,7 @@ std::string master_playlist(const Layout& layout);
 //                      bandwidth, average_bandwidth, codecs and bytes
 //     name, width, height
 //                      "v360", 640 and 360, and so on (kRungs)
-//   + uri              its media playlist as the master gives it:
+//   + uri              its media playlist as the multivariant playlist gives it:
 //                      "v360/index.m3u8"
 //     bandwidth        BANDWIDTH: the peak segment bit rate, in bits per
 //                      second

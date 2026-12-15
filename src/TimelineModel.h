@@ -58,7 +58,7 @@ struct Event {
     // event of variant -1 is in no pair's curve's scope. A session's own
     // events carry its index in Event::session and are in its curve's scope
     // whatever their variant: a span or a request carries the variant it is
-    // of, a variant_switch the variant played from it, and the master's
+    // of, a variant_switch the variant played from it, and the multivariant playlist's
     // request -1.
     int          variant = -1;
     int          session = -1;                // index of its session (D-068); -1: none
@@ -81,18 +81,18 @@ struct Interval {
 };
 
 // A scored playlist, the reference's or a pair's distorted one, with the
-// master entries that name it (design §4.5). A rung is named by its master
+// multivariant playlist entries that name it (design §4.5). A rung is named by its multivariant playlist
 // entry's index and its URI; its two BANDWIDTH ranks are labels (D-075).
 struct Variant {
     int index = -1;                      // its position in Timeline::variants
     int pair  = -1;                      // the report's pairs[].index of the pair whose distorted
                                          // input it is (D-092 (b)); -1: the reference
-    std::vector<std::size_t> entries;    // the master's entries naming it, in the master's order
+    std::vector<std::size_t> entries;    // the multivariant playlist's entries naming it, in the multivariant playlist's order
     std::string url;                     // as the ladder report gives it
     std::string playlist_location;       // where the build read it from, after redirects
     std::string playlist_sha256;         // of its bytes as the build read them, lowercase hex
     std::int64_t bandwidth = 0;          // the highest of its entries' BANDWIDTHs (D-081 (e))
-    std::optional<std::string> resolution, codecs;   // as the master gives them; nullopt: absent
+    std::optional<std::string> resolution, codecs;   // as the multivariant playlist gives them; nullopt: absent
     int rank_from_top    = 0;            // by BANDWIDTH, 1 the highest; 0: not a rung
     int rank_from_bottom = 0;            // by BANDWIDTH, 1 the lowest; 0: not a rung
     std::string segment_map = "ok";      // or "refused: <why>" (D-081 (c))
@@ -118,7 +118,7 @@ struct CurveRef {
 };
 
 // One span of a scripted session (D-068): the reference frames over which
-// it plays one variant, from one span of its plan, a master entry with the
+// it plays one variant, from one span of its plan, a multivariant playlist entry with the
 // first and last media sequence numbers it plays (D-105 (a); PlanSpan,
 // src/SessionPlan.h): the reference frames of those segments, reached
 // through the pair where the variant is a distorted one (design §5.1).
@@ -126,7 +126,7 @@ struct CurveRef {
 // members come in design §8's order.
 struct Span {
     int          variant   = -1;         // index into Timeline::variants of the variant it plays
-    std::size_t  entry     = 0;          // the plan's master entry, among the master's from 0
+    std::size_t  entry     = 0;          // the plan's multivariant playlist entry, among the multivariant playlist's from 0
     std::int64_t first_seq = 0;          // the first and the last media sequence number it plays,
     std::int64_t last_seq  = 0;          // both included, as the plan gives them
     std::int64_t ref_index = 0;          // the reference frame it starts at

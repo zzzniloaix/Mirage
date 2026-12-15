@@ -1,6 +1,6 @@
 #pragma once
 
-// Do an HLS master playlist and a DASH MPD of one presentation describe the
+// Do an HLS multivariant playlist and a DASH MPD of one presentation describe the
 // same media? Each is a description of the media; neither is the media. The
 // checks, playlist against MPD, with no segment read:
 //  * every HLS rendition is paired with a DASH track (a Representation,

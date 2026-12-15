@@ -128,7 +128,7 @@ def outcome_of(p):
     if p[2] == "-1":
         return "time limit"
     last = p[6]
-    if "not a master playlist" in last:
+    if "not a master playlist" in last or "not a multivariant playlist" in last:   # the message before and after the rename
         return "not a master playlist"
     m = re.search(r"Server returned (\d\w\w)", last)
     if m:

@@ -156,7 +156,7 @@ std::optional<MasterCopy> dedupe_master(const std::string& text, const std::stri
             continue;   // FFmpeg ignores both
         } else {
             // SESSION-KEY, DEFINE, CONTENT-STEERING, EXTINF (a media playlist),
-            // START (in a master, FFmpeg turns the master URL itself into a
+            // START (in a multivariant playlist, FFmpeg turns the multivariant playlist URL itself into a
             // playlist — which would be the data: URL), ...
             return std::nullopt;
         }

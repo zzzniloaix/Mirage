@@ -32,8 +32,8 @@
 //   and player events on the timeline (add_session()), and with --fetch on,
 //   the default with a session (design §7), fetches the session's files in
 //   play order (fetch_files(), src/SessionFetch.h; D-104 (a)) at the
-//   report's URLs, or at the same paths from the master's directory on
-//   --fetch-base's server, a URL outside the master's directory refusing the
+//   report's URLs, or at the same paths from the multivariant playlist's directory on
+//   --fetch-base's server, a URL outside the multivariant playlist's directory refusing the
 //   whole fetch (D-108 (c)), and adds their requests as network events with
 //   their wall clock (add_requests(); D-073, D-105 (c)). With --fetch off
 //   the session has no network event and no UTC anchor (D-108 (c)). A fetch
@@ -100,7 +100,7 @@
 // - (c) a session plan that can't be read, isn't one or doesn't fit the
 //   ladder is a bad argument, exit status 2, as the list-valued setting it
 //   is (design §7), its message naming it; and with --fetch-base, a fetch
-//   of a URL outside the master's directory, which D-108 (c) refuses
+//   of a URL outside the multivariant playlist's directory, which D-108 (c) refuses
 //   without naming a status, exits with status 2, an argument the fetch
 //   can't honour, like D-108 (a)'s refusal;
 // - (d) a --fetch-base that isn't an http or https URL, a local directory
@@ -229,7 +229,7 @@
 // without --fetch-base (D-108 (a)), a session plan that can't be read, has
 // an error or doesn't fit the ladder, a --fetch-base that isn't an http or
 // https URL or is given with --fetch off, and with --fetch-base a fetch of
-// a URL outside the master's directory, which D-108 (c) refuses without
+// a URL outside the multivariant playlist's directory, which D-108 (c) refuses without
 // naming a status (D-111 (c), (d)), and --fetch or --fetch-base without
 // --session (D-113 (h)); and for attribute the arguments above that don't
 // fit the document. A file the fetch fails to read, a 404 or a body cut
@@ -287,7 +287,7 @@ struct TimelineArgs {
     // nullopt: not given, on with a session (design §7).
     std::optional<bool> fetch;
     // --fetch-base: the server the session's files are fetched from, each at
-    // its path from the master's directory (D-108 (c)), an http or https URL
+    // its path from the multivariant playlist's directory (D-108 (c)), an http or https URL
     // (D-111 (d)); empty: the report's URLs.
     std::string fetch_base;
     // --cue-types: the segmentation_type_ids that make a time_signal a cue

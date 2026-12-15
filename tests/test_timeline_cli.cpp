@@ -23,7 +23,7 @@
 // the current directory set by the test; a scripted session over that
 // ladder (D-068), its files fetched from tests/HttpFileServer.h's server of
 // the ladder (D-104), or not fetched, the plans and fetches refused, a
-// fetch of local files and one of files outside the master's directory
+// fetch of local files and one of files outside the multivariant playlist's directory
 // among them, a fetch stopped by SIGINT or SIGTERM, and attribute on the
 // session's curve; and a copy of the ladder whose media playlist carries
 // SCTE-35 messages that tests/Scte35TestSections.h builds (D-107), decoded
@@ -699,7 +699,7 @@ TEST_CASE("timelinecli::check_fetch: a session's fetch of files that aren't http
           "https URL: NetworkLogger times a local file's open and not its read, so a fetch of local files is "
           "refused (D-108 (a)): give --fetch-base <url>, a server of the ladder's files, or --fetch off");
     files[0].url = "master.m3u8";
-    CHECK(timelinecli::check_fetch(files, "").starts_with("the session's fetch would read the master at "
+    CHECK(timelinecli::check_fetch(files, "").starts_with("the session's fetch would read the multivariant playlist at "
                                                           "master.m3u8, which isn't an http or https URL"));
     // With a fetch base the URLs are fetch_url()'s, on its server
     // (src/SessionPlan.h).
@@ -960,10 +960,10 @@ TEST_CASE("timelinecli: each subcommand's help lists its options; mirage_vmaf's 
                       "whatever --bad-crc does with it. Relative paths, the report's own among\n"));
     CHECK(contains(t, "Exit status: "));
     // Both of a fetch's refusals with exit status 2: local files without
-    // --fetch-base (D-108 (a)), and with it a file outside the master's
+    // --fetch-base (D-108 (a)), and with it a file outside the multivariant playlist's
     // directory (D-108 (c)).
     CHECK(contains(t, "a fetch of files that aren't\nhttp or https URLs without --fetch-base, or with --fetch-base a "
-                      "fetch of a\nfile outside the master's directory, which has no path on its server."));
+                      "fetch of a\nfile outside the multivariant playlist's directory, which has no path on its\nserver."));
     check_width(t);
 
     const std::string a = timelinecli::attribute_usage();
@@ -1731,13 +1731,13 @@ TEST_CASE("timelinecli::answer_text: a session's curve, its spans, and its playe
           "  player   variant_span     entry 1 at +0.000 s to +1.000 s (+0 to +25 frames): entry 1 (low.m3u8, "
           "320x180, BANDWIDTH 300000; rank 3 from the top, 1 from the bottom), segment 1\n");
 
-    // The master's request, of no variant, and a failed one; a span that
+    // The multivariant playlist's request, of no variant, and a failed one; a span that
     // isn't scored, the reference's in top-rung mode (D-105 (b)).
     t.sessions[0].spans[0].scored = false;
     const Attribution b = timeline::attribute(t, session, { .ref_index = 0, .ref_end = 25 }, {});
     const std::string whole = timelinecli::answer_text(t, { session }, { b }, { 0 });
     CHECK(contains(whole, "entry 2, segment 0, reference frames 0-24 (25 frames), not scored; entry 1,"));
-    CHECK(contains(whole, "  network  playlist_request the master at +0.000 s (+0 frames): http://h/master.m3u8, "
+    CHECK(contains(whole, "  network  playlist_request the multivariant playlist at +0.000 s (+0 frames): http://h/master.m3u8, "
                           "requested at 0.001 s: 0.002 s from request to last byte (0.001 s to the response head), "
                           "failed: Connection refused\n"));
     // A curve the timeline doesn't have prints nothing.
@@ -1988,7 +1988,7 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
     }
 
     // The session of kPlan over the ladder, its files fetched from a server
-    // of the ladder's directory by their paths from the master's (D-108 (c)),
+    // of the ladder's directory by their paths from the multivariant playlist's (D-108 (c)),
     // W and N given; built once, for the sections that read its document.
     const std::string plan    = (dir / "ad.plan.json").string();
     const std::string session = (dir / "ad.session.timeline.json").string();
@@ -2007,7 +2007,7 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
                                    "--fetch-base", session_base, "--window", "50", "--min-points", "12" });
         session_paths = server.paths();
     };
-    // A rung's file by its path from the master's directory: "v180/ad_000.ts".
+    // A rung's file by its path from the multivariant playlist's directory: "v180/ad_000.ts".
     const auto file_of = [&lad](int rung, int segment) {
         return std::format("{}/{}", lad.layout.rungs[static_cast<std::size_t>(rung)].name,
                            lad.layout.segments[static_cast<std::size_t>(segment)].file);
@@ -2518,9 +2518,9 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
         CHECK(contains(session_run.out, "; 1 drop on 2 curves and 1 on the session's; 0 warnings; document written "
                                         "to " + session + "\n"));
 
-        // The fetch's files, each once, in play order (D-104 (a)): the master,
+        // The fetch's files, each once, in play order (D-104 (a)): the multivariant playlist,
         // each played variant's media playlist the first time a span plays
-        // it, each span's segments, by their paths from the master's
+        // it, each span's segments, by their paths from the multivariant playlist's
         // directory (D-108 (c)).
         std::vector<std::string> order = { "master.m3u8", lad.layout.rungs[1].uri };
         for (const int k : { 0, 1, 2 }) order.push_back(file_of(1, k));
@@ -2643,7 +2643,7 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
         // Refused before the media is read: no line of progress.
         const ToolRun local = run_tool({ "timeline", "--report", report, "--out", never, "--session", plan });
         CHECK(local.status == 2);
-        CHECK(local.err == std::format("mirage_vmaf timeline: the session's fetch would read the master at {}, "
+        CHECK(local.err == std::format("mirage_vmaf timeline: the session's fetch would read the multivariant playlist at {}, "
                                        "which isn't an http or https URL: NetworkLogger times a local file's open "
                                        "and not its read, so a fetch of local files is refused (D-108 (a)): give "
                                        "--fetch-base <url>, a server of the ladder's files, or --fetch off\n",
@@ -2691,11 +2691,11 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
     }
 
     SECTION("timeline --session --fetch-base refuses, with exit status 2 and no document, a fetch of a file outside "
-            "the master's directory, which has no path on the server (D-108 (c))")
+            "the multivariant playlist's directory, which has no path on the server (D-108 (c))")
     {
-        // A master in a directory beside the ladder's, naming its rungs by
+        // A multivariant playlist in a directory beside the ladder's, naming its rungs by
         // ../ad-main-origin/<rung>/index.m3u8, scored as it is: the rungs'
-        // media playlists are outside the master's directory once their dot
+        // media playlists are outside the multivariant playlist's directory once their dot
         // segments are resolved (fetch_url(), src/SessionPlan.h), so a server
         // of that directory has no path for them, and the whole fetch is
         // refused (D-108 (c)) at the first of them, not at their segments,
@@ -2726,7 +2726,7 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
         INFO(r.err);
         CHECK(r.status == 2);
         CHECK(r.err.starts_with(std::format("mirage_vmaf timeline: --fetch-base {}: ", server.base())));
-        CHECK(contains(r.err, std::format(" isn't under the master's directory {}/, so it has no path to fetch from "
+        CHECK(contains(r.err, std::format(" isn't under the multivariant playlist's directory {}/, so it has no path to fetch from "
                                           "{} (design §5.7)\n",
                                           beside.string(), server.base())));
         CHECK_FALSE(fs::exists(never));
@@ -2851,7 +2851,7 @@ TEST_CASE("mirage_vmaf timeline and attribute: run as programs on a synthetic ad
         // field values (D-107): after its EXT-X-CUE-OUT, a splice_insert out
         // at the ad's first frame that declares the break's 2 s; before
         // segment 1, a time_signal of a Program Start, which no cue type is,
-        // whose CRC_32 fails. The master there names the ladder's own v360
+        // whose CRC_32 fails. The multivariant playlist there names the ladder's own v360
         // and v270 by ../<the ladder's directory>/, and the copy, and is
         // scored as it is. The ladder's own directory, which other test cases
         // of the process read whole, is left as it is.

@@ -439,12 +439,12 @@ bool MediaSession::open_media(const std::string& open_path, const MediaSessionOp
 
     // ── Manifest parser (HLS / DASH only — non-fatal) ─────────────────────────
     // Fetched beside the container open (one small request against seconds
-    // of HLS probing); the helpers need it once open. An HLS master over
+    // of HLS probing); the helpers need it once open. An HLS multivariant playlist over
     // HTTP(S) is waited for first, briefly: if it lists variant playlists
     // more than once, playback opens a copy that lists each once
     // (HlsMaster.h) — FFmpeg would fetch and probe every repeat. A slow
     // fetch (stalled or unreachable server) doesn't hold the open up: past
-    // kMasterWait the master is opened as served while the fetch goes on.
+    // kMasterWait the multivariant playlist is opened as served while the fetch goes on.
     static constexpr auto kMasterWait = std::chrono::milliseconds(1500);
     std::string      master_copy;
     std::vector<int> kept;
@@ -484,14 +484,14 @@ bool MediaSession::open_media(const std::string& open_path, const MediaSessionOp
         // after parse()).
         if (!ok) {
             if (!fetched)
-                logger::info("HLS: master not fetched within {} ms — opening it as served", kMasterWait.count());
+                logger::info("HLS: multivariant playlist not fetched within {} ms — opening it as served", kMasterWait.count());
         } else if (manifest.set_cookies()) {
-            logger::info("HLS: the master response sets cookies — opening it as served");
+            logger::info("HLS: the multivariant playlist response sets cookies — opening it as served");
         } else if (auto copy = hls::dedupe_master(manifest.text(), manifest.final_url())) {
             std::vector<std::string> uris;
             for (const auto& v : manifest.variants())
                 if (std::find(uris.begin(), uris.end(), v.url) == uris.end()) uris.push_back(v.url);
-            logger::info("HLS: master lists {} variants over {} playlists — opening a copy with {} of them",
+            logger::info("HLS: multivariant playlist lists {} variants over {} playlists — opening a copy with {} of them",
                          manifest.variants().size(), uris.size(), copy->kept.size());
             master_copy = std::move(copy->text);
             kept        = std::move(copy->kept);
@@ -563,7 +563,7 @@ bool MediaSession::start(const MediaSessionOptions& opt, std::string& err)
 
     // HLS: the helpers open just the media playlist they decode (thumbnails:
     // the cheapest variant of the playing codec, scrubbing: the playing
-    // variant) when the parsed master says which one carries the stream;
+    // variant) when the parsed multivariant playlist says which one carries the stream;
     // otherwise they open `open_path` like playback did.
     const AVFormatContext* fc = demuxer.fmt_ctx();
     const int vidx = demuxer.video_stream_index();
@@ -634,8 +634,8 @@ bool MediaSession::start(const MediaSessionOptions& opt, std::string& err)
     const ffopen::VariantInput scrub_src = variant_input(vidx);
     if (!scrub_src.url.empty() || !thumb_src.input.url.empty())
         logger::info("MediaSession: helpers open variant playlists — scrub {}, thumbnails {} (stream {})",
-                     scrub_src.url.empty() ? "<master>" : scrub_src.url,
-                     thumb_src.input.url.empty() ? "<master>" : thumb_src.input.url, thumb_idx);
+                     scrub_src.url.empty() ? "<multivariant playlist>" : scrub_src.url,
+                     thumb_src.input.url.empty() ? "<multivariant playlist>" : thumb_src.input.url, thumb_idx);
 
     // Non-fatal: live streams or formats without a keyframe index won't have thumbnails.
     (void)thumb_strip.init(open_path.c_str(),

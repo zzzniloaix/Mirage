@@ -535,7 +535,7 @@ TEST_CASE("session fetch: a request another thread makes through FFmpeg during t
     const Ladder       l          = write_ladder("mirage_test_session_fetch_other_thread");
     const std::string& master     = l.files.at("master.m3u8");
     const std::string& other_file = l.files.at("v2/seg_007.ts");
-    // The master is answered 1 s late. Once the server has its request,
+    // The multivariant playlist is answered 1 s late. Once the server has its request,
     // another thread reads v2's segment 7 from the same server through a
     // plain avio_open2(), which NetworkLogger, the fetch's being installed,
     // rows as NetInitiator::Other: FFmpeg's log has one callback for the
@@ -566,13 +566,13 @@ TEST_CASE("session fetch: a request another thread makes through FFmpeg during t
     const auto fetched = std::chrono::steady_clock::now();
     reader.join();
 
-    // The other thread read its file whole while the master's response was
+    // The other thread read its file whole while the multivariant playlist's response was
     // awaited.
     CHECK(other_bytes == static_cast<std::int64_t>(other_file.size()));
     CHECK(other_done < fetched);
     CHECK(server.paths() == std::vector<std::string>{ "master.m3u8", "v2/seg_007.ts" });
 
-    // The master's rows are its own alone.
+    // The multivariant playlist's rows are its own alone.
     CHECK(got.error.empty());
     REQUIRE(got.files.size() == 1);
     CHECK(got.files[0].error.empty());

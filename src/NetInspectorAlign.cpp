@@ -1,5 +1,5 @@
 // Network inspector — the Alignment tab: are the renditions played together
-// (video variant, audio, subtitles — or every rendition of the master)
+// (video variant, audio, subtitles — or every rendition of the multivariant playlist)
 // aligned? Inputs are the playlists and segment heads NetworkLogger kept;
 // "Probe" fetches what is missing (first segment, the playhead's, both
 // sides of each discontinuity) as inspector requests. The checks are
@@ -489,7 +489,7 @@ void NetInspector::draw_alignment(const Inputs& in, Out& out, float w, float h)
         const float cy = p0.y + (kToolbarH - 22.0f) * 0.5f;
         const struct { Scope s; const char* label; const char* tip; } chips[] = {
             { Scope::InUse, "In use", "The video variant, audio and subtitles being played" },
-            { Scope::All,   "All renditions", "Every playlist the master lists" },
+            { Scope::All,   "All renditions", "Every playlist the multivariant playlist lists" },
         };
         for (const auto& c : chips) {
             ImGui::SetCursorScreenPos(ImVec2(cx, cy));
@@ -525,7 +525,7 @@ void NetInspector::draw_alignment(const Inputs& in, Out& out, float w, float h)
     if (n == 0) {
         draw_empty_state(cat_.renditions.empty() ? "Not an HLS stream" : "Nothing to compare yet",
                          cat_.renditions.empty()
-                             ? "Alignment compares the playlists of an HLS master's renditions."
+                             ? "Alignment compares the playlists of an HLS multivariant playlist's renditions."
                              : "Waiting for the player to request a rendition. Pick \"All renditions\" to compare every playlist.",
                          cw, h - kToolbarH - 30.0f);
         ImGui::EndChild();

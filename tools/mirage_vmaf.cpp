@@ -1,7 +1,7 @@
 // mirage_vmaf — score a distorted video against a reference with Mirage's
 // VMAF analyzer (src/VMAFAnalyzer.cpp) without the player: no window, GL or
 // ImGui. Writes a JSON report (src/VMAFReport.h). With --ladder, scores the
-// video playlists of an HLS master playlist with a pool of workers
+// video playlists of an HLS multivariant playlist with a pool of workers
 // (src/VMAFLadder.h) and writes one report of them all. See --help.
 //
 // Its subcommands, a first argument of "timeline" or "attribute", build a
@@ -14,7 +14,7 @@
 //   0 — report written, also when more frames than the threshold allows
 //       failed to pair by timestamp: that is a warning, on stderr and in the
 //       report (DECISIONS.md D-028)
-//   1 — the analysis failed or was incomplete, with --ladder the master
+//   1 — the analysis failed or was incomplete, with --ladder the multivariant
 //       playlist couldn't be read or was refused (src/VMAFLadder.h), or the
 //       report could not be written: no report is left at --out; or, with
 //       --ladder, the run was cancelled (SIGINT, SIGTERM) or a pair's
@@ -105,7 +105,7 @@ int score_ladder(const vmafcli::Args& args, const VMAFOptions& opts, vmafreport:
         std::fprintf(stderr, "mirage_vmaf: warning: %s\n", w.c_str());
     for (const std::string& w : ladder.pool_warnings)
         std::fprintf(stderr, "mirage_vmaf: warning: %s\n", w.c_str());
-    if (ladder.status.empty()) {   // the master couldn't be read or planned: no report
+    if (ladder.status.empty()) {   // the multivariant playlist couldn't be read or planned: no report
         default_signals();
         std::fprintf(stderr, "mirage_vmaf: %s\n", ladder.error.c_str());
         return 1;

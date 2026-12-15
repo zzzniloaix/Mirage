@@ -354,7 +354,7 @@ if (checked) {
               x.measured ? ["measured ", h("b", {}, x.measured)] : null),
             x.note ? h("div", { class: "note" }, x.note) : null);
         }),
-        h("div", { class: "faint" }, "Playlist ", h("code", {}, v.uri), " · master playlist line " + v.line,
+        h("div", { class: "faint" }, "Playlist ", h("code", {}, v.uri), " · multivariant playlist line " + v.line,
           v.measured ? " · " + v.measured.segments_read + " segments read" : ""))));
     const toggle = open => {
       open = open === undefined ? more.hidden : open;

@@ -602,11 +602,11 @@ TEST_CASE("playlist_events: a live playlist isn't read (D-081 (a)), nor a text t
         CHECK(p.cues.size() == 1);
     }
 
-    // A master playlist, a text that isn't a playlist, a playlist without
+    // A multivariant playlist, a text that isn't a playlist, a playlist without
     // segments: each refused with parse_media_timeline's reason.
     const PlaylistEvents master = timeline::parse_playlist_events(
         "#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1000\nv1/index.m3u8\n", kBase, 0);
-    CHECK(master.error == "it isn't a media playlist with segments: a master playlist, not a media playlist");
+    CHECK(master.error == "it isn't a media playlist with segments: a multivariant playlist, not a media playlist");
     const PlaylistEvents html = timeline::parse_playlist_events("<html></html>\n", kBase, 0);
     CHECK(html.error == "it isn't a media playlist with segments: not a playlist: no #EXTM3U header");
     const PlaylistEvents empty = timeline::parse_playlist_events(

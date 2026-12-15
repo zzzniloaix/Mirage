@@ -1,6 +1,6 @@
 #pragma once
 
-// Does an HLS master playlist declare what its media holds? Each
+// Does an HLS multivariant playlist declare what its media holds? Each
 // EXT-X-STREAM-INF tells a player what it gets before anything is
 // downloaded, and players pick variants by it: a BANDWIDTH below the real
 // peak stalls on a link the variant seemed to fit; a CODECS level below the
@@ -46,7 +46,7 @@
 
 namespace hls {
 
-// ── What the master declares ─────────────────────────────────────────────────
+// ── What the multivariant playlist declares ─────────────────────────────────────────────────
 
 // An attribute list (RFC 8216 §4.2) as (name, value) pairs in order, a
 // quoted-string's quotes removed (its value may hold commas).
@@ -74,11 +74,11 @@ struct MediaDecl {                       // one EXT-X-MEDIA
 };
 
 struct MasterDecl {
-    bool ok = false;                     // a master playlist with an EXT-X-STREAM-INF
+    bool ok = false;                     // a multivariant playlist with an EXT-X-STREAM-INF
     bool independent = false;            // EXT-X-INDEPENDENT-SEGMENTS (for every media playlist)
-    std::vector<VariantDecl> variants;   // in master order — ManifestParser::variants()' order
+    std::vector<VariantDecl> variants;   // in multivariant playlist order — ManifestParser::variants()' order
     std::vector<MediaDecl>   media;
-    std::vector<std::string> problems;   // what is wrong with the master itself
+    std::vector<std::string> problems;   // what is wrong with the multivariant playlist itself
 
     // The media playlists to read: every variant's URI, then every AUDIO
     // rendition's, each once, in that order.
@@ -335,7 +335,7 @@ inline constexpr double kAverageSlack = 0.10;
 ConformReport analyze_conformance(const MasterDecl& m, const std::vector<PlaylistRead>& reads);
 
 // The report as JSON: the declarations, the measurements and the findings
-// per variant, then every playlist read. `source` is the master's URL as given.
+// per variant, then every playlist read. `source` is the multivariant playlist's URL as given.
 std::string conformance_json(const MasterDecl& m, const std::vector<PlaylistRead>& reads,
                              const ConformReport& r, const std::string& source);
 

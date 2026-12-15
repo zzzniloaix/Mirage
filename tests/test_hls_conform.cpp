@@ -1,10 +1,10 @@
-// The HLS conformance check: the master's declarations, codec strings
+// The HLS conformance check: the multivariant playlist's declarations, codec strings
 // (parsed, and built from avcC / hvcC / av1C records and Annex B parameter
 // sets), first pictures from NAL units, RFC 8216 peak / average segment bit
 // rates, and the verdict on hand-built measurements with known numbers; then
 // segments encoded here (libx264 / libx265 through libavformat, in the run's
 // temporary directory) read from memory, and a whole local HLS package —
-// two variant playlists cut by the hls muxer, a master written with wrong
+// two variant playlists cut by the hls muxer, a multivariant playlist written with wrong
 // declarations — checked end to end by ConformProbe.
 
 #include <catch2/catch_approx.hpp>
@@ -102,7 +102,7 @@ std::string finding_list(const ConformReport& r)
 
 } // namespace
 
-// ── Master playlist ──────────────────────────────────────────────────────────
+// ── Multivariant playlist ──────────────────────────────────────────────────────────
 
 TEST_CASE("parse_attribute_list keeps commas inside quoted strings", "[hls_conform]")
 {
@@ -163,7 +163,7 @@ TEST_CASE("parse_master_decl reads every declaration and resolves URIs", "[hls_c
                                                     "https://example.com/streams/bipbop/a1/prog_index.m3u8" });
 }
 
-TEST_CASE("parse_master_decl reports what the master gets wrong", "[hls_conform]")
+TEST_CASE("parse_master_decl reports what the multivariant playlist gets wrong", "[hls_conform]")
 {
     const MasterDecl m = parse_master_decl("#EXTM3U\n#EXT-X-STREAM-INF:CODECS=\"avc1.640020\",AUDIO=\"missing\"\nv.m3u8\n"
                                            "#EXT-X-STREAM-INF:BANDWIDTH=1\n",

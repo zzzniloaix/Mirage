@@ -84,7 +84,7 @@ TEST_CASE("parse_media_playlist: EXTINF durations and playlist flags", "[keyfram
         CHECK(hls::parse_media_playlist("").durations.empty());
         CHECK(hls::parse_media_playlist("#EXTINF:6,\na.ts\n").durations.empty());   // no header
         CHECK(hls::parse_media_playlist("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1\nv.m3u8\n#EXTINF:6,\na.ts\n")
-                  .durations.empty());                                                 // a master
+                  .durations.empty());                                                 // a multivariant playlist
         CHECK(hls::parse_media_playlist("#EXTM3U\n#EXTINF:abc,\na.ts\n").durations.empty());
         CHECK(hls::parse_media_playlist("#EXTM3U\n#EXTINF:,\na.ts\n").durations.empty());
         CHECK(hls::parse_media_playlist("#EXTM3U\n#EXT-X-ENDLIST\n").durations.empty());

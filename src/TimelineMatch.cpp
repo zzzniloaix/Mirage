@@ -115,7 +115,7 @@ std::string opened_at(const std::string& address)
 }
 
 // What the player's own parser makes of the EXT-X-STREAM-INF URI `uri` in a
-// master read from `base`: its resolution, from a master of that one entry,
+// multivariant playlist read from `base`: its resolution, from a multivariant playlist of that one entry,
 // so that it is the player's whatever ManifestParser's rule becomes.
 std::string player_url(const std::string& uri, const std::string& base)
 {
@@ -465,10 +465,10 @@ StreamMatch match_stream(const Timeline& timeline, const LadderScores& scores, c
         for (const std::size_t e : timeline.variants[v].entries)
             if (e < of_entry.size()) of_entry[e] = static_cast<int>(v);
 
-    // The master by its bytes, else by its address: the open path and its
+    // The multivariant playlist by its bytes, else by its address: the open path and its
     // final URL as they were given, as WP12 built it, which a document that
     // names a relative path matches, and else made absolute against the
-    // current directory, lexically (opened_at()), so that a master opened by
+    // current directory, lexically (opened_at()), so that a multivariant playlist opened by
     // a path relative to the current directory matches as by its absolute
     // path, which a document built from a local ladder names (D-125 (a),
     // Q98 (b)). So too a variant's address, below.
@@ -490,26 +490,26 @@ StreamMatch match_stream(const Timeline& timeline, const LadderScores& scores, c
                 for (std::size_t i = 0; i < m.variant_of.size(); ++i) m.variant_of[i] = of_entry[i];
                 return m;
             }
-            m.warnings.push_back(std::format("the master's bytes are the ones scored, but its entries "
+            m.warnings.push_back(std::format("the multivariant playlist's bytes are the ones scored, but its entries "
                                              "don't correspond in order ({}): they are matched by URL",
                                              refusal));
         } else {
             m.warnings.push_back(std::format(
-                "the master at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
+                "the multivariant playlist at {} has changed since it was scored: its SHA-256 is {}, the report's {}; "
                 "its entries are matched by URL", open.final_url.empty() ? open.path : open.final_url,
                 sha256.empty() ? std::string("unknown") : sha256, scores.master_sha256));
         }
         // By URL. In the bytes scored, the report's URIs resolved by the
-        // player's own parser against where the player read the master, as
+        // player's own parser against where the player read the multivariant playlist, as
         // order_refusal() resolves them, so that the same bytes served from
-        // elsewhere still match; in a master changed since, the report's URLs
-        // as VMAFLadder resolved them against where it read the master, each
-        // side resolved by its own parser. Where that master was matched by
+        // elsewhere still match; in a multivariant playlist changed since, the report's URLs
+        // as VMAFLadder resolved them against where it read the multivariant playlist, each
+        // side resolved by its own parser. Where that multivariant playlist was matched by
         // its open path or final URL made absolute, the player's URLs, which
         // ManifestParser resolved against the relative final URL, are made
         // absolute the same way and compared as same_address() compares two
         // addresses, lexically normalized, as opened_at() gives them, so that
-        // the master matches as by its absolute path, and a warning names
+        // the multivariant playlist matches as by its absolute path, and a warning names
         // such a URL as it was compared (D-125 (a), Q98 (b)); otherwise they
         // are compared as given, as WP12 built it.
         m.entries = StreamMatch::Entries::Url;
@@ -545,10 +545,10 @@ StreamMatch match_stream(const Timeline& timeline, const LadderScores& scores, c
     // One variant's own input opened alone (D-121 (d), Q89 (b)): the variant
     // by its address, the URL the report gives it or where the build read its
     // playlist; else its media playlist by its bytes. The open path and its
-    // final URL are compared here as they were given and, as in the master's
+    // final URL are compared here as they were given and, as in the multivariant playlist's
     // address match above, made absolute against the current directory
     // (D-125 (a), Q98 (b)). So a rung that the document names by an absolute
-    // local path, as it does where the ladder was scored from its master's
+    // local path, as it does where the ladder was scored from its multivariant playlist's
     // absolute path, opened by a path relative to its own directory,
     // index.m3u8 or ./index.m3u8 given to a player started there, is matched
     // here by its address as by its absolute path: with no warning while its
@@ -633,7 +633,7 @@ StreamMatch match_stream(const Timeline& timeline, const LadderScores& scores, c
         }
         return m;
     }
-    m.warnings.push_back(std::format("the document's master is {} (SHA-256 {}), which the open stream "
+    m.warnings.push_back(std::format("the document's multivariant playlist is {} (SHA-256 {}), which the open stream "
                                      "isn't", scores.master_url, scores.master_sha256));
     return m;
 }

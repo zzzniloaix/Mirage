@@ -158,7 +158,7 @@ public:
 
     // QA (--ui-timeline): comma-separated "fit=1", "zoom=<t0>:<t1>",
     // "variants=all|<entry>,<entry>..." (the curves of the variants those
-    // master entries name; the bare items after it continue its list),
+    // multivariant playlist entries name; the bare items after it continue its list),
     // "curves=all|<curve>,<curve>..." (those curves alone, named as --curve
     // names them, "pair:1" or "session:0", whatever variants= says; the bare
     // items after it continue its list),

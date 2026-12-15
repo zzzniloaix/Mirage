@@ -536,7 +536,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
     if (text.empty()) {
         Fetched f = fetch(source, -1, -1, static_cast<std::int64_t>(NetworkLogger::kMaxTextBody), st, received);
         if (st.stop_requested()) return finish(State::Stopped);
-        if (!f.ok()) return finish(State::Failed, "cannot fetch the master playlist: " + f.error);
+        if (!f.ok()) return finish(State::Failed, "cannot fetch the multivariant playlist: " + f.error);
         text = std::move(f.body);
         final_url = std::move(f.final_url);
     }
@@ -549,7 +549,7 @@ void ConformProbe::check(const std::stop_token& st, const std::string& source, s
     if (!m.ok) {
         std::string why;
         for (const auto& p : m.problems) why += (why.empty() ? "" : "; ") + p;
-        return finish(State::Failed, why.empty() ? "not a master playlist" : why);
+        return finish(State::Failed, why.empty() ? "not a multivariant playlist" : why);
     }
 
     // ── Media playlists ──────────────────────────────────────────────────────

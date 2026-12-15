@@ -20,7 +20,7 @@ extern "C" {
 }
 
 // HLS: one variant's media playlist for ThumbnailStrip to sample instead of
-// opening the master again (see HlsVariants.h) — normally the stream
+// opening the multivariant playlist again (see HlsVariants.h) — normally the stream
 // ThumbnailStrip::pick_hls_source() chose in the playback context.
 // `playing`: it is the playing variant, so its keyframes are the playing
 // stream's and are published for keyframe stepping.
@@ -60,7 +60,7 @@ public:
     // Thumbnail width follows the source's display aspect (sample aspect
     // ratio applied, rotation not), read from the decoded frames.
     // `variant` set: sampled from that playlist when it opens and checks out,
-    // else from `url` as playback opened it (`master`, HLS: the master copy
+    // else from `url` as playback opened it (`master`, HLS: the multivariant playlist copy
     // playback opened in place of url's — see ffopen::open_input).
     [[nodiscard]] bool init(const std::string& url,
                             int video_stream_idx,

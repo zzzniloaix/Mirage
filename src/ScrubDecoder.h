@@ -43,7 +43,7 @@ public:
     // Open the file in a background thread.  Non-fatal: if the file cannot be
     // opened the decoder stays silent and poll_frame() always returns nullptr.
     // video_stream_idx / time_base: the playback stream to decode, as opened
-    // from `url` (or, HLS, from the master copy `master` playback opened
+    // from `url` (or, HLS, from the multivariant playlist copy `master` playback opened
     // instead — see ffopen::open_input); posted frames carry pts in
     // time_base. variant (HLS): that stream's own media playlist, opened
     // instead of either when it checks out.
@@ -55,7 +55,7 @@ public:
     // Any thread; returns at once. The decode thread switches before it
     // serves anything else: in place when its context holds that stream
     // (opened like playback was), else by opening `variant`'s playlist
-    // (failing that, the master). A request being decoded is abandoned and
+    // (failing that, the multivariant playlist). A request being decoded is abandoned and
     // decoded again from the new stream if its frame was not polled yet;
     // frames of the old stream still waiting are dropped.
     void retarget(int video_stream_idx, AVRational time_base, const ffopen::VariantInput& variant = {});

@@ -35,7 +35,7 @@ with ThreadPoolExecutor(a.jobs) as ex:
 again = []
 for i, r in enumerate(results):
     text = open(os.path.join(a.out, r[0] + ".txt")).read()
-    if r[1] in ("0", "1") or "a media playlist, not a master playlist" in text: continue
+    if r[1] in ("0", "1") or "a media playlist, not a master playlist" in text or "a media playlist, not a multivariant playlist" in text: continue
     results[i] = one((r[0], r[3])); again.append(r[0])
 with open(os.path.join(a.out, "index.tsv"), "w") as idx:
     idx.write("id\texit\tseconds\turl\n")

@@ -171,7 +171,7 @@ vmafladder::Result ad_ladder(bool changed = false, bool failed = false)
     vmafladder::Result l;
     l.ladder           = kLadderDir + "/master.m3u8";
     l.fetched.location = l.ladder;
-    l.fetched.sha256   = filehash::sha256_hex("the master's bytes");
+    l.fetched.sha256   = filehash::sha256_hex("the multivariant playlist's bytes");
     const std::int64_t bandwidth[]  = { 1000000, 600000, 350000 };
     const char* const  resolution[] = { "640x360", "480x270", "320x180" };
     for (int k = 0; k < 3; ++k)

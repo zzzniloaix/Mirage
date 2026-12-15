@@ -124,7 +124,7 @@ MediaPlaylist parse_media_playlist(const std::string& text)
             if (num.empty() || end != num.c_str() + num.size() || !(d >= 0.0)) bad = true;
             else out.durations.push_back(d);
         } else if (line.starts_with("#EXT-X-STREAM-INF:")) {
-            bad = true;   // a master playlist
+            bad = true;   // a multivariant playlist
         } else if (line == "#EXT-X-ENDLIST" || line == "#EXT-X-PLAYLIST-TYPE:VOD") {
             out.vod = true;
         } else if (line == "#EXT-X-DISCONTINUITY") {

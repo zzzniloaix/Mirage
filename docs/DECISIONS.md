@@ -1374,6 +1374,15 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner
 - **Date**: 2026-12-14
 
+### D-140 The HLS playlist that lists variants is called a multivariant playlist, not a master playlist
+
+- **Decision**: Mirage's messages, help texts, panel labels, comments and tests say "multivariant playlist", the name of the draft revision of RFC 8216 (draft-pantos-hls-rfc8216bis) and of Apple's documentation, where they said "master playlist" or "the master". Left as they are: the fields `master` and `master_sha256` of the ladder report and of the timeline document, which are published formats; the values "master SHA-256" and "master address" of a timeline's match, which committed records and `eval/timeline/check_ui_followups.py` read; identifiers and file names (`HlsMaster.*`, `FetchedFile::Master`); the file name `master.m3u8` and the test of a URL for "master"; committed records, logs and earlier entries of this file. The scripts that classify a URL by the message "a media playlist, not a master playlist" accept both wordings, so records written before this entry are read as before.
+- **Owner's words**, translated by the agent: "we can't call it an HLS master playlist, it has to be multivariant playlist" (of the paper), and then "change all the code to follow the latest RFC", on 2026-12-15.
+- **Alternatives**: renaming the fields, identifiers and files as well. The agent did not: the fields are read by committed documents and scripts, and the identifiers are touched by many branches in flight.
+- **Rationale**: the owner's. The agent's note: the agent found the revision as an Internet-Draft (revision 21, 2026-03), not as a published RFC, and renamed this one term only.
+- **Who**: owner
+- **Date**: 2026-12-15
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)

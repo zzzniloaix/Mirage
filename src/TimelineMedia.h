@@ -13,7 +13,7 @@
 // design's process choice named with it (P-D, P-F, P-G).
 //
 // - Playlists (P-D). read_playlist() reads a media playlist as
-//   vmafladder::read_master() reads a master: any #EXTM3U text, with the
+//   vmafladder::read_master() reads a multivariant playlist: any #EXTM3U text, with the
 //   analyzer's limits on a network read (D-036), the location it was read
 //   from after HTTP redirects, and the SHA-256 of its bytes. The ladder
 //   report isn't changed for it.

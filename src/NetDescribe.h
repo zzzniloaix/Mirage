@@ -16,7 +16,7 @@
 #include <vector>
 
 enum class NetKind : std::uint8_t {
-    Manifest,   // master playlist / MPD
+    Manifest,   // multivariant playlist / MPD
     Playlist,   // HLS media (variant / rendition) playlist
     Init,       // init segment (EXT-X-MAP / fMP4 header)
     Segment,    // media segment
@@ -44,7 +44,7 @@ struct NetCatalog {
     std::vector<NetRendition> renditions;
     // The media and init segments the renditions' playlists list, by URL
     // without query: learned from the playlist responses (learn()). Where
-    // directories say nothing — every playlist next to the master, the
+    // directories say nothing — every playlist next to the multivariant playlist, the
     // segments of all renditions in one directory (Unified Streaming's
     // "hls/") — this is how a segment request finds its rendition.
     std::unordered_map<std::string, int> listed;    // URL → index into renditions

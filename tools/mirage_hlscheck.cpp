@@ -1,4 +1,4 @@
-// mirage_hlscheck — does an HLS master playlist declare what its media
+// mirage_hlscheck — does an HLS multivariant playlist declare what its media
 // holds? BANDWIDTH and AVERAGE-BANDWIDTH against the segments' bit rates,
 // CODECS against the decoder configurations, RESOLUTION, FRAME-RATE and
 // VIDEO-RANGE against the decoded video, the audio renditions' CHANNELS, and
@@ -13,7 +13,7 @@
 // Exit codes:
 //   0 — checked, no error found (warnings and notes may be listed)
 //   1 — checked, errors found (conformance or markers)
-//   2 — bad arguments, or the master playlist could not be read
+//   2 — bad arguments, or the multivariant playlist could not be read
 
 #include "HlsConformProbe.h"
 #include "HlsReportHtml.h"
@@ -41,9 +41,9 @@ extern "C" {
 namespace {
 
 const char* kUsage =
-    "usage: mirage_hlscheck [options] <master playlist URL or path>\n"
+    "usage: mirage_hlscheck [options] <multivariant playlist URL or path>\n"
     "\n"
-    "Checks each EXT-X-STREAM-INF of an HLS master playlist against its media:\n"
+    "Checks each EXT-X-STREAM-INF of an HLS multivariant playlist against its media:\n"
     "BANDWIDTH / AVERAGE-BANDWIDTH against the peak / average segment bit rate\n"
     "(RFC 8216), CODECS against the streams' decoder configurations, RESOLUTION,\n"
     "FRAME-RATE and VIDEO-RANGE against the decoded video, CHANNELS of the audio\n"
@@ -299,7 +299,7 @@ int main(int argc, char** argv)
         } else if (url.empty()) {
             url = a;
         } else {
-            std::fprintf(stderr, "mirage_hlscheck: one master playlist at a time\n");
+            std::fprintf(stderr, "mirage_hlscheck: one multivariant playlist at a time\n");
             return 2;
         }
     }

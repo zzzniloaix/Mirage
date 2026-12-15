@@ -300,7 +300,7 @@ int hooked_io_open(AVFormatContext* s, AVIOContext** pb, const char* url, int fl
 {
     IoOpenFn orig = g_orig_open.load();
     NetworkLogger* L = NetworkLogger::instance();
-    // data: URLs (an HLS master handed to the demuxer in memory) are not traffic.
+    // data: URLs (an HLS multivariant playlist handed to the demuxer in memory) are not traffic.
     if (!L || (flags & AVIO_FLAG_WRITE) || !url || std::strncmp(url, "data:", 5) == 0)
         return orig(s, pb, url, flags, opts);
 

@@ -1087,7 +1087,7 @@ int main(int argc, char* argv[])
     std::string   launcher_err;
     std::string   launcher_failed;   // the source of launcher_err, when it is a playlist the inspector can check
     // The launcher shows the network inspector too (N, or its "Check a
-    // stream" link): an HLS master or an MPD is checked there with nothing
+    // stream" link): an HLS multivariant playlist or an MPD is checked there with nothing
     // playing. QA: --ui-net with no media argument is applied there, once;
     // --ui-snapshot captures the launcher when there is nothing to play (no
     // media given, or its open failed), once the inspector's QA work is idle
@@ -1172,7 +1172,7 @@ int main(int argc, char* argv[])
             if (open_path.empty()) return quit();   // the window closed without a choice
         }
 
-        // Open on a worker thread behind a loading card (an HLS master
+        // Open on a worker thread behind a loading card (an HLS multivariant
         // playlist can take many seconds); a failure returns to the launcher
         // with the error, Cancel / Esc returns to it without one.
         launcher_err.clear();
@@ -1218,7 +1218,7 @@ int main(int argc, char* argv[])
             }
             glfwSwapBuffers(window);
         }
-        // A playlist that failed to open (a DRM master, or any MPD with this
+        // A playlist that failed to open (a DRM multivariant playlist, or any MPD with this
         // FFmpeg): the launcher offers to check it in the inspector.
         if (!session && !launcher_err.empty() && ManifestParser::is_manifest(opening)) launcher_failed = opening;
         if (glfwWindowShouldClose(window)) {
@@ -3272,10 +3272,10 @@ static std::unique_ptr<MediaSession> run_session(App& app, MediaSession& ms)
                 ui_info.range = renderer.hdr_mode() == 0 ? "HDR10" : renderer.hdr_mode() == 1 ? "HLG" : "SDR";
             }
 
-            // HLS exposes each variant as an AVProgram (in master-playlist
+            // HLS exposes each variant as an AVProgram (in multivariant-playlist
             // order); the one carrying both routed streams is playing — or,
             // when none has both (audio of another group, or a deduplicated
-            // copy of the master), the entry for the video's playlist with
+            // copy of the multivariant playlist), the entry for the video's playlist with
             // the audio's group.
             playing_variant = ms.playing_hls_variant(demuxer.video_stream_index(), demuxer.audio_stream_index());
         }

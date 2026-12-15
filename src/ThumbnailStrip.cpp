@@ -343,7 +343,7 @@ void ThumbnailStrip::decode_loop(std::stop_token st, std::string url,
     // sample downloads a segment: they are taken from the cheapest variant of
     // the same codec instead of the (typically top-bitrate) playing one —
     // same timeline, a fraction of the bytes. Its media playlist is opened
-    // directly when known: the master would fetch every variant first.
+    // directly when known: the multivariant playlist would fetch every variant first.
     if (!variant.input.url.empty()) {
         direct = ffopen::open_variant(&fmt_ctx, &src_idx, variant.input, st, NetInitiator::Thumbnails) == 0;
         if (st.stop_requested()) { if (fmt_ctx) avformat_close_input(&fmt_ctx); return; }

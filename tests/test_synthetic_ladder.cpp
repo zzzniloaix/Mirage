@@ -349,7 +349,7 @@ void check_media(const Ladder& lad)
     CHECK(l.encoder == synthladder::encoder_of(lad.spec));
     const bool x264 = l.encoder == Encoder::X264;
 
-    // 29 files: each rung's eight segments and media playlist, the master and
+    // 29 files: each rung's eight segments and media playlist, the multivariant playlist and
     // layout.json, which is the layout with what writing measured.
     const std::map<std::string, std::string> files = tree(lad.dir);
     CHECK(files.size() == kRungs.size() * (synthladder::kSegments + 1) + 2);
@@ -358,7 +358,7 @@ void check_media(const Ladder& lad)
     CHECK(contains(files.at("layout.json"),
                    std::format("\n  \"codec\": \"{}\",\n", synthladder::encoder_name(l.encoder))));
 
-    // The master, as mirage_vmaf reads it: the three rungs from the top with
+    // The multivariant playlist, as mirage_vmaf reads it: the three rungs from the top with
     // their measured BANDWIDTHs, each below the one before, so that top-rung
     // mode (D-002) scores v270 and v180 against v360 with no warning.
     REQUIRE(files.contains("master.m3u8"));

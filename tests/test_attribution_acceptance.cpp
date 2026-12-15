@@ -50,7 +50,7 @@
 // event types, playlist lines and offsets in frames; never seconds, scores,
 // ids, ranks or warnings. So the test reaches what it checks through what the
 // decisions settle:
-// - a rung by its master entry and its URI (D-075), and the rung's curve
+// - a rung by its multivariant playlist entry and its URI (D-075), and the rung's curve
 //   through its variant's pair, the report's pairs[].index, by which the
 //   document names a curve (D-092 (b)), each curve read back mapped to it
 //   by timeline::pair_number() (src/TimelineDoc.h), found again in each
@@ -264,9 +264,9 @@ const SegmentLayout& segment(const Layout& layout, int index)
 }
 
 // The variant of rung `rung` of `layout`, an index into the document's
-// variants: the one variant that the master entry `rung` alone names (the
+// variants: the one variant that the multivariant playlist entry `rung` alone names (the
 // master lists the rungs in synthladder::kRungs' order) and whose URL ends
-// with the URI the master gives it, a rung's identity (D-075); -1 when the
+// with the URI the multivariant playlist gives it, a rung's identity (D-075); -1 when the
 // document has none or more than one.
 int rung_variant(const timeline::Timeline& t, const Layout& layout, int rung)
 {
@@ -288,7 +288,7 @@ struct Rungs {
     int low_pair = -1, control_pair = -1;
 };
 
-// The rungs of `layout` in `d`, each by its master entry and its URI
+// The rungs of `layout` in `d`, each by its multivariant playlist entry and its URI
 // (D-075): the reference, the top rung in top-rung mode (D-002), which is no
 // pair's distorted input, and the two lower rungs, each with its curve
 // through its variant's pair. Each document is read so, from its own
