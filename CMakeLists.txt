@@ -386,13 +386,19 @@ target_link_libraries(mirage_crosscheck PRIVATE
 )
 
 # mirage_mpdjson: the DASH-IF JSON representation of the MPD (DECISIONS.md
-# D-141): a JSON MPD written as XML (src/DashJson.h), and an XML MPD and a
-# JSON MPD compared as dash::parse_mpd reads them (src/MpdJsonCli.h). The
-# manifests only. Links FFmpeg (the requests) and pugixml.
+# D-141): a JSON MPD written as XML and an XML MPD as JSON (src/DashJson.h),
+# by the table generated from the MPD schema (src/DashJsonModel.h), and an
+# XML MPD and a JSON MPD compared as dash::parse_mpd reads them and as XML
+# trees (src/MpdJsonCli.h, src/DashXmlCompare.h). The manifests only. Links
+# FFmpeg (the requests) and pugixml.
 add_executable(mirage_mpdjson
     tools/mirage_mpdjson.cpp
     src/MpdJsonCli.cpp
     src/DashJson.cpp
+    src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
     src/JsonRead.cpp
     src/DashMpd.cpp
     src/HlsConform.cpp

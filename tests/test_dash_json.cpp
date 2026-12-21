@@ -1016,11 +1016,12 @@ TEST_CASE("mpdjsoncli::compare names each difference with its place", "[dash_jso
     }
 }
 
-TEST_CASE("mpdjsoncli::usage: 80 columns, both subcommands, the draft and the exit statuses", "[dash_json][mpdjson_cli]")
+TEST_CASE("mpdjsoncli::usage: 80 columns, the subcommands, the draft and the exit statuses", "[dash_json][mpdjson_cli]")
 {
     const std::string u = mpdjsoncli::usage();
     CHECK(u.starts_with("usage: mirage_mpdjson to-xml [-o FILE] <JSON MPD>\n"
-                        "       mirage_mpdjson check <XML MPD> <JSON MPD>\n\n"));
+                        "       mirage_mpdjson to-json [-o FILE] <XML MPD>\n"
+                        "       mirage_mpdjson check [--compare LEVEL] <XML MPD> <JSON MPD>\n\n"));
     std::size_t from = 0;
     while (from < u.size()) {
         const std::size_t to = std::min(u.find('\n', from), u.size());
@@ -1031,8 +1032,9 @@ TEST_CASE("mpdjsoncli::usage: 80 columns, both subcommands, the draft and the ex
     }
     CHECK(u.ends_with("\n"));
     CHECK(contains(u, "v0.9-cr (commit 3ea53ad)"));
-    CHECK(contains(u, "not guaranteed to validate against the XSD"));
+    CHECK(contains(u, "in the order of the MPD schema"));
     CHECK(contains(u, "\n  -o FILE "));
+    CHECK(contains(u, "\n  --compare LEVEL   check: model (the default), structure or both\n"));
     CHECK(contains(u, "\n  --help\n"));
     CHECK(contains(u, "exit status: 0 converted, or compared and the same; 1 compared, differences\nfound; 2 not"));
     // --help prints it and ends well; no arguments print it as an error.
@@ -1065,9 +1067,9 @@ TEST_CASE("mirage_mpdjson to-xml and check, on files", "[dash_json][mpdjson_cli]
         REQUIRE(r.status == 0);
         CHECK(r.err.empty());   // no notes for this one
         CHECK(r.out.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- Converted by mirage_mpdjson from a JSON MPD: "));
-        // The draft, and that the order is not the schema's.
+        // The draft, and by what the elements are ordered.
         CHECK(contains(r.out, "draft v0.9-cr (commit 3ea53ad)"));
-        CHECK(contains(r.out, "not guaranteed to validate against the XSD. -->\n<MPD xmlns="));
+        CHECK(contains(r.out, "in the order of the JSON text. -->\n<MPD xmlns="));
         const dash::Mpd a = dash::parse_mpd(kXmlMpd, kBase);
         const dash::Mpd b = dash::parse_mpd(r.out, kBase);
         REQUIRE(b.ok);
@@ -1123,10 +1125,10 @@ TEST_CASE("mirage_mpdjson to-xml and check, on files", "[dash_json][mpdjson_cli]
         r = run({ "to-xml", "--pretty", json });
         CHECK(r.status == 2);
         CHECK(contains(r.err, "unknown option --pretty"));
-        r = run({ "to-json", xml });
+        r = run({ "to-yaml", xml });
         CHECK(r.status == 2);
-        CHECK(contains(r.err, "unknown subcommand to-json"));
-        CHECK(run({ "check", "-o", "x", xml, json }).status == 2);   // -o is to-xml's
+        CHECK(contains(r.err, "unknown subcommand to-yaml"));
+        CHECK(run({ "check", "-o", "x", xml, json }).status == 2);   // -o is to-xml's and to-json's
     }
     SECTION("check: the same presentation")
     {

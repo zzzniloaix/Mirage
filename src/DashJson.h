@@ -21,7 +21,7 @@
 // - schema_model() (src/DashJsonModel.h), the table generated from the XSD
 //   of the tag: attribute or element as the schema declares it, and child
 //   elements in the order of the content model, so that the JSON of an
-//   XSD-valid MPD comes back XSD-valid.
+//   XSD-valid MPD comes back XSD-valid. mirage_mpdjson converts with it.
 //
 // to_xml():
 // - What is converted: a property with a primitive value to an attribute, or

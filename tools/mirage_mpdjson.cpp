@@ -3,18 +3,22 @@
 // v0.9-cr of Dash-Industry-Forum/dash-json-schema, and no other version.
 //
 //   mirage_mpdjson to-xml [-o FILE] <JSON MPD>
-//   mirage_mpdjson check <XML MPD> <JSON MPD>
+//   mirage_mpdjson to-json [-o FILE] <XML MPD>
+//   mirage_mpdjson check [--compare model|structure|both] <XML MPD> <JSON MPD>
 //
-// to-xml writes a JSON MPD as an XML MPD (src/DashJson.h); check reads an
-// XML MPD and a JSON MPD as mirage_dashcheck reads one and compares the two
-// models field by field (src/MpdJsonCli.h). The manifests only. No window,
-// GL or ImGui.
+// to-xml writes a JSON MPD as an XML MPD and to-json an XML MPD as a JSON
+// MPD (src/DashJson.h), both by the table generated from the MPD schema of
+// that tag (src/DashJsonModel.h); check converts the JSON MPD in memory and
+// compares it with the XML MPD, as mirage_dashcheck reads the two (the
+// model, field by field) or as XML trees by the schema's types (the
+// structure), or both (src/MpdJsonCli.h). The manifests only. No window, GL
+// or ImGui.
 //
 // Exit status:
 //   0 — converted; or compared, and the two describe the same presentation
 //   1 — compared, differences found
 //   2 — not converted or not compared: usage, a file that cannot be fetched,
-//       a JSON MPD that cannot be converted, an XML MPD that is not read
+//       an MPD that cannot be converted, an XML MPD that is not read
 
 #include "MpdJsonCli.h"
 

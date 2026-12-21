@@ -1,9 +1,10 @@
 #include "MpdJsonCli.h"
 
 #include "DashJson.h"
+#include "DashJsonModel.h"
+#include "DashXmlCompare.h"
 #include "HlsConformProbe.h"
 #include "JsonText.h"
-#include "NetworkLogger.h"
 
 #include <algorithm>
 #include <atomic>
@@ -109,15 +110,22 @@ std::string joined(const std::vector<int>& v)
 
 // ── The program ──────────────────────────────────────────────────────────────
 
-// The text at `url` (HTTP(S) or a local path).
+// The most this program reads of one MPD. A text cut short is not converted:
+// its end would be taken for an error of the MPD's.
+constexpr std::int64_t kMaxMpdBytes = 64 * 1024 * 1024;
+
+// The text at `url` (HTTP(S) or a local path), whole.
 bool fetch_text(const std::string& url, std::string& text, std::string& final_url, std::string& err)
 {
     std::stop_source stop;
     std::atomic<std::int64_t> received{ 0 };
-    conformprobe::Fetched f = conformprobe::fetch(url, -1, -1, static_cast<std::int64_t>(NetworkLogger::kMaxTextBody),
-                                                  stop.get_token(), received);
+    conformprobe::Fetched f = conformprobe::fetch(url, -1, -1, kMaxMpdBytes, stop.get_token(), received);
     if (!f.ok()) {
         err += std::format("mirage_mpdjson: cannot fetch {}: {}\n", url, f.error);
+        return false;
+    }
+    if (f.total > kMaxMpdBytes || static_cast<std::int64_t>(f.body.size()) >= kMaxMpdBytes) {
+        err += std::format("mirage_mpdjson: {} is larger than {} MiB: not read\n", url, kMaxMpdBytes / (1024 * 1024));
         return false;
     }
     text = std::move(f.body);
@@ -148,33 +156,15 @@ std::string summary(const dash::Mpd& m)
                        plural(segments, "segment"));
 }
 
-int to_xml(const std::string& url, const std::string& out_path, std::string& out, std::string& err)
+// `text` to standard output, or to the file `out_path`.
+int write_out(const std::string& text, const std::string& out_path, std::string& out, std::string& err)
 {
-    std::string text, final_url;
-    if (!fetch_text(url, text, final_url, err)) return 2;
-    if (!dashjson::looks_like_json(text)) {
-        err += std::format("mirage_mpdjson: {} is not a JSON MPD: its text does not start with '{{'\n", url);
-        return 2;
-    }
-    dashjson::Converted c = dashjson::to_xml(text);
-    if (!c.ok) {
-        err += std::format("mirage_mpdjson: {}: {}\n", url, dashjson::error_text(c));
-        return 2;
-    }
-    print_notes(c.notes, "mirage_mpdjson: ", err);
-    // The draft and what the order of the elements is, after the XML declaration.
-    const std::string comment = std::format(
-        "<!-- Converted by mirage_mpdjson from a JSON MPD: DASH-IF JSON Representation of DASH MPD, draft {} "
-        "(commit {}). Child elements are in the order of the JSON text, not of the MPD schema: this document is "
-        "not guaranteed to validate against the XSD. -->\n",
-        dashjson::kDraftTag, dashjson::kDraftCommit);
-    c.xml.insert(c.xml.find('\n') + 1, comment);
     if (out_path.empty()) {
-        out += c.xml;
+        out += text;
         return 0;
     }
     std::ofstream f(out_path, std::ios::binary);
-    f << c.xml;
+    f << text;
     f.close();
     if (!f) {
         err += std::format("mirage_mpdjson: cannot write {}\n", out_path);
@@ -183,7 +173,80 @@ int to_xml(const std::string& url, const std::string& out_path, std::string& out
     return 0;
 }
 
-int check(const std::string& xml_url, const std::string& json_url, std::string& out, std::string& err)
+int to_xml(const std::string& url, const std::string& out_path, std::string& out, std::string& err)
+{
+    std::string text, final_url;
+    if (!fetch_text(url, text, final_url, err)) return 2;
+    if (!dashjson::looks_like_json(text)) {
+        err += std::format("mirage_mpdjson: {} is not a JSON MPD: its text does not start with '{{'\n", url);
+        return 2;
+    }
+    dashjson::Converted c = dashjson::to_xml(text, dashjson::schema_model());
+    if (!c.ok) {
+        err += std::format("mirage_mpdjson: {}: {}\n", url, dashjson::error_text(c));
+        return 2;
+    }
+    print_notes(c.notes, "mirage_mpdjson: ", err);
+    // The draft and what the order of the elements is, after the XML declaration.
+    const std::string comment = std::format(
+        "<!-- Converted by mirage_mpdjson from a JSON MPD: DASH-IF JSON Representation of DASH MPD, draft {} "
+        "(commit {}). Attributes and child elements are told apart, and child elements ordered, by the MPD schema "
+        "of that tag; what the schema does not declare follows, in the order of the JSON text. -->\n",
+        dashjson::kDraftTag, dashjson::kDraftCommit);
+    c.xml.insert(c.xml.find('\n') + 1, comment);
+    return write_out(c.xml, out_path, out, err);
+}
+
+int to_json(const std::string& url, const std::string& out_path, std::string& out, std::string& err)
+{
+    std::string text, final_url;
+    if (!fetch_text(url, text, final_url, err)) return 2;
+    if (dashjson::looks_like_json(text)) {
+        err += std::format("mirage_mpdjson: {} is a JSON MPD already: to-json takes an XML MPD\n", url);
+        return 2;
+    }
+    const dashjson::ConvertedJson c = dashjson::to_json(text);
+    if (!c.ok) {
+        err += std::format("mirage_mpdjson: {}: {}\n", url, dashjson::error_text(c));
+        return 2;
+    }
+    print_notes(c.notes, "mirage_mpdjson: ", err);
+    return write_out(c.json, out_path, out, err);
+}
+
+// The structural level of check: the XML MPD against the XML the JSON MPD
+// converts to, as trees (src/DashXmlCompare.h). Returns the exit status.
+int structure(const std::string& xml_text, const std::string& converted, std::string& out, std::string& err)
+{
+    const dashjson::XmlComparison c = dashjson::compare_xml(xml_text, converted);
+    if (!c.ok) {
+        err += std::format("mirage_mpdjson: the structure was not compared: {}: {}\n", c.where, c.why);
+        return 2;
+    }
+    if (c.differences.empty()) {
+        out += "structure: 0 differences: the same elements, attributes and text\n";
+    } else {
+        // The classes in the order they first appear, each with its count.
+        std::vector<std::pair<std::string, int>> classes;
+        for (const auto& d : c.differences) {
+            auto it = std::find_if(classes.begin(), classes.end(), [&](const auto& k) { return k.first == d.kind; });
+            if (it == classes.end()) classes.emplace_back(d.kind, 1);
+            else ++it->second;
+        }
+        std::string by_class;
+        for (const auto& [kind, n] : classes) by_class += std::format("{}{} {}", by_class.empty() ? "" : ", ", kind, n);
+        out += std::format("structure: {} difference{} ({})\n", c.differences.size(), c.differences.size() == 1 ? "" : "s",
+                           by_class);
+    }
+    if (c.equal_boolean + c.equal_number + c.equal_space > 0)
+        out += std::format("structure: equal by type, written differently: boolean {}, number {}, white space {}\n",
+                           c.equal_boolean, c.equal_number, c.equal_space);
+    for (const auto& d : c.differences)
+        out += std::format("STRUCT  {}  {}: {} (XML), {} (JSON)\n", d.kind, d.where, d.first, d.second);
+    return c.differences.empty() ? 0 : 1;
+}
+
+int check(const std::string& xml_url, const std::string& json_url, bool model, bool tree, std::string& out, std::string& err)
 {
     std::string xml_text, json_text, xml_final, json_final;
     if (!fetch_text(xml_url, xml_text, xml_final, err) || !fetch_text(json_url, json_text, json_final, err)) return 2;
@@ -195,10 +258,18 @@ int check(const std::string& xml_url, const std::string& json_url, std::string& 
         err += std::format("mirage_mpdjson: {} is not a JSON MPD: its text does not start with '{{'\n", json_url);
         return 2;
     }
-    dashjson::Converted c = dashjson::to_xml(json_text);
+    dashjson::Converted c = dashjson::to_xml(json_text, dashjson::schema_model());
     if (!c.ok) {
         err += std::format("mirage_mpdjson: {}: {}\n", json_url, dashjson::error_text(c));
         return 2;
+    }
+    // The worse of the levels' statuses: 2 not compared, 1 differences, 0 the same.
+    int status = 0;
+    if (!model) {
+        out += std::format("{}\n{}\n", xml_url, json_url);
+        out += std::format("the second is {}\n", dashjson::input_line());
+        print_notes(c.notes, "  ", out);
+        return structure(xml_text, c.xml, out, err);
     }
     // Both against the XML MPD's address and at one clock, so that the
     // addresses and a dynamic MPD's segments differ only if the MPDs do.
@@ -206,22 +277,29 @@ int check(const std::string& xml_url, const std::string& json_url, std::string& 
     const dash::Mpd a = dash::parse_mpd(xml_text, xml_final, now);
     if (!a.ok) {
         err += std::format("mirage_mpdjson: {} is not read as an MPD: {}\n", xml_url, problems_of(a));
-        return 2;
-    }
-    const dash::Mpd b = dash::parse_mpd(c.xml, xml_final, now);
-    const std::vector<Difference> diffs = compare(a, b);
+        if (!tree) return 2;
+        status = 2;
+        out += std::format("{}\n{}\n", xml_url, json_url);
+        out += std::format("the second is {}\n", dashjson::input_line());
+        print_notes(c.notes, "  ", out);
+    } else {
+        const dash::Mpd b = dash::parse_mpd(c.xml, xml_final, now);
+        const std::vector<Difference> diffs = compare(a, b);
 
-    out += std::format("{}\n{}\n", xml_url, json_url);
-    out += std::format("the second is {}\n", dashjson::input_line());
-    print_notes(c.notes, "  ", out);
-    out += std::format("XML:  {}\nJSON: {}\n", summary(a), b.ok ? summary(b) : "not read as an MPD: " + problems_of(b));
-    if (diffs.empty()) {
-        out += "0 differences: the two describe the same presentation\n";
-        return 0;
+        out += std::format("{}\n{}\n", xml_url, json_url);
+        out += std::format("the second is {}\n", dashjson::input_line());
+        print_notes(c.notes, "  ", out);
+        out += std::format("XML:  {}\nJSON: {}\n", summary(a), b.ok ? summary(b) : "not read as an MPD: " + problems_of(b));
+        if (diffs.empty()) {
+            out += "0 differences: the two describe the same presentation\n";
+        } else {
+            out += std::format("{} difference{}\n", diffs.size(), diffs.size() == 1 ? "" : "s");
+            for (const auto& d : diffs) out += std::format("DIFF  {}: {} (XML), {} (JSON)\n", d.where, d.xml, d.json);
+            status = 1;
+        }
     }
-    out += std::format("{} difference{}\n", diffs.size(), diffs.size() == 1 ? "" : "s");
-    for (const auto& d : diffs) out += std::format("DIFF  {}: {} (XML), {} (JSON)\n", d.where, d.xml, d.json);
-    return 1;
+    if (tree) status = std::max(status, structure(xml_text, c.xml, out, err));
+    return status;
 }
 
 } // namespace
@@ -230,32 +308,48 @@ std::string usage()
 {
     return std::format(
         "usage: mirage_mpdjson to-xml [-o FILE] <JSON MPD>\n"
-        "       mirage_mpdjson check <XML MPD> <JSON MPD>\n"
+        "       mirage_mpdjson to-json [-o FILE] <XML MPD>\n"
+        "       mirage_mpdjson check [--compare LEVEL] <XML MPD> <JSON MPD>\n"
         "\n"
         "The JSON representation of an MPEG-DASH MPD, as the DASH-IF document \"JSON\n"
         "Representation of DASH MPD\" maps it: the Community Review draft v0.9, tag\n"
         "{} (commit {}) of Dash-Industry-Forum/dash-json-schema, and no other\n"
-        "version. URL or path each.\n"
+        "version. URL or path each. Types, arrays and the order of elements are\n"
+        "those of the MPD schema of that tag.\n"
         "\n"
-        "to-xml  writes the JSON MPD as an XML MPD, to standard output or to FILE.\n"
-        "        Child elements come out in the order of the JSON text, not of the\n"
-        "        MPD schema: the XML is not guaranteed to validate against the XSD.\n"
-        "        What the conversion dropped or chose is noted on standard error.\n"
-        "check   reads both as mirage_dashcheck reads an MPD, the JSON one converted\n"
-        "        in memory, and compares what they describe: the MPD's attributes,\n"
-        "        every Period, AdaptationSet and Representation, and every segment's\n"
-        "        address, byte range, number, times and length. Each difference is\n"
-        "        printed with its place. Addresses are resolved against the XML\n"
-        "        MPD's, and a dynamic MPD's segments are listed at one clock. The\n"
-        "        manifests only: no segment or Segment Index is requested.\n"
+        "to-xml   writes the JSON MPD as an XML MPD, to standard output or to FILE.\n"
+        "         Child elements come out in the order of the MPD schema; what the\n"
+        "         schema does not declare follows, in the order of the JSON text.\n"
+        "to-json  writes the XML MPD as a JSON MPD, to standard output or to FILE:\n"
+        "         values by their type in the schema, an array where the schema\n"
+        "         allows more than one element, the namespaces in \"$ns\".\n"
+        "         What either conversion dropped or chose is noted on standard\n"
+        "         error; what it cannot convert is refused, with the place.\n"
+        "check    converts the JSON MPD in memory and compares it with the XML MPD,\n"
+        "         at the level --compare names. Each difference is printed with\n"
+        "         its place. The manifests only: no segment or Segment Index is\n"
+        "         requested.\n"
         "\n"
         "options:\n"
-        "  -o FILE   to-xml: write the XML to FILE\n"
+        "  -o FILE           to-xml, to-json: write to FILE\n"
+        "  --compare LEVEL   check: model (the default), structure or both\n"
+        "      model      both read as mirage_dashcheck reads an MPD, and what they\n"
+        "                 describe compared: the MPD's attributes, every Period,\n"
+        "                 AdaptationSet and Representation, every segment's\n"
+        "                 address, byte range, number, times and length (DIFF\n"
+        "                 lines). Addresses are resolved against the XML MPD's, and\n"
+        "                 a dynamic MPD's segments are listed at one clock.\n"
+        "      structure  the two XML trees compared, also where the model above\n"
+        "                 does not reach: events, descriptors' content, elements\n"
+        "                 and attributes of other namespaces (STRUCT lines, each\n"
+        "                 with its class). Equal: two forms of one value of its\n"
+        "                 type (1 and true, 7.500 and 7.5, the white space of a\n"
+        "                 list), the order of attributes, prefixes, comments.\n"
         "  --help\n"
         "\n"
         "exit status: 0 converted, or compared and the same; 1 compared, differences\n"
         "found; 2 not converted or not compared (usage, a file that cannot be\n"
-        "fetched, a JSON MPD that cannot be converted, an XML MPD that is not read)\n",
+        "fetched, an MPD that cannot be converted, an XML MPD that is not read)\n",
         dashjson::kDraftTag, dashjson::kDraftCommit);
 }
 
@@ -352,20 +446,30 @@ int run(const std::vector<std::string>& args, std::string& out, std::string& err
         return 2;
     }
     const std::string& command = args[0];
-    if (command != "to-xml" && command != "check") {
+    if (command != "to-xml" && command != "to-json" && command != "check") {
         err += std::format("mirage_mpdjson: unknown subcommand {}\n{}", command, usage());
         return 2;
     }
     std::vector<std::string> inputs;
-    std::string out_path;
+    std::string out_path, level = "model";
     for (std::size_t i = 1; i < args.size(); ++i) {
         const std::string& a = args[i];
-        if (a == "-o" && command == "to-xml") {
+        if (a == "-o" && command != "check") {
             if (i + 1 >= args.size()) {
                 err += "mirage_mpdjson: -o takes a file name\n";
                 return 2;
             }
             out_path = args[++i];
+        } else if (a == "--compare" && command == "check") {
+            if (i + 1 >= args.size()) {
+                err += "mirage_mpdjson: --compare takes model, structure or both\n";
+                return 2;
+            }
+            level = args[++i];
+            if (level != "model" && level != "structure" && level != "both") {
+                err += std::format("mirage_mpdjson: --compare takes model, structure or both, not {}\n", level);
+                return 2;
+            }
         } else if (a.starts_with("-") && a.size() > 1) {
             err += std::format("mirage_mpdjson: unknown option {}\n{}", a, usage());
             return 2;
@@ -380,11 +484,18 @@ int run(const std::vector<std::string>& args, std::string& out, std::string& err
         }
         return to_xml(inputs[0], out_path, out, err);
     }
+    if (command == "to-json") {
+        if (inputs.size() != 1) {
+            err += "mirage_mpdjson: to-json takes one XML MPD\n";
+            return 2;
+        }
+        return to_json(inputs[0], out_path, out, err);
+    }
     if (inputs.size() != 2) {
         err += "mirage_mpdjson: check takes an XML MPD and a JSON MPD\n";
         return 2;
     }
-    return check(inputs[0], inputs[1], out, err);
+    return check(inputs[0], inputs[1], level != "structure", level != "model", out, err);
 }
 
 } // namespace mpdjsoncli

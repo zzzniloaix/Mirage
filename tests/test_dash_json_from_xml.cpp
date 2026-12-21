@@ -2,7 +2,9 @@
 // work package 2): each coercion, each cardinality, lists, text, the
 // namespaces, what is refused and what is noted; the comparison of two XML
 // trees by the types of the schema (src/DashXmlCompare.h); the round trips
-// both ways.
+// both ways;
+// and mirage_mpdjson's to-json and its check at both levels
+// (src/MpdJsonCli.h).
 //
 // Every XML and JSON text here was written for this file. None is the
 // specification's, and no file of its repository is read.
@@ -13,17 +15,23 @@
 #include "DashJsonModel.h"
 #include "DashXmlCompare.h"
 #include "JsonRead.h"
+#include "MpdJsonCli.h"
+#include "TestTemp.h"
 
 #include <pugixml.hpp>
 
 #include <algorithm>
 #include <cstdint>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
 
 using namespace std::string_literals;
+namespace fs = std::filesystem;
 
 namespace {
 
@@ -252,6 +260,32 @@ dashjson::XmlComparison round_trip(const std::string& xml)
     INFO(difference_list(c));
     CHECK(c.ok);
     return c;
+}
+
+void write_file(const fs::path& path, const std::string& text)
+{
+    std::ofstream f(path, std::ios::binary);
+    f << text;
+    REQUIRE(f.good());
+}
+
+std::string read_file(const fs::path& path)
+{
+    std::ifstream f(path, std::ios::binary);
+    REQUIRE(f.good());
+    return std::string(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+}
+
+struct Ran {
+    int         status = 0;
+    std::string out, err;
+};
+
+Ran run(const std::vector<std::string>& args)
+{
+    Ran r;
+    r.status = mpdjsoncli::run(args, r.out, r.err);
+    return r;
 }
 
 // A small presentation that uses most of what the mapping has: a list, a
@@ -1086,4 +1120,131 @@ TEST_CASE("dashjson: JSON to XML to JSON gives the document back", "[dash_json][
     CHECK(same_json(parsed(json), parsed(back.json)));
     // And the XML of that JSON is the same XML.
     CHECK(xml_of(back.json).xml == x.xml);
+}
+
+// ── The program ──────────────────────────────────────────────────────────────
+
+TEST_CASE("mirage_mpdjson to-json, and check at the level of the structure, on files", "[dash_json][mpdjson_cli]")
+{
+    const fs::path dir = testtemp::path("mpdjson_schema_cli");
+    fs::create_directories(dir);
+    const std::string xml = (dir / "rich.mpd").string();
+    const std::string json = (dir / "rich.json").string();
+    const std::string back = (dir / "back.mpd").string();
+    write_file(xml, kRich);
+
+    // to-json: to standard output, or to a file; the notes on standard error.
+    Ran r = run({ "to-json", xml });
+    INFO(r.err);
+    CHECK(r.status == 0);
+    CHECK(r.out == dashjson::to_json(kRich).json);
+    CHECK(contains(r.err, "mirage_mpdjson: conversion note, /MPD/Period[1]/EventStream[1]/Event[2]/kx:Mark[1]/@kx:level: "));
+    r = run({ "to-json", "-o", json, xml });
+    CHECK(r.status == 0);
+    CHECK(r.out.empty());
+    CHECK(read_file(json) == dashjson::to_json(kRich).json);
+    // What it cannot convert, or cannot read: exit status 2.
+    r = run({ "to-json", json });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "is a JSON MPD already"));
+    write_file(dir / "bad.mpd", mpd(R"(<Period xmlns:p="urn:example:b"/>)", R"(xmlns:p="urn:example:a")"));
+    r = run({ "to-json", (dir / "bad.mpd").string() });
+    CHECK(r.status == 2);
+    CHECK(r.out.empty());
+    CHECK(contains(r.err, "bad.mpd: /MPD/Period[1]: the prefix p is bound to two namespaces"));
+    r = run({ "to-json", (dir / "none.mpd").string() });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "cannot fetch"));
+    r = run({ "to-json" });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "to-json takes one XML MPD"));
+
+    // to-xml writes it back in the schema's order, and says by which schema.
+    r = run({ "to-xml", "-o", back, json });
+    CHECK(r.status == 0);
+    const std::string again = read_file(back);
+    CHECK(contains(again, "ordered, by the MPD schema"));
+    CHECK(contains(again, "draft v0.9-cr (commit 3ea53ad)"));
+    CHECK(compared(kRich, again).differences.size() == 5);
+
+    // check --compare structure: the classes, each difference with its place, exit status 1.
+    r = run({ "check", "--compare", "structure", xml, json });
+    INFO(r.out);
+    INFO(r.err);
+    CHECK(r.status == 1);
+    CHECK(contains(r.out, "structure: 5 differences (xsi-attribute 1, attribute-missing 1, attribute-added 1, "
+                          "xlink-fixed-attribute 2)\n"));
+    CHECK(contains(r.out, "structure: equal by type, written differently: boolean 1, number 1, white space 1\n"));
+    CHECK(contains(r.out, "STRUCT  xsi-attribute  /MPD/@xsi:schemaLocation: \"urn:mpeg:dash:schema:mpd:2011 DASH-MPD.xsd\" (XML), "
+                          "absent (JSON)\n"));
+    CHECK(contains(r.out, "STRUCT  xlink-fixed-attribute  /MPD/Period[2]/@xlink:show: absent (XML), \"embed\" (JSON)\n"));
+    // The structure alone: nothing of the model.
+    CHECK_FALSE(contains(r.out, "XML:  "));
+    CHECK_FALSE(contains(r.out, "DIFF  "));
+    // The model alone, as without the option: the boolean written "1" is the one field it keeps as text.
+    r = run({ "check", xml, json });
+    CHECK(r.status == 1);
+    CHECK(contains(r.out, "1 difference\nDIFF  AdaptationSet[0] (Period 0, id \"1\"): segment_alignment: \"1\" (XML), \"true\" (JSON)\n"));
+    CHECK_FALSE(contains(r.out, "structure"));
+    const std::string model_only = r.out;
+    r = run({ "check", "--compare", "model", xml, json });
+    CHECK(r.out == model_only);
+    // Both: the model's lines, then the structure's.
+    r = run({ "check", "--compare", "both", xml, json });
+    CHECK(r.status == 1);
+    CHECK(r.out.starts_with(model_only));
+    CHECK(contains(r.out.substr(model_only.size()), "structure: 5 differences"));
+
+    // The same at both levels: exit status 0.
+    const std::string plain = mpd(R"(<Period id="p"><EventStream schemeIdUri="urn:example:ev"><Event id="1">x</Event></EventStream>
+        <AdaptationSet mimeType="video/mp4"><Representation id="r" bandwidth="1"><BaseURL>r.mp4</BaseURL>
+        <SegmentBase indexRange="0-99"/></Representation></AdaptationSet></Period>)",
+                                  R"(mediaPresentationDuration="PT4S")");
+    write_file(dir / "plain.mpd", plain);
+    write_file(dir / "plain.json", dashjson::to_json(plain).json);
+    r = run({ "check", "--compare", "both", (dir / "plain.mpd").string(), (dir / "plain.json").string() });
+    INFO(r.out);
+    CHECK(r.status == 0);
+    CHECK(contains(r.out, "0 differences: the two describe the same presentation\n"));
+    CHECK(r.out.ends_with("structure: 0 differences: the same elements, attributes and text\n"));
+    // A difference the model does not hold, an event's text: the structure names it.
+    std::string other = dashjson::to_json(plain).json;
+    const std::size_t at = other.find("\"$value\": \"x\"");
+    REQUIRE(at != std::string::npos);
+    other.replace(at, 13, "\"$value\": \"y\"");
+    write_file(dir / "other.json", other);
+    r = run({ "check", (dir / "plain.mpd").string(), (dir / "other.json").string() });
+    CHECK(r.status == 0);
+    r = run({ "check", "--compare", "structure", (dir / "plain.mpd").string(), (dir / "other.json").string() });
+    CHECK(r.status == 1);
+    CHECK(contains(r.out, "STRUCT  text  /MPD/Period[1]/EventStream[1]/Event[1]: \"x\" (XML), \"y\" (JSON)\n"));
+
+    // An MPD is read whole, also one above the 8 MiB the other tools read of a manifest.
+    {
+        std::string timeline;
+        while (timeline.size() < 9u * 1024 * 1024) timeline += "<S d=\"90000\" r=\"1\"/>\n";
+        const std::string large = mpd("<Period><AdaptationSet><SegmentTemplate timescale=\"90000\"><SegmentTimeline>" + timeline
+                                      + "</SegmentTimeline></SegmentTemplate></AdaptationSet></Period>");
+        write_file(dir / "large.mpd", large);
+        r = run({ "to-json", "-o", (dir / "large.json").string(), (dir / "large.mpd").string() });
+        INFO(r.err);
+        CHECK(r.status == 0);
+        r = run({ "check", "--compare", "structure", (dir / "large.mpd").string(), (dir / "large.json").string() });
+        INFO(r.err);
+        CHECK(r.status == 0);
+    }
+
+    // An XML MPD that is not XML is not compared; a level that is none is usage.
+    write_file(dir / "broken.mpd", "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\"><Period></MPD>");
+    r = run({ "check", "--compare", "structure", (dir / "broken.mpd").string(), (dir / "plain.json").string() });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "the structure was not compared: the first document, line 1"));
+    r = run({ "check", "--compare", "everything", xml, json });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "--compare takes model, structure or both, not everything"));
+    r = run({ "check", "--compare" });
+    CHECK(r.status == 2);
+    r = run({ "to-json", "--compare", "both", xml });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "unknown option --compare"));
 }
