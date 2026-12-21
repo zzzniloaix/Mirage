@@ -62,12 +62,16 @@ The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, t
 ./build/macos-debug/mirage_dashcheck --json report.json https://example.com/manifest.mpd
 
 # A JSON MPD (the DASH-IF draft "JSON Representation of DASH MPD", v0.9-cr
-# only; docs/JSON_MPD.md): to-xml writes it as an XML MPD, check tells whether
-# an XML MPD and a JSON MPD describe the same presentation (exit status 1 on
-# differences, 2 when not compared). mirage_dashcheck and mirage_crosscheck
-# read a JSON MPD too, converting it in memory
+# only; docs/JSON_MPD.md): to-json writes an XML MPD as a JSON MPD, to-xml a
+# JSON MPD as an XML MPD in the MPD schema's order, check tells whether an XML
+# MPD and a JSON MPD describe the same presentation (--compare structure: are
+# the same document, element by element; exit status 1 on differences, 2 when
+# not compared). mirage_dashcheck and mirage_crosscheck read a JSON MPD too,
+# converting it in memory
+./build/macos-debug/mirage_mpdjson to-json -o manifest.json manifest.mpd
 ./build/macos-debug/mirage_mpdjson to-xml -o manifest.mpd manifest.json
 ./build/macos-debug/mirage_mpdjson check https://example.com/manifest.mpd https://example.com/manifest.json
+./build/macos-debug/mirage_mpdjson check --compare both manifest.mpd manifest.json
 ```
 
 Or drag-and-drop a file onto the launch screen.
@@ -159,7 +163,8 @@ Mirage/
 ├── tools/mirage_hlscheck.cpp — mirage_hlscheck, the HLS conformance check without a window
 ├── tools/mirage_dashcheck.cpp — mirage_dashcheck, the DASH conformance check (src/Dash*)
 ├── tools/mirage_crosscheck.cpp — mirage_crosscheck, an HLS multivariant playlist against a DASH MPD (src/CrossManifest.*)
-├── tools/mirage_mpdjson.cpp — mirage_mpdjson, a JSON MPD to XML and against an XML MPD (src/DashJson.*, src/MpdJsonCli.*)
+├── tools/mirage_mpdjson.cpp — mirage_mpdjson, a JSON MPD to XML, an XML MPD to JSON, and one against the other (src/DashJson*, src/DashXml*, src/MpdJsonCli.*)
+├── tools/gen_dash_json_table.py — makes src/DashJsonModelTable.inc from the MPD XSD of the draft's tag (docs/JSON_MPD.md)
 ├── tests/                 — mirage_tests (Catch2), and the HW-vs-SW snapshot check
 ├── third_party/glad/      — the OpenGL 4.1 core loader glad generated
 ├── docs/                  — the build, the decision log, the Phase 1 status
