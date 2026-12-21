@@ -1383,6 +1383,22 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner
 - **Date**: 2026-12-15
 
+### D-141 The DASH-IF JSON representation of the MPD: one tool, one pinned draft, written from the text
+
+- **Decision**
+  - (1) A new program without a window, `mirage_mpdjson`, converts between an XML MPD and its JSON representation, checks that an XML MPD and a JSON MPD describe the same presentation, and applies JSON MPD patches. `mirage_dashcheck` and `mirage_crosscheck` recognise a JSON MPD themselves and read it by converting it in memory.
+  - (2) Only the Community Review draft is implemented: "JSON Representation of DASH MPD" v0.9, tag `v0.9-cr` of `Dash-Industry-Forum/dash-json-schema`. Output names that version. Where the text does not decide, Mirage takes the reading under which every test vector of that tag converts and converts back without a change of content, and each such choice is listed in a document in the repository.
+  - (3) The C++ code is written from the specification's text and from the Python code of the agent's own exploratory implementation of 2026-12-21, which was written from the text. Nobody working on it reads the reference implementation under `tools/` of the specification's repository.
+  - (4) The specification's test vectors and the MPEG-DASH XSD files are not committed. The evaluation's script downloads the pinned tag; only the records of its results are committed.
+  - (5) The table of element names, cardinalities and types that XSD-valid output needs is generated from the XSD by a script. The script and the generated table are committed; the XSD is not.
+  - (6) No new dependency: the repository's own JSON reader (`src/JsonRead.*`, D-079) and pugixml.
+  - Order of work: JSON to XML with the tools and the check of equivalence; XML to JSON and XSD-valid output; a measurement of parse time and size; static JSON MPDs in the player, if the player plays DASH by then; the patch profile.
+- **Owner's words**, translated by the agent: of the size of the work, after the exploratory implementation's report advised the smallest of three sizes, "I think we should do the largest one, so that we can say more in the issues" (the draft's community review); of the six points and the order, as the agent recommended them, "as recommended". Both on 2026-12-21.
+- **Alternatives**: the smallest size (the tools read a JSON MPD and the check of equivalence, nothing else), which the agent recommended for the paper; options on the existing tools instead of a new program; following the reference implementation's behaviour where the text is unclear, which would end the independence of (3); committing the vectors or the XSD; a third-party JSON library.
+- **Rationale**: the owner's for the size. The agent's notes: the draft's review is open until 2027-02-28 and its repository states no licence beyond one word in its README, which is why (4) and (5) keep its files out; whether the generated table of (5) may be committed is a point the owner may still change to the script alone; the exploratory implementation and its outputs are not in the repository, and no number from it is one of the repository's measurements.
+- **Who**: owner
+- **Date**: 2026-12-21
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)
