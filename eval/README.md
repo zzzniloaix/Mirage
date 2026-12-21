@@ -16,6 +16,7 @@ The evaluation's scripts and their committed outputs. The numbers in this reposi
 | `public-survey/` | `mirage_hlscheck` and `mirage_dashcheck` over the public manifests that five open-source players name in their test and demo lists, and the HLS reports beside those of Apple's `mediastreamvalidator` and `hlsreport` (`public-survey/README.md`; D-133 (d)) |
 | `fault-ladders/` | ladders encoded from openly licensed clips with one fault each at a known place, scored against their top rung and against a mezzanine: what detection finds and what the listing says, a sweep over T, and a scripted session with a held response (`fault-ladders/README.md`; D-133 (b), (c)) |
 | `public-ladders/` | public HLS ladders scored against their top rung, their timelines and drops, and the measurements with FFmpeg's libvmaf behind the scorer's time origin (`public-ladders/README.md`; D-133 (a)) |
+| `json-mpd/` | `mirage_mpdjson` over the test vectors of the DASH-IF draft "JSON Representation of DASH MPD" at tag `v0.9-cr`: XML to JSON and back, the round trip compared as a tree and as a model, XSD validation, and the one JSON the tag commits (`json-mpd/README.md`; D-141) |
 
 ## Rerunning every measurement: run_all.sh
 
