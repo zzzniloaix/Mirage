@@ -244,10 +244,9 @@ class Vector:
         return self
 
 
-def environment(args, clone, cache, how, vectors, tool, out):
-    lines = []
-    w = lines.append
-    # Local paths are placeholders in the record, the longest first.
+def redactor(clone, cache):
+    """Local paths are placeholders in a record: <clone>, <repo>, <home> and, with
+    --cache, <cache>. The longest path first."""
     places = [(clone, "<clone>"), (REPO, "<repo>"), (os.path.expanduser("~"), "<home>")]
     if cache:
         places += [(os.path.join(cache, "dash-json-schema"), "<cache>/dash-json-schema"), (cache, "<cache>")]
@@ -258,6 +257,56 @@ def environment(args, clone, cache, how, vectors, tool, out):
         for path, name in places:
             text = text.replace(path, name)
         return text
+    return redact
+
+
+def pinned_clone(cache, clone):
+    """The specification's repository at the pinned commit, from --cache (cloned
+    there if it is not) or from --clone (as it is), verified with git before a
+    file of it is read. Returns the clone's directory, the cache directory or
+    None, and how the clone was come by, for the record."""
+    if clone:
+        clone = os.path.abspath(clone)
+        cache = None
+        how = "an existing clone, given with --clone; nothing was fetched"
+    else:
+        cache = os.path.abspath(cache)
+        if os.path.commonpath([os.path.realpath(cache), os.path.realpath(REPO)]) == os.path.realpath(REPO):
+            raise SystemExit("--cache is inside this repository: the vectors are not committed (D-141, point 4)")
+        clone = os.path.join(cache, "dash-json-schema")
+        if os.path.isdir(clone):
+            how = "found in the cache directory; nothing was fetched"
+        else:
+            os.makedirs(cache, exist_ok=True)
+            code, _, err = run(["git", "clone", "--quiet", URL + ".git", clone], timeout=1800)
+            if code != 0:
+                raise SystemExit("git clone %s: %s" % (URL, err.strip()))
+            git(clone, "checkout", "--quiet", "--detach", COMMIT)
+            how = "cloned by this run from %s.git, and checked out at the commit" % URL
+    if os.path.commonpath([os.path.realpath(clone), os.path.realpath(REPO)]) == os.path.realpath(REPO):
+        raise SystemExit("the clone is inside this repository: the vectors are not committed (D-141, point 4)")
+    if git(clone, "rev-parse", "HEAD") != COMMIT:
+        raise SystemExit("HEAD of %s is not the pinned commit %s" % (clone, COMMIT))
+    if git(clone, "rev-parse", TAG + "^{commit}") != COMMIT:
+        raise SystemExit("the tag %s of %s is not the pinned commit" % (TAG, clone))
+    if git(clone, "status", "--porcelain", "--", "test-vectors", "schemas"):
+        raise SystemExit("test-vectors/ or schemas/ of %s differs from the commit" % clone)
+    return clone, cache, how
+
+
+def vector_paths(clone):
+    """Every .mpd under test-vectors/ of the clone, in the order of their paths."""
+    paths = []
+    for directory, _, files in os.walk(os.path.join(clone, "test-vectors")):
+        paths += [os.path.join(directory, f) for f in files if f.endswith(".mpd")]
+    paths.sort(key=lambda p: os.path.relpath(p, clone))
+    return paths
+
+
+def environment(args, clone, cache, how, vectors, tool, out):
+    lines = []
+    w = lines.append
+    redact = redactor(clone, cache)
 
     def fact(cmd, stderr=False):
         code, o, e = run(cmd)
@@ -371,37 +420,8 @@ def main(argv):
         raise SystemExit("the repository's working tree is not clean: commit first, so that the record names a commit "
                          "that holds the code it ran (or --allow-dirty)")
 
-    cache = None
-    if opts["--clone"]:
-        clone = os.path.abspath(opts["--clone"])
-        how = "an existing clone, given with --clone; nothing was fetched"
-    else:
-        cache = os.path.abspath(opts["--cache"])
-        if os.path.commonpath([os.path.realpath(cache), os.path.realpath(REPO)]) == os.path.realpath(REPO):
-            raise SystemExit("--cache is inside this repository: the vectors are not committed (D-141, point 4)")
-        clone = os.path.join(cache, "dash-json-schema")
-        if os.path.isdir(clone):
-            how = "found in the cache directory; nothing was fetched"
-        else:
-            os.makedirs(cache, exist_ok=True)
-            code, _, err = run(["git", "clone", "--quiet", URL + ".git", clone], timeout=1800)
-            if code != 0:
-                raise SystemExit("git clone %s: %s" % (URL, err.strip()))
-            git(clone, "checkout", "--quiet", "--detach", COMMIT)
-            how = "cloned by this run from %s.git, and checked out at the commit" % URL
-    if os.path.commonpath([os.path.realpath(clone), os.path.realpath(REPO)]) == os.path.realpath(REPO):
-        raise SystemExit("the clone is inside this repository: the vectors are not committed (D-141, point 4)")
-    if git(clone, "rev-parse", "HEAD") != COMMIT:
-        raise SystemExit("HEAD of %s is not the pinned commit %s" % (clone, COMMIT))
-    if git(clone, "rev-parse", TAG + "^{commit}") != COMMIT:
-        raise SystemExit("the tag %s of %s is not the pinned commit" % (TAG, clone))
-    if git(clone, "status", "--porcelain", "--", "test-vectors", "schemas"):
-        raise SystemExit("test-vectors/ or schemas/ of %s differs from the commit" % clone)
-
-    paths = []
-    for directory, _, files in os.walk(os.path.join(clone, "test-vectors")):
-        paths += [os.path.join(directory, f) for f in files if f.endswith(".mpd")]
-    paths.sort(key=lambda p: os.path.relpath(p, clone))
+    clone, cache, how = pinned_clone(opts["--cache"], opts["--clone"])
+    paths = vector_paths(clone)
     os.makedirs(out, exist_ok=True)
     # The command as it was given, its paths made absolute so that they are recognised.
     given = [os.path.abspath(a) if i and argv[i] in ("--cache", "--clone") else a for i, a in enumerate(argv[1:])]
