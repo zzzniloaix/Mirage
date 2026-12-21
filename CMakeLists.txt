@@ -454,6 +454,7 @@ add_executable(mirage_tests
     tests/test_cross_manifest.cpp
     tests/test_dash_json.cpp
     tests/test_dash_json_schema.cpp
+    tests/test_dash_json_from_xml.cpp
     tests/test_frame_scan.cpp
     tests/test_loudness_meter.cpp
     tests/test_json_text.cpp
@@ -522,6 +523,9 @@ add_executable(mirage_tests
     src/DashConformProbe.cpp
     src/DashJson.cpp
     src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
     src/MpdJsonCli.cpp
     src/CrossManifest.cpp
     src/DemuxRetry.cpp

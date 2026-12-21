@@ -17,7 +17,8 @@
 //
 // schema_model() is the table behind dashjson::Model (src/DashJson.h): with
 // it to_xml() decides attribute or element by the schema and writes child
-// elements in the schema's order.
+// elements in the schema's order. to_json() (src/DashJson.h) and
+// compare_xml() (src/DashXmlCompare.h) read the table directly.
 //
 // No FFmpeg, no pugixml. Unit-tested in tests/test_dash_json_schema.cpp.
 
