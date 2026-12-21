@@ -1,0 +1,45 @@
+#pragma once
+
+// mirage_mpdjson (tools/mirage_mpdjson.cpp, DECISIONS.md D-141): its help,
+// its two subcommands, and the comparison behind `check`, here so that the
+// tests run them without the program.
+//
+//   to-xml  a JSON MPD written out as an XML MPD (src/DashJson.h);
+//   check   an XML MPD and a JSON MPD read by dash::parse_mpd, the JSON one
+//           converted in memory, and the two models compared field by field.
+//
+// The manifests only: no segment and no Segment Index is requested.
+
+#include "DashMpd.h"
+
+#include <string>
+#include <vector>
+
+namespace mpdjsoncli {
+
+// The help: 80 columns wide at most, the exit statuses at its end.
+std::string usage();
+
+// One field of the model (src/DashMpd.h) that the two MPDs give differently.
+struct Difference {
+    std::string where;       // "Representation[2] (id \"v1\", Period 0, AdaptationSet 1): segments[3]: uri"
+    std::string xml, json;   // each side's value, as text
+};
+
+// Every field in which `xml` and `json` differ: the MPD's own, each Period's,
+// each AdaptationSet's, each Representation's with its descriptors, its
+// addressing and every segment's address, byte range, number, times and
+// length, and the problems parse_mpd lists. A NaN equals a NaN. Where the two
+// have lists of different lengths, the lengths are one difference and the
+// items both have are compared; of two segment lists of different lengths,
+// only the first segment that differs is named, since every later one is
+// shifted against its counterpart.
+std::vector<Difference> compare(const dash::Mpd& xml, const dash::Mpd& json);
+
+// The program without its name: `args` as given on the command line. What it
+// prints is appended to `out` (standard output) and `err` (standard error).
+// Returns the exit status: 0 converted, or compared and the same; 1 compared,
+// differences found; 2 not converted or not compared.
+int run(const std::vector<std::string>& args, std::string& out, std::string& err);
+
+} // namespace mpdjsoncli

@@ -1,21 +1,30 @@
 // The JSON MPD (src/DashJson.h, DECISIONS.md D-141): each rule of the JSON to
 // XML mapping on small texts written here, each thing refused with its place,
-// the notes, the detection, and the place where a table of the schema plugs
-// in. No text here is the specification's.
+// the notes, the detection, the place where a table of the schema plugs in;
+// then mirage_mpdjson's comparison of an XML MPD with a JSON MPD and its
+// command line (src/MpdJsonCli.h). No text here is the specification's.
 
 #include <catch2/catch_test_macros.hpp>
 
 #include "DashJson.h"
+#include "DashMpd.h"
+#include "MpdJsonCli.h"
+#include "TestTemp.h"
 
 #include <pugixml.hpp>
 
+#include <algorithm>
+#include <filesystem>
+#include <fstream>
 #include <iterator>
+#include <sstream>
 #include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
 
 using namespace std::string_literals;
+namespace fs = std::filesystem;
 
 namespace {
 
@@ -192,6 +201,57 @@ const std::string kJsonMpd = R"({
   ]
 }
 )";
+
+// `text` with its one `from` replaced by `to`.
+std::string replaced(std::string text, std::string_view from, std::string_view to)
+{
+    const auto at = text.find(from);
+    REQUIRE(at != std::string::npos);
+    REQUIRE(text.find(from, at + 1) == std::string::npos);
+    text.replace(at, from.size(), to);
+    return text;
+}
+
+const std::string kBase = "https://example.com/dash/manifest.mpd";
+
+dash::Mpd model_of_json(const std::string& json)
+{
+    return dash::parse_mpd(converted(json).xml, kBase);
+}
+
+std::string diff_list(const std::vector<mpdjsoncli::Difference>& d)
+{
+    std::string s;
+    for (const auto& x : d) s += x.where + ": " + x.xml + " / " + x.json + "\n";
+    return s;
+}
+
+void write_file(const fs::path& path, const std::string& text)
+{
+    std::ofstream f(path, std::ios::binary);
+    f << text;
+    REQUIRE(f);
+}
+
+std::string read_file(const fs::path& path)
+{
+    std::ifstream f(path, std::ios::binary);
+    std::ostringstream s;
+    s << f.rdbuf();
+    return s.str();
+}
+
+struct Ran {
+    int         status = -1;
+    std::string out, err;
+};
+
+Ran run(const std::vector<std::string>& args)
+{
+    Ran r;
+    r.status = mpdjsoncli::run(args, r.out, r.err);
+    return r;
+}
 
 // A table as a later package generates one from the XSD, three types long:
 // MPD (0) with @Odd as an attribute, though its initial is upper-case, with
@@ -776,4 +836,356 @@ TEST_CASE("dashjson::to_xml: a table of the schema plugs in as the Model", "[das
     REQUIRE_FALSE(r.ok);
     CHECK(r.where == "/Odd");
     CHECK(contains(r.why, "is an attribute of this element"));
+}
+
+TEST_CASE("dashjson: a JSON MPD and the XML MPD of the same presentation read as the same model", "[dash_json]")
+{
+    const dash::Mpd a = dash::parse_mpd(kXmlMpd, kBase);
+    const dashjson::Converted c = converted(kJsonMpd);
+    CHECK(c.notes.empty());
+    const dash::Mpd b = dash::parse_mpd(c.xml, kBase);
+    REQUIRE(a.ok);
+    REQUIRE(b.ok);
+    // The model is what the test means it to be, not two empty ones.
+    REQUIRE(a.periods.size() == 2);
+    REQUIRE(a.sets.size() == 3);
+    REQUIRE(a.reps.size() == 4);
+    CHECK(a.reps[0].segments.size() == 3);
+    CHECK(a.reps[2].segments.size() == 3);
+    CHECK(a.reps[0].protection.size() == 1);
+    CHECK(a.reps[0].protection[0].value == "11111111-2222-3333-4444-555555555555");
+    CHECK(a.reps[0].segments[1].uri == "https://example.com/dash/media/v1/4000.m4s");
+    CHECK(a.reps[2].sampling_rate == 48000);
+    CHECK(a.reps[3].index_range.length == 400);
+    const std::vector<mpdjsoncli::Difference> d = mpdjsoncli::compare(a, b);
+    INFO(diff_list(d));
+    CHECK(d.empty());
+    // And of each with itself.
+    CHECK(mpdjsoncli::compare(a, a).empty());
+    CHECK(mpdjsoncli::compare(b, b).empty());
+}
+
+TEST_CASE("mpdjsoncli::compare names each difference with its place", "[dash_json]")
+{
+    const dash::Mpd a = dash::parse_mpd(kXmlMpd, kBase);
+    REQUIRE(a.ok);
+
+    SECTION("one attribute of one Representation")
+    {
+        const dash::Mpd b = model_of_json(replaced(kJsonMpd, "\"bandwidth\": 400000", "\"bandwidth\": 400001"));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        REQUIRE(d.size() == 1);
+        CHECK(d[0].where == "Representation[1] (id \"v2\", Period 0, AdaptationSet 0): bandwidth");
+        CHECK(d[0].xml == "400000");
+        CHECK(d[0].json == "400001");
+    }
+    SECTION("an attribute of the MPD and one of an AdaptationSet")
+    {
+        const dash::Mpd b = model_of_json(replaced(replaced(kJsonMpd, "\"minBufferTime\": \"PT2S\"", "\"minBufferTime\": \"PT4S\""),
+                                                   "\"mimeType\": \"audio/mp4\", \"lang\": \"en\"",
+                                                   "\"mimeType\": \"audio/mp4\", \"lang\": \"fr\""));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        REQUIRE(d.size() == 3);
+        CHECK(d[0].where == "MPD: min_buffer_time");
+        CHECK(d[0].xml == "2");
+        CHECK(d[0].json == "4");
+        CHECK(d[1].where == "AdaptationSet[1] (Period 0, id \"2\"): lang");
+        CHECK(d[1].xml == "\"en\"");
+        CHECK(d[1].json == "\"fr\"");
+        CHECK(d[2].where == "Representation[2] (id \"a1\", Period 0, AdaptationSet 1): lang");   // its AdaptationSet's
+    }
+    SECTION("a segment missing from a SegmentList")
+    {
+        const dash::Mpd b = model_of_json(replaced(kJsonMpd, "{\"media\": \"a1/2.m4s\", \"mediaRange\": \"0-999\"},", ""));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        // The lengths, and the first segment that is another: not every one after it.
+        REQUIRE(d.size() == 3);
+        CHECK(d[0].where == "Representation[2] (id \"a1\", Period 0, AdaptationSet 1): segments");
+        CHECK(d[0].xml == "3");
+        CHECK(d[0].json == "2");
+        CHECK(d[1].where == "Representation[2] (id \"a1\", Period 0, AdaptationSet 1): segments[1]: uri");
+        CHECK(d[1].xml == "\"https://example.com/dash/media/a1/2.m4s\"");
+        CHECK(d[1].json == "\"https://example.com/dash/media/a1/3.m4s\"");
+        CHECK(d[2].where == "Representation[2] (id \"a1\", Period 0, AdaptationSet 1): segments[1]: range");
+        CHECK(d[2].xml == "1000 bytes from 0");
+        CHECK(d[2].json == "none");
+    }
+    SECTION("the last segment missing from a SegmentTimeline")
+    {
+        const dash::Mpd b = model_of_json(replaced(kJsonMpd, "\"r\": 2", "\"r\": 1"));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        // Both Representations of the AdaptationSet inherit the timeline; the two they share are the same.
+        REQUIRE(d.size() == 2);
+        CHECK(d[0].where == "Representation[0] (id \"v1\", Period 0, AdaptationSet 0): segments");
+        CHECK(d[0].xml == "3");
+        CHECK(d[0].json == "2");
+        CHECK(d[1].where == "Representation[1] (id \"v2\", Period 0, AdaptationSet 0): segments");
+    }
+    SECTION("a segment of another length, the lists as long as each other")
+    {
+        const dash::Mpd b = model_of_json(replaced(kJsonMpd, "{\"t\": 0, \"d\": 4000, \"r\": 2}",
+                                                   "{\"t\": 0, \"d\": 4000, \"r\": 1}, {\"d\": 3000}"));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        REQUIRE(d.size() == 4);   // the third segment's duration and seconds, in two Representations
+        CHECK(d[0].where == "Representation[0] (id \"v1\", Period 0, AdaptationSet 0): segments[2]: duration");
+        CHECK(d[0].xml == "4000");
+        CHECK(d[0].json == "3000");
+        CHECK(d[1].where == "Representation[0] (id \"v1\", Period 0, AdaptationSet 0): segments[2]: seconds");
+    }
+    SECTION("a Period that starts elsewhere")
+    {
+        const dash::Mpd b = model_of_json(replaced(kJsonMpd, "\"start\": \"PT12S\"", "\"start\": \"PT13S\""));
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        REQUIRE(d.size() == 2);
+        CHECK(d[0].where == "Period[1] (id \"p1\"): start");
+        CHECK(d[0].xml == "12");
+        CHECK(d[0].json == "13");
+        CHECK(d[1].where == "Period[1] (id \"p1\"): duration");   // to the presentation's end
+    }
+    SECTION("a Period missing")
+    {
+        const auto cut = kJsonMpd.find(",\n    {\n      \"id\": \"p1\"");
+        REQUIRE(cut != std::string::npos);
+        const dash::Mpd b = model_of_json(kJsonMpd.substr(0, cut) + "\n  ]\n}\n");
+        REQUIRE(b.periods.size() == 1);
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        const auto has = [&](std::string_view where, std::string_view xml, std::string_view json) {
+            for (const auto& x : d)
+                if (x.where == where && x.xml == xml && x.json == json) return true;
+            return false;
+        };
+        CHECK(has("MPD: Periods", "2", "1"));
+        CHECK(has("MPD: AdaptationSets", "3", "2"));
+        CHECK(has("MPD: Representations", "4", "3"));
+        // The first Period then lasts to the presentation's end in neither: its @duration says 12 s in both.
+        CHECK(d.size() == 3);
+    }
+    SECTION("a descriptor, an address and a byte range")
+    {
+        std::string json = replaced(kJsonMpd, "\"default_KID\": \"11111111", "\"default_KID\": \"99999999");
+        json = replaced(json, "\"indexRange\": \"800-1199\"", "\"indexRange\": \"800-1299\"");
+        json = replaced(json, "\"$value\": \"media/\"", "\"$value\": \"other/\"");
+        const dash::Mpd b = model_of_json(json);
+        const auto d = mpdjsoncli::compare(a, b);
+        INFO(diff_list(d));
+        const auto at = [&](std::string_view where) -> const mpdjsoncli::Difference* {
+            for (const auto& x : d)
+                if (x.where == where) return &x;
+            return nullptr;
+        };
+        const auto* kid = at("Representation[0] (id \"v1\", Period 0, AdaptationSet 0): protection[0]: value");
+        REQUIRE(kid);
+        CHECK(kid->json == "\"99999999-2222-3333-4444-555555555555\"");
+        const auto* index = at("Representation[3] (id \"v3\", Period 1, AdaptationSet 2): index_range");
+        REQUIRE(index);
+        CHECK(index->xml == "400 bytes from 800");
+        CHECK(index->json == "500 bytes from 800");
+        const auto* init = at("Representation[0] (id \"v1\", Period 0, AdaptationSet 0): init_uri");
+        REQUIRE(init);
+        CHECK(init->json == "\"https://example.com/dash/other/v1/init.mp4\"");
+        CHECK(at("Representation[2] (id \"a1\", Period 0, AdaptationSet 1): segments[0]: uri"));
+    }
+    SECTION("NaN equals NaN, and an absent value differs from a present one")
+    {
+        dash::Mpd x, y;
+        CHECK(mpdjsoncli::compare(x, y).empty());   // every duration NaN in both
+        y.duration = 20.0;
+        y.problems.push_back("a problem");
+        const auto d = mpdjsoncli::compare(x, y);
+        INFO(diff_list(d));
+        REQUIRE(d.size() == 2);
+        CHECK(d[0].where == "MPD: duration");
+        CHECK(d[0].xml == "nan");
+        CHECK(d[0].json == "20");
+        CHECK(d[1].where == "MPD: problems");
+        CHECK(d[1].xml == "0");
+        CHECK(d[1].json == "1");
+    }
+}
+
+TEST_CASE("mpdjsoncli::usage: 80 columns, both subcommands, the draft and the exit statuses", "[dash_json][mpdjson_cli]")
+{
+    const std::string u = mpdjsoncli::usage();
+    CHECK(u.starts_with("usage: mirage_mpdjson to-xml [-o FILE] <JSON MPD>\n"
+                        "       mirage_mpdjson check <XML MPD> <JSON MPD>\n\n"));
+    std::size_t from = 0;
+    while (from < u.size()) {
+        const std::size_t to = std::min(u.find('\n', from), u.size());
+        const std::string_view line(u.data() + from, to - from);
+        INFO(line);
+        CHECK(line.size() <= 80);
+        from = to + 1;
+    }
+    CHECK(u.ends_with("\n"));
+    CHECK(contains(u, "v0.9-cr (commit 3ea53ad)"));
+    CHECK(contains(u, "not guaranteed to validate against the XSD"));
+    CHECK(contains(u, "\n  -o FILE "));
+    CHECK(contains(u, "\n  --help\n"));
+    CHECK(contains(u, "exit status: 0 converted, or compared and the same; 1 compared, differences\nfound; 2 not"));
+    // --help prints it and ends well; no arguments print it as an error.
+    Ran r = run({ "--help" });
+    CHECK(r.status == 0);
+    CHECK(r.out == u);
+    CHECK(r.err.empty());
+    r = run({ "check", "-h" });
+    CHECK(r.status == 0);
+    CHECK(r.out == u);
+    r = run({});
+    CHECK(r.status == 2);
+    CHECK(r.out.empty());
+    CHECK(r.err == u);
+}
+
+TEST_CASE("mirage_mpdjson to-xml and check, on files", "[dash_json][mpdjson_cli]")
+{
+    const fs::path dir = testtemp::path("mpdjson_cli");
+    fs::create_directories(dir);
+    const std::string xml = (dir / "manifest.mpd").string();
+    const std::string json = (dir / "manifest.json").string();
+    write_file(xml, kXmlMpd);
+    write_file(json, kJsonMpd);
+
+    SECTION("to-xml writes the XML to standard output, or to a file")
+    {
+        const Ran r = run({ "to-xml", json });
+        INFO(r.err);
+        REQUIRE(r.status == 0);
+        CHECK(r.err.empty());   // no notes for this one
+        CHECK(r.out.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!-- Converted by mirage_mpdjson from a JSON MPD: "));
+        // The draft, and that the order is not the schema's.
+        CHECK(contains(r.out, "draft v0.9-cr (commit 3ea53ad)"));
+        CHECK(contains(r.out, "not guaranteed to validate against the XSD. -->\n<MPD xmlns="));
+        const dash::Mpd a = dash::parse_mpd(kXmlMpd, kBase);
+        const dash::Mpd b = dash::parse_mpd(r.out, kBase);
+        REQUIRE(b.ok);
+        CHECK(mpdjsoncli::compare(a, b).empty());
+
+        const std::string to = (dir / "out.xml").string();
+        const Ran f = run({ "to-xml", "-o", to, json });
+        REQUIRE(f.status == 0);
+        CHECK(f.out.empty());
+        CHECK(read_file(to) == r.out);
+        // The option after the input as well.
+        const std::string to2 = (dir / "out2.xml").string();
+        CHECK(run({ "to-xml", json, "-o", to2 }).status == 0);
+        CHECK(read_file(to2) == r.out);
+    }
+    SECTION("to-xml prints the conversion's notes on standard error")
+    {
+        const std::string noted = (dir / "noted.json").string();
+        write_file(noted, R"({"$ns": {"http://www.w3.org/1999/xlink": "xlink"}, "Period": [{"xlink": {"href": "p.json"}}]})");
+        const Ran r = run({ "to-xml", noted });
+        REQUIRE(r.status == 0);
+        CHECK(r.err == "mirage_mpdjson: conversion note, /Period/0/xlink: xlink:type=\"simple\" and xlink:show=\"embed\" added: "
+                       "fixed in the MPD schema\n");
+        // check prints them under the line that says what the second file is.
+        const std::string plain = (dir / "plain.mpd").string();
+        write_file(plain, "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">"
+                          "<Period xlink:href=\"p.json\"/></MPD>");
+        const Ran c = run({ "check", plain, noted });
+        INFO(c.out);
+        CHECK(c.status == 0);   // xlink:type and xlink:show are not in the model
+        CHECK(contains(c.out, "converted to XML in memory\n  conversion note, /Period/0/xlink: xlink:type=\"simple\" and "
+                              "xlink:show=\"embed\" added: fixed in the MPD schema\nXML:  static MPD, 1 Period, "));
+        CHECK(contains(r.out, "xlink:show=\"embed\""));
+    }
+    SECTION("to-xml: what is not converted ends with status 2")
+    {
+        Ran r = run({ "to-xml", xml });
+        CHECK(r.status == 2);
+        CHECK(r.out.empty());
+        CHECK(contains(r.err, "is not a JSON MPD"));
+        const std::string bad = (dir / "bad.json").string();
+        write_file(bad, R"({"Period": [{"id": null}]})");
+        r = run({ "to-xml", bad });
+        CHECK(r.status == 2);
+        CHECK(r.out.empty());
+        CHECK(r.err == "mirage_mpdjson: " + bad + ": /Period/0/id: null has no counterpart in the mapping\n");
+        r = run({ "to-xml", (dir / "absent.json").string() });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "cannot fetch"));
+        CHECK(run({ "to-xml" }).status == 2);
+        CHECK(run({ "to-xml", json, json }).status == 2);
+        CHECK(run({ "to-xml", "-o" }).status == 2);
+        r = run({ "to-xml", "--pretty", json });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "unknown option --pretty"));
+        r = run({ "to-json", xml });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "unknown subcommand to-json"));
+        CHECK(run({ "check", "-o", "x", xml, json }).status == 2);   // -o is to-xml's
+    }
+    SECTION("check: the same presentation")
+    {
+        const Ran r = run({ "check", xml, json });
+        INFO(r.out);
+        INFO(r.err);
+        CHECK(r.status == 0);
+        CHECK(r.err.empty());
+        CHECK(r.out == xml + "\n" + json + "\n"
+                       "the second is a JSON MPD (DASH-IF JSON Representation of DASH MPD, draft v0.9-cr), converted to XML "
+                       "in memory\n"
+                       "XML:  static MPD, 2 Periods, 3 AdaptationSets, 4 Representations, 9 segments\n"
+                       "JSON: static MPD, 2 Periods, 3 AdaptationSets, 4 Representations, 9 segments\n"
+                       "0 differences: the two describe the same presentation\n");
+    }
+    SECTION("check: differences are listed, with status 1")
+    {
+        const std::string other = (dir / "other.json").string();
+        write_file(other, replaced(replaced(kJsonMpd, "\"bandwidth\": 400000", "\"bandwidth\": 400001"),
+                                   "{\"media\": \"a1/3.m4s\"}", "{\"media\": \"a1/4.m4s\"}"));
+        const Ran r = run({ "check", xml, other });
+        INFO(r.out);
+        CHECK(r.status == 1);
+        CHECK(r.err.empty());
+        CHECK(contains(r.out, "\n2 differences\n"));
+        CHECK(contains(r.out, "\nDIFF  Representation[1] (id \"v2\", Period 0, AdaptationSet 0): bandwidth: 400000 (XML), "
+                              "400001 (JSON)\n"));
+        // Both are resolved against the XML MPD's address.
+        const std::string base = "\"" + (dir / "media").string();
+        CHECK(r.out.ends_with("DIFF  Representation[2] (id \"a1\", Period 0, AdaptationSet 1): segments[2]: uri: " + base
+                              + "/a1/3.m4s\" (XML), " + base + "/a1/4.m4s\" (JSON)\n"));
+    }
+    SECTION("check: a JSON MPD the parser makes nothing of is a difference, not an error")
+    {
+        const std::string empty = (dir / "empty.json").string();
+        write_file(empty, R"({"type": "static", "profiles": "urn:mpeg:dash:profile:isoff-live:2011", "minBufferTime": "PT2S"})");
+        const Ran r = run({ "check", xml, empty });
+        INFO(r.out);
+        CHECK(r.status == 1);
+        CHECK(contains(r.out, "\nJSON: not read as an MPD: no Period\n"));
+        CHECK(contains(r.out, "\nDIFF  MPD: ok: true (XML), false (JSON)\n"));
+        CHECK(contains(r.out, "\nDIFF  MPD: Periods: 2 (XML), 0 (JSON)\n"));
+    }
+    SECTION("check: what is not compared ends with status 2")
+    {
+        Ran r = run({ "check", json, xml });   // the wrong way round
+        CHECK(r.status == 2);
+        CHECK(r.out.empty());
+        CHECK(contains(r.err, "check takes the XML MPD first"));
+        r = run({ "check", xml, xml });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "is not a JSON MPD"));
+        const std::string bad = (dir / "bad2.json").string();
+        write_file(bad, "{\"Period\": [}");
+        r = run({ "check", xml, bad });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "line 1, column 13: not JSON: "));
+        const std::string none = (dir / "none.mpd").string();
+        write_file(none, "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\"/>");
+        r = run({ "check", none, json });
+        CHECK(r.status == 2);
+        CHECK(contains(r.err, "is not read as an MPD: "));
+        CHECK(contains(r.err, "no Period"));
+        CHECK(run({ "check", xml }).status == 2);
+        CHECK(run({ "check", xml, json, json }).status == 2);
+        CHECK(run({ "check", xml, (dir / "absent.json").string() }).status == 2);
+    }
 }

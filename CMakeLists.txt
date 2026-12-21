@@ -379,6 +379,31 @@ target_link_libraries(mirage_crosscheck PRIVATE
     pugixml
 )
 
+# mirage_mpdjson: the DASH-IF JSON representation of the MPD (DECISIONS.md
+# D-141): a JSON MPD written as XML (src/DashJson.h), and an XML MPD and a
+# JSON MPD compared as dash::parse_mpd reads them (src/MpdJsonCli.h). The
+# manifests only. Links FFmpeg (the requests) and pugixml.
+add_executable(mirage_mpdjson
+    tools/mirage_mpdjson.cpp
+    src/MpdJsonCli.cpp
+    src/DashJson.cpp
+    src/JsonRead.cpp
+    src/DashMpd.cpp
+    src/HlsConform.cpp
+    src/HlsConformProbe.cpp
+    src/HlsAlign.cpp
+    src/HlsMarkers.cpp
+    src/NetworkLogger.cpp
+    src/JsonText.cpp
+)
+
+target_include_directories(mirage_mpdjson PRIVATE src)
+
+target_link_libraries(mirage_mpdjson PRIVATE
+    PkgConfig::FFMPEG
+    pugixml
+)
+
 # ── Unit tests ────────────────────────────────────────────────────────────────
 
 include(CTest)
@@ -489,6 +514,7 @@ add_executable(mirage_tests
     src/DashConform.cpp
     src/DashConformProbe.cpp
     src/DashJson.cpp
+    src/MpdJsonCli.cpp
     src/CrossManifest.cpp
     src/DemuxRetry.cpp
     src/TrackGroups.cpp
