@@ -11,7 +11,7 @@ Mirage reads and writes the JSON representation of an MPEG-DASH MPD that the DAS
 
 ## What is built
 
-Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels.
+Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels. Of work package 3, the measurement of size and parse time, the method and a pilot run (its section below).
 
 - **`dashjson::to_xml`** (`src/DashJson.h`): the text of a JSON MPD to the text of an XML MPD, or an error with its place (the line and column of text that is not JSON, else a JSON Pointer to the value) and its reason, and notes for what was dropped or chosen. The JSON is read by the repository's reader (`src/JsonRead.h`, D-079); nothing was added to the build's dependencies. What it needs of the MPD schema is behind one interface, `dashjson::Model`, which has two implementations ("Two models").
 - **`dashjson::to_json`** (`src/DashJson.h`, `src/DashJsonFromXml.cpp`): the text of an XML MPD to the text of a JSON MPD, or an error with its place (the line and column of text that is not XML, else a path of element names such as `/MPD/Period[2]/@start`) and its reason, and notes. It reads the XML with pugixml into a tree with its namespaces resolved (`src/DashXmlTree.h`) and converts by the table: a value by the type of its attribute or element, an array where the schema lets more than one element stand, `$value` for the text of simple content, the namespaces hoisted to the root's `$ns`.
@@ -71,13 +71,20 @@ The record of one run is committed, `eval/json-mpd/vectors-2026-12-22-954f311/`.
 
 So D-141's point 2 holds for the readings below on the vectors of the tag: every well-formed vector converts and converts back without a change of content. The vectors have no case of most of what the list below says of other namespaces' content, and none that is meant to be refused; the unit tests' own texts cover those.
 
+### The measurement of size and parse time
+
+Work package 3 of D-141's order. `eval/json-mpd/run_parse.py` runs a harness, `mpd_parse_bench` (`tests/mpd_parse_bench.cpp`), over the same vectors: the bytes of the XML MPD and of the JSON MPD Mirage writes from it, indented and compact, plain and compressed with `gzip`; and the time pugixml takes to read the XML, `json::parse` to read the JSON, `dash::parse_mpd` to read the XML to Mirage's model, `to_xml` and `dash::parse_mpd` together to read the JSON to it, and `to_json` to convert. `eval/json-mpd/README.md` says how to run it, what a record holds and what it means; `docs/DECISIONS.md` P-107 has the choice of what is measured and what counts as the result, which is pending the owner's confirmation.
+
+- It is a measurement, on one machine, of two C++ parsers: pugixml, and the repository's own JSON reader, which was written to be correct and not to be fast. It says nothing of a browser's `JSON.parse` against its `DOMParser`, the case the draft has in mind where it motivates the JSON form by the cost of parsing.
+- One run is committed, `eval/json-mpd/parse-2026-12-22-b362cfd/`, and it is a pilot: it tries the method, on a machine that was not quiet and ran on its battery. Its numbers are in its `summary.json` and described in `eval/json-mpd/README.md`; they are not the result of the measurement, and none is repeated here. The definitive run is not made: MEASUREMENT PENDING.
+
 ## What is not built yet
 
 - **Checks of a JSON MPD against the schema**: that a value has the type the schema gives it, that an array stands where the schema has `maxOccurs` above 1, that a required property is present, that at most one alternative of an `xs:choice` is there, and validation against the draft's JSON Schema. `to_xml` writes what it is given.
 - **MPD Patch documents** in JSON.
 - **Remote element loading**: an `xlink:href` is written to the XML and not resolved.
 - **Playback.** The player does not open a JSON MPD. The inspector's DASH check runs through the same code as `mirage_dashcheck` and so converts a JSON MPD too; its panel and its exports do not say so yet.
-- **A measurement of parse time or size.** None is committed: MEASUREMENT PENDING.
+- **The result of the measurement of parse time and size.** The harness, the script and a pilot run are committed ("The measurement of size and parse time"); the definitive run waits for the owner's confirmation of P-107: MEASUREMENT PENDING.
 
 ## Where the text does not decide
 
@@ -278,3 +285,7 @@ New with work package 2:
 - **Whether XML that is not as the schema has it is converted or refused** (point 21): now it is converted, with a note, wherever the JSON converts back to it.
 - **The form of a double in the JSON** (point 19): the shortest, so `5.0` is written `5`.
 - **Whether the generated table may be committed** was already left to the owner in D-141; it is committed, with the script.
+
+New with work package 3:
+
+- **P-107**, the choice of what the measurement of size and parse time measures, how often, on which documents and what counts as its result, with the questions it lists as open: which of the two ways from a JSON MPD to the model is reported as Mirage's, whether the destruction of a result is timed, the scheduling class the harness asks for, the bounds of the size classes, the values of the repetition rule, and whether the definitive run needs mains power.

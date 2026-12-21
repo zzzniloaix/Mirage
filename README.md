@@ -165,7 +165,8 @@ Mirage/
 ├── tools/mirage_crosscheck.cpp — mirage_crosscheck, an HLS multivariant playlist against a DASH MPD (src/CrossManifest.*)
 ├── tools/mirage_mpdjson.cpp — mirage_mpdjson, a JSON MPD to XML, an XML MPD to JSON, and one against the other (src/DashJson*, src/DashXml*, src/MpdJsonCli.*)
 ├── tools/gen_dash_json_table.py — makes src/DashJsonModelTable.inc from the MPD XSD of the draft's tag (docs/JSON_MPD.md)
-├── tests/                 — mirage_tests (Catch2), and the HW-vs-SW snapshot check
+├── tests/                 — mirage_tests (Catch2), the HW-vs-SW snapshot check, and
+│                            mpd_parse_bench, the harness of eval/json-mpd/run_parse.py
 ├── third_party/glad/      — the OpenGL 4.1 core loader glad generated
 ├── docs/                  — the build, the decision log, the Phase 1 status
 ├── eval/                  — the evaluation's scripts and committed measurements
