@@ -6,9 +6,10 @@
 // against the decoded audio, @startWithSAP against the first picture of
 // every segment read, the timeline against the segments' earliest
 // presentation times and durations, and @segmentAlignment across each
-// AdaptationSet (src/DashConform.h, read by src/DashConformProbe.h). No
-// window, GL or ImGui. Prints a table and the findings; --json writes the
-// whole report.
+// AdaptationSet (src/DashConform.h, read by src/DashConformProbe.h). An MPD
+// that is a JSON MPD (the DASH-IF draft v0.9-cr, src/DashJson.h) is converted
+// to XML in memory first, and the report says so. No window, GL or ImGui.
+// Prints a table and the findings; --json writes the whole report.
 //
 // Exit codes:
 //   0 — checked, no error found (warnings and notes may be listed)
@@ -45,6 +46,7 @@ const char* kUsage =
     "AudioChannelConfiguration against the decoded audio, @startWithSAP against\n"
     "the first picture of the segments read, the timeline against their earliest\n"
     "presentation times and durations, @segmentAlignment across each AdaptationSet.\n"
+    "A JSON MPD (the DASH-IF draft v0.9-cr) is converted to XML in memory first.\n"
     "\n"
     "options:\n"
     "  --segments N|all        segments read in full per video Representation\n"
@@ -76,6 +78,13 @@ void print_report(const DashProbe::Result& r, bool quiet)
 {
     const dash::Mpd&    m   = r.mpd;
     const dash::Report& rep = r.report;
+    if (r.input.json) {
+        // Said with --quiet too: what was checked is the XML the JSON converts to.
+        std::printf("%s: %s\n", r.source.c_str(), dashjson::input_line().c_str());
+        if (!quiet)
+            for (const auto& n : r.input.notes)
+                std::printf("  conversion note, %s: %s\n", n.path.empty() ? "the root" : n.path.c_str(), n.what.c_str());
+    }
     if (!quiet) {
         int reads = 0, sized = 0, segs = 0;
         for (std::size_t i = 0; i < r.reads.size(); ++i) {
@@ -219,7 +228,7 @@ int main(int argc, char** argv)
     print_report(r, quiet);
     if (!json_path.empty()) {
         std::ofstream out(json_path, std::ios::binary);
-        out << dash::conformance_json(r.mpd, r.reads, r.report, r.source);
+        out << dashjson::with_input(dash::conformance_json(r.mpd, r.reads, r.report, r.source), r.input);
         if (!out) {
             std::fprintf(stderr, "mirage_dashcheck: cannot write %s\n", json_path.c_str());
             return 2;

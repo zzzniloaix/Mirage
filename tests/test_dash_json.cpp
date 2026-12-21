@@ -2,24 +2,30 @@
 // XML mapping on small texts written here, each thing refused with its place,
 // the notes, the detection, the place where a table of the schema plugs in;
 // then mirage_mpdjson's comparison of an XML MPD with a JSON MPD and its
-// command line (src/MpdJsonCli.h). No text here is the specification's.
+// command line (src/MpdJsonCli.h), and a JSON MPD through DashProbe, as
+// mirage_dashcheck reads one. No text here is the specification's.
 
 #include <catch2/catch_test_macros.hpp>
 
+#include "DashConformProbe.h"
 #include "DashJson.h"
 #include "DashMpd.h"
+#include "JsonRead.h"
 #include "MpdJsonCli.h"
 #include "TestTemp.h"
 
 #include <pugixml.hpp>
 
 #include <algorithm>
+#include <chrono>
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <utility>
 #include <vector>
 
@@ -1188,4 +1194,133 @@ TEST_CASE("mirage_mpdjson to-xml and check, on files", "[dash_json][mpdjson_cli]
         CHECK(run({ "check", xml, json, json }).status == 2);
         CHECK(run({ "check", xml, (dir / "absent.json").string() }).status == 2);
     }
+}
+
+TEST_CASE("dashjson::read_mpd_text and with_input: what the tools do with the MPD they fetch", "[dash_json]")
+{
+    const std::string report = "{\n  \"source\": \"x\",\n  \"findings\": [\n  ]\n}\n";
+
+    // An XML MPD: nothing changes, the text, the report or what is said.
+    std::string text = kXmlMpd;
+    dashjson::MpdInput in = dashjson::read_mpd_text(text);
+    CHECK_FALSE(in.json);
+    CHECK(in.ok());
+    CHECK(in.notes.empty());
+    CHECK(text == kXmlMpd);
+    CHECK(dashjson::with_input(report, in) == report);
+    // Nor for what is neither: the parser of MPDs says what it is not.
+    text = "#EXTM3U\n";
+    in = dashjson::read_mpd_text(text);
+    CHECK_FALSE(in.json);
+    CHECK(text == "#EXTM3U\n");
+
+    // A JSON MPD: the XML it converts to, and the report says so.
+    text = R"({"$ns": {"http://www.w3.org/1999/xlink": "xlink"}, "profiles": "urn:x", "minBufferTime": "PT1S",
+               "Period": [{"id": "p\"0", "xlink": {"href": "p.json"}}]})";
+    in = dashjson::read_mpd_text(text);
+    CHECK(in.json);
+    CHECK(in.ok());
+    REQUIRE(in.notes.size() == 1);
+    CHECK(text.starts_with("<?xml "));
+    CHECK(dash::parse_mpd(text, kBase).ok);
+    CHECK(dashjson::input_line()
+          == "a JSON MPD (DASH-IF JSON Representation of DASH MPD, draft v0.9-cr), converted to XML in memory");
+    const std::string with = dashjson::with_input(report, in);
+    json::Error err;
+    const std::optional<json::Value> doc = json::parse(with, err);
+    INFO(with);
+    INFO(json::error_text(err));
+    REQUIRE(doc);
+    CHECK(with.starts_with("{\n  \"source\": \"x\",\n  \"findings\": [\n  ],\n  \"mpd_input\": {"));
+    CHECK(with.ends_with("\n}\n"));
+    const json::Value* mi = doc->find("mpd_input");
+    REQUIRE(mi);
+    CHECK(*mi->find("format")->string() == "JSON MPD");
+    CHECK(*mi->find("specification")->string() == "DASH-IF JSON Representation of DASH MPD");
+    CHECK(*mi->find("draft")->string() == "v0.9-cr");
+    CHECK(*mi->find("commit")->string() == "3ea53ad");
+    CHECK(*mi->find("read")->string() == "converted to XML in memory");
+    const json::Value::Array* notes = mi->find("notes")->array();
+    REQUIRE(notes);
+    REQUIRE(notes->size() == 1);
+    CHECK(*(*notes)[0].find("path")->string() == "/Period/0/xlink");
+    CHECK(contains(*(*notes)[0].find("note")->string(), "xlink:type=\"simple\""));
+    // Without notes the member is one line.
+    in.notes.clear();
+    CHECK(dashjson::with_input(report, in).ends_with("\"read\": \"converted to XML in memory\", \"notes\": []}\n}\n"));
+    // A report in another form is left alone.
+    CHECK(dashjson::with_input("{}", in) == "{}");
+
+    // A JSON MPD that cannot be converted: the text stays, the error says where.
+    text = R"({"Period": [{"id": null}]})";
+    in = dashjson::read_mpd_text(text);
+    CHECK(in.json);
+    CHECK_FALSE(in.ok());
+    CHECK(in.error == "/Period/0/id: null has no counterpart in the mapping");
+    CHECK(text == R"({"Period": [{"id": null}]})");
+}
+
+TEST_CASE("DashProbe reads a JSON MPD by converting it, and says so", "[dash_json][probe]")
+{
+    const auto finished = [](DashProbe& probe) {
+        const auto t0 = std::chrono::steady_clock::now();
+        while (probe.running() && std::chrono::steady_clock::now() - t0 < std::chrono::seconds(60))
+            std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        return probe.state();
+    };
+    // Text Representations are listed and not read: no request is made.
+    const std::string xml = R"(<MPD xmlns="urn:mpeg:dash:schema:mpd:2011" type="static" profiles="urn:x" minBufferTime="PT2S"
+        mediaPresentationDuration="PT8S"><Period id="p0"><AdaptationSet contentType="text" mimeType="text/vtt" lang="en">
+        <Representation id="t1" bandwidth="1000"><BaseURL>subs/en.vtt</BaseURL></Representation>
+        </AdaptationSet></Period></MPD>)";
+    const std::string json = R"({"type": "static", "profiles": "urn:x", "minBufferTime": "PT2S",
+        "mediaPresentationDuration": "PT8S",
+        "Period": [{"id": "p0", "AdaptationSet": [{"contentType": "text", "mimeType": "text/vtt", "lang": "en",
+            "Representation": [{"id": "t1", "bandwidth": 1000, "BaseURL": [{"$value": "subs/en.vtt"}]}]}]}]})";
+    const std::string url = "https://example.invalid/dash/manifest.mpd";
+
+    DashProbe from_xml, from_json;
+    from_xml.start(url, xml, url, { .workers = 1 });
+    from_json.start(url, json, url, { .workers = 1 });
+    REQUIRE(finished(from_xml) == DashProbe::State::Done);
+    REQUIRE(finished(from_json) == DashProbe::State::Done);
+    const DashProbe::Result a = from_xml.result();
+    const DashProbe::Result b = from_json.result();
+    // An XML MPD is read as before, and nothing says JSON.
+    CHECK_FALSE(a.input.json);
+    CHECK(a.input.notes.empty());
+    // The JSON MPD: said, and the same model and the same report.
+    CHECK(b.input.json);
+    CHECK(b.input.ok());
+    REQUIRE(b.mpd.ok);
+    REQUIRE(b.mpd.reps.size() == 1);
+    CHECK(b.mpd.reps[0].segments.size() == 1);
+    CHECK(b.mpd.reps[0].segments[0].uri == "https://example.invalid/dash/subs/en.vtt");
+    dash::Mpd same_clock = b.mpd;
+    same_clock.now = a.mpd.now;   // each check reads its own clock
+    CHECK(mpdjsoncli::compare(a.mpd, same_clock).empty());
+    CHECK(a.report.errors == b.report.errors);
+    CHECK(a.report.warnings == b.report.warnings);
+    CHECK(a.report.findings.size() == b.report.findings.size());
+    const std::string ja = dashjson::with_input(dash::conformance_json(a.mpd, a.reads, a.report, a.source), a.input);
+    const std::string jb = dashjson::with_input(dash::conformance_json(b.mpd, b.reads, b.report, b.source), b.input);
+    CHECK(ja == dash::conformance_json(a.mpd, a.reads, a.report, a.source));
+    CHECK_FALSE(contains(ja, "mpd_input"));
+    CHECK(contains(jb, "\"mpd_input\": {\"format\": \"JSON MPD\""));
+    CHECK(jb.starts_with(ja.substr(0, ja.size() - 3)));   // the XML MPD's report, and one member more
+    json::Error err;
+    CHECK(json::parse(jb, err));
+
+    // A JSON MPD that cannot be converted: the check fails, saying which draft and where.
+    DashProbe bad;
+    bad.start(url, R"({"Period": [{"start": null}]})", url, { .workers = 1 });
+    REQUIRE(finished(bad) == DashProbe::State::Failed);
+    const DashProbe::Result r = bad.result();
+    CHECK(r.input.json);
+    CHECK(r.error == "the JSON MPD (draft v0.9-cr) cannot be converted: /Period/0/start: null has no counterpart in the mapping");
+    // And one the parser of MPDs makes nothing of fails as an XML MPD does.
+    DashProbe empty;
+    empty.start(url, R"({"type": "static"})", url, { .workers = 1 });
+    REQUIRE(finished(empty) == DashProbe::State::Failed);
+    CHECK(contains(empty.result().error, "no Period"));
 }

@@ -204,6 +204,7 @@ if(NOT MIRAGE_HEADLESS)
         src/DashMpd.cpp
         src/DashConform.cpp
         src/DashConformProbe.cpp
+        src/DashJson.cpp
         src/JsonText.cpp
         src/DemuxRetry.cpp
         src/PipelineState.cpp
@@ -336,12 +337,15 @@ target_link_libraries(mirage_hlscheck PRIVATE
 
 # mirage_dashcheck: the same check for an MPEG-DASH MPD (src/DashConform.h):
 # its Representations' declarations against their media, as a table,
-# findings and a JSON report. Links FFmpeg and pugixml.
+# findings and a JSON report. Links FFmpeg and pugixml. It reads a JSON MPD
+# too (src/DashJson.h, DECISIONS.md D-141), with the repository's JSON reader.
 add_executable(mirage_dashcheck
     tools/mirage_dashcheck.cpp
     src/DashMpd.cpp
     src/DashConform.cpp
     src/DashConformProbe.cpp
+    src/DashJson.cpp
+    src/JsonRead.cpp
     src/HlsConform.cpp
     src/HlsConformProbe.cpp
     src/HlsAlign.cpp
@@ -359,11 +363,13 @@ target_link_libraries(mirage_dashcheck PRIVATE
 
 # mirage_crosscheck: an HLS master playlist against a DASH MPD of the same
 # presentation (src/CrossManifest.h), the manifests only. Links FFmpeg (the
-# requests) and pugixml.
+# requests) and pugixml. It reads a JSON MPD too, as mirage_dashcheck does.
 add_executable(mirage_crosscheck
     tools/mirage_crosscheck.cpp
     src/CrossManifest.cpp
     src/DashMpd.cpp
+    src/DashJson.cpp
+    src/JsonRead.cpp
     src/HlsConform.cpp
     src/HlsConformProbe.cpp
     src/HlsAlign.cpp

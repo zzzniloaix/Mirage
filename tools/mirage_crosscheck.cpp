@@ -3,6 +3,8 @@
 // the segments both list and the times each gives them, Period starts
 // against discontinuities (src/CrossManifest.h). The manifests only: no
 // segment is requested, but a SegmentBase Representation's Segment Index.
+// An MPD that is a JSON MPD (the DASH-IF draft v0.9-cr, src/DashJson.h) is
+// converted to XML in memory first, and the report says so.
 //
 //   mirage_crosscheck [--json FILE] [--quiet] <master.m3u8> <manifest.mpd>
 //
@@ -12,6 +14,7 @@
 //   2 — not compared: usage, a manifest that cannot be fetched or parsed, live
 
 #include "CrossManifest.h"
+#include "DashJson.h"
 #include "HlsConform.h"
 #include "HlsConformProbe.h"
 #include "NetworkLogger.h"
@@ -42,7 +45,8 @@ const char* kUsage =
     "should last the same; segments both list should be at the same time in\n"
     "both, and where they are not the report names the segments one manifest\n"
     "lists and the other lacks; Period starts are set against discontinuities.\n"
-    "No media segment is requested. Live manifests are not compared.\n"
+    "No media segment is requested. Live manifests are not compared. An MPD that\n"
+    "is a JSON MPD (the DASH-IF draft v0.9-cr) is converted to XML in memory first.\n"
     "\n"
     "options:\n"
     "  --json FILE   write the report as JSON\n"
@@ -168,8 +172,16 @@ int main(int argc, char** argv)
         std::fprintf(stderr, "mirage_crosscheck: cannot fetch the MPD: %s\n", df.error.c_str());
         return 2;
     }
+    // A JSON MPD is read as the XML it converts to.
+    std::string mpd_text = df.body;
+    const dashjson::MpdInput mpd_input = dashjson::read_mpd_text(mpd_text);
+    if (!mpd_input.ok()) {
+        std::fprintf(stderr, "mirage_crosscheck: the JSON MPD (draft %s) cannot be converted: %s\n",
+                     std::string(dashjson::kDraftTag).c_str(), mpd_input.error.c_str());
+        return 2;
+    }
     const double now = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
-    dash::Mpd mpd = dash::parse_mpd(df.body, df.final_url.empty() ? dash_url : df.final_url, now);
+    dash::Mpd mpd = dash::parse_mpd(mpd_text, df.final_url.empty() ? dash_url : df.final_url, now);
     if (!mpd.ok) {
         std::fprintf(stderr, "mirage_crosscheck: %s is not an MPD\n", dash_url.c_str());
         return 2;
@@ -190,6 +202,13 @@ int main(int argc, char** argv)
     // ── The comparison ───────────────────────────────────────────────────────
     const xman::Report rep = xman::compare(in, mpd);
     std::printf("%s\n%s\n", hls_url.c_str(), dash_url.c_str());
+    if (mpd_input.json) {
+        // Said with --quiet too: what was compared is the XML the JSON converts to.
+        std::printf("the MPD: %s\n", dashjson::input_line().c_str());
+        if (!quiet)
+            for (const auto& n : mpd_input.notes)
+                std::printf("  conversion note, %s: %s\n", n.path.empty() ? "the root" : n.path.c_str(), n.what.c_str());
+    }
     std::printf("%zu HLS playlists, %zu DASH tracks in %zu Period%s: %zu paired\n", in.size(), rep.tracks.size(), mpd.periods.size(),
                 mpd.periods.size() == 1 ? "" : "s", rep.pairs.size());
     if (!quiet) {
@@ -213,7 +232,7 @@ int main(int argc, char** argv)
     }
     if (!json_path.empty()) {
         std::ofstream out(json_path, std::ios::binary);
-        out << xman::report_json(in, rep, hls_url, dash_url);
+        out << dashjson::with_input(xman::report_json(in, rep, hls_url, dash_url), mpd_input);
         if (!out) {
             std::fprintf(stderr, "mirage_crosscheck: cannot write %s\n", json_path.c_str());
             return 2;
