@@ -482,6 +482,7 @@ add_executable(mirage_tests
     tests/test_timeline_build.cpp
     tests/test_timeline_doc.cpp
     tests/test_json_read.cpp
+    tests/test_parse_bench.cpp
     tests/test_ladder_report_read.cpp
     tests/test_playlist_events.cpp
     tests/test_scte35.cpp
