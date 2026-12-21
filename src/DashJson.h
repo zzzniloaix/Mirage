@@ -1,22 +1,28 @@
 #pragma once
 
-// A JSON MPD read as an XML MPD (DECISIONS.md D-141): the DASH-IF document
-// "JSON Representation of DASH MPD", Community Review draft v0.9, as its text
+// The JSON MPD (DECISIONS.md D-141): the DASH-IF document "JSON
+// Representation of DASH MPD", Community Review draft v0.9, as its text
 // stands at tag v0.9-cr (commit 3ea53ad) of Dash-Industry-Forum/
 // dash-json-schema, and no other version. Written from that text; where the
 // text does not decide, docs/JSON_MPD.md lists the reading taken.
 //
-// This is the JSON to XML direction only, and what it writes is for
-// dash::parse_mpd (src/DashMpd.h), which reads elements by name wherever
-// they stand:
+// to_xml(), a JSON MPD as an XML MPD. What it asks of the MPD schema is
+// behind one interface, Model, with two implementations:
 //
-// - THE XML IS NOT GUARANTEED TO VALIDATE AGAINST THE MPD XSD. Child elements
-//   come out in the order of the JSON text's members, which the mapping leaves
-//   free, and the XSD wants them in the order of its xs:sequence. That order,
-//   and which names are attributes, elements or lists in which type, need a
-//   table made from the XSD: a later package (D-141, point 5). Until then the
-//   Model below is the draft's naming convention: a name with an upper-case
-//   initial is a child element, any other an attribute.
+// - naming_convention(), the default, which needs no table: a name with an
+//   upper-case initial is a child element, any other an attribute, and child
+//   elements come out in the order of the JSON text's members. What it
+//   writes is for dash::parse_mpd (src/DashMpd.h), which reads elements by
+//   name wherever they stand; IT IS NOT GUARANTEED TO VALIDATE AGAINST THE
+//   MPD XSD, which wants them in the order of its xs:sequence. This is what
+//   mirage_dashcheck and mirage_crosscheck read a JSON MPD with
+//   (read_mpd_text() below).
+// - schema_model() (src/DashJsonModel.h), the table generated from the XSD
+//   of the tag: attribute or element as the schema declares it, and child
+//   elements in the order of the content model, so that the JSON of an
+//   XSD-valid MPD comes back XSD-valid.
+//
+// to_xml():
 // - What is converted: a property with a primitive value to an attribute, or
 //   to a text-only child element where its name says so; an object to a child
 //   element; an array to one child element per item, or, where its items are
@@ -36,16 +42,20 @@
 //   not a registry as the draft describes one; a prefix bound to two
 //   namespaces; a prefix that is "$ns", "$value", "xmlns", or names a DASH
 //   property (as far as the Model knows the DASH names: without a table, where
-//   the value under the prefix key is not an object); the DASH namespace
-//   declared in "$ns"; an "xlink" key without the XLink namespace in "$ns";
-//   an xlink:type or xlink:show other than the fixed value.
+//   the value under the prefix key is not an object; with it, where the
+//   element's type has a property of that name, unless that is an attribute
+//   and the value a primitive, which is then the attribute); a defaultNs
+//   prefix that is a DASH name of any type (with the table); the DASH
+//   namespace declared in "$ns"; an "xlink" key without the XLink namespace in
+//   "$ns"; an xlink:type or xlink:show other than the fixed value.
 // - What is dropped or chosen is said in a note: a "$ns" below the root and
 //   an unknown member of a "$ns" entry (ignored), the fixed XLink attributes
 //   added, a name taken as an element or an attribute against the look of its
 //   value.
 //
 // No FFmpeg, no pugixml; the JSON is read by json::parse (src/JsonRead.h).
-// Unit-tested in tests/test_dash_json.cpp.
+// Unit-tested in tests/test_dash_json.cpp, and with the table in
+// tests/test_dash_json_schema.cpp.
 
 #include <cstdint>
 #include <string>
@@ -66,9 +76,8 @@ inline constexpr std::string_view kXlinkNamespace = "http://www.w3.org/1999/xlin
 bool looks_like_json(std::string_view text);
 
 // What decides, for a property of an element of the DASH namespace, whether
-// it is an attribute or a child element, and where a child element goes: the
-// place for a table made from the MPD XSD. to_xml() asks nothing else about
-// the schema.
+// it is an attribute or a child element, and where a child element goes.
+// to_xml() asks nothing else about the schema.
 class Model {
 public:
     virtual ~Model() = default;
@@ -97,6 +106,10 @@ public:
     // of type `parent`? A namespace prefix must not be one (the draft's "No
     // Prefix Collision with Reserved or DASH Keys").
     virtual bool dash_name(Type parent, std::string_view name) const = 0;
+    // Is `name` an attribute or a child element of any type of the schema?
+    // The name of a defaultNs element must not be one ("Constraints on
+    // defaultNs Usage"). A model without the schema's names knows none.
+    virtual bool any_dash_name(std::string_view) const { return false; }
     // Where the elements of other namespaces go among the child elements of
     // an element of type `parent` (its xs:any), as Property::order.
     virtual int extension_order(Type parent) const = 0;
@@ -105,7 +118,7 @@ public:
     virtual bool xlink_fixed(Type element, std::string_view local) const = 0;
 };
 
-// The model without a table, which is all this package has: the draft's
+// The model without a table: the draft's
 // naming convention ("attributes are lower camelCase; elements are
 // UpperCamelCase"). A primitive value under a name with an upper-case
 // initial is a text-only child element, under any other name an attribute;
@@ -132,7 +145,8 @@ struct Converted {
 // "the root: ..." for the root.
 std::string error_text(const Converted& c);
 
-// The XML MPD of the JSON MPD `json_text`.
+// The XML MPD of the JSON MPD `json_text`. With schema_model()
+// (src/DashJsonModel.h) as the Model, in the MPD schema's order.
 Converted to_xml(std::string_view json_text, const Model& model = naming_convention());
 
 // ── For the tools that read an MPD ───────────────────────────────────────────

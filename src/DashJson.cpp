@@ -1,5 +1,6 @@
 #include "DashJson.h"
 
+#include "DashXmlText.h"
 #include "JsonRead.h"
 #include "JsonText.h"
 
@@ -39,8 +40,10 @@ public:
 
 // ── XML text ─────────────────────────────────────────────────────────────────
 
-// An XML name without a colon, as far as ASCII goes: a letter or '_', then
-// letters, digits, '_', '-' and '.'; a byte of a UTF-8 sequence passes.
+} // namespace
+
+namespace detail {
+
 bool xml_name(std::string_view s)
 {
     if (s.empty()) return false;
@@ -53,9 +56,7 @@ bool xml_name(std::string_view s)
     return true;
 }
 
-// Can XML 1.0 hold every character of `s` (valid UTF-8, as json::parse
-// reads strings)? Not the control characters but tab, LF and CR, nor U+FFFE
-// and U+FFFF.
+// (Valid UTF-8 here: json::parse reads no other string.)
 bool xml_chars(std::string_view s)
 {
     for (std::size_t i = 0; i < s.size(); ++i) {
@@ -67,6 +68,13 @@ bool xml_chars(std::string_view s)
     }
     return true;
 }
+
+} // namespace detail
+
+namespace {
+
+using detail::xml_chars;
+using detail::xml_name;
 
 void escape(std::string& out, std::string_view s, bool attribute)
 {
@@ -347,6 +355,10 @@ private:
                 return fail(std::format("the prefix xml and the namespace {} belong to each other alone", kXmlNamespace));
             if (const Namespace* other = space(n.prefix))
                 return fail(std::format("the prefix {} is bound to two namespaces, {} and {}", n.prefix, other->uri, uri));
+            // "The synthetic prefix (the element's local name) SHALL NOT
+            // collide with any DASH element name, DASH attribute name".
+            if (n.default_ns && model_.any_dash_name(n.prefix))
+                return fail(std::format("the defaultNs prefix {} is the name of a DASH attribute or element", n.prefix));
             n.attribute_only = uri == kXlinkNamespace || uri == kXsiNamespace || uri == kXmlNamespace;
             spaces_.push_back(std::move(n));
         }
@@ -368,14 +380,21 @@ private:
                 continue;
             }
             if (val.is_null()) return fail(std::string(kNull));
+            const bool prim = primitive(val);
             if (const Namespace* ns = space(key)) {
-                if (model_.dash_name(type, key))
+                // A prefix must not be a DASH name "at the same object level
+                // where the prefix key would appear". Where it is one, the
+                // key is the DASH property if that is an attribute and the
+                // value can be one; anything else could be either.
+                const bool dash = model_.dash_name(type, key);
+                if (dash && !(prim && model_.property(type, key, prim).kind == Model::Kind::Attribute))
                     return fail(std::format("the namespace prefix {} is also the name of a DASH property of this element", key));
-                if (!extension(*ns, val, node, type, true)) return false;
-                continue;
+                if (!dash) {
+                    if (!extension(*ns, val, node, type, true)) return false;
+                    continue;
+                }
             }
             if (!name_ok(key)) return false;
-            const bool prim = primitive(val);
             const Model::Property p = model_.property(type, key, prim);
             if (p.kind == Model::Kind::Attribute) {
                 if (!prim)
