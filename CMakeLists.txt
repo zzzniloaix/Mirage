@@ -595,6 +595,37 @@ target_compile_definitions(mirage_tests PRIVATE
 )
 add_dependencies(mirage_tests mirage_vmaf)
 
+# mpd_parse_bench: the harness of eval/json-mpd/run_parse.py, which measures
+# the sizes and the parse times of the XML and the JSON form of the same MPDs
+# (DECISIONS.md P-107). No tool of Mirage's: its source is beside the tests',
+# as snapshot_diff's is, and it is built in every configuration, the headless
+# one included. mirage_mpdjson's sources without its main(); its repetition
+# rule (tests/ParseBench.h) is unit-tested in tests/test_parse_bench.cpp.
+add_executable(mpd_parse_bench
+    tests/mpd_parse_bench.cpp
+    src/MpdJsonCli.cpp
+    src/DashJson.cpp
+    src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
+    src/JsonRead.cpp
+    src/DashMpd.cpp
+    src/HlsConform.cpp
+    src/HlsConformProbe.cpp
+    src/HlsAlign.cpp
+    src/HlsMarkers.cpp
+    src/NetworkLogger.cpp
+    src/JsonText.cpp
+)
+
+target_include_directories(mpd_parse_bench PRIVATE src tests)
+
+target_link_libraries(mpd_parse_bench PRIVATE
+    PkgConfig::FFMPEG
+    pugixml
+)
+
 # The player's HW-vs-SW snapshot check, not in the headless configuration.
 if(NOT MIRAGE_HEADLESS)
     # Small standalone: pixel-diff two PNGs via stb_image, used by
