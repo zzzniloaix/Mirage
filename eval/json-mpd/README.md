@@ -43,3 +43,39 @@ The columns of `vectors.tsv`:
 - `model`: `same`, `differs` or `not compared`; `model_differences`: the fields that differ; `model_alignment`: those of them that are `segment_alignment` or `subsegment_alignment`.
 - `json_fixpoint`: step 6. `xsd_input`, `xsd_round_trip`: step 7. `expected_json`: step 8, `none` where the tag commits no JSON for the vector.
 - `detail`: why a step was refused or not compared.
+
+## The run of 2026-12-22: `vectors-2026-12-22-954f311/`
+
+`mirage_mpdjson` of commit `954f311`, the `macos-headless` build, on macOS 26.6.2 with the system's `xmllint` (libxml2 2.9.13); the clone was made by the run (`environment.txt`). Every number below is of `summary.json`, and `vectors.tsv` has the row behind it.
+
+- **415 vectors**, 251 of `dash-if/`, 118 of `dash-js/`, 41 of `iso-23009-1/` and 5 of `misc/`. 412 are well-formed XML. The other 3 are refused by `to-json` as not XML, the same 3 that `xmllint` refuses: two hold an error message of a server and no document, one has a start tag that is not closed.
+- **All 412 convert to JSON, and all 412 JSON MPDs convert back.** No vector is refused for a namespace pattern, and none has a difference outside the classes below (`other`: 0).
+- **The structure of what comes back, a class a vector:**
+
+  | Class | Vectors |
+  |---|---|
+  | `identical`: nothing differs, nothing is written differently | 197 |
+  | `mandated`: only what the mapping does itself | 183 |
+  | `lexical`: besides, values equal by type and written differently | 14 |
+  | `ordering`: besides, sibling elements in another order | 18 |
+  | `other` | 0 |
+
+- **What differs, by class** (a vector may show several):
+
+  | What | Vectors | Occurrences |
+  |---|---|---|
+  | an attribute of the XML Schema Instance namespace dropped | 195 | 195 |
+  | `xlink:type` or `xlink:show` added with its fixed value | 20 | 40 |
+  | sibling elements of different names in another order | 18 | 346 |
+  | equal by type: a boolean written `0` or `1` | 9 | 149 |
+  | equal by type: a number in another form | 5 | 6 |
+  | equal by type: white space the type's facet collapses | 6 | 15 |
+
+- **Order.** All 18 vectors whose elements come back in another order are not valid against the MPD XSD as they stand. 9 of them are valid once they have come back, in the schema's order; the other 9 also have attributes their type does not declare, and stay invalid.
+- **XSD validation.** 390 of the 412 are valid against `schemas/xsd/DASH-MPD.xsd` of the tag, and **all 390 are valid when they have come back**. Of the 22 that are not valid, 9 are valid when they have come back (those of the paragraph above) and 13 are not.
+- **The JSON of what came back** is the first JSON for 392 vectors. The 20 for which it is not are the 20 to which `to-xml` added the fixed XLink attributes, which the second JSON then holds.
+- **The model** (`check --compare model`) is the same for 403 vectors and differs for 9, in 149 fields, every one of them `segment_alignment` with `"0"` in the XML MPD and `"false"` in what came back (`model.tsv`): the vectors write `segmentAlignment="0"`, the JSON holds the boolean `false`, and `dash::parse_mpd` keeps the attribute as text (`docs/JSON_MPD.md`, its last section). These are the same 149 booleans the structural comparison counts as equal by type.
+- **The one JSON the tag commits**, `misc/livesim_very_large.mpd.json`, is equal to Mirage's JSON of `misc/livesim_very_large.mpd` as parsed JSON.
+- **Notes** (`notes.tsv`). `to-json` wrote 69 notes for 13 vectors: 66 for an attribute its element's type does not declare (11 vectors), 2 for `INF` where the type is `xs:double` (1 vector), 1 for a value of an `xs:unsignedLong` attribute that is not an integer (1 vector). `to-xml` wrote 20, one for each vector it added the fixed XLink attributes to.
+
+What the run does not show: the vectors have no case of most of what `docs/JSON_MPD.md` lists as undecided for the content of other namespaces, and none that is meant to be refused; those are covered by the unit tests' own texts only (`tests/test_dash_json_from_xml.cpp`). The JSON was not validated against the draft's JSON Schema: Mirage has no JSON Schema validator. No time and no size was measured.
