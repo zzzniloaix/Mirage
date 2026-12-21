@@ -1,5 +1,7 @@
 # eval/json-mpd/
 
+Two scripts over the test vectors of one draft. `run_vectors.py`: does the conversion give a document back? `run_parse.py`, further down: how large are the two forms of an MPD, and how long do Mirage's two parsers take on them?
+
 Does Mirage's conversion between an XML MPD and its JSON representation give a document back? `mirage_mpdjson` (`docs/JSON_MPD.md`, `docs/DECISIONS.md` D-141) over every test vector of the one draft it implements: "JSON Representation of DASH MPD", DASH-IF Community Review draft v0.9, tag `v0.9-cr`, commit `3ea53ad` of `Dash-Industry-Forum/dash-json-schema`.
 
 The vectors, the MPD XSD and the JSON Schemas of that repository are not committed here (D-141, point 4). The script fetches the tag into a directory outside this repository; a record names each vector by its path and its SHA-256 and holds no file of that repository and none converted from one.
@@ -78,4 +80,131 @@ The columns of `vectors.tsv`:
 - **The one JSON the tag commits**, `misc/livesim_very_large.mpd.json`, is equal to Mirage's JSON of `misc/livesim_very_large.mpd` as parsed JSON.
 - **Notes** (`notes.tsv`). `to-json` wrote 69 notes for 13 vectors: 66 for an attribute its element's type does not declare (11 vectors), 2 for `INF` where the type is `xs:double` (1 vector), 1 for a value of an `xs:unsignedLong` attribute that is not an integer (1 vector). `to-xml` wrote 20, one for each vector it added the fixed XLink attributes to.
 
-What the run does not show: the vectors have no case of most of what `docs/JSON_MPD.md` lists as undecided for the content of other namespaces, and none that is meant to be refused; those are covered by the unit tests' own texts only (`tests/test_dash_json_from_xml.cpp`). The JSON was not validated against the draft's JSON Schema: Mirage has no JSON Schema validator. No time and no size was measured.
+What the run does not show: the vectors have no case of most of what `docs/JSON_MPD.md` lists as undecided for the content of other namespaces, and none that is meant to be refused; those are covered by the unit tests' own texts only (`tests/test_dash_json_from_xml.cpp`). The JSON was not validated against the draft's JSON Schema: Mirage has no JSON Schema validator. That run measured no time and no size; `run_parse.py` does.
+
+## The second script: `run_parse.py`
+
+How large are the XML and the JSON form of the same MPD, and how long do Mirage's two parsers take on them? `docs/DECISIONS.md` P-107 has the choice of what is measured; it is pending the owner's confirmation.
+
+```
+python3 -I eval/json-mpd/run_parse.py --harness build/macos-headless/mpd_parse_bench \
+    --cache <a directory outside the repository> --out eval/json-mpd/<run directory> \
+    --kind pilot|definitive --machine "<what else was running on the machine>"
+```
+
+- The harness is `mpd_parse_bench` (`tests/mpd_parse_bench.cpp`), which the build makes beside the tests; it is no tool of Mirage's, and `mirage_mpdjson` is as it was. `--cache` and `--clone` are those of `run_vectors.py`, whose functions fetch and verify the clone. The script stops unless the working tree is clean (`--allow-dirty` for a trial).
+- `--kind` and `--machine` go into the record as given. A timing depends on what else the machine was doing, and the script cannot know that: the operator states it, in plain words. The script lists no other program.
+- What it does:
+  1. holds every `.mpd` of the clone against the record `vectors-2026-12-22-954f311/vectors.tsv`: the same SHA-256, the same size, the same ones well-formed;
+  2. runs the harness once without timing over the well-formed vectors: the size of the XML, of the JSON as `to_json` writes it (indented) and of the compact JSON, and the two JSON texts in a temporary directory; compresses the three texts of each vector with the system's `gzip` at its default level (`gzip -n -c`). The build links no zlib, so the harness compresses nothing itself;
+  3. stops unless the model `dash::parse_mpd` reads from the JSON MPD, by either model of `to_xml`, is the one it reads from the XML MPD, but for the nine vectors and the `segment_alignment` fields that record lists;
+  4. notes the load averages and the power source, runs the harness once more with timing and nothing beside it, and notes them again;
+  5. writes the run directory. The temporary directory is removed: the record holds no file of the specification's repository and none converted from one.
+
+### What is timed
+
+Six operations on each vector, in one process and one thread, read from `std::chrono::steady_clock`:
+
+| Operation | What it is |
+|---|---|
+| `xml_tree` | pugixml reads the XML text into its tree (`xml_document::load_buffer`, the default options, as `dash::parse_mpd` calls it) |
+| `json_tree` | `json::parse` reads the compact JSON text into its tree (`src/JsonRead.h`, as `dashjson::to_xml` calls it) |
+| `xml_model` | `dash::parse_mpd` on the XML text: Mirage's model of the MPD |
+| `json_model_convention` | `dashjson::to_xml` on the compact JSON text by the naming convention, then `dash::parse_mpd`: how `mirage_dashcheck` and `mirage_crosscheck` read a JSON MPD |
+| `json_model_table` | the same by the table of the MPD schema: how `mirage_mpdjson check` reads one |
+| `xml_to_json` | `dashjson::to_json` on the XML text, compact |
+
+- **The repetition rule** (`tests/ParseBench.h`; the values are `RULE` at the head of the script). An operation is repeated in batches, with one reading of the clock before a batch and one after. A batch starts at one repetition and is doubled until it takes 50 microseconds, so that the clock's step is small against what is timed; for an operation longer than that a batch is one repetition. Three batches are run and not counted, and neither are the sizing's. Batches are then counted until there are 30 and they took 0.1 s together.
+- **The statistics** of a vector and an operation: the minimum and the median, over the counted batches, of a batch's time divided by its repetitions. With more than one repetition in a batch they are statistics of means.
+- **What is in the timed region**: the making of the result. The results of a batch are destroyed after the clock is read, before the next batch. What an operation makes and drops on its way is inside: the pugixml document in `dash::parse_mpd`, the JSON tree and the XML text in the two `json_model` operations. Nothing is subtracted for the readings of the clock.
+- A dynamic MPD's segments are listed at a fixed clock (`NOW` in the script), so that every run lists the same ones.
+- On macOS the harness asks for the user-interactive quality-of-service class for its thread. It chooses no core.
+
+### What a run directory holds
+
+| File | Contents |
+|---|---|
+| `environment.txt` | the date and the command; the kind of run and the operator's statement of what else was running; Mirage's commit and whether its tree was clean; the harness's SHA-256, its build type, the compiler and the flags the harness and pugixml were compiled with; what the harness says of itself (`--describe`: pugixml's version, the clock and its smallest step); the rule as given; when the timed pass ran and how long; the machine's model, cores and memory, macOS; the load averages, the power source and what `pmset` says of power and heat, before and after the timed pass; the vectors' repository, tag and commit; `xmllint`, `gzip`, Python and git |
+| `vectors.tsv` | a row a vector: path, SHA-256, the XML's size and its size class, the five other sizes, the model check, and for each operation the minimum, the median, the batch's size, the batches and the repetitions counted |
+| `summary.json` | of all vectors and of each size class: the totals of bytes per form and the ratio of the totals; the distribution over the vectors (minimum, quartiles, maximum) of each vector's JSON-to-XML ratio of size and of time; the sum of the times per operation; how far a vector's median is above its minimum; the repetitions counted |
+
+- The columns of `vectors.tsv`: `xml_bytes`, `json_indented_bytes`, `json_compact_bytes` and the three with `_gzip`; `model_read` (`dash::parse_mpd` reads the XML as an MPD); `model_convention_differences`, `model_convention_alignment`, `model_table_differences`, `model_table_alignment` (the fields in which the model of the JSON MPD differs, and those of them that are alignment fields); and `<operation>_min_ns`, `_median_ns`, `_batch`, `_batches`, `_repetitions`.
+- The size classes are of the XML: `under_4KiB`, `4KiB_to_64KiB`, `64KiB_to_1MiB`, `1MiB_and_over`.
+- In `summary.json`, `of_minima` and `of_medians` say which of a vector's two statistics a sum or a ratio is made of. The time ratios are `json_tree/xml_tree`, `json_model_convention/xml_model` and `json_model_table/xml_model`; the size ratios are the indented and the compact JSON against the XML, plain and compressed. The quartiles are by linear interpolation between the closest ranks.
+
+### What a record means, and what it does not
+
+- It is a measurement on one machine of two C++ parsers: pugixml on the XML, and the repository's own `json::parse` on the JSON. **It says nothing about a browser**, where the comparison would be `JSON.parse` against `DOMParser`; that is the case the draft has in mind when it motivates the JSON form by the cost of parsing, and it is not measured here.
+- **The repository's JSON reader was written to be correct, not to be fast** (`src/JsonRead.h`, D-079): it keeps every object's members in order, checks every string's UTF-8 and refuses a key given twice. pugixml is a library that names speed among its aims. A ratio of the two is a ratio of these two programs, not of the two formats.
+- The JSON is the one Mirage writes from the XML, compact for the timings. Another writer's JSON of the same MPD may be laid out differently.
+- The `json_model` operations are the way Mirage reads a JSON MPD today, through XML: they hold `to_xml` and then everything `xml_model` holds. A reader that went from the JSON tree to the model would be another program, and none is built.
+- The vectors are the draft's test vectors: many small examples, a few large documents. They are not a sample of the MPDs any service delivers.
+- Times are of a warm process that repeats one operation. They are not the time a player takes to load a manifest.
+
+## The pilot of 2026-12-22: `parse-2026-12-22-b362cfd/`
+
+**A pilot: it tries the method of P-107, and its numbers are not the result of the measurement.** The record says so itself (`environment.txt`, and `kind` in `summary.json`).
+
+- **How it was made** (`environment.txt`): `mpd_parse_bench` of commit `b362cfd`, the `macos-headless` build (Release, `-O3 -DNDEBUG`), from a clean working tree, on a Mac15,7 (Apple M3 Pro, 6 performance and 6 efficiency cores) with macOS 26.6.2, with an existing clone given with `--clone` and verified. The timed pass took 290.3 s.
+- **The machine was not quiet.** Other background work of the same project was running on it that night, in other sessions; the record has the operator's statement and no list of programs. The load averages were 7.35, 6.70 and 7.46 before the timed pass and 4.53, 5.32 and 6.61 after it. The machine ran on its battery, at 17% before and 16% after. A definitive run is made with nothing else running, after the owner has confirmed P-107.
+- A first run, made from the same commit a few minutes earlier, is not committed, and how the two compare is in no file of the repository.
+
+Every number below is of `summary.json` unless another file is named; `vectors.tsv` has the row behind it.
+
+- **The vectors**: 412 of the 415 are well-formed and measured, 274 with an XML under 4 KiB, 130 from 4 KiB to under 64 KiB, 7 from 64 KiB to under 1 MiB and 1 above. That one, `misc/livesim_very_large.mpd`, is 6307562 of the 9396277 bytes of XML, which is why the totals below say little of the other 411.
+- **The check of the models** passed: the model read from the JSON MPD is the one read from the XML MPD for all but 9 vectors, which differ in alignment fields only, as the record of `run_vectors.py` has them.
+- **Sizes, the totals:**
+
+  | Form | Bytes, all vectors | Compressed |
+  |---|---|---|
+  | the XML | 9396277 | 680537 |
+  | the JSON, indented | 15707342 | 775482 |
+  | the JSON, compact | 7500329 | 589574 |
+
+- **Sizes, each vector's ratio**, with the ratio of the totals beside its distribution over the 412 vectors:
+
+  | Ratio of bytes | Of the totals | Minimum | First quartile | Median | Third quartile | Maximum |
+  |---|---|---|---|---|---|---|
+  | indented JSON to XML | 1.6717 | 0.8698 | 1.3904 | 1.5261 | 1.6296 | 2.7549 |
+  | compact JSON to XML | 0.7982 | 0.5363 | 0.7764 | 0.8361 | 0.8705 | 0.9425 |
+  | indented JSON to XML, both compressed | 1.1395 | 0.6287 | 0.9561 | 0.9875 | 1.0196 | 1.561 |
+  | compact JSON to XML, both compressed | 0.8663 | 0.5032 | 0.8142 | 0.8535 | 0.8706 | 0.9565 |
+
+  and its median in each size class (with the number of vectors):
+
+  | Median ratio of bytes | under 4 KiB (274) | 4 KiB to under 64 KiB (130) | 64 KiB to under 1 MiB (7) | 1 MiB and over (1) |
+  |---|---|---|---|---|
+  | indented JSON to XML | 1.4921 | 1.6442 | 1.5414 | 1.7227 |
+  | compact JSON to XML | 0.822 | 0.8781 | 0.6939 | 0.7876 |
+  | indented JSON to XML, both compressed | 0.9845 | 1.0186 | 1.5355 | 1.4195 |
+  | compact JSON to XML, both compressed | 0.8509 | 0.8594 | 0.8486 | 0.9164 |
+
+- **Times, each vector's ratio of the two operations' minima**, over all vectors and in each size class:
+
+  | Ratio of times | Vectors | Minimum | First quartile | Median | Third quartile | Maximum |
+  |---|---|---|---|---|---|---|
+  | `json_tree` to `xml_tree`, all | 412 | 2.8321 | 3.6517 | 3.7516 | 3.8982 | 4.6276 |
+  | under 4 KiB | 274 | 2.8321 | 3.6671 | 3.7634 | 3.9073 | 4.6276 |
+  | 4 KiB to under 64 KiB | 130 | 3.1473 | 3.6336 | 3.7484 | 3.8928 | 4.2417 |
+  | 64 KiB to under 1 MiB | 7 | 2.9453 | 3.1197 | 3.2486 | 3.3063 | 3.4071 |
+  | 1 MiB and over | 1 | 3.4032 | 3.4032 | 3.4032 | 3.4032 | 3.4032 |
+  | `json_model_convention` to `xml_model`, all | 412 | 0.9812 | 1.0761 | 1.4322 | 2.3646 | 9.6624 |
+  | under 4 KiB | 274 | 0.9812 | 1.0922 | 1.5425 | 2.5899 | 9.6624 |
+  | 4 KiB to under 64 KiB | 130 | 1.003 | 1.0706 | 1.1078 | 1.6229 | 3.3365 |
+  | 64 KiB to under 1 MiB | 7 | 1.3988 | 1.6201 | 1.6864 | 1.7248 | 1.9043 |
+  | 1 MiB and over | 1 | 1.2534 | 1.2534 | 1.2534 | 1.2534 | 1.2534 |
+  | `json_model_table` to `xml_model`, all | 412 | 0.971 | 1.0744 | 1.4579 | 2.4254 | 10.0824 |
+  | under 4 KiB | 274 | 0.971 | 1.0914 | 1.5821 | 2.6519 | 10.0824 |
+  | 4 KiB to under 64 KiB | 130 | 0.9987 | 1.0677 | 1.1115 | 1.6474 | 3.4039 |
+  | 64 KiB to under 1 MiB | 7 | 1.3953 | 1.7053 | 1.7202 | 1.7611 | 1.9446 |
+  | 1 MiB and over | 1 | 1.2645 | 1.2645 | 1.2645 | 1.2645 | 1.2645 |
+
+  The ratios of the medians are in `summary.json` beside them (`of_medians`).
+- **What the model operations hold.** `dash::parse_mpd` does more than read the text: it lists every segment of every Representation. The sum over the vectors of the minima is 4.7 ms for `xml_tree` and 340.3 ms for `xml_model`; 16.3 ms for `json_tree`, 403.3 ms for `json_model_convention` and 405.5 ms for `json_model_table`; 199.3 ms for `xml_to_json` (`time_ns_sum_over_vectors`). The record does not separate what the rest of `xml_model` is, nor the part of `to_xml` in the two `json_model` operations. Two rows of `vectors.tsv` show the two ends of their ratios:
+  - `iso-23009-1/example_G30-2.mpd`, 1218 bytes: 619.1 ns for `xml_tree`, 1065916 ns for `xml_model`, and the lowest `json_model_table` ratio, 0.971;
+  - `iso-23009-1/example_K6.4.mpd`, 2494 bytes: 1199.2 ns for `xml_tree`, 2281.2 ns for `xml_model`, and the highest, 10.0824.
+  A ratio below 1, which 12 vectors have for `json_model_table` and 5 for `json_model_convention`, is a difference of less than 3% between two times, in a run on a machine that was not quiet.
+- **How disturbed a vector's timings were**: the median of a vector's batches over their minimum has, over the vectors, a median between 1.0116 and 1.0208 by operation and a maximum between 1.0972 and 1.1917 (`median_over_min_per_vector`).
+- **Repetitions counted**: 30 at the fewest for every operation, where a batch is one repetition, as for the largest vector; at the most 466688, of `xml_tree` (`repetitions_counted`). The clock's smallest step was 41 ns (`environment.txt`).
+
+What the pilot does not show: anything of a browser or of another parser ("What a record means, and what it does not"); the times on a quiet machine; and how much two runs differ, since one is committed.
