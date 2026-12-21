@@ -244,14 +244,18 @@ class Vector:
         return self
 
 
-def environment(args, clone, how, vectors, tool, out):
+def environment(args, clone, cache, how, vectors, tool, out):
     lines = []
     w = lines.append
-    home = os.path.expanduser("~")
+    # Local paths are placeholders in the record, the longest first.
+    places = [(clone, "<clone>"), (REPO, "<repo>"), (os.path.expanduser("~"), "<home>")]
+    if cache:
+        places += [(os.path.join(cache, "dash-json-schema"), "<cache>/dash-json-schema"), (cache, "<cache>")]
+    places += [(os.path.realpath(path), name) for path, name in places]
+    places.sort(key=lambda p: -len(p[0]))
 
     def redact(text):
-        for path, name in ((os.path.realpath(clone), "<clone>"), (clone, "<clone>"), (os.path.realpath(REPO), "<repo>"),
-                           (REPO, "<repo>"), (home, "<home>")):
+        for path, name in places:
             text = text.replace(path, name)
         return text
 
@@ -367,6 +371,7 @@ def main(argv):
         raise SystemExit("the repository's working tree is not clean: commit first, so that the record names a commit "
                          "that holds the code it ran (or --allow-dirty)")
 
+    cache = None
     if opts["--clone"]:
         clone = os.path.abspath(opts["--clone"])
         how = "an existing clone, given with --clone; nothing was fetched"
@@ -398,7 +403,9 @@ def main(argv):
         paths += [os.path.join(directory, f) for f in files if f.endswith(".mpd")]
     paths.sort(key=lambda p: os.path.relpath(p, clone))
     os.makedirs(out, exist_ok=True)
-    environment(argv[1:], clone, how, len(paths), tool, out)
+    # The command as it was given, its paths made absolute so that they are recognised.
+    given = [os.path.abspath(a) if i and argv[i] in ("--cache", "--clone") else a for i, a in enumerate(argv[1:])]
+    environment(given, clone, cache, how, len(paths), tool, out)
 
     work = tempfile.mkdtemp(prefix="mirage-json-mpd-")
     try:
