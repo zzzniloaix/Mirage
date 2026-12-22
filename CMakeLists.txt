@@ -463,6 +463,7 @@ add_executable(mirage_tests
     tests/test_dash_json.cpp
     tests/test_dash_json_schema.cpp
     tests/test_dash_json_from_xml.cpp
+    tests/test_json_doc.cpp
     tests/test_dash_json_play.cpp
     tests/test_frame_scan.cpp
     tests/test_loudness_meter.cpp
@@ -534,6 +535,7 @@ add_executable(mirage_tests
     src/DashJson.cpp
     src/DashJsonModel.cpp
     src/DashJsonFromXml.cpp
+    src/JsonDoc.cpp
     src/DashJsonPlay.cpp
     src/DashXmlTree.cpp
     src/DashXmlCompare.cpp
