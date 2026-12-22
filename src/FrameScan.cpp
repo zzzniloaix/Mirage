@@ -1,4 +1,5 @@
 #include "FrameScan.h"
+#include "DashGate.h"
 #include "FfOpen.h"
 #include "Logger.h"
 
@@ -350,7 +351,7 @@ void FrameScan::run(std::stop_token st, std::string url, int stream, std::string
     // packets are read (no header) is probed with the rest.
     const bool listed = stream >= 0 && stream < static_cast<int>(c.fmt->nb_streams);
     if (listed) keep_only(c.fmt, stream);
-    ret = avformat_find_stream_info(c.fmt, nullptr);
+    ret = dashgate::find_stream_info(c.fmt, nullptr);
     if (st.stop_requested()) return finish(State::Stopped);
     if (!is_video(c.fmt, stream))
         return fail(ret < 0 ? std::format("probing the input failed: {}", av_error(ret))
@@ -420,7 +421,7 @@ void FrameScan::run(std::stop_token st, std::string url, int stream, std::string
     };
 
     while (!st.stop_requested()) {
-        ret = av_read_frame(c.fmt, c.pkt);
+        ret = dashgate::read_frame(c.fmt, c.pkt);
         if (ret == AVERROR(EAGAIN)) {   // nothing yet (live): what was read still goes out in time
             if (Clock::now() - flushed >= std::chrono::milliseconds(kFlushMs)) flush();
             std::this_thread::sleep_for(std::chrono::milliseconds(5));

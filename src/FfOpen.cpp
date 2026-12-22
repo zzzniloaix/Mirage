@@ -1,4 +1,5 @@
 #include "FfOpen.h"
+#include "DashGate.h"
 #include "Logger.h"
 
 #include <cstring>
@@ -65,8 +66,8 @@ int open_input(AVFormatContext** out, const std::string& url, const std::stop_to
     }
     // On failure avformat_open_input frees ctx and nulls the pointer.
     const int ret = data_url.empty()
-        ? avformat_open_input(&ctx, url.c_str(), nullptr, &opts)
-        : avformat_open_input(&ctx, data_url.c_str(), av_find_input_format("hls"), &opts);
+        ? dashgate::open_input(&ctx, url.c_str(), nullptr, &opts)
+        : dashgate::open_input(&ctx, data_url.c_str(), av_find_input_format("hls"), &opts);
     av_dict_free(&opts);
     if (ret < 0) return ret;
     *out = ctx;
@@ -104,7 +105,7 @@ int open_variant(AVFormatContext** out, int* video_idx, const VariantInput& v,
     // One media playlist: every stream comes out of the same segments, so
     // probing them all fetches nothing extra (and a discarded stream would
     // keep the probe reading until its limits, waiting for its packets).
-    if ((ret = avformat_find_stream_info(ctx, nullptr)) < 0) {
+    if ((ret = dashgate::find_stream_info(ctx, nullptr)) < 0) {
         if (st.stop_requested()) { avformat_close_input(&ctx); return ret; }
         return reject("probe failed");
     }

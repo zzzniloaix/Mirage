@@ -1,4 +1,5 @@
 #include "ThumbnailStrip.h"
+#include "DashGate.h"
 #include "Logger.h"
 #include "UiFormat.h"
 #include "UiTheme.h"
@@ -368,7 +369,7 @@ void ThumbnailStrip::decode_loop(std::stop_token st, std::string url,
             fmt_ctx->streams[i]->discard = static_cast<int>(i) == src_idx ? AVDISCARD_DEFAULT
                                                                             : AVDISCARD_ALL;
         const auto t_probe = Clock::now();
-        if (avformat_find_stream_info(fmt_ctx, nullptr) < 0) {
+        if (dashgate::find_stream_info(fmt_ctx, nullptr) < 0) {
             avformat_close_input(&fmt_ctx);
             return;
         }
@@ -499,7 +500,7 @@ void ThumbnailStrip::decode_loop(std::stop_token st, std::string url,
         // Decode until we get the first frame at or after the target.
         bool got = false;
         while (!got && !st.stop_requested()) {
-            int ret = av_read_frame(fmt_ctx, pkt);
+            int ret = dashgate::read_frame(fmt_ctx, pkt);
             if (ret < 0) break;
 
             if (pkt->stream_index == src_idx) {

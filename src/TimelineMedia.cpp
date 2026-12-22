@@ -1,4 +1,5 @@
 #include "TimelineMedia.h"
+#include "DashGate.h"
 #include "VMAFLadder.h"
 #include "VMAFNet.h"
 #include "VMAFSegments.h"
@@ -233,11 +234,11 @@ Demuxed demux(const std::string& url, std::stop_token cancel, std::string& err)
     vmafnet::set_io_limits(&opts, url);
     vmafsegments::set_hls_options(&opts);
     // On failure avformat_open_input frees the context and nulls the pointer.
-    int r = avformat_open_input(&in.fmt, url.c_str(), nullptr, &opts);
+    int r = dashgate::open_input(&in.fmt, url.c_str(), nullptr, &opts);
     av_dict_free(&opts);
     if (r < 0)
         return fail(std::format("can't open {}: {}", url, vmafsegments::error_text(r)));
-    if ((r = avformat_find_stream_info(in.fmt, nullptr)) < 0)
+    if ((r = dashgate::find_stream_info(in.fmt, nullptr)) < 0)
         return fail(std::format("can't read the streams of {}: {}", url,
                                 vmafsegments::error_text(r)));
     // The stream the analyzer decodes: the best video stream with a decoder.
@@ -250,7 +251,7 @@ Demuxed demux(const std::string& url, std::stop_token cancel, std::string& err)
     d.time_base = in.fmt->streams[video]->time_base;
     in.pkt = av_packet_alloc();
     if (!in.pkt) return fail("out of memory");
-    while ((r = av_read_frame(in.fmt, in.pkt)) >= 0) {
+    while ((r = dashgate::read_frame(in.fmt, in.pkt)) >= 0) {
         if (in.pkt->stream_index == video)
             d.packets.push_back({
                 .pts     = in.pkt->pts == AV_NOPTS_VALUE ? std::nullopt

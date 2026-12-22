@@ -1,4 +1,5 @@
 #include "ScrubDecoder.h"
+#include "DashGate.h"
 #include "Logger.h"
 #include "FfOpen.h"
 #include "KeyframeIndex.h"
@@ -107,7 +108,7 @@ bool open_source(Source& out, int stream, const ffopen::VariantInput& variant,
         if (stream >= 0 && stream < static_cast<int>(fmt->nb_streams)) keep_only(fmt, stream);
         const auto t_probe = Clock::now();
         open_ms = ms_between(t_open, t_probe);
-        if (avformat_find_stream_info(fmt, nullptr) < 0 || !is_video(fmt, stream)) {
+        if (dashgate::find_stream_info(fmt, nullptr) < 0 || !is_video(fmt, stream)) {
             avformat_close_input(&fmt);
             return false;
         }
@@ -372,7 +373,7 @@ void ScrubDecoder::decode_loop(std::stop_token st, std::string url, std::string 
             double landing_dts = 0.0;
             bool   back_up     = false;
             while (!st.stop_requested() && !stale()) {
-                const int ret = av_read_frame(src.fmt, pkt);
+                const int ret = dashgate::read_frame(src.fmt, pkt);
                 if (ret == AVERROR(EAGAIN)) {
                     std::this_thread::sleep_for(std::chrono::milliseconds(5));
                     continue;
@@ -612,7 +613,7 @@ void ScrubDecoder::decode_loop(std::stop_token st, std::string url, std::string 
             }
 
             if (!at_end) {
-                const int ret = av_read_frame(src.fmt, pkt);
+                const int ret = dashgate::read_frame(src.fmt, pkt);
                 if (ret == AVERROR_EOF && wait.on) {   // the end before the keyframe: further back
                     next_try();
                     continue;

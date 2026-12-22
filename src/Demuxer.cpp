@@ -1,4 +1,5 @@
 #include "Demuxer.h"
+#include "DashGate.h"
 #include "FfOpen.h"
 #include "Logger.h"
 #include "DemuxRetry.h"
@@ -779,7 +780,7 @@ void Demuxer::read_loop(std::stop_token st,
             read_streak_us_.store(steady_us(), std::memory_order_relaxed);
         }
         in_read_.store(true, std::memory_order_relaxed);
-        int ret = av_read_frame(fmt_ctx_, pkt);
+        int ret = dashgate::read_frame(fmt_ctx_, pkt);
         in_read_.store(false, std::memory_order_relaxed);
         if (ret < 0 && st.stop_requested()) break;   // aborted by the stop callback
         if (ret < 0 && read_stalled_.load()) {
@@ -1058,7 +1059,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
         fmt_ctx_->interrupt_callback.opaque   = this;
         NetworkLogger::hook_format_context(fmt_ctx_, NetInitiator::Playback);
         AVDictionary* opts = make_opts();
-        const int r = avformat_open_input(&fmt_ctx_, url.c_str(), fmt, &opts);
+        const int r = dashgate::open_input(&fmt_ctx_, url.c_str(), fmt, &opts);
         av_dict_free(&opts);
         return r;
     };
@@ -1098,7 +1099,7 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
                  opened_copy_ ? ", deduplicated multivariant playlist" : "", logger::uptime());
 
     const auto t_probe = Clock::now();
-    ret = avformat_find_stream_info(fmt_ctx_, nullptr);
+    ret = dashgate::find_stream_info(fmt_ctx_, nullptr);
     if (ret < 0) {
         char errbuf[256];
         av_strerror(ret, errbuf, sizeof(errbuf));

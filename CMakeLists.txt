@@ -194,6 +194,7 @@ if(NOT MIRAGE_HEADLESS)
         src/UiWidgets.cpp
         src/ThumbPlan.cpp
         src/FfOpen.cpp
+        src/DashGate.cpp
         src/HlsMaster.cpp
         src/HlsVariants.cpp
         src/HlsAlign.cpp
@@ -271,6 +272,7 @@ add_executable(mirage_vmaf
     tools/mirage_vmaf.cpp
     src/VMAFAlign.cpp
     src/VMAFAnalyzer.cpp
+    src/DashGate.cpp
     src/VMAFColor.cpp
     src/VMAFLadder.cpp
     src/VMAFPool.cpp
@@ -392,6 +394,7 @@ set_source_files_properties(tests/SyntheticLadder.cpp PROPERTIES COMPILE_OPTIONS
 
 add_executable(mirage_tests
     tests/test_network_logger.cpp
+    tests/test_dash_gate.cpp
     tests/test_manifest_parser.cpp
     tests/test_subtitle_decoder.cpp
     tests/test_yuv_matrix.cpp
@@ -477,6 +480,7 @@ add_executable(mirage_tests
     src/SidecarSubtitles.cpp
     src/ThumbPlan.cpp
     src/FfOpen.cpp
+    src/DashGate.cpp
     src/HlsMaster.cpp
     src/HlsVariants.cpp
     src/HlsAlign.cpp

@@ -1,4 +1,5 @@
 #include "VMAFAnalyzer.h"
+#include "DashGate.h"
 #include "FileHash.h"
 #include "ManifestParser.h"
 #include "Logger.h"
@@ -174,10 +175,10 @@ struct DecodeCtx {
         vmafnet::set_io_limits(&opts, url);
         vmafsegments::set_hls_options(&opts);
         // On failure avformat_open_input frees fmt_ctx and nulls the pointer.
-        const int r = avformat_open_input(&fmt_ctx, url.c_str(), nullptr, &opts);
+        const int r = dashgate::open_input(&fmt_ctx, url.c_str(), nullptr, &opts);
         av_dict_free(&opts);
         if (r < 0) return false;
-        if (avformat_find_stream_info(fmt_ctx, nullptr) < 0) return false;
+        if (dashgate::find_stream_info(fmt_ctx, nullptr) < 0) return false;
 
         const AVCodec* codec = nullptr;
         vid_idx = av_find_best_stream(fmt_ctx, AVMEDIA_TYPE_VIDEO, -1, -1, &codec, 0);
@@ -216,7 +217,7 @@ struct DecodeCtx {
             // went on without ends the input there, as a read error does
             // (src/VMAFSegments.h, DECISIONS.md D-055).
             while (true) {
-                r = av_read_frame(fmt_ctx, pkt);
+                r = dashgate::read_frame(fmt_ctx, pkt);
                 if (r == AVERROR_EOF) segments.ended();
                 if (r < 0 || !segments.lost().empty()) {
                     if (r >= 0)
