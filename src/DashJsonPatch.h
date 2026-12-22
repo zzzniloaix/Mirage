@@ -29,7 +29,9 @@
 //   with "pos" prepend, before, after), replace (an attribute's value, an
 //   element's text with "$value", an element with a payload of its own
 //   name), remove (an attribute, an item of an array, a whole array, a single
-//   element; "ws" is accepted and has no effect).
+//   element; "ws" is accepted and has no effect). An array whose last item
+//   is removed stays, empty; a whole array or a single element goes with its
+//   member.
 // - A "$value" payload is coerced to the type of its target: a string to an
 //   integer, a number or a boolean where the type is one, a number or a
 //   boolean to a string where it is a string, a string to the items of a

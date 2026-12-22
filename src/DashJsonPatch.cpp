@@ -757,10 +757,10 @@ private:
         if (at.kind == Place::Kind::Attribute && !at.node)
             return fail(Refusal::NotFound, std::format("the element has no attribute {}", at.key));
         if (at.kind == Place::Kind::Element && at.index != kNone) {
+            // The array stays, also when this was its last item: what the
+            // effects the text shows for a remove leave (filter, splice).
             Node::Array& items = at.siblings();
             items.erase(items.begin() + static_cast<std::ptrdiff_t>(at.index));
-            // No element left: no member, as to_json() writes none.
-            if (items.empty()) erase_member(*at.holder, at.key);
         } else {
             erase_member(*at.holder, at.key);
         }
@@ -1269,15 +1269,17 @@ bool read_patch(const Node& patch, const Node& mpd, const std::vector<Space>& sp
             return refuse(Refusal::PatchDocument, std::format("\"{}\" is a string, not {}", key, json::kind_name(*v)));
     }
     if (!missing.empty())
-        notes.push_back({ "", std::format("the patch has no {}, which the patch schema requires: applied without", missing) });
+        notes.push_back({ "", std::format("the patch has no {}, which the patch schema requires: the processor does not ask for "
+                                          "them",
+                                          missing) });
     const auto compare = [&](std::string_view of_patch, std::string_view of_mpd) {
         const Node* a = patch.find(of_patch);
         if (!a) return;
         const Node* b = mpd.find(of_mpd);
         if (b && b->string() && *b->string() == *a->string()) return;
         notes.push_back({ std::format("/{}", of_patch),
-                          std::format("the patch's \"{}\" is {} and the MPD {}: applied all the same, the text not saying that a "
-                                      "processor compares them",
+                          std::format("the patch's \"{}\" is {} and the MPD {}: no reason for a refusal here, the text not saying "
+                                      "that a processor compares them",
                                       of_patch, json::quote(*a->string()),
                                       b ? std::format("has \"{}\": {}", of_mpd, json::write(*b, json::Layout::Compact))
                                         : std::format("has no \"{}\"", of_mpd)) });
@@ -1286,7 +1288,8 @@ bool read_patch(const Node& patch, const Node& mpd, const std::vector<Space>& sp
     compare("originalPublishTime", "publishTime");
 
     const Node::Array& items = *list->array();
-    if (items.empty()) notes.push_back({ "/operations", "the patch has no operation, where the patch schema requires one: nothing is changed" });
+    if (items.empty())
+        notes.push_back({ "/operations", "the patch has no operation, where the patch schema requires one: there is nothing to apply" });
     ops.resize(items.size());
     for (std::size_t i = 0; i < items.size(); ++i) {
         no.kind.clear();

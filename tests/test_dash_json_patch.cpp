@@ -776,11 +776,19 @@ TEST_CASE("dashjson::apply_patch: remove takes an attribute, an item, an array o
     CHECK(d.count("/MPD/Period[1]/AdaptationSet[1]/Representation") == 0);
     CHECK(d.count("/MPD/Period[1]/AdaptationSet[2]/Representation") == 1);
     CHECK(at(d.json, "/Period/0/AdaptationSet/0/Representation") == nullptr);
-    // The last item of an array takes the member with it: no empty array is left.
+    // An array whose last item is removed stays, empty, and converts to no element; a later add fills it,
+    // and without a predicate the step still names it.
     d = applied(remove_op("/MPD/PatchLocation[1]") + "," + remove_op("/MPD/Period[2]/AdaptationSet[@id='1']"));
+    CHECK(d.j("/PatchLocation") == "[]");
+    CHECK(d.j("/Period/1/AdaptationSet") == "[]");
+    CHECK(d.count("/MPD/PatchLocation") == 0);
+    CHECK(d.count("/MPD/Period[2]/AdaptationSet") == 0);
+    d = applied(remove_op("/MPD/PatchLocation[1]") + "," + op("add", "/MPD", R"("PatchLocation": {"$value": "next.json"})"));
+    CHECK(d.j("/PatchLocation") == R"([{"$value":"next.json"}])");
+    d = applied(remove_op("/MPD/PatchLocation[1]") + "," + remove_op("/MPD/PatchLocation"));
     CHECK(d.json.find("PatchLocation") == nullptr);
-    CHECK(d.j("/Period/1/AdaptationSet").empty());
-    CHECK(d.patched.json.find("[]") == std::string::npos);
+    refused(remove_op("/MPD/PatchLocation[1]") + "," + remove_op("/MPD/PatchLocation[1]"), PatchRefusal::OutOfBounds,
+            "the array has 0 items");
     // "ws" is accepted, whatever it holds, and changes nothing.
     for (const char* ws : { R"("before")", R"("after")", R"("both")", R"("sideways")", "7", "null" }) {
         d = applied(R"({"remove": {"ws": )"s + ws + R"(, "sel": "/MPD/Period[2]"}})");
@@ -938,7 +946,7 @@ TEST_CASE("dashjson::apply_patch: an operation that does not apply refuses the p
     CHECK(p.operation == 2);
     CHECK(applied(second + "," + remove_op(kTimeline + "/S[2]")).j("/Period/0/AdaptationSet/0/SegmentTemplate/SegmentTimeline/S") ==
           R"([{"d":180000}])");
-    CHECK(applied(remove_op("/MPD/Period[1]") + "," + remove_op("/MPD/Period[1]")).count("/MPD/Period") == 0);
+    CHECK(applied(remove_op("/MPD/Period[1]") + "," + remove_op("/MPD/Period[1]")).j("/Period") == "[]");
     refused(remove_op("/MPD/Period[1]") + "," + remove_op("/MPD/Period[@id='p1']"), PatchRefusal::NotFound);
     // Every operation's form is read before the first is applied: a selector
     // outside the profile is what the patch is refused for, whatever the
