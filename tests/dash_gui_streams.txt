@@ -196,12 +196,27 @@ says = does not open: FFmpeg asks for a URL the server does not have, in the pla
 
 [listed-bbc]
 stream = BBC testcard (one of the three DASH streams of the owner's list of test streams)
-kind = DASH static, SegmentTemplate with $Number$
+kind = DASH static, SegmentTemplate with $Number$ and no @startNumber
 url = https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
 args =
 limit = 150
 net = 140
 ffprobe = 60
 expect = still-opening http-404 ffprobe-fails
-limit-name = ffmpeg-open-404 open-never-ends
-says = does not open: FFmpeg asks for URLs the server does not have, in the player and in ffprobe; the player stays on its "Opening" card until the run is stopped
+limit-name = ffmpeg-open-404 slow-open
+says = is still on the player's "Opening" card when the run is stopped at 150 s: for each Representation FFmpeg first asks for a segment the server does not have, in the player and in ffprobe, whose 60 s are not enough either
+
+# Added on 2026-12-22, after the first two runs of the record of that day
+# (plan/engineer_tools_runs/dash-playback-2026-12-22/): there ffprobe, given
+# 300 s, opened this MPD in 145 s, so the 150 s of the run above do not say
+# whether the player opens it. This run gives the player 420 s. Its
+# expectation comes from that ffprobe, not from the look of 2026-12-21.
+[listed-bbc-long]
+stream = BBC testcard, given the time its open needs
+kind = DASH static, SegmentTemplate with $Number$ and no @startNumber
+url = https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 420
+expect = opens advances audio http-404
+limit-name = ffmpeg-open-404 slow-open
+says = opens once FFmpeg has had its 404 for every Representation, and plays
