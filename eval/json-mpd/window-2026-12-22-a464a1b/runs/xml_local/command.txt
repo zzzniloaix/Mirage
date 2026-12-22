@@ -1,0 +1,4 @@
+date: 2026-12-22 11:35:12 CST
+system output volume at start: 0, muted: true
+hard time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+command: HOME=<work>/home <build>/mirage --qa-no-focus --window 1280x720 --ui-net tab=manifest --ui-snapshot snap.png 1 --speed-seq snap@8 --av-report av.json 20 --net-report net.json 600 http://127.0.0.1:62920/control.mpd

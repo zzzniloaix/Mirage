@@ -1,0 +1,9 @@
+[+   0.203s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.214s] [INFO]  Opening http://127.0.0.1:62920/dynamic.json (t=0.150)
+[+   0.215s] [tedcaptions @ 0xb90fd1680] Syntax error near offset 16.
+[+   0.216s] [WARN]  ManifestParser: http://127.0.0.1:62920/dynamic.json is taken for a JSON MPD (its text begins as JSON does) and is not played: its type is "dynamic" (live; only a static one is played)
+[+   0.216s] [ERROR] avformat_open_input failed: Invalid data found when processing input
+[+   0.230s] [INFO]  Opened http://127.0.0.1:62920/dynamic.json in 16 ms (t=0.166)
+[+   0.230s] [INFO]  MediaSession: closing http://127.0.0.1:62920/dynamic.json
+[+   0.230s] [INFO]  MediaSession: threads stopped (0 ms)
+[+   0.469s] [INFO]  ui-snapshot: wrote launcher.png (launcher, after a failed open)

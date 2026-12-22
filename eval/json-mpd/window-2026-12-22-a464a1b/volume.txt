@@ -1,0 +1,3 @@
+output volume before: 69, muted: false
+output volume during the runs: 0, muted: true
+output volume after: 69, muted: false

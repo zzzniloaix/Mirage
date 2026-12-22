@@ -1,0 +1,1 @@
+t=18.1s screencapture -x -o -l 61779 shot_018s.png rc=0 2161131 bytes sha256=af980e6a94a85e68 

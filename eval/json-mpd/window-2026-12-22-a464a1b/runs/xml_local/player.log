@@ -1,0 +1,50 @@
+[+   0.230s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.242s] [INFO]  Opening http://127.0.0.1:62920/control.mpd (t=0.172)
+[+   0.244s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from http://127.0.0.1:62920/control.mpd
+[+   7.844s] [INFO]  Demuxer: avformat_open_input 7601 ms (4 streams, 1 programs) (t=7.773)
+[+   7.863s] [INFO]  Demuxer: avformat_find_stream_info 19 ms (t=7.792)
+[+   7.863s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   7.863s] [INFO]  Duration:  00:09:54
+[+   7.863s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   7.863s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   7.863s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   7.863s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   7.949s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   7.949s] [INFO]  Decoder opened: aac (0×0)
+[+   7.949s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   7.950s] [INFO]  Opened http://127.0.0.1:62920/control.mpd in 7707 ms (t=7.879)
+[+   7.950s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   7.951s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   7.951s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   7.952s] [dash @ 0xc3c82d180] No longer receiving stream_index 0
+[+   7.953s] [dash @ 0xc3c82d180] No longer receiving stream_index 1
+[+   8.038s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   8.041s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 90 ms after open (t=7.971)
+[+   8.042s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  15.663s] [dash @ 0xc3c13af80] No longer receiving stream_index 0
+[+  15.666s] [dash @ 0xc3c13af80] No longer receiving stream_index 1
+[+  15.668s] [dash @ 0xc3c13af80] No longer receiving stream_index 3
+[+  16.053s] [INFO]  --speed-seq: t=8.01 event 10 0
+[+  16.279s] [INFO]  ui-snapshot: wrote snap.png (2560×1440) — pts=8.083 1280x720
+[+  16.318s] [dash @ 0xc3c13ad00] No longer receiving stream_index 0
+[+  16.320s] [dash @ 0xc3c13ad00] No longer receiving stream_index 1
+[+  16.321s] [dash @ 0xc3c13ad00] No longer receiving stream_index 3
+[+  18.948s] [dash @ 0xc3c13af80] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  18.948s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  18.948s] [dash @ 0xc3c13af80] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  18.948s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  18.948s] [INFO]  ScrubDecoder: ready (open 7708 ms, probe 3289 ms) (t=18.878)
+[+  20.044s] [dash @ 0xc3c13ad00] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  20.044s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  20.044s] [dash @ 0xc3c13ad00] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  20.044s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  20.045s] [INFO]  ThumbnailStrip: open 8366 ms, probe 3728 ms (t=19.974)
+[+  21.204s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 12.38 s)
+[+  28.057s] [INFO]  --av-report: wrote av.json (20.0 s, 482 frames)
+[+  28.097s] [INFO]  MediaSession: closing http://127.0.0.1:62920/control.mpd
+[+  28.193s] [INFO]  MediaSession: threads stopped (96 ms)
+[+  28.195s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  28.257s] [dash @ 0xc3c13ad00] Error when loading first fragment of playlist
+[+  28.258s] [dash @ 0xc3c13ad00] Now receiving stream_index 2
+[+  28.258s] [INFO]  ThumbnailStrip: decode complete (2 thumbnails)
+[+  28.265s] [INFO]  --net-report: wrote net.json (28.0 s, cut short by quit)

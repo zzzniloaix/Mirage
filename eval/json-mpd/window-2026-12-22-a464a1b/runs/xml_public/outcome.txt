@@ -1,0 +1,4 @@
+exit status: 0
+how it ended: exited by itself
+wall: 29.2 s
+process gone after the wait: yes
