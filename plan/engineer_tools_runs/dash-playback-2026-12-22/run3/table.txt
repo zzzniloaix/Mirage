@@ -1,0 +1,2 @@
+run | attempts (crashes) | avformat_open_input ms | first frame at s | first PTS | frames presented/seconds measured | video rate, audio rate | A/V ms mean/p95 | audio underruns | Buffering indicators | HTTP 404 lines | network report | snapshots (PTS) | seek | switch | exit status | expected | result
+listed-bbc-long | 1 (0) | 141801 | 146.2 | 0.020 | 767/25 | 0.630 0.627 | -2.9/14.0 | 986 | 6 | 59 | 195 req, 62 failed, 28217739 B | 1.620,3.820 | - | - | 0 | opens once FFmpeg has had its 404 for every Representation, and plays [ffmpeg-open-404 slow-open] | as expected

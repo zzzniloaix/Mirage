@@ -8,15 +8,19 @@ other. The script plays 16 runs in the player's window, one at a time: one
 HLS stream as the control and eight public MPDs, each with the
 outcome the list expects of it. A known limit of DASH playback is an
 expected outcome in the list, so "as expected" does not mean "plays".
+A third run, at `88331e8`, is of one run that commit added to the list for
+what the first two left open: the BBC stream with a longer time limit.
 
 **This record depends on other people's servers and on the network of one
 hour of one day.** Every stream is public and none is ours; each run of the
-list was made twice, 14 minutes apart; nothing here says how a stream
-behaves on another day, and the two runs already disagree in two places.
+list was made twice, 14 minutes apart, and the added one once; nothing here
+says how a stream behaves on another day, and the first two runs already
+disagree in two places.
 
 | Files | What |
 |---|---|
-| `run1/`, `run2/` | the two runs, each as the script wrote it |
+| `run1/`, `run2/` | the two runs of the whole list, each as the script wrote it |
+| `run3/` | the run of `listed-bbc-long` alone, at `88331e8`, the same build (`run3/environment.txt`: the same SHA-256 of the player) |
 | `run*/result.txt`, `run*/table.txt` | the overall result, and a line per run of the list |
 | `run*/environment.txt` | the commit and the tree's state at the start and at the end, the machine, macOS, `otool -L` and the SHA-256 of the player, the version and configuration line of the FFmpeg it links, that FFmpeg's DASH demuxer, the screen's lock state, the dates |
 | `run*/streams.txt` | the list as it was run: every stream with its expected outcome |
@@ -47,16 +51,16 @@ Local paths appear as `<out>`, `<build>`, `<repo>`, `<ffmpeg>`, `<home>`,
   player quits. No key or mouse event was sent.
 - **Time limits**: each run has one (`command.txt`), at which the script
   stops the player by its process id. Only `listed-bbc` reached its limit,
-  in both runs, as the list expects.
+  in run 1 and in run 2, as the list expects.
 - **Sound**: the output volume was 69 and not muted before each run of the
   script, 0 and muted during it, and 69 and not muted after it
   (`run*/volume.txt`).
-- **The screen was locked** during both (`run*/environment.txt`).
+- **The screen was locked** during all three (`run*/environment.txt`).
 - **The user's files**: the player's `HOME` was a directory of the run's
   own, outside the repository and not committed.
 - **Crashes**: a player that ends by a signal is looked up in the system's
   crash reports and the run made again, at most three attempts. No run of
-  the record ended by a signal: 32 player processes, 22 of them on an MPD
+  the record ended by a signal: 33 player processes, 23 of them on an MPD
   that reached a first frame, no crash (`run*/result.txt`).
 - **`ffprobe` as the control**: for the three streams the player does not
   open and for the MPD with two Periods, the script runs the `ffprobe` of
@@ -87,7 +91,11 @@ listed` (16 of 16). From `run*/table.txt` and `run*/runs/<id>/outcome.txt`:
 | `listed-elephants` | the open fails with a 404, in `ffprobe` too | as expected: failed at 3.3 s; `ffprobe` exits 1 | as expected: 3.2 s |
 | `listed-bbc` | still opening when the run is stopped; 404s, in `ffprobe` too | as expected: stopped at 150 s; 41 HTTP 404 lines | as expected: 38 lines |
 
-What the two differences are:
+`run3/result.txt`: `PASS` for its one run, `listed-bbc-long`: the BBC MPD
+opened in the player, with the first frame 146.2 s after the start, and
+played (767 frames in 25 s of a 50 fps stream, 6 "Buffering" indicators).
+
+What the two differences of run 1 are:
 
 - **`segtimeline-switch`, run 1.** The network was slow for that run: the
   open took 20235 ms where the other two opens of that MPD in run 1 took
@@ -139,13 +147,15 @@ What the two differences are:
   segment `000000.m4s`, gets a 404, and goes on to `000001.m4s`
   (`ffprobe.txt`). In 60 s `ffprobe` got its 404 for 18 and 17 of the 42
   Representations; the player was still on its "Opening" card at 150 s,
-  with 41 and 38 HTTP 404 lines, no failed open and no message. Neither
-  run shows whether that open ever ends. `ffprobe-bbc-300s.txt` is one more
-  `ffprobe`, started by hand after the runs with a limit of 300 s: it exits
-  with status 0 after 145 s (12:56:48 to 12:59:13), with 42 HTTP 404 lines
-  and 42 streams listed. So FFmpeg's open of this MPD does end, after one
-  404 for each Representation, and the player's 150 s were not long enough
-  to see whether its open ends too.
+  with 41 and 38 HTTP 404 lines, no failed open and no message.
+  `ffprobe-bbc-300s.txt` is one more `ffprobe`, started by hand after the
+  two runs with a limit of 300 s: it exits with status 0 after 145 s
+  (12:56:48 to 12:59:13), with 42 HTTP 404 lines and 42 streams listed. So
+  FFmpeg's open of this MPD does end, after one 404 for each
+  Representation. Run 3 then gave the player 420 s: `avformat_open_input`
+  took 141801 ms, the first frame came at 146.2 s, and the stream played.
+  So the player does open this MPD; in runs 1 and 2 its 150 s were a few
+  seconds short.
 - **Live.** The first frame's PTS is the date in seconds (the MPD's
   `availabilityStartTime` is 1970-01-01), so the report's audio figures,
   which mix that clock with the video's, are unusable (`av.json`); the
@@ -170,7 +180,8 @@ What the two differences are:
   Periods. Why a seek shows no frame, why a switch reads from the start,
   and why "Buffering" shows so often on some streams were not examined; the
   network was not measured apart from the player.
-- **Repeatability** beyond two runs in one hour.
+- **Repeatability** beyond two runs in one hour, and one for the BBC
+  stream's long open.
 - **The other views**: the inspector's tabs other than what `net.json`
   reports, thumbnails and the scrub preview, subtitles, the DASH
   conformance check, `mirage_vmaf` on an MPD.
