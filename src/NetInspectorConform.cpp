@@ -6,9 +6,9 @@
 // draws a row per EXT-X-STREAM-INF with a cell per check, and the findings
 // (only a row's own once it is clicked). Its DASH mode does the same for an
 // MPD given by URL or path, with DashProbe (DashConformProbe.h) and
-// dash::analyze_conformance (DashConform.h), a row per Representation: the
-// player cannot open MPDs itself (FFmpeg as built here has no DASH
-// demuxer), so that check needs nothing playing. An HLS multivariant playlist can be given
+// dash::analyze_conformance (DashConform.h), a row per Representation: that
+// check needs nothing playing, and the player opens only some MPDs (README.md,
+// "DASH: what plays and what does not"). An HLS multivariant playlist can be given
 // by URL too, for one the player cannot open (DRM): its playlists and
 // segments are read all the same. Below the variants, the break markers
 // (HlsMarkers.h): each splice point, where every rendition marks it, a seek
@@ -425,7 +425,7 @@ void NetInspector::draw_conformance(const Inputs& in, Out& out, float w, float h
             }
             ImGui::PopID();
             if (ImGui::IsItemHovered())
-                ui::tooltip(md.dash ? "Check a DASH MPD given by its URL or path: the player cannot open MPDs itself"
+                ui::tooltip(md.dash ? "Check a DASH MPD given by its URL or path"
                                     : "Check an HLS multivariant playlist: the one playing, or one given by its URL or path\n"
                                       "(one the player cannot open, a DRM stream, is checked all the same)");
             cx = ImGui::GetItemRectMax().x + 4.0f;
@@ -964,8 +964,7 @@ void NetInspector::draw_dash(float w, float h)
         draw_empty_state("Check a DASH MPD",
                          "Give an MPD's URL or path above, then Check: each Representation's @bandwidth (with "
                          "@minBufferTime), @codecs, @width/@height, @frameRate, colour, audio, @startWithSAP, timeline "
-                         "and @segmentAlignment against what its segments hold. The player cannot open MPDs itself: "
-                         "FFmpeg as built here has no DASH demuxer.",
+                         "and @segmentAlignment against what its segments hold.",
                          cw, h - 30.0f);
         return end();
     }

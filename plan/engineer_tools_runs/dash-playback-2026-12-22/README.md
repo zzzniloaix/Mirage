@@ -146,8 +146,9 @@ What the two differences of run 1 are:
   `@startNumber` (`manifest.txt`). For each Representation FFmpeg asks for
   segment `000000.m4s`, gets a 404, and goes on to `000001.m4s`
   (`ffprobe.txt`). In 60 s `ffprobe` got its 404 for 18 and 17 of the 42
-  Representations; the player was still on its "Opening" card at 150 s,
-  with 41 and 38 HTTP 404 lines, no failed open and no message.
+  Representations; the player was still opening at 150 s, with 41 and 38
+  HTTP 404 lines, no first frame, no failed open and no message in its log
+  (the record has no picture of the window then).
   `ffprobe-bbc-300s.txt` is one more `ffprobe`, started by hand after the
   two runs with a limit of 300 s: it exits with status 0 after 145 s
   (12:56:48 to 12:59:13), with 42 HTTP 404 lines and 42 streams listed. So

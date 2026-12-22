@@ -417,9 +417,14 @@ Representation of an MPD declares with what its media holds:
 A table with a row per Representation and a column per check, the findings
 (each names every Representation it applies to), the whole report as JSON;
 exit status 1 when there are errors. It builds in the headless
-configuration too. The FFmpeg the player is built with has no DASH
-demuxer, so an MPD does not open in the player; the N inspector's
-Conformance tab runs the check instead, in its DASH MPD mode (D-084): a URL
+configuration too. In the player, the N inspector's Conformance tab runs
+the check in its DASH MPD mode (D-084), with nothing playing. (Until
+2026-12-22 this paragraph said that the FFmpeg the player is built with has
+no DASH demuxer, so that an MPD does not open in the player. That was
+wrong: Homebrew's `ffmpeg-full` has the demuxer, and the player opens and
+plays some MPDs, with the limits `README.md` lists under "DASH: what plays
+and what does not"; `plan/engineer_tools_runs/dash-playback-2026-12-22/` is
+the record.) The mode has a URL
 field for an MPD's URL or path, the Read and Size all chips, and Check,
 which runs `DashProbe` in the player's process with nothing playing. The
 tab shows a row per Representation (@bandwidth, needs, safe, a cell per

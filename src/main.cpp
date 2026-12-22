@@ -1218,8 +1218,8 @@ int main(int argc, char* argv[])
             }
             glfwSwapBuffers(window);
         }
-        // A playlist that failed to open (a DRM multivariant playlist, or any MPD with this
-        // FFmpeg): the launcher offers to check it in the inspector.
+        // A playlist that failed to open (a DRM multivariant playlist, or an MPD that FFmpeg's
+        // DASH demuxer does not open): the launcher offers to check it in the inspector.
         if (!session && !launcher_err.empty() && ManifestParser::is_manifest(opening)) launcher_failed = opening;
         if (glfwWindowShouldClose(window)) {
             session.reset();

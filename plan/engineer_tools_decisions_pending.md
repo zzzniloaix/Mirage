@@ -90,7 +90,12 @@ Each of these would need a plan of its own:
   reports the change; the renderer keeps the tags `init()` was given).
 - Numbering frames from the stream's start in the timecode and the
   frame-step toasts.
-- Opening MPDs in the player: FFmpeg 8.1.1 as installed has no DASH demuxer.
+- Opening MPDs in the player. (Until 2026-12-22 this item gave as its
+  reason that FFmpeg 8.1.1 as installed has no DASH demuxer. That was
+  wrong: Homebrew's `ffmpeg-full`, which the build links, has it, and the
+  player opens and plays some MPDs, with limits:
+  `plan/engineer_tools_runs/dash-playback-2026-12-22/`. What a plan would
+  be for is those limits.)
 - What the checks found in the existing player ("Found while checking" in
   `plan/engineer_tools_status.md`), such as a seek into the second half of a
   concatenated HEVC MPEG-TS that shows no frame.
