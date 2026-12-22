@@ -103,8 +103,7 @@ def facts(r):
         f["has_audio"] = av.get("has_audio")
         f["hw"] = av.get("hw_decode")
     if r["net"]:
-        tot = r["net"].get("by_initiator") or r["net"].get("initiators") or {}
-        f["net_initiators"] = tot
+        f["net_initiators"] = {k: v.get("requests", 0) for k, v in (r["net"].get("by_initiator") or {}).items()}
         reqs = r["net"].get("requests", [])
         f["net_requests"] = len(reqs)
         f["net_hosts"] = sorted({re.sub(r"^(\w+://[^/]+).*", r"\1", q.get("url", "")) for q in reqs
@@ -119,7 +118,14 @@ def num(v, fmt="{}"):
 def main():
     out, secs = sys.argv[1], sys.argv[2]
     runs_dir = os.path.join(out, "runs")
-    runs = [read_run(os.path.join(runs_dir, n)) for n in sorted(os.listdir(runs_dir))
+    # In the order they were made: each input's first attempt, then its further ones.
+    order = PLAYED + ("json_dynamic",)
+
+    def made(n):
+        base, _, again = n.partition("_retry")
+        return (order.index(base) if base in order else len(order), int(again or 0), n)
+
+    runs = [read_run(os.path.join(runs_dir, n)) for n in sorted(os.listdir(runs_dir), key=made)
             if os.path.isdir(os.path.join(runs_dir, n))]
     by = {r["name"]: (r, facts(r)) for r in runs}
 
@@ -182,6 +188,10 @@ def main():
                 w(f"  capture of the player's window from outside: snapshots/{r['name']}_{m.group(1)}, screencapture exit status {m.group(2)} (half size)")
         if r["net"]:
             w(f"  requests in net.json: {num(f.get('net_requests'))}; hosts: {', '.join(f.get('net_hosts', [])) or '-'}")
+            w("  by initiator: " + (", ".join(f"{k} {v}" for k, v in f.get("net_initiators", {}).items()) or "-"))
+            mpd = r["command"][-1].split()[-1] if r["command"] else ""
+            asked = [q.get("initiator", "?") for q in r["net"].get("requests", []) if q.get("url") == mpd]
+            w(f"  requests for the manifest's own address: {len(asked)} ({', '.join(asked) or '-'})")
         w(f"  in the log: {f['buffering']} \"Buffering\" indicators, {f['http_404']} HTTP 404, {f['errors']} [ERROR] lines"
           + (f", {f['stalled']} \"Open stalled\" (the open watchdog)" if f["stalled"] else ""))
         if r["crash"]:

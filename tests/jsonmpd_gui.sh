@@ -112,6 +112,12 @@ EOF
 
 # ── The environment ──────────────────────────────────────────────────────────
 
+# The working tree's state, without the output directory where that is inside it.
+case $OUT/ in
+    "$REPO"/*) changed=$(git -C "$REPO" status --porcelain -- . ":(exclude)$OUT" 2>/dev/null | wc -l | tr -d ' ') ;;
+    *)         changed=$(git -C "$REPO" status --porcelain 2>/dev/null | wc -l | tr -d ' ') ;;
+esac
+[ "$changed" = 0 ] && tree=clean || tree="$changed paths changed or untracked"
 FFLIB=$(otool -L "$BUILD/mirage" | awk '/libavformat/ { print $1 }')
 FFBIN=${FFLIB%/lib/*}/bin/ffmpeg
 [ -x "$FFBIN" ] || FFBIN=$(command -v ffmpeg || true)
@@ -121,7 +127,7 @@ FFBIN=${FFLIB%/lib/*}/bin/ffmpeg
     echo "date: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
     echo "script: tests/jsonmpd_gui.sh"
     echo "repository commit: $(git -C "$REPO" rev-parse HEAD 2>/dev/null || echo unknown)"
-    echo "working tree: $(n=$(git -C "$REPO" status --porcelain 2>/dev/null | wc -l | tr -d ' '); [ "$n" = 0 ] && echo clean || echo "$n paths changed or untracked")"
+    echo "working tree, this output directory apart: $tree"
     echo "build directory: <build> ($(basename "$BUILD"))"
     echo "system: $(sw_vers -productName) $(sw_vers -productVersion) ($(sw_vers -buildVersion)), $(sysctl -n machdep.cpu.brand_string), $(sysctl -n hw.ncpu) cores"
     echo "mirage links:"
