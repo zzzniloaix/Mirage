@@ -1,0 +1,90 @@
+$ uptime
+12:50  up 53 days,  7:20, 5 users, load averages: 5.90 6.10 6.41
+(exit status 0; 0.0 s)
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+(exit status 0; 0.0 s)
+
+$ git rev-parse HEAD
+2ff127cbe30eaf293de5a13f61e18197414f512a
+(exit status 0; 0.0 s)
+
+$ git status --porcelain
+(no output)
+(exit status 0; 0.1 s)
+
+$ git diff --stat 204867e HEAD -- src tools tests CMakeLists.txt CMakePresets.json
+ CMakeLists.txt                 |   13 +-
+ src/DashJsonPatch.cpp          | 1437 ++++++++++++++++++++++++++++++++++++++++
+ src/DashJsonPatch.h            |  123 ++++
+ src/JsonDoc.cpp                |  223 +++++++
+ src/JsonDoc.h                  |  101 +++
+ src/MpdJsonCli.cpp             |   59 +-
+ src/MpdJsonCli.h               |   16 +-
+ tests/test_dash_json.cpp       |    8 +-
+ tests/test_dash_json_patch.cpp | 1199 +++++++++++++++++++++++++++++++++
+ tests/test_json_doc.cpp        |  139 ++++
+ tools/mirage_mpdjson.cpp       |   16 +-
+ 11 files changed, 3313 insertions(+), 21 deletions(-)
+(exit status 0; 0.0 s)
+
+$ cmake --build --preset macos-headless
+ninja: no work to do.
+(exit status 0; 0.0 s)
+
+$ cmake --build --preset macos-release
+[1/6] Building CXX object CMakeFiles/mirage_mpdjson.dir/src/DashJsonPatch.cpp.o
+[2/6] Building CXX object CMakeFiles/mirage_tests.dir/src/DashJsonPatch.cpp.o
+[3/6] Building CXX object CMakeFiles/mpd_parse_bench.dir/src/DashJsonPatch.cpp.o
+[4/6] Linking CXX executable mirage_mpdjson
+[5/6] Linking CXX executable mpd_parse_bench
+[6/6] Linking CXX executable mirage_tests
+(exit status 0; 3.7 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '~[audio]' > <tmp>/headless_all.out 2> /dev/null
+(no output)
+(exit status 0; 71.5 s)
+
+$ tail -n 3 <tmp>/headless_all.out
+test cases:    875 |    874 passed | 1 skipped
+assertions: 704375 | 704375 passed
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '~[audio]~[dash_json_patch]~[json_doc]' > <tmp>/headless_before.out 2> /dev/null
+(no output)
+(exit status 0; 70.7 s)
+
+$ tail -n 3 <tmp>/headless_before.out
+test cases:    846 |    845 passed | 1 skipped
+assertions: 702131 | 702131 passed
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '[dash_json_patch],[json_doc]' > <tmp>/headless_new.out 2> /dev/null
+(no output)
+(exit status 0; 0.1 s)
+
+$ tail -n 3 <tmp>/headless_new.out
+===============================================================================
+All tests passed (2246 assertions in 29 test cases)
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-release/mirage_tests '~[audio]' > <tmp>/release_all.out 2> /dev/null
+(no output)
+(exit status 0; 70.4 s)
+
+$ tail -n 3 <tmp>/release_all.out
+test cases:    876 |    875 passed | 1 skipped
+assertions: 704544 | 704544 passed
+(exit status 0; 0.0 s)
+
+$ git status --porcelain
+(no output)
+(exit status 0; 0.1 s)
+
+$ uptime
+12:54  up 53 days,  7:23, 5 users, load averages: 4.88 5.48 6.06
+(exit status 0; 0.0 s)
+
