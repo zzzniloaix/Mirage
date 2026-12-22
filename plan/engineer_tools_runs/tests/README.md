@@ -20,6 +20,7 @@ temporary files), `<scratch>` and `<main tree>`.
 | `macos-2026-11-06-7b647a1.txt` | `7b647a180d630bacadada24191080a37f349ec26` (`feat/hls-markers-usability`; its code is `2d08592`'s, section 3's fix 2, and it adds the scripts of fix 2's checks) | `mirage_tests '~[audio]'`, debug build: all tests passed, 128214 assertions in 447 test cases; headless build: all tests passed, 128213 assertions in 447 test cases; `mirage_tests '[audio]'`, both builds: all tests passed, 69 assertions in 13 test cases; macOS 26.6.2 (25G83); load averages 3.53, 5.15 and 5.98 at the start |
 | `macos-2026-11-06-a218aad.txt` | `a218aadd0787e679b8787ae2568b93d2197df073` (`feat/hls-markers-usability`; its code is `9ca5b66`'s, section 3's fix 3, and it adds the scripts of fix 3's checks) | `mirage_tests '~[audio]'`, debug build: all tests passed, 128226 assertions in 448 test cases; headless build: all tests passed, 128231 assertions in 448 test cases; `mirage_tests '[audio]'`, both builds: all tests passed, 69 assertions in 13 test cases; macOS 26.6.2 (25G83); load averages 4.08, 5.55 and 6.76 at the start |
 | `macos-2026-11-06-47b6a46.txt` | `47b6a4666ed3365c7281a90adf16d82cff858f02` (`feat/hls-markers-usability`; its code is `99b9f2f`'s, section 3's fix 4, and it adds the scripts of fix 4's checks) | `mirage_tests '~[audio]'`, debug build: all tests passed, 128226 assertions in 448 test cases; headless build: all tests passed, 128223 assertions in 448 test cases; `mirage_tests '[audio]'`, both builds: all tests passed, 69 assertions in 13 test cases; macOS 26.6.2 (25G83); load averages 7.61, 8.10 and 10.59 at the start |
+| `macos-2026-12-22-2fe529e.txt` | `2fe529e1dedf88e2dac2beb2b1c7db9885508cf9` (`docs/dash-playback-record`, from `main` at `a5fd920`; it changes two strings of the Conformance tab's DASH mode, comments and documents) | `mirage_tests`, every test, release build (`macos-release`): all tests passed, 697132 assertions in 804 test cases, 1 of them skipped; macOS 26.6.2 (25G83); load averages 3.31, 4.33 and 5.00 at the start |
 
 - Both builds were already made in the worktree, so `cmake --build` had no
   work to do. The record gives the compiler, CMake and the pkg-config
@@ -37,6 +38,10 @@ temporary files), `<scratch>` and `<main tree>`.
   `<the ffmpeg-devel list's address>`, as it shows local paths by name. The
   test order is random, and in `macos-2026-11-06-7b647a1.txt` the request
   was not logged.
+- `macos-2026-12-22-2fe529e.txt` is of the release build alone, the one
+  `plan/engineer_tools_runs/dash-playback-2026-12-22/` ran, whose
+  `build.txt` shows how it was configured; it runs `mirage_tests` without
+  a filter, the `[audio]` tests included.
 - The builds were configured with copies of the fetched dependencies
   (`FETCHCONTENT_SOURCE_DIR_*`) instead of fetching them.
   `deps-2026-11-03.txt` shows the settings, that each copy is identical,
