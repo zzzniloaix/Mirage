@@ -1,5 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
+#include "DashGate.h"
 #include "Demuxer.h"
 #include "NetworkLogger.h"
 #include "OpenStall.h"
@@ -12,6 +13,10 @@
 #include <string>
 #include <thread>
 
+extern "C" {
+#include <libavformat/avformat.h>
+}
+
 // Not run unless asked for: it opens a URL from the network.
 //
 //   MIRAGE_OPEN_URL=<url> mirage_tests "[.net]"
@@ -20,8 +25,8 @@
 // logger installed) and, ten times a second, asks the open watchdog's
 // question twice: by the rule the player had up to D-142 (bytes and finished
 // requests) and by OpenStall. Prints how long the open took, when each rule
-// would first have given it up, and the longest time OpenStall's readout
-// stood still. The open is not ended here, whatever the rules say.
+// would first have given it up, the longest time OpenStall's readout stood
+// still, and which demuxer opened the URL and whether as a live MPD. The open is not ended here, whatever the rules say.
 TEST_CASE("the open watchdog's readout during a network open", "[.net]")
 {
     const char* url = std::getenv("MIRAGE_OPEN_URL");
@@ -71,6 +76,9 @@ TEST_CASE("the open watchdog's readout during a network open", "[.net]")
     }
     opener.join();
     const double                  took = secs(Clock::now());
+    const AVFormatContext*        fmt  = demuxer.fmt_ctx();
+    const std::string             demuxer_name = fmt && fmt->iformat && fmt->iformat->name ? fmt->iformat->name : "none";
+    const bool                    live_mpd     = dashgate::is_live_mpd(fmt);
     const NetworkLogger::Progress p    = log.progress();
     log.uninstall();
 
@@ -81,6 +89,8 @@ TEST_CASE("the open watchdog's readout during a network open", "[.net]")
     };
     std::printf("url: %s\n", url);
     std::printf("open: %s after %.1f s\n", ok ? "succeeded" : "failed", took);
+    std::printf("demuxer: %s; taken as a live MPD, whose reads wait their turn: %s\n", demuxer_name.c_str(),
+                live_mpd ? "yes" : "no");
     std::printf("progress at the end: %lld bytes counted, %llu requests finished, %llu unmetered answers\n",
                 static_cast<long long>(p.bytes), static_cast<unsigned long long>(p.completed),
                 static_cast<unsigned long long>(p.unmetered_answers));
