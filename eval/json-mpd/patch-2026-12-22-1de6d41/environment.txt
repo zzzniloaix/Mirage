@@ -1,0 +1,57 @@
+# mirage_mpdjson patch over the patch examples of the draft's text: the environment
+
+date (UTC): 2026-12-22T04:49:43Z
+date (local): 2026-12-22 12:49:43 +0800
+command: python3 -I eval/json-mpd/run_patch_examples.py --tool build/macos-headless/mirage_mpdjson --cache <cache> --out eval/json-mpd/patch-2026-12-22-1de6d41
+
+## Mirage
+
+commit: 1de6d4169ba8c4123623b62c898eba3da919a58e
+working tree: clean
+tool: <repo>/build/macos-headless/mirage_mpdjson
+tool SHA-256: 69e5f1a913146c8e4e44f051a38c3d674ad5365f2531dd302076c0492eee3a19
+build: CMAKE_BUILD_TYPE:STRING=Release
+build: MIRAGE_HEADLESS:BOOL=ON
+
+$ /usr/bin/c++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+## The specification
+
+repository: https://github.com/Dash-Industry-Forum/dash-json-schema
+tag: v0.9-cr
+commit: 3ea53adae4aa9296c534aed53122bb05b5f1605e
+clone: cloned by this run from https://github.com/Dash-Industry-Forum/dash-json-schema.git, and checked out at the commit
+verified: HEAD and the tag are that commit; git status reports nothing under spec/, schemas/ and test-vectors/
+spec/dash-json.md: SHA-256 1b6446550fc7732d36fcde02d8168281b6d3d31158f6b8761b9f182c2a7aa4ce
+schemas/json/dash-mpd-patch.schema.json: SHA-256 e5890fdfa6bbd1223c02f685da37a0d22fcf23a1ac79201cab186c4a86953a07
+schemas/xsd/DASH-MPD.xsd: SHA-256 b675f6070f891660a045ac5a9eb9fa91e5d20cff6f6af813db78c43b326c31e6
+the part "MPD Patch Documents": lines 1607 to 2427 of spec/dash-json.md
+the patch JSON Schema: every keyword that asserts something is applied by validate()
+
+## The fixture
+
+FIXTURE of the script, a JSON MPD written for it: SHA-256 d510bc4deccf220ad449f26298a5a79d69792fc434d18442af6eb13b3b6091c6 of its text as written to the temporary directory
+its XML against schemas/xsd/DASH-MPD.xsd: valid
+
+## Tools
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ uname -m
+arm64
+
+$ xmllint --version
+xmllint: using libxml version 20913
+   compiled with: Threads Tree Output Push Reader Patterns Writer SAXv1 FTP HTTP DTDValid HTML Legacy C14N Catalog XPath XPointer XInclude ICU ISO8859X Unicode Regexps Automata Schemas Schematron Modules Debug Zlib
+
+python: 3.14.7
+the JSON Schema validator: validate() of the script; "pattern" by Python's re.search
+$ git --version
+git version 2.50.1 (Apple Git-155)

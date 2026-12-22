@@ -1,0 +1,14 @@
+line	lines	sha256	kind	operations	schema	schema_instance	schema_keyword	mirage	refusal	refused_operation	notes	changed	converts	xsd
+1981	7	e9376aa80ccac477e7e93526df7a30eb7431b72850c27588f8c4c336f20451bf	operation	add:1	valid			accepted			0	yes	yes	valid
+2003	16	cfb7bc8dea828bd8f8dc7db129279ba72035fe8d7916b20d316e079b8d95ac02	operation	add:1	valid			accepted			0	yes	yes	valid
+2035	10	0a6674dcb0f0143f863a7f0961078849cd5b367b4b333853c518f48a85d458d2	operation	add:1	valid			accepted			0	yes	yes	valid
+2059	6	51562186a5a3128f0abb99696ec1fde869e63d05cbcd693f9319341df3adc451	operation	add:1	valid			accepted			0	yes	yes	valid
+2112	1	420d70885840470ed383d08a58bc12e948d614af21efe85ed679fd75ee301f22	operation	replace:1	valid			accepted			0	yes	yes	valid
+2127	6	29c491d5ed80a7431b7a82ad901e7b42df23fdd54464d54e43a4b4d252fb9151	operation	replace:1	valid			accepted			0	yes	yes	valid
+2148	6	40c190dc5de74b296ba14c81d48ac34e1acbe12dd877ccf9eb60915076ba285c	operation	replace:1	invalid	/replace/$value	#/$defs/replace/properties/$value/type	accepted			0	yes	yes	valid
+2172	11	e8ba651f7312ec7bf06120183515eccbb3aa5ec926da49f0f3901f6c66e176b0	operation	replace:1	valid			accepted			0	yes	yes	valid
+2218	1	b55d513f6e345c715e6bffa22b6ac89846c48bef5c3dbf49265fb38d7de51c14	operation	remove:1	valid			accepted			0	yes	yes	valid
+2230	1	06635f3569a00e0ad1b413483d25c3b262a0471ccf4603abe52e6102f278fee8	operation	remove:1	valid			accepted			0	yes	yes	valid
+2242	5	141af57a47ff43cd523e1d47c89fc2b3a465dc7127e8529b887f111367bd87a0	operation	remove:1	valid			accepted			0	yes	yes	valid
+2258	3	7171c58ab1d07add43f99d386b5a9dea078f5681d4026604e5492adfbeb2df22	operation	remove:1	valid			accepted			0	yes	yes	valid
+2359	59	4ee75853aefbcd82d6ee2e234dcad2a31e96312b882fa383ef8eaf9defb431c4	patch	replace:3 remove:1 add:3	valid			accepted			0	yes	yes	valid
