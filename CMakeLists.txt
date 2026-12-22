@@ -391,14 +391,17 @@ target_link_libraries(mirage_crosscheck PRIVATE
 # D-141): a JSON MPD written as XML and an XML MPD as JSON (src/DashJson.h),
 # by the table generated from the MPD schema (src/DashJsonModel.h), and an
 # XML MPD and a JSON MPD compared as dash::parse_mpd reads them and as XML
-# trees (src/MpdJsonCli.h, src/DashXmlCompare.h). The manifests only. Links
-# FFmpeg (the requests) and pugixml.
+# trees (src/MpdJsonCli.h, src/DashXmlCompare.h), and a JSON MPD patch applied
+# to a JSON MPD (src/DashJsonPatch.h, src/JsonDoc.h). The manifests only.
+# Links FFmpeg (the requests) and pugixml.
 add_executable(mirage_mpdjson
     tools/mirage_mpdjson.cpp
     src/MpdJsonCli.cpp
     src/DashJson.cpp
     src/DashJsonModel.cpp
     src/DashJsonFromXml.cpp
+    src/DashJsonPatch.cpp
+    src/JsonDoc.cpp
     src/DashXmlTree.cpp
     src/DashXmlCompare.cpp
     src/JsonRead.cpp
@@ -615,6 +618,8 @@ add_executable(mpd_parse_bench
     src/DashJson.cpp
     src/DashJsonModel.cpp
     src/DashJsonFromXml.cpp
+    src/DashJsonPatch.cpp
+    src/JsonDoc.cpp
     src/DashXmlTree.cpp
     src/DashXmlCompare.cpp
     src/JsonRead.cpp

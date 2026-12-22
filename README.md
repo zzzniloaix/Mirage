@@ -67,12 +67,17 @@ The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, t
 # JSON MPD as an XML MPD in the MPD schema's order, check tells whether an XML
 # MPD and a JSON MPD describe the same presentation (--compare structure: are
 # the same document, element by element; exit status 1 on differences, 2 when
-# not compared). mirage_dashcheck and mirage_crosscheck read a JSON MPD too,
+# not compared), patch applies a JSON MPD patch to a JSON MPD by the draft's
+# MPD Patch profile and writes the patched JSON MPD (a patch outside the
+# profile, or with an operation that does not apply, is refused whole with
+# the operation, its selector and the reason: exit status 1, nothing
+# written). mirage_dashcheck and mirage_crosscheck read a JSON MPD too,
 # converting it in memory
 ./build/macos-debug/mirage_mpdjson to-json -o manifest.json manifest.mpd
 ./build/macos-debug/mirage_mpdjson to-xml -o manifest.mpd manifest.json
 ./build/macos-debug/mirage_mpdjson check https://example.com/manifest.mpd https://example.com/manifest.json
 ./build/macos-debug/mirage_mpdjson check --compare both manifest.mpd manifest.json
+./build/macos-debug/mirage_mpdjson patch -o patched.json manifest.json patch.json
 ```
 
 Or drag-and-drop a file onto the launch screen.
@@ -164,7 +169,7 @@ Mirage/
 ├── tools/mirage_hlscheck.cpp — mirage_hlscheck, the HLS conformance check without a window
 ├── tools/mirage_dashcheck.cpp — mirage_dashcheck, the DASH conformance check (src/Dash*)
 ├── tools/mirage_crosscheck.cpp — mirage_crosscheck, an HLS multivariant playlist against a DASH MPD (src/CrossManifest.*)
-├── tools/mirage_mpdjson.cpp — mirage_mpdjson, a JSON MPD to XML, an XML MPD to JSON, and one against the other (src/DashJson*, src/DashXml*, src/MpdJsonCli.*)
+├── tools/mirage_mpdjson.cpp — mirage_mpdjson, a JSON MPD to XML, an XML MPD to JSON, one against the other, and a JSON MPD patch applied (src/DashJson*, src/DashXml*, src/JsonDoc.*, src/MpdJsonCli.*)
 ├── tools/gen_dash_json_table.py — makes src/DashJsonModelTable.inc from the MPD XSD of the draft's tag (docs/JSON_MPD.md)
 ├── tests/                 — mirage_tests (Catch2), the HW-vs-SW snapshot check, and
 │                            mpd_parse_bench, the harness of eval/json-mpd/run_parse.py

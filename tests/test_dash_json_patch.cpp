@@ -16,17 +16,23 @@
 #include "DashJsonPatch.h"
 #include "DashXmlCompare.h"
 #include "JsonDoc.h"
+#include "MpdJsonCli.h"
+#include "TestTemp.h"
 
 #include <pugixml.hpp>
 
 #include <algorithm>
 #include <charconv>
+#include <filesystem>
+#include <fstream>
+#include <iterator>
 #include <string>
 #include <string_view>
 #include <vector>
 
 using namespace std::string_literals;
 using dashjson::PatchRefusal;
+namespace fs = std::filesystem;
 
 namespace {
 
@@ -1069,4 +1075,117 @@ TEST_CASE("dashjson::refusal_name: one word for each reason", "[dash_json][dash_
     }
     CHECK(seen.front() == "none");
     CHECK(seen.back() == "result");
+}
+
+// ── The subcommand ───────────────────────────────────────────────────────────
+
+namespace {
+
+void write_file(const fs::path& path, const std::string& text)
+{
+    std::ofstream f(path, std::ios::binary);
+    f << text;
+    REQUIRE(f);
+}
+
+std::string read_file(const fs::path& path)
+{
+    std::ifstream f(path, std::ios::binary);
+    return std::string(std::istreambuf_iterator<char>(f), std::istreambuf_iterator<char>());
+}
+
+struct Ran {
+    int         status = -1;
+    std::string out, err;
+};
+
+Ran run(const std::vector<std::string>& args)
+{
+    Ran r;
+    r.status = mpdjsoncli::run(args, r.out, r.err);
+    return r;
+}
+
+} // namespace
+
+TEST_CASE("mirage_mpdjson patch, on files", "[dash_json][dash_json_patch][mpdjson_cli]")
+{
+    const fs::path dir = testtemp::path("mpdjson_patch");
+    fs::create_directories(dir);
+    const std::string mpd = (dir / "manifest.json").string();
+    const std::string patch = (dir / "patch.json").string();
+    const std::string out = (dir / "patched.json").string();
+    write_file(mpd, kMpd);
+    write_file(patch, patch_of(op("replace", "/MPD/@publishTime", R"("$value": "2026-03-01T10:05:04Z")") + "," +
+                               remove_op(kTimeline + "/S[1]")));
+
+    // To standard output, and to a file.
+    Ran r = run({ "patch", mpd, patch });
+    CHECK(r.status == 0);
+    CHECK(r.err.empty());
+    CHECK(json_at(doc(r.out), "/publishTime") == R"("2026-03-01T10:05:04Z")");
+    const std::string patched = r.out;
+    r = run({ "patch", "-o", out, mpd, patch });
+    CHECK(r.status == 0);
+    CHECK(r.out.empty());
+    CHECK(read_file(out) == patched);
+    // What it writes is a JSON MPD for the other subcommands.
+    r = run({ "to-xml", out });
+    CHECK(r.status == 0);
+    CHECK(contains(r.out, "publishTime=\"2026-03-01T10:05:04Z\""));
+
+    // A patch refused: status 1, the operation, its selector and the reason; the file is as it was.
+    write_file(patch, patch_of(op("replace", "/MPD/@publishTime", R"("$value": "2026-03-01T10:05:08Z")") + "," +
+                               remove_op(kTimeline + "/S[9]")));
+    r = run({ "patch", mpd, patch, "-o", out });
+    CHECK(r.status == 1);
+    CHECK(r.out.empty());
+    CHECK(contains(r.err, patch + ": operation 2 of 2 (remove, sel \"" + kTimeline + "/S[9]\"): S[9]: the array has 3 items, counted "
+                                  "from 1 [out-of-bounds]\n"));
+    CHECK(contains(r.err, "the patch is refused whole: no operation is applied, and nothing is written\n"));
+    CHECK(read_file(out) == patched);
+    CHECK(read_file(mpd) == kMpd);
+    write_file(patch, patch_of(remove_op("/MPD/Period[1]/text()")));
+    r = run({ "patch", mpd, patch });
+    CHECK(r.status == 1);
+    CHECK(contains(r.err, "operation 1 of 1 (remove, sel \"/MPD/Period[1]/text()\"): text(): "));
+    CHECK(r.err.ends_with(" [selector]\nmirage_mpdjson: the patch is refused whole: no operation is applied, and nothing is written\n"));
+    // Notes go to standard error, and the patch is applied.
+    write_file(patch, R"({"operations": [{"remove": {"sel": "/MPD/Period[2]"}}]})");
+    r = run({ "patch", mpd, patch });
+    CHECK(r.status == 0);
+    CHECK(contains(r.err, "mirage_mpdjson: patch note: the patch has no \"mpdId\""));
+    CHECK(doc(r.out).find("Period")->array()->size() == 1);
+
+    // Status 2: what is not a JSON MPD or not a patch document, and the command line.
+    write_file(patch, R"({"operations": 5})");
+    r = run({ "patch", mpd, patch });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, patch + ": the patch: \"operations\" is an array, not a number [patch-not-a-patch]\n"));
+    CHECK_FALSE(contains(r.err, "refused whole"));
+    write_file(patch, "not json");
+    r = run({ "patch", mpd, patch });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "the patch: line 1, column 1: not JSON"));
+    const std::string xml = (dir / "manifest.mpd").string();
+    write_file(xml, "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\"/>");
+    r = run({ "patch", xml, patch });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "is not a JSON MPD"));
+    write_file(dir / "broken.json", R"({"Period": [null]})");
+    r = run({ "patch", (dir / "broken.json").string(), patch });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "broken.json: the JSON MPD: /Period/0: "));
+    r = run({ "patch", mpd });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "patch takes a JSON MPD and a JSON MPD patch"));
+    r = run({ "patch", mpd, patch, "extra" });
+    CHECK(r.status == 2);
+    r = run({ "patch", mpd, (dir / "missing.json").string() });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "cannot fetch"));
+    r = run({ "patch", "--compare", "model", mpd, patch });
+    CHECK(r.status == 2);
+    CHECK(contains(r.err, "unknown option --compare"));
+    fs::remove_all(dir);
 }

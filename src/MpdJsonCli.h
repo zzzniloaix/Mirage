@@ -1,7 +1,7 @@
 #pragma once
 
 // mirage_mpdjson (tools/mirage_mpdjson.cpp, DECISIONS.md D-141): its help,
-// its three subcommands, and the comparison behind `check`, here so that the
+// its four subcommands, and the comparison behind `check`, here so that the
 // tests run them without the program.
 //
 //   to-xml   a JSON MPD written out as an XML MPD (src/DashJson.h), by the
@@ -14,10 +14,13 @@
 //                       default;
 //            structure  the two XML trees compared by the schema's types
 //                       (src/DashXmlCompare.h), which reaches what the model
-//                       does not hold.
+//                       does not hold;
+//   patch    a JSON MPD patch applied to a JSON MPD (src/DashJsonPatch.h): the
+//            patched JSON MPD written out, or the patch refused whole with
+//            the operation, its selector and the reason.
 //
 // The manifests only: no segment and no Segment Index is requested. An MPD
-// above 64 MiB is not read.
+// above 64 MiB is not read, and neither is a patch.
 
 #include "DashMpd.h"
 
@@ -47,9 +50,10 @@ std::vector<Difference> compare(const dash::Mpd& xml, const dash::Mpd& json);
 
 // The program without its name: `args` as given on the command line. What it
 // prints is appended to `out` (standard output) and `err` (standard error).
-// Returns the exit status: 0 converted, or compared and the same; 1 compared,
-// differences found; 2 not converted or not compared. With --compare both it
-// is the worse of the two levels'.
+// Returns the exit status: 0 converted, patched, or compared and the same; 1
+// compared, differences found, or the patch refused; 2 not converted, not
+// compared or not patched for another reason. With --compare both it is the
+// worse of the two levels'.
 int run(const std::vector<std::string>& args, std::string& out, std::string& err);
 
 } // namespace mpdjsoncli

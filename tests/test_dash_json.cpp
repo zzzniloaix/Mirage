@@ -1021,7 +1021,8 @@ TEST_CASE("mpdjsoncli::usage: 80 columns, the subcommands, the draft and the exi
     const std::string u = mpdjsoncli::usage();
     CHECK(u.starts_with("usage: mirage_mpdjson to-xml [-o FILE] <JSON MPD>\n"
                         "       mirage_mpdjson to-json [-o FILE] <XML MPD>\n"
-                        "       mirage_mpdjson check [--compare LEVEL] <XML MPD> <JSON MPD>\n\n"));
+                        "       mirage_mpdjson check [--compare LEVEL] <XML MPD> <JSON MPD>\n"
+                        "       mirage_mpdjson patch [-o FILE] <JSON MPD> <JSON MPD patch>\n\n"));
     std::size_t from = 0;
     while (from < u.size()) {
         const std::size_t to = std::min(u.find('\n', from), u.size());
@@ -1036,7 +1037,10 @@ TEST_CASE("mpdjsoncli::usage: 80 columns, the subcommands, the draft and the exi
     CHECK(contains(u, "\n  -o FILE "));
     CHECK(contains(u, "\n  --compare LEVEL   check: model (the default), structure or both\n"));
     CHECK(contains(u, "\n  --help\n"));
-    CHECK(contains(u, "exit status: 0 converted, or compared and the same; 1 compared, differences\nfound; 2 not"));
+    CHECK(contains(u, "\npatch    applies the JSON MPD patch to the JSON MPD"));
+    CHECK(contains(u, "is refused whole: the operation\n         (counted from 1), its selector and the reason are printed"));
+    CHECK(contains(u, "exit status: 0 converted, patched, or compared and the same; 1 compared,\ndifferences found, or the patch "
+                      "refused; 2 not"));
     // --help prints it and ends well; no arguments print it as an error.
     Ran r = run({ "--help" });
     CHECK(r.status == 0);

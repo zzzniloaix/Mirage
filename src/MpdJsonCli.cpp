@@ -2,6 +2,7 @@
 
 #include "DashJson.h"
 #include "DashJsonModel.h"
+#include "DashJsonPatch.h"
 #include "DashXmlCompare.h"
 #include "HlsConformProbe.h"
 #include "JsonText.h"
@@ -302,6 +303,33 @@ int check(const std::string& xml_url, const std::string& json_url, bool model, b
     return status;
 }
 
+// A JSON MPD patch applied to a JSON MPD (src/DashJsonPatch.h). Returns the
+// exit status: 0 patched, 1 the patch refused, 2 one of the two is not what
+// the subcommand takes.
+int patch(const std::string& mpd_url, const std::string& patch_url, const std::string& out_path, std::string& out, std::string& err)
+{
+    std::string mpd_text, patch_text, final_url;
+    if (!fetch_text(mpd_url, mpd_text, final_url, err) || !fetch_text(patch_url, patch_text, final_url, err)) return 2;
+    if (!dashjson::looks_like_json(mpd_text)) {
+        err += std::format("mirage_mpdjson: {} is not a JSON MPD: its text does not start with '{{'\n", mpd_url);
+        return 2;
+    }
+    const dashjson::Patched p = dashjson::apply_patch(mpd_text, patch_text);
+    for (const auto& n : p.notes)
+        err += std::format("mirage_mpdjson: patch note{}: {}\n", n.path.empty() ? std::string() : ", " + n.path, n.what);
+    if (!p.ok) {
+        using dashjson::PatchRefusal;
+        const bool of_mpd = p.refusal == PatchRefusal::MpdText || p.refusal == PatchRefusal::MpdDocument;
+        // The reason's one word, for a script that counts refusals by their kind.
+        err += std::format("mirage_mpdjson: {}: {} [{}]\n", of_mpd ? mpd_url : patch_url, dashjson::error_text(p),
+                           dashjson::refusal_name(p.refusal));
+        if (of_mpd || p.refusal == PatchRefusal::PatchText || p.refusal == PatchRefusal::PatchDocument) return 2;
+        err += "mirage_mpdjson: the patch is refused whole: no operation is applied, and nothing is written\n";
+        return 1;
+    }
+    return write_out(p.json, out_path, out, err);
+}
+
 } // namespace
 
 std::string usage()
@@ -310,6 +338,7 @@ std::string usage()
         "usage: mirage_mpdjson to-xml [-o FILE] <JSON MPD>\n"
         "       mirage_mpdjson to-json [-o FILE] <XML MPD>\n"
         "       mirage_mpdjson check [--compare LEVEL] <XML MPD> <JSON MPD>\n"
+        "       mirage_mpdjson patch [-o FILE] <JSON MPD> <JSON MPD patch>\n"
         "\n"
         "The JSON representation of an MPEG-DASH MPD, as the DASH-IF document \"JSON\n"
         "Representation of DASH MPD\" maps it: the Community Review draft v0.9, tag\n"
@@ -329,9 +358,20 @@ std::string usage()
         "         at the level --compare names. Each difference is printed with\n"
         "         its place. The manifests only: no segment or Segment Index is\n"
         "         requested.\n"
+        "patch    applies the JSON MPD patch to the JSON MPD and writes the patched\n"
+        "         JSON MPD, to standard output or to FILE: the profile of the\n"
+        "         draft's part \"MPD Patch Documents\". Selectors start at /MPD and\n"
+        "         go by child steps, with one predicate a step ([n] from 1,\n"
+        "         [@attribute='value'], [.='value']) and a last @attribute step;\n"
+        "         the operations are add, replace and remove, applied in order on\n"
+        "         the JSON itself. A patch outside the profile, or with an\n"
+        "         operation that does not apply, is refused whole: the operation\n"
+        "         (counted from 1), its selector and the reason are printed, and\n"
+        "         nothing is written. The patched MPD must still convert as to-xml\n"
+        "         converts; it is not validated against a schema.\n"
         "\n"
         "options:\n"
-        "  -o FILE           to-xml, to-json: write to FILE\n"
+        "  -o FILE           to-xml, to-json, patch: write to FILE\n"
         "  --compare LEVEL   check: model (the default), structure or both\n"
         "      model      both read as mirage_dashcheck reads an MPD, and what they\n"
         "                 describe compared: the MPD's attributes, every Period,\n"
@@ -347,9 +387,11 @@ std::string usage()
         "                 list), the order of attributes, prefixes, comments.\n"
         "  --help\n"
         "\n"
-        "exit status: 0 converted, or compared and the same; 1 compared, differences\n"
-        "found; 2 not converted or not compared (usage, a file that cannot be\n"
-        "fetched, an MPD that cannot be converted, an XML MPD that is not read)\n",
+        "exit status: 0 converted, patched, or compared and the same; 1 compared,\n"
+        "differences found, or the patch refused; 2 not converted, not compared or\n"
+        "not patched for another reason (usage, a file that cannot be fetched, an\n"
+        "MPD that cannot be converted, an XML MPD that is not read, a patch that is\n"
+        "not JSON or is no patch document)\n",
         dashjson::kDraftTag, dashjson::kDraftCommit);
 }
 
@@ -446,7 +488,7 @@ int run(const std::vector<std::string>& args, std::string& out, std::string& err
         return 2;
     }
     const std::string& command = args[0];
-    if (command != "to-xml" && command != "to-json" && command != "check") {
+    if (command != "to-xml" && command != "to-json" && command != "check" && command != "patch") {
         err += std::format("mirage_mpdjson: unknown subcommand {}\n{}", command, usage());
         return 2;
     }
@@ -490,6 +532,13 @@ int run(const std::vector<std::string>& args, std::string& out, std::string& err
             return 2;
         }
         return to_json(inputs[0], out_path, out, err);
+    }
+    if (command == "patch") {
+        if (inputs.size() != 2) {
+            err += "mirage_mpdjson: patch takes a JSON MPD and a JSON MPD patch\n";
+            return 2;
+        }
+        return patch(inputs[0], inputs[1], out_path, out, err);
     }
     if (inputs.size() != 2) {
         err += "mirage_mpdjson: check takes an XML MPD and a JSON MPD\n";
