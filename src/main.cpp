@@ -15,6 +15,8 @@
 #include "Queue.h"
 #include "Logger.h"
 #include "NetworkLogger.h"
+#include "OpenStall.h"
+#include "DashGate.h"
 #include "NetInspector.h"
 #include "TrackPanel.h"
 #include "FrameInspector.h"
@@ -644,8 +646,7 @@ struct App {
         std::chrono::steady_clock::time_point since;
         std::size_t                   net_reqs0 = 0;   // network log size at the start (progress)
         // Network progress last seen move, and when (stall watchdog, poll_open).
-        NetworkLogger::Progress       net_mark;
-        std::chrono::steady_clock::time_point net_mark_at;
+        OpenStall                     stall;
         std::jthread                  worker;     // last: joined first on destruction
     };
     std::unique_ptr<PendingOpen>              opening;
@@ -720,8 +721,7 @@ static void begin_open(App& app, const std::string& path)
     p->ms    = std::make_unique<MediaSession>();
     p->since = std::chrono::steady_clock::now();
     p->net_reqs0 = app.net_logger.size();
-    p->net_mark    = app.net_logger.progress();
-    p->net_mark_at = p->since;
+    p->stall.start(app.net_logger.progress(), p->since);
     App::PendingOpen* raw = p.get();
     const MediaSessionOptions opt = session_options(app);
     p->worker = std::jthread([raw, opt] {
@@ -775,24 +775,14 @@ static int initial_embedded_subtitle(const App& app, const MediaSession& ms)
 static std::unique_ptr<MediaSession> poll_open(App& app, std::string& err)
 {
     reap_abandoned(app);
-    // A network open that has stopped getting anywhere is given up on: no
-    // request finished and under kStallBytes arrived for kOpenStall. A server
-    // that stalls mid-response otherwise kept it going for minutes — FFmpeg
-    // reconnects and waits for the rest, round after round, then the next
-    // playlist stalls the same way. A slow open that moves goes on.
-    static constexpr auto         kOpenStall = std::chrono::seconds(20);
-    static constexpr std::int64_t kStallBytes = 64 * 1024;
+    // A network open that has stopped getting anywhere is given up on
+    // (OpenStall.h).
     if (app.opening && !app.opening->done.load() && ffopen::is_network_url(app.opening->path)) {
         App::PendingOpen& p = *app.opening;
         app.net_logger.poll();   // byte counts of requests in flight
-        const NetworkLogger::Progress now_p = app.net_logger.progress();
-        const auto now = std::chrono::steady_clock::now();
-        if (now_p.completed != p.net_mark.completed || now_p.bytes - p.net_mark.bytes >= kStallBytes) {
-            p.net_mark    = now_p;
-            p.net_mark_at = now;
-        } else if (now - p.net_mark_at >= kOpenStall) {
-            err = std::format("No data from the server for {} s \u2014 gave up opening {}",
-                              std::chrono::duration_cast<std::chrono::seconds>(kOpenStall).count(), p.path);
+        if (p.stall.stalled(app.net_logger.progress(), dashgate::waiting() > 0, std::chrono::steady_clock::now())) {
+            err = std::format("No data from the server for {} s \u2014 gave up opening {}", OpenStall::kLimit.count(),
+                              p.path);
             logger::warn("Open stalled: {} (t={:.3f})", err, logger::uptime());
             cancel_open(app);
             return nullptr;

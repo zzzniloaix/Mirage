@@ -395,6 +395,7 @@ set_source_files_properties(tests/SyntheticLadder.cpp PROPERTIES COMPILE_OPTIONS
 add_executable(mirage_tests
     tests/test_network_logger.cpp
     tests/test_dash_gate.cpp
+    tests/test_open_stall.cpp
     tests/test_manifest_parser.cpp
     tests/test_subtitle_decoder.cpp
     tests/test_yuv_matrix.cpp

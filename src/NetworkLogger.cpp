@@ -717,6 +717,14 @@ void NetworkLogger::on_header_line_locked(const void* log_ctx, const std::string
         }
         if (r->t_first_byte < 0) r->t_first_byte = now;
         if (r->status >= 400) r->failed = true;
+        // A request not made through io_open, on no handle of ours
+        // (Progress::unmetered_answers). The first request of an io_open is
+        // logged before its handle is known: that one is the thread's open.
+        if (r->status != 100 && !(t_open.owner == this && t_open.active) && !conn_by_log_ctx_locked(log_ctx)) {
+            static constexpr std::size_t kMaxAnswered = 8192;   // then start over: a URL may count once more
+            if (answered_.size() >= kMaxAnswered) answered_.clear();
+            if (answered_.insert(std::hash<std::string>{}(r->url)).second) ++progress_.unmetered_answers;
+        }
         touch_locked(*r);
         return;
     }

@@ -957,3 +957,60 @@ TEST_CASE("NetworkLogger bodies — a local file read from a seek keeps its offs
     CHECK(body == data.substr(150000, body.size()));
     fs::remove_all(dir);
 }
+
+// ── Progress::unmetered_answers ───────────────────────────────────────────────
+
+TEST_CASE("NetworkLogger progress — an answer to a request on no handle of the logger's", "[network_logger][progress]")
+{
+    // The dash demuxer's segment requests: logged, but not opened through
+    // io_open, so there is no handle to count bytes on.
+    NetworkLogger log;
+    int a = 0, b = 0, c = 0, d = 0;
+    CHECK(log.progress().unmetered_answers == 0);
+
+    log.ev_log(&a, "request: GET /v/video_240p.mp4 HTTP/1.1\r\nHost: cdn.example.com\r\nRange: bytes=0-\r\n\r\n");
+    CHECK(log.progress().unmetered_answers == 0);   // asked, not answered
+    log.ev_log(&a, "header='HTTP/1.1 206 Partial Content'");
+    CHECK(log.progress().unmetered_answers == 1);
+    log.ev_log(&a, "header='Content-Length: 1000'");
+    CHECK(log.progress().unmetered_answers == 1);
+
+    // Another URL answers: one more.
+    log.ev_log(&b, "request: GET /v/video_360p.mp4 HTTP/1.1\r\nHost: cdn.example.com\r\nRange: bytes=0-\r\n\r\n");
+    log.ev_log(&b, "header='HTTP/1.1 206 Partial Content'");
+    CHECK(log.progress().unmetered_answers == 2);
+
+    // The first URL asked again, from another offset: it had answered.
+    log.ev_log(&c, "request: GET /v/video_240p.mp4 HTTP/1.1\r\nHost: cdn.example.com\r\nRange: bytes=500-\r\n\r\n");
+    log.ev_log(&c, "header='HTTP/1.1 206 Partial Content'");
+    CHECK(log.progress().unmetered_answers == 2);
+
+    // A refusal is an answer too.
+    log.ev_log(&d, "request: GET /v/000000.m4s HTTP/1.1\r\nHost: cdn.example.com\r\n\r\n");
+    log.ev_log(&d, "header='HTTP/1.1 404 Not Found'");
+    CHECK(log.progress().unmetered_answers == 3);
+
+    CHECK(log.progress().bytes == 0);
+    CHECK(log.progress().completed == 0);
+}
+
+TEST_CASE("NetworkLogger progress — requests on the logger's handles are not unmetered answers", "[network_logger][progress]")
+{
+    NetworkLogger log;
+    int ctx = 0, pb = 0;
+    std::int64_t counter = 0;
+
+    // The request of an io_open, answered before the handle is known.
+    log.ev_open_begin(NetInitiator::Playback, "https://cdn.example.com/hls/v9/seg1.m4s");
+    log.ev_log(&ctx, "request: GET /hls/v9/seg1.m4s HTTP/1.1\r\nHost: cdn.example.com\r\n\r\n");
+    log.ev_log(&ctx, "header='HTTP/1.1 200 OK'");
+    log.ev_open_end(0, &pb, &ctx, &counter, 1000, "video/mp4", "");
+    CHECK(log.progress().unmetered_answers == 0);
+
+    // A keep-alive request on that handle.
+    log.ev_log(&ctx, "request: GET /hls/v9/seg2.m4s HTTP/1.1\r\nHost: cdn.example.com\r\n\r\n");
+    log.ev_log(&ctx, "header='HTTP/1.1 200 OK'");
+    CHECK(log.progress().unmetered_answers == 0);
+    log.ev_close(&pb);
+    CHECK(log.progress().unmetered_answers == 0);
+}

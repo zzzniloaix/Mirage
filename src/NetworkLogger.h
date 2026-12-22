@@ -7,6 +7,7 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -164,7 +165,17 @@ public:
     // body arrived whole. An open waiting on a server that has stopped
     // sending sees neither move (poll() refreshes the bytes of requests in
     // flight).
-    struct Progress { std::int64_t bytes = 0; std::uint64_t completed = 0; };
+    // `unmetered_answers`: responses to requests the logger has no handle
+    // for, so cannot count the bytes of, one for each URL that had not
+    // answered before. The dash demuxer opens its segments itself, not
+    // through io_open (dashdec.c, open_url()): on such an open `bytes` stays
+    // and, while a Representation's one file is kept open, so does
+    // `completed`. A request repeated on a URL that answered adds nothing.
+    struct Progress {
+        std::int64_t  bytes             = 0;
+        std::uint64_t completed         = 0;
+        std::uint64_t unmetered_answers = 0;
+    };
     Progress progress() const;
 
     // The kept response body of request `id` (see NetRequest::body_bytes);
@@ -251,6 +262,7 @@ private:
     std::unordered_map<std::uint64_t, Body>        bodies_;    // request id → kept body
     std::size_t              body_total_ = 0;
     Progress                 progress_;           // under mtx_ (progress())
+    std::unordered_set<std::size_t> answered_;    // hashes of the URLs counted in unmetered_answers
     std::uint64_t            next_id_   = 1;
     std::uint32_t            next_conn_ = 1;
     std::atomic<std::uint64_t> seq_{ 0 };
