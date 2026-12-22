@@ -2,6 +2,8 @@
 
 Two scripts over the test vectors of one draft. `run_vectors.py`: does the conversion give a document back? `run_parse.py`, further down: how large are the two forms of an MPD, and how long do Mirage's two parsers take on them?
 
+And, in the last two sections, two records of work package 4 that are not over the vectors: the player's window on a public MPD and its JSON form, and the unit tests at that work package.
+
 Does Mirage's conversion between an XML MPD and its JSON representation give a document back? `mirage_mpdjson` (`docs/JSON_MPD.md`, `docs/DECISIONS.md` D-141) over every test vector of the one draft it implements: "JSON Representation of DASH MPD", DASH-IF Community Review draft v0.9, tag `v0.9-cr`, commit `3ea53ad` of `Dash-Industry-Forum/dash-json-schema`.
 
 The vectors, the MPD XSD and the JSON Schemas of that repository are not committed here (D-141, point 4). The script fetches the tag into a directory outside this repository; a record names each vector by its path and its SHA-256 and holds no file of that repository and none converted from one.
@@ -208,3 +210,31 @@ Every number below is of `summary.json` unless another file is named; `vectors.t
 - **Repetitions counted**: 30 at the fewest for every operation, where a batch is one repetition, as for the largest vector; at the most 466688, of `xml_tree` (`repetitions_counted`). The clock's smallest step was 41 ns (`environment.txt`).
 
 What the pilot does not show: anything of a browser or of another parser ("What a record means, and what it does not"); the times on a quiet machine; and how much two runs differ, since one is committed.
+
+## The player's window: `tests/jsonmpd_gui.sh` and `window-2026-12-22-a464a1b/`
+
+Does the player play a JSON MPD as it plays the XML form (`docs/JSON_MPD.md`, "The player")? The script is with the other window checks, `tests/jsonmpd_gui.sh [build dir] [output dir]`; its header says what it runs, what passing is, and what it does to the machine and undoes. **A record of it depends on a public server and on the network of its day**: the MPD, a DASH-IF test vector, and every media segment come from that server, and none of their bytes are kept.
+
+| File | Contents |
+|---|---|
+| `environment.txt` | the date, the commit and whether the tree was clean, the build, the system, the FFmpeg the player links and its DASH demuxer, the public MPD with its size, SHA-256 and response headers, the sizes and SHA-256 of the two texts made from it, and the statement of what the record depends on |
+| `record.txt` | each run in the order it was made: its command, the load averages before, its exit status, the open, the first picture, the frames presented, the audio clock, the A/V difference, its snapshots, its requests by initiator and those for the manifest's own address; then the attempts made again, the runs ended by a crash, the volume before, during and after, and PASS or each FAIL |
+| `runs/<run>/` | `command.txt`, `player.log` (each line with the seconds since the process started), `av.json` and `net.json` (the player's `--av-report` and `--net-report`), `outcome.txt`, `windows.txt`, `shots.txt`, `uptime.txt`; `crash.txt` where the player ended by a signal |
+| `snapshots/` | the player's own snapshot of its window and one capture of that window from outside, per run, at half size (FFmpeg's lanczos scaler); the full-size ones are not kept |
+| `check.txt`, `to_json.txt` | `mirage_mpdjson check --compare both` of the XML and the JSON MPD made from it, and the notes of `to-json` |
+| `server_requests.txt`, `volume.txt` | the requests the script's server on 127.0.0.1 answered; the output volume before, during and after |
+
+Local paths appear as `<out>`, `<work>`, `<build>` and `<repo>`.
+
+The run of 2026-12-22, with the `macos-release` build of `a464a1b` from a clean working tree: the check passed, no run ended by a crash and none was made again. Its figures are in `record.txt` and in the table of `docs/JSON_MPD.md`, "The window check". It is one run of each input on one day's network: it shows that the JSON MPD played as its XML form did, and it is no measurement of either.
+
+## The unit tests at work package 4: `tests-2026-12-22-24fe6a5.txt`
+
+In the form of `eval/test_runs/`: each command, then its output and exit status, from a clean working tree at `24fe6a5`, with `uptime` first and last. It builds both presets (nothing to rebuild) and runs `mirage_tests` in the form of `docs/BUILD.md`, step 4, each run's standard output into a temporary file whose last lines it keeps; the logs of FFmpeg and the encoders, on standard error, are not kept.
+
+- Headless build, `'~[audio]'`: 845 of 846 test cases passed and 1 skipped, 702121 assertions.
+- Headless build without the new test cases, `'~[audio]~[dash_json_play]'`: 836 of 837 test cases passed and 1 skipped, 698621 assertions. No test that was there before work package 4 was changed.
+- Headless build, the new test cases alone, `'[dash_json_play]'`: all 9 test cases passed, 3513 assertions.
+- Release build, `'~[audio]'`: 846 of 847 test cases passed and 1 skipped, 702272 assertions.
+
+Each at its first run.
