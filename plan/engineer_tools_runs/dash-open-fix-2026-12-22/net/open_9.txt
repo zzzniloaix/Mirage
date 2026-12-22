@@ -1,0 +1,11 @@
+$ MIRAGE_OPEN_URL=https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd mirage_tests '[.net]'
+started 2026-12-22T13:34:33Z
+url: https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+open: succeeded after 33.7 s
+demuxer: dash; taken as a live MPD, whose reads wait their turn: no
+progress at the end: 11431 bytes counted, 1 requests finished, 24 unmetered answers
+rule before D-142 would have given up: at 21.4 s
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 1.6 s (limit 20 s)
+All tests passed (1 assertion in 1 test case)
+[exit status 0]

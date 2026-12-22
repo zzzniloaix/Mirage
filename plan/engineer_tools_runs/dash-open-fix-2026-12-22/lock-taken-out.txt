@@ -1,0 +1,16 @@
+# The test "dashgate::open_input — one MPD opened from eight threads at once" with the lock
+# taken out and with it in, five runs each, on 2026-12-22. The source was that of 2b02ba3.
+#
+# Taken out: in src/DashGate.cpp, open_input()'s first line
+#     if (!may_be_mpd(url, fmt)) return avformat_open_input(ctx, url, fmt, opts);
+# was changed to
+#     if (true) return avformat_open_input(ctx, url, fmt, opts);
+# and mirage_tests built again (cmake --build --preset macos-release --target mirage_tests).
+# The line was then put back and mirage_tests built again. The changed source is not committed.
+#
+# Each number is the exit status of one run of
+#     build/macos-release/mirage_tests 'dashgate::open_input — one MPD opened from eight threads at once'
+# 133 = 128 + SIGTRAP, 134 = 128 + SIGABRT, 137 = 128 + SIGKILL.
+
+lock taken out: 137 133 133 134 133
+lock in:        0 0 0 0 0

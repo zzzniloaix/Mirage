@@ -1,0 +1,12 @@
+# The unit tests of the release build at ad701d6 (cmake --build --preset macos-release; the build of
+# plan/engineer_tools_runs/dash-playback-2026-12-22/build.txt, built again after the changes).
+
+$ build/macos-release/mirage_tests '[dash_gate],[open_stall],[progress]'
+===============================================================================
+All tests passed (78 assertions in 10 test cases)
+
+
+$ build/macos-release/mirage_tests '~[audio]'
+test cases:    792 |    791 passed | 1 skipped
+assertions: 696161 | 696161 passed
+

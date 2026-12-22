@@ -1,0 +1,11 @@
+$ MIRAGE_OPEN_URL=https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8 mirage_tests '[.net]'
+started 2026-12-22T13:30:43Z
+url: https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+open: succeeded after 71.4 s
+demuxer: hls; taken as a live MPD, whose reads wait their turn: no
+progress at the end: 5824860 bytes counted, 56 requests finished, 0 unmetered answers
+rule before D-142 would have given up: never
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 3.3 s (limit 20 s)
+All tests passed (1 assertion in 1 test case)
+[exit status 0]

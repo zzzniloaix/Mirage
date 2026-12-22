@@ -1383,6 +1383,30 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner
 - **Date**: 2026-12-15
 
+### D-142 The two defects of DASH playback in the player are fixed: the crash when an MPD is opened from several threads, and the open given up while it was going on
+
+- **Decision**: the two defects that the record of 2026-12-22 (`plan/engineer_tools_runs/dash-playback-2026-12-22/`) left open are fixed in the player. The owner decided that they are fixed; how is the agent's, below, and the owner has not yet read it.
+- **Owner's words**, translated by the agent: "fix those two DASH defects as well", on 2026-12-22, after the agent had listed "whether to fix the player's two DASH defects" among the decisions that were the owner's because the fix touches the open path.
+- **The crash, its cause** (`plan/engineer_tools_runs/dash-open-fix-2026-12-22/crash-reports.txt`): FFmpeg's dash demuxer calls libxml2's `xmlCleanupParser()` each time it has parsed an MPD (`libavformat/dashdec.c`, `parse_manifest()`, FFmpeg 8.1.1), and that call frees libxml2's process-wide state. The player opens a DASH input three times, for playback, for the thumbnails and for the scrub preview, the last two at the same moment. All four crash reports of the player end in `xmlCleanupParser`, on the thumbnail thread or the scrub thread.
+- **The crash, the means**: one process-wide lock (`src/DashGate.h`) around every call that can make the demuxer parse an MPD:
+  - `avformat_open_input()` of any input that may be an MPD: every input except one with a forced format other than dash, a `data:` URL, and a name ending in an extension of another format (`.m3u8`, `.mp4`, `.ts`, `.vtt`, ...). An HLS session's opens are as before.
+  - `av_read_frame()` and `avformat_find_stream_info()` on a context opened as a live MPD, which the demuxer parses again while it reads. A static MPD's reads and every seek are as before: a static MPD is parsed once, and a seek on a live one is refused by the demuxer.
+  - A thread waits for the lock in steps of 20 ms and gives up when its context's interrupt callback says so.
+- **The open given up, its cause**: the open watchdog (`poll_open` in `src/main.cpp`) took an open for stalled when for 20 s no request had finished and under 64 KiB had arrived. The dash demuxer opens its segments itself, not through the context's `io_open` (`dashdec.c`, `open_url()`), so the network logger has no handle to count their bytes on; and while the demuxer keeps a Representation's one file open, no request finishes. An open of 24 SegmentBase Representations therefore showed nothing moving.
+- **The open given up, the means**: the logger counts one more thing, `unmetered_answers`: a response to a request it has no handle for, from a URL that had not answered before. The watchdog (`src/OpenStall.h`) takes a change of that count as movement, and does not count the time an open waits for the lock above. A request on a handle the logger has, which is every request of an HLS session, adds nothing to the new count, so an HLS open is judged as before.
+- **Alternatives**:
+  - For the crash: not starting the thumbnails and the scrub preview on a DASH input (a feature lost, and an open given up and a new one could still meet); the lock around every open of every input (an HLS session's helper opens would wait for each other); a build of FFmpeg without the call (the documented build uses Homebrew's).
+  - For the watchdog: no watchdog on an MPD (a server that stalls would again hold an open for minutes); counting every response as movement (a request repeated on a stalled URL would then keep an open alive, which is what the watchdog is for); a longer limit (it would only move the number of Representations at which the open is given up).
+- **What it costs, and what it leaves**:
+  - On a DASH input the thumbnail and scrub opens now follow one another instead of running at once, and on a live MPD playback's reads wait while one of them opens.
+  - An MPD named with another format's extension is opened without the lock.
+  - libxml2 used by anything else in the process while an MPD is parsed is not covered; Mirage itself parses XML with pugixml.
+  - One request of the demuxer that takes over 20 s to give the demuxer what it wants, with no other URL answering meanwhile, is still taken for a stall.
+  - Seeks that show no frame, a switch that reads from the start, the two Periods and the other limits of the record are not touched.
+- **Evidence** (`plan/engineer_tools_runs/dash-open-fix-2026-12-22/README.md`): the unit tests, the same test with the lock taken out, and `mirage_tests "[.net]"` on the record's streams. Not in it: the player's window. The README's table and `tests/dash_gui_streams.txt` say what the window showed before this entry and are changed only by a run of `tests/dash_gui.sh` after it.
+- **Who**: owner (that they are fixed); agent (the means, to be confirmed by the owner)
+- **Date**: 2026-12-22
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)

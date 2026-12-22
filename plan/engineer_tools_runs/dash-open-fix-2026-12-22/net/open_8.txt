@@ -1,0 +1,11 @@
+$ MIRAGE_OPEN_URL=https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd mirage_tests '[.net]'
+started 2026-12-22T13:32:01Z
+url: https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+open: succeeded after 151.1 s
+demuxer: dash; taken as a live MPD, whose reads wait their turn: no
+progress at the end: 17875 bytes counted, 47 requests finished, 129 unmetered answers
+rule before D-142 would have given up: never
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 1.8 s (limit 20 s)
+All tests passed (1 assertion in 1 test case)
+[exit status 0]

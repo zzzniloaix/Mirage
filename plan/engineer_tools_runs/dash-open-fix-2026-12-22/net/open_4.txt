@@ -1,0 +1,11 @@
+$ MIRAGE_OPEN_URL=https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd mirage_tests '[.net]'
+started 2026-12-22T13:30:13Z
+url: https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+open: succeeded after 9.4 s
+demuxer: dash; taken as a live MPD, whose reads wait their turn: no
+progress at the end: 3976 bytes counted, 5 requests finished, 8 unmetered answers
+rule before D-142 would have given up: never
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 1.1 s (limit 20 s)
+All tests passed (1 assertion in 1 test case)
+[exit status 0]

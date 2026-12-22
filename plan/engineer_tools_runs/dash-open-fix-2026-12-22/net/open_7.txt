@@ -1,0 +1,11 @@
+$ MIRAGE_OPEN_URL=https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd mirage_tests '[.net]'
+started 2026-12-22T13:31:55Z
+url: https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+open: succeeded after 6.8 s
+demuxer: dash; taken as a live MPD, whose reads wait their turn: yes
+progress at the end: 2139 bytes counted, 3 requests finished, 4 unmetered answers
+rule before D-142 would have given up: never
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 1.7 s (limit 20 s)
+All tests passed (1 assertion in 1 test case)
+[exit status 0]

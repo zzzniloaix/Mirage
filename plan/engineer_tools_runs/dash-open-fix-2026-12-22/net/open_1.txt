@@ -1,0 +1,12 @@
+$ MIRAGE_OPEN_URL=https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd mirage_tests '[.net]'
+started 2026-12-22T13:29:56Z
+url: https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd
+open: failed after 3.1 s
+demuxer: none; taken as a live MPD, whose reads wait their turn: no
+progress at the end: 2492 bytes counted, 1 requests finished, 1 unmetered answers
+rule before D-142 would have given up: never
+OpenStall would have given up: never
+longest standstill of OpenStall's readout: 1.7 s (limit 20 s)
+test cases: 1 | 1 failed
+assertions: 1 | 1 failed
+[exit status 0]

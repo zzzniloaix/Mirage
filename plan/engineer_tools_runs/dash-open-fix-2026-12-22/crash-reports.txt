@@ -1,0 +1,72 @@
+# The faulting thread of each macOS crash report of the player on this machine (runs on DASH inputs, not committed):
+# the exception, libxml2's own message, and the frames from the top down to the thread's start
+# (image | symbol). Read from the system's reports by a script; the reports themselves are not committed.
+
+== mirage-2026-12-21-235928.ips
+app version:  | os: macOS 26.6.2 (25G83)
+exception: EXC_CRASH SIGABRT
+message (libsystem_c.dylib): abort() called
+   libsystem_kernel.dylib | __pthread_kill
+   libsystem_pthread.dylib | pthread_kill
+   libsystem_c.dylib | abort
+   libsystem_malloc.dylib | malloc_vreport
+   libsystem_malloc.dylib | malloc_report
+   libsystem_malloc.dylib | ___BUG_IN_CLIENT_OF_LIBMALLOC_POINTER_BEING_FREED_WAS_NOT_ALLOCATED
+   libxml2.2.dylib | xmlCleanupCharEncodingHandlers
+   libxml2.2.dylib | xmlCleanupParser
+   libavformat.62.12.101.dylib | ?
+   mirage | ThumbnailStrip::decode_loop(std::__1::stop_token, std::__1::basic_string<char, std::__1::c...
+   mirage | void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__...
+   libsystem_pthread.dylib | _pthread_start
+   libsystem_pthread.dylib | thread_start
+
+== mirage-2026-12-22-112359.ips
+app version:  | os: macOS 26.6.2 (25G83)
+exception: EXC_CRASH SIGABRT
+message (libsystem_c.dylib): abort() called
+   libsystem_kernel.dylib | __pthread_kill
+   libsystem_pthread.dylib | pthread_kill
+   libsystem_c.dylib | abort
+   libsystem_malloc.dylib | malloc_vreport
+   libsystem_malloc.dylib | malloc_report
+   libsystem_malloc.dylib | ___BUG_IN_CLIENT_OF_LIBMALLOC_POINTER_BEING_FREED_WAS_NOT_ALLOCATED
+   libxml2.2.dylib | xmlCleanupCharEncodingHandlers
+   libxml2.2.dylib | xmlCleanupParser
+   libavformat.62.12.101.dylib | ?
+   mirage | ThumbnailStrip::decode_loop(std::__1::stop_token, std::__1::basic_string<char, std::__1::c...
+   mirage | void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__...
+   libsystem_pthread.dylib | _pthread_start
+   libsystem_pthread.dylib | thread_start
+
+== mirage-2026-12-22-112435.ips
+app version:  | os: macOS 26.6.2 (25G83)
+exception: EXC_BREAKPOINT SIGKILL
+message (libsystem_platform.dylib): BUG IN CLIENT OF LIBPLATFORM: os_unfair_lock is corrupt; Abort Cause 2062592
+   libsystem_platform.dylib | _os_unfair_lock_corruption_abort
+   libsystem_platform.dylib | _os_unfair_lock_lock_slow
+   libsystem_pthread.dylib | pthread_mutex_destroy
+   libxml2.2.dylib | xmlFreeMutex
+   libxml2.2.dylib | xmlCleanupMemory
+   libxml2.2.dylib | xmlCleanupParser
+   libavformat.62.12.101.dylib | ?
+   mirage | ThumbnailStrip::decode_loop(std::__1::stop_token, std::__1::basic_string<char, std::__1::c...
+   mirage | void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__...
+   libsystem_pthread.dylib | _pthread_start
+   libsystem_pthread.dylib | thread_start
+
+== mirage-2026-12-22-113031.ips
+app version:  | os: macOS 26.6.2 (25G83)
+exception: EXC_BREAKPOINT SIGKILL
+message (libsystem_platform.dylib): BUG IN CLIENT OF LIBPLATFORM: os_unfair_lock is corrupt; Abort Cause 2058500
+   libsystem_platform.dylib | _os_unfair_lock_corruption_abort
+   libsystem_platform.dylib | _os_unfair_lock_lock_slow
+   libsystem_pthread.dylib | pthread_mutex_destroy
+   libxml2.2.dylib | xmlFreeMutex
+   libxml2.2.dylib | xmlCleanupMemory
+   libxml2.2.dylib | xmlCleanupParser
+   libavformat.62.12.101.dylib | ?
+   mirage | (anonymous namespace)::open_source((anonymous namespace)::Source&, int, ffopen::VariantInp...
+   mirage | ScrubDecoder::decode_loop(std::__1::stop_token, std::__1::basic_string<char, std::__1::cha...
+   mirage | void* std::__1::__thread_proxy[abi:nqe210106]<std::__1::tuple<std::__1::unique_ptr<std::__...
+   libsystem_pthread.dylib | _pthread_start
+   libsystem_pthread.dylib | thread_start
