@@ -1,4 +1,5 @@
 #include "ManifestParser.h"
+#include "DashJsonPlay.h"
 #include "HlsMaster.h"
 #include "Logger.h"
 #include "NetworkLogger.h"
@@ -8,6 +9,7 @@
 #include <sstream>
 #include <cstring>
 #include <cstdlib>
+#include <format>
 
 extern "C" {
 #include <libavformat/avio.h>
@@ -84,6 +86,10 @@ bool ManifestParser::parse(const std::string& url, const std::atomic<bool>* abor
     text_.clear();
     final_url_.clear();
     set_cookies_ = false;
+    json_mpd_ = false;
+    mpd_xml_.clear();
+    json_mpd_error_.clear();
+    json_mpd_notes_ = 0;
     if (is_dash(url))
         return parse_dash(url, abort);
     return parse_hls(url, abort);
@@ -107,7 +113,7 @@ static int fetch_interrupt_cb(void* opaque)
 }
 
 bool ManifestParser::fetch_text(const std::string& url, std::string& out, std::string& final_url,
-                                bool& cookies, const std::atomic<bool>* abort)
+                                bool& cookies, const std::atomic<bool>* abort, bool json_only)
 {
     final_url = url;
     cookies   = false;
@@ -123,7 +129,7 @@ bool ManifestParser::fetch_text(const std::string& url, std::string& out, std::s
     av_dict_free(&opts);
     NetworkLogger::track_open_end(ret, ctx);
     if (ret < 0) {
-        if (!(abort && abort->load()))
+        if (!(abort && abort->load()) && !json_only)
             logger::warn("ManifestParser: cannot open {}", url);
         return false;
     }
@@ -137,13 +143,35 @@ bool ManifestParser::fetch_text(const std::string& url, std::string& out, std::s
     result.reserve(65536);
     uint8_t buf[4096];
     int n;
-    while ((n = avio_read(ctx, buf, sizeof(buf))) > 0)
+    bool not_json = false, too_large = false;
+    while ((n = avio_read(ctx, buf, sizeof(buf))) > 0) {
         result.append(reinterpret_cast<char*>(buf), static_cast<size_t>(n));
+        if (!json_only) continue;
+        // The first byte that is not white space decides; until one has
+        // arrived (a text of white space so far) the read goes on.
+        if (!dashjson::looks_like_json(result)
+            && result.find_first_not_of(" \t\r\n", result.starts_with("\xEF\xBB\xBF") ? 3 : 0) != std::string::npos) {
+            not_json = true;
+            break;
+        }
+        if (static_cast<std::int64_t>(result.size()) > kMaxJsonMpdBytes) {
+            too_large = true;
+            break;
+        }
+    }
+    if (not_json || too_large) {
+        NetworkLogger::track_close(ctx);
+        avio_close(ctx);
+        if (too_large)
+            logger::warn("ManifestParser: {} begins as JSON and is larger than {} MiB: not read as a JSON MPD",
+                         url, kMaxJsonMpdBytes / (1024 * 1024));
+        return false;
+    }
     const bool aborted = abort && abort->load();
     // A body cut short (timeout, dropped connection) is a failed fetch, not a
     // shorter manifest: playback would otherwise see some variants only.
     const int read_err = ctx->error < 0 ? ctx->error : (n < 0 && n != AVERROR_EOF ? n : 0);
-    if (read_err < 0 && !aborted) {
+    if (read_err < 0 && !aborted && !json_only) {
         char errbuf[AV_ERROR_MAX_STRING_SIZE];
         av_strerror(read_err, errbuf, sizeof(errbuf));
         logger::warn("ManifestParser: reading {} failed after {} bytes: {}", url, result.size(), errbuf);
@@ -352,11 +380,67 @@ bool ManifestParser::parse_hls_text(const std::string& text, const std::string& 
 bool ManifestParser::parse_dash(const std::string& url, const std::atomic<bool>* abort)
 {
     if (!fetch_text(url, text_, final_url_, set_cookies_, abort)) return false;
+    if (dashjson::looks_like_json(text_)) return read_json_mpd(url);
     bool ok = parse_dash_text(text_, final_url_);
     if (ok)
         logger::info("ManifestParser: parsed DASH MPD — {} tags, {} variants from {}",
                      tags_.size(), variants_.size(), url);
     return ok;
+}
+
+// ── A JSON MPD ────────────────────────────────────────────────────────────────
+
+bool ManifestParser::parse_json_mpd(const std::string& url, const std::atomic<bool>* abort)
+{
+    tags_.clear();
+    variants_.clear();
+    renditions_.clear();
+    text_.clear();
+    final_url_.clear();
+    set_cookies_ = false;
+    json_mpd_ = false;
+    mpd_xml_.clear();
+    json_mpd_error_.clear();
+    json_mpd_notes_ = 0;
+    // An MPD is a file or an HTTP resource: nothing else is asked for again.
+    if (const auto scheme = url.find("://"); scheme != std::string::npos
+        && !url.starts_with("http://") && !url.starts_with("https://") && !url.starts_with("file://"))
+        return false;
+    if (!fetch_text(url, text_, final_url_, set_cookies_, abort, true) || !dashjson::looks_like_json(text_)) {
+        text_.clear();
+        return false;
+    }
+    return read_json_mpd(url);
+}
+
+bool ManifestParser::read_json_mpd(const std::string& url)
+{
+    json_mpd_ = true;
+    dashjson::Playable p = dashjson::for_playback(text_, final_url_);
+    json_mpd_notes_ = p.notes.size();
+    if (!p.ok) {
+        json_mpd_error_ = std::move(p.error);
+        logger::warn("ManifestParser: {} is taken for a JSON MPD (its text begins as JSON does) and is not played: {}",
+                     url, json_mpd_error_);
+        return false;
+    }
+    mpd_xml_ = std::move(p.xml);
+    if (!parse_dash_text(mpd_xml_, final_url_)) {
+        json_mpd_error_ = "the XML it converts to is not read";
+        mpd_xml_.clear();
+        return false;
+    }
+    logger::info("ManifestParser: {} is {} ({} note{}, {}) — {} tags, {} variants",
+                 url, dashjson::input_line(), json_mpd_notes_, json_mpd_notes_ == 1 ? "" : "s",
+                 p.base_inserted ? "a BaseURL of its own address inserted"
+                                 : std::format("{} BaseURL{} made absolute", p.bases_resolved, p.bases_resolved == 1 ? "" : "s"),
+                 tags_.size(), variants_.size());
+    // FFmpeg sends the cookies a manifest's response sets with every later
+    // request of the context that fetched it; the context that opens the
+    // converted text fetched nothing.
+    if (set_cookies_)
+        logger::warn("ManifestParser: the response of {} sets cookies, which the requests for its segments will not carry", url);
+    return true;
 }
 
 // ── DASH MPD XML parser (pugixml) ─────────────────────────────────────────────

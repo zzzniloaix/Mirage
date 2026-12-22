@@ -65,9 +65,20 @@ public:
     // `master` (HLS, optional): the text of a multivariant playlist to open in
     // place of fetching url_or_path's — a deduplicated copy with absolute
     // URIs (HlsMaster.h). If it fails to open, url_or_path is opened as is.
-    [[nodiscard]] bool open(const std::string& url_or_path, const std::string& master = {});
+    //
+    // `unrecognised` (optional): asked once, when FFmpeg read url_or_path
+    // and found no format it can open in it (AVERROR_INVALIDDATA), for the
+    // text of a manifest to open in its place (ffopen::manifest_input); an
+    // empty answer, and no function, leave the open failed as it was. This is
+    // how a JSON MPD is opened (docs/JSON_MPD.md, "The player"): FFmpeg does
+    // not know the format, the caller converts it to XML.
+    using Unrecognised = std::function<std::string()>;
+    [[nodiscard]] bool open(const std::string& url_or_path, const std::string& master = {},
+                            const Unrecognised& unrecognised = {});
     // open() used `master` (the hls demuxer's programs are its entries).
     bool opened_master_copy() const { return opened_copy_; }
+    // open() opened the text `unrecognised` gave.
+    bool opened_given_text() const { return opened_text_; }
     void close();
     // Any thread: abort blocking network I/O (an open in progress fails fast,
     // a running read_loop sees errors). Not undone — for teardown / cancel.
@@ -262,6 +273,7 @@ private:
     bool                is_network_   = false;   // set by open(); enables read retries
     bool                is_hls_       = false;   // set by open()
     bool                opened_copy_  = false;   // open() used the given multivariant playlist copy
+    bool                opened_text_  = false;   // open() opened the text its `unrecognised` gave
     KeyframeIndex*      kf_index_     = nullptr; // video packets read are reported here (set_keyframe_index)
     std::function<void()> on_audio_flush_;       // set_on_audio_flush
     // Set when read_loop's stop is requested; FFmpeg's interrupt callback then
