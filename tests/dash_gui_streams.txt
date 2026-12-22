@@ -1,0 +1,207 @@
+# The streams of tests/dash_gui.sh: one section per player run, in the order
+# they run, each with the outcome expected of it. The expectations are what
+# a first look at the player's window on these streams found on 2026-12-21,
+# an investigation that was not committed; a known limit is an expected
+# outcome here, named by the word in "limit". tests/dash_gui.sh says how a
+# run is made and how each word of "expect" is checked. "The owner's list of
+# test streams" is data/test_streams.md, which .gitignore keeps out of the
+# repository; its three DASH streams are here.
+#
+#   stream   what the stream is (the host's own name for it)
+#   kind     HLS, or the MPD's kind: its type, how its segments are
+#            addressed, what else matters; the run's manifest.txt, written
+#            from the manifest fetched that day, shows it
+#   url      the manifest
+#   args     the player's options for the run, after the ones every run gets
+#   limit    the run's hard time limit, seconds
+#   net      seconds after launch at which the player writes its network
+#            report (default 600: written when the player quits)
+#   ffprobe  if given: ffprobe of the FFmpeg the player links is run on the
+#            url with this time limit, seconds, to tell the player from
+#            FFmpeg's demuxer
+#   expect   the words checked, each "as expected" or "differs"
+#   limit-name  the known limits the expectation holds, if any
+#   says     the expected outcome in a sentence
+#
+# The words of "expect":
+#   opens            the player logs its first frame
+#   advances         the last snapshot's PTS is 1 s or more after the first's
+#   audio            the player's report has an audio stream whose clock moved
+#   seek-lands       the player logs the first frame after the scripted seek
+#   seek-freezes     it logs none before the run ends
+#   switch-near:S    the scripted video switch ends, and the new stream's
+#                    first packet is no more than S s before the PTS at the
+#                    request
+#   switch-rereads:P the switch ends, the new stream's first packet is
+#                    within 0.5 s of PTS P, and the request was made more
+#                    than 2 s after P
+#   starts-at:P      the first frame's PTS is P or later
+#   epoch-time       the first frame's PTS is a date in seconds (over 1e9)
+#   open-stalled     no first frame; the player gives the open up with its
+#                    "No data from the server" message
+#   open-fails       no first frame; avformat_open_input fails
+#   still-opening    no first frame and no failed open when the time limit
+#                    stops the run
+#   http-404         FFmpeg logs at least one HTTP 404
+#   ffprobe-opens    ffprobe exits with status 0 within its limit
+#   ffprobe-fails    ffprobe exits with another status, or its limit ends it
+
+[hls-play]
+stream = Apple's advanced fMP4 example (bipbop)
+kind = HLS, the control
+url = https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 150
+expect = opens advances audio
+says = plays
+
+[hls-seek-switch]
+stream = Apple's advanced fMP4 example (bipbop)
+kind = HLS, the control
+url = https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+args = --speed-seq snap@3,seek:60@5,snap@11,snap@22 --qa-switch v720@14 --av-report av.json 25
+limit = 150
+expect = opens seek-lands switch-near:7
+says = plays; the seek to 60 s lands; the switch to 720p resumes at the playhead
+
+[segtemplate-play]
+stream = Envivio Dash3 (one of the three DASH streams of the owner's list of test streams)
+kind = DASH static, SegmentTemplate with @duration
+url = https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 150
+expect = opens advances audio
+says = plays
+
+[segtemplate-seek-switch]
+stream = Envivio Dash3
+kind = DASH static, SegmentTemplate with @duration
+url = https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+args = --speed-seq snap@3,seek:60@5,snap@11,snap@22 --qa-switch v#2@14 --av-report av.json 25
+limit = 150
+expect = opens seek-lands switch-near:3
+says = plays; the seek to 60 s lands; the switch to another Representation resumes at the playhead
+
+[segtimeline-play]
+stream = DASH-IF test case 1c (qualcomm 2, MultiRate)
+kind = DASH static, SegmentTemplate with a SegmentTimeline
+url = https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 120
+expect = opens advances audio
+says = plays
+
+[segtimeline-seek]
+stream = DASH-IF test case 1c (qualcomm 2, MultiRate)
+kind = DASH static, SegmentTemplate with a SegmentTimeline
+url = https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+args = --speed-seq snap@3,seek:60@5,snap@11,snap@22 --av-report av.json 25
+limit = 120
+expect = opens seek-freezes
+limit-name = seek-freeze
+says = plays until the seek to 60 s, after which no frame is shown
+
+[segtimeline-switch]
+stream = DASH-IF test case 1c (qualcomm 2, MultiRate)
+kind = DASH static, SegmentTemplate with a SegmentTimeline
+url = https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+args = --speed-seq snap@3,snap@14,snap@24 --qa-switch v#0@15 --av-report av.json 27
+limit = 120
+expect = opens switch-rereads:5
+limit-name = switch-reread
+says = plays; the switch at 15 s ends, after reading the new Representation again from PTS 5 s
+
+[segbase-few-play]
+stream = DASH-IF test case 2a (qualcomm 1, MultiResMPEG2)
+kind = DASH static, SegmentBase, few Representations
+url = https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 120
+expect = opens advances audio
+says = plays
+
+[segbase-few-switch-seek]
+stream = DASH-IF test case 2a (qualcomm 1, MultiResMPEG2)
+kind = DASH static, SegmentBase, few Representations
+url = https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+args = --speed-seq snap@3,snap@11,seek:60@14,snap@22 --qa-switch v288@5 --av-report av.json 25
+limit = 120
+expect = opens switch-rereads:0 seek-lands
+limit-name = switch-reread
+says = plays; the switch at 5 s ends, after reading the new Representation again from its start; the seek to 60 s lands
+
+[segbase-few-seek-far]
+stream = DASH-IF test case 2a (qualcomm 1, MultiResMPEG2)
+kind = DASH static, SegmentBase, few Representations
+url = https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+args = --speed-seq snap@3,seek:300@4,snap@15,snap@30 --av-report av.json 34
+limit = 120
+expect = opens seek-freezes
+limit-name = seek-freeze
+says = plays until the seek to 300 s, after which no frame is shown
+
+[segbase-many]
+stream = Shaka's angel-one
+kind = DASH static, SegmentBase, many Representations
+url = https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 120
+net = 19
+ffprobe = 120
+expect = open-stalled ffprobe-opens
+limit-name = open-watchdog
+says = does not open: the player gives the open up after 20 s without a finished request, while ffprobe opens the same MPD
+
+[multiperiod-play]
+stream = DASH-IF test case 5a (nomor 1)
+kind = DASH static, two Periods
+url = https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 120
+ffprobe = 60
+expect = opens advances audio starts-at:250 ffprobe-opens
+limit-name = last-period-only
+says = plays the second Period only: the first frame is the second Period's first, and ffprobe lists one Period's streams
+
+[multiperiod-seek]
+stream = DASH-IF test case 5a (nomor 1)
+kind = DASH static, two Periods
+url = https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+args = --speed-seq snap@3,seek:60@5,snap@11,snap@16 --av-report av.json 18
+limit = 120
+expect = opens starts-at:250 seek-freezes
+limit-name = last-period-only seek-freeze
+says = plays the second Period until the seek to 60 s, after which no frame is shown
+
+[live-play]
+stream = DASH-IF livesim2 (testpic_2s)
+kind = DASH dynamic (live), SegmentTemplate with @duration
+url = https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+args = --speed-seq snap@4,snap@10 --av-report av.json 25
+limit = 120
+expect = opens advances audio epoch-time
+limit-name = live-epoch-time
+says = plays, with the date in seconds as its time
+
+[listed-elephants]
+stream = Elephants Dream (one of the three DASH streams of the owner's list of test streams)
+kind = DASH static, SegmentBase, with a text AdaptationSet that has its own BaseURL
+url = https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd
+args =
+limit = 60
+ffprobe = 60
+expect = open-fails http-404 ffprobe-fails
+limit-name = ffmpeg-open-404
+says = does not open: FFmpeg asks for a URL the server does not have, in the player and in ffprobe; the player says so on its launch screen
+
+[listed-bbc]
+stream = BBC testcard (one of the three DASH streams of the owner's list of test streams)
+kind = DASH static, SegmentTemplate with $Number$
+url = https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+args =
+limit = 150
+net = 140
+ffprobe = 60
+expect = still-opening http-404 ffprobe-fails
+limit-name = ffmpeg-open-404 open-never-ends
+says = does not open: FFmpeg asks for URLs the server does not have, in the player and in ffprobe; the player stays on its "Opening" card until the run is stopped
