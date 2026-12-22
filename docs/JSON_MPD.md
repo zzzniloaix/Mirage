@@ -7,11 +7,11 @@ Mirage reads and writes the JSON representation of an MPEG-DASH MPD that the DAS
 - The document: "JSON Representation of DASH MPD", DASH-IF Community Review draft v0.9, the file `spec/dash-json.md` of the repository `Dash-Industry-Forum/dash-json-schema`.
 - The pin: tag `v0.9-cr`, commit `3ea53ad`. No other version is read. The tools' help, their reports and the XML that `mirage_mpdjson to-xml` writes name it; in the code it is `dashjson::kDraftTag` and `dashjson::kDraftCommit` (`src/DashJson.h`).
 - The draft is not a final specification: its review is open (D-141), and its text may change. A JSON MPD written to a later text may not be read, or may be read differently.
-- The code is written from the text of that tag, from the MPD XSD of that tag, and from the Python code of an exploratory implementation that was itself written from the two (D-141, point 3). The reference implementation under `tools/` of the specification's repository was not read. The specification's test vectors, its JSON Schemas and the MPEG-DASH XSD files are not in this repository (point 4); every text in `tests/test_dash_json.cpp`, `tests/test_dash_json_schema.cpp` and `tests/test_dash_json_from_xml.cpp` was written for it. What the repository holds of the XSD is a table generated from it ("The table of the MPD schema").
+- The code is written from the text of that tag, from the MPD XSD of that tag, and from the Python code of an exploratory implementation that was itself written from the two (D-141, point 3). The reference implementation under `tools/` of the specification's repository was not read. The patch processor of work package 5 is written from the text, the patch JSON Schema and the patch XSD files of the tag alone: the exploratory implementation had none. The specification's test vectors, its JSON Schemas and the MPEG-DASH XSD files are not in this repository (point 4); every text in `tests/test_dash_json.cpp`, `tests/test_dash_json_schema.cpp`, `tests/test_dash_json_from_xml.cpp` and `tests/test_dash_json_patch.cpp` was written for it. What the repository holds of the XSD is a table generated from it ("The table of the MPD schema").
 
 ## What is built
 
-Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels. Of work package 3, the measurement of size and parse time, the method and a pilot run (its section below). Work package 4: the player plays a static JSON MPD ("The player").
+Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels. Of work package 3, the measurement of size and parse time, the method and a pilot run (its section below). Work package 4: the player plays a static JSON MPD ("The player"). Work package 5: `mirage_mpdjson patch` applies a JSON MPD patch to a JSON MPD, by the draft's MPD Patch profile ("The MPD Patch profile").
 
 - **`dashjson::to_xml`** (`src/DashJson.h`): the text of a JSON MPD to the text of an XML MPD, or an error with its place (the line and column of text that is not JSON, else a JSON Pointer to the value) and its reason, and notes for what was dropped or chosen. The JSON is read by the repository's reader (`src/JsonRead.h`, D-079); nothing was added to the build's dependencies. What it needs of the MPD schema is behind one interface, `dashjson::Model`, which has two implementations ("Two models").
 - **`dashjson::to_json`** (`src/DashJson.h`, `src/DashJsonFromXml.cpp`): the text of an XML MPD to the text of a JSON MPD, or an error with its place (the line and column of text that is not XML, else a path of element names such as `/MPD/Period[2]/@start`) and its reason, and notes. It reads the XML with pugixml into a tree with its namespaces resolved (`src/DashXmlTree.h`) and converts by the table: a value by the type of its attribute or element, an array where the schema lets more than one element stand, `$value` for the text of simple content, the namespaces hoisted to the root's `$ns`.
@@ -20,13 +20,14 @@ Work packages 1 and 2 of D-141's order: both conversions, the tools, and the che
 - **`dashjson::compare_xml`** (`src/DashXmlCompare.h`): two XML MPDs compared as trees by the types of the schema. Two forms of one value of its type are equal and counted (`1` and `true` of an `xs:boolean`, `7.500` and `7.5` of an `xs:double`, `007` and `7` of an integer, the white space a type's facet collapses), and so are attribute order, namespace prefixes and comments. Every other difference has a class and a place; the header lists the classes.
 - **`dashjson::looks_like_json`**: the detection. A text whose first byte that is not white space is `{` is taken for a JSON MPD. The draft defines no media type and no file extension, so neither is looked at.
 - **`mirage_dashcheck` and `mirage_crosscheck`** read a JSON MPD: where they have fetched the MPD's text, a JSON MPD is converted in memory and read as the XML it converts to (`dashjson::read_mpd_text`, in `src/DashConformProbe.cpp` and `tools/mirage_crosscheck.cpp`). The report says so in a line, and in a member `mpd_input` of the JSON report that holds the draft's tag and commit and the conversion's notes. For an XML MPD nothing changes, neither what is printed nor the JSON report. They convert by the naming convention, as in work package 1 ("Two models").
-- **`mirage_mpdjson`** (`tools/mirage_mpdjson.cpp`, `src/MpdJsonCli.h`), with three subcommands. It converts by the table. It reads an MPD whole up to 64 MiB and refuses a larger one.
+- **`mirage_mpdjson`** (`tools/mirage_mpdjson.cpp`, `src/MpdJsonCli.h`), with four subcommands. It converts by the table. It reads an MPD whole up to 64 MiB and refuses a larger one.
   - `to-xml <JSON MPD>` writes the XML to standard output or, with `-o`, to a file, and the notes to standard error. Child elements are in the order of the MPD schema.
   - `to-json <XML MPD>` writes the JSON the same way.
   - `check [--compare model|structure|both] <XML MPD> <JSON MPD>` converts the JSON MPD in memory and compares it with the XML MPD. Exit status 0 when they are the same at the levels compared, 1 when they differ, 2 when they were not compared; with `both`, the worse of the two.
     - `model`, the default: both are read with `dash::parse_mpd` (`src/DashMpd.h`) and the two models compared field by field: the MPD's attributes, every Period, AdaptationSet and Representation with its descriptors and addressing, and every segment's address, byte range, number, times and length. Both are resolved against the XML MPD's address and listed at one clock. This compares what `dash::parse_mpd` reads, and no more: an element or attribute that the model does not hold (an EventStream, a Label, a ServiceDescription) is not compared, and the Segment Index of a SegmentBase Representation is not fetched.
     - `structure`: the XML MPD against the XML the JSON MPD converts to, with `dashjson::compare_xml`. It reaches what the model does not hold. It prints the differences by class, the values equal by type and written differently, and a line for each difference with its class and its place.
     - Three classes of difference are what the mapping makes of any document that converts and converts back: an attribute of the XML Schema Instance namespace on one side only (`xsi-attribute`), `xlink:type="simple"` or `xlink:show="embed"` on one side only (`xlink-fixed-attribute`), and the same child elements with those of different names in another order (`sibling-order`). They are printed and count for exit status 1 like any other.
+  - `patch <JSON MPD> <JSON MPD patch>` applies the patch to the JSON MPD and writes the patched JSON MPD to standard output or, with `-o`, to a file, and the processor's notes to standard error. A patch outside the draft's patch profile, or with an operation that does not apply, is refused whole, with the operation, its selector and the reason. Exit status 0 patched, 1 the patch refused, 2 when one of the two is not what the subcommand takes ("The MPD Patch profile").
 
 ### Two models
 
@@ -154,17 +155,64 @@ One run is committed, `eval/json-mpd/window-2026-12-22-a464a1b/`, made from a cl
 
 The three played runs have the same 4 streams and the same duration; the JSON run's snapshot (`snapshots/json_local_snap.png`) shows the picture beside the Manifest tab saying what it was read as, and the dynamic run's (`snapshots/json_dynamic_launcher.png`) the launch screen with the reason. The sound was never heard: the output was muted. It is one run of each, on one day's network: it shows that a JSON MPD plays as its XML form does, and it measures nothing.
 
+### The MPD Patch profile
+
+Work package 5 of D-141's order: `mirage_mpdjson patch` applies a JSON MPD patch to a JSON MPD, by the part "MPD Patch Documents" of the draft (`dashjson::apply_patch`, `src/DashJsonPatch.h`). **The tag has no patch test vector, in XML or in JSON, and the text gives no document for any of its patch examples**: what backs the processor is the unit tests' own documents and the 13 examples of the text applied to a document written for them ("The patch examples of the text" below). The text of this part decides less than the rest of the draft; the two lists further down, "Where the text does not decide: the MPD Patch profile" and "Where the patch examples contradict the text, the schema or each other", are the larger half of this work.
+
+**What it does** (`tests/test_dash_json_patch.cpp` has each):
+
+- **It works on the JSON itself.** The text has a processor "evaluate selectors directly against the JSON MPD object model" and forbids converting the MPD to XML to apply an operation (Execution Model, 1 and 2). The document is read into a tree that is changed and written out again (`json::Node`, `src/JsonDoc.h`); nothing is converted for an operation.
+- **What it needs of the MPD schema comes from the table** ("The table of the MPD schema"), as the text has it ("determined by the JSON Schema (which reflects the XSD `maxOccurs`)"): which child element is an array and which a single value, by the type of its parent; which element has its text in `$value`; the type a predicate's value and a `$value` payload are coerced to. The generator and the table are unchanged: the members of a patch document are few and fixed, the text names them, and all are strings.
+- **Selectors**: an absolute path from `/MPD`; child steps, of another namespace with the prefix the MPD's `$ns` gives it; a terminal `@attribute`; and one predicate a step, `[n]` counted from 1, `[@attribute='value']` or `[.='value']`, in single or double quotes. A predicate's value is coerced to what the attribute is: compared as it is with a string, as `true`, `1`, `false`, `0` with a boolean, by its value with a number (digit for digit between integers, so that none is lost beyond 64 bits), item by item with a list.
+- **Everything else of RFC 5261 is refused**, each with its name in the reason: a relative path, a root other than `MPD`, `text()`, `comment()`, `processing-instruction()`, `id()`, `namespace::`, `*`, any axis written out, `//`, `.` and `..`, a second predicate on a step, a predicate that is no equality of an attribute or of `.` with a quoted value, a qualified attribute name.
+- **Operations**, in the order of the `operations` array, each on the document as the ones before it left it:
+  - `add`: an attribute, with `type` (`"@name"`) and `$value`; an element, with the one property named like it: appended to its array (an array's items all appended), set where the schema has a single element and the parent has none, at the beginning with `pos` `prepend`, before or after the sibling the selector names with `before` and `after`. A new member takes the place the draft recommends ("Property Ordering Recommendation"): the attributes in the schema's order, then the child elements in the schema's.
+  - `replace`: an attribute's value with `$value`; an element's text with `$value`, its attributes kept; an element with a payload of its own name.
+  - `remove`: an attribute, an item of an array, a whole array, a single element. `ws` is accepted, whatever it holds, and has no effect.
+- **A `$value` payload is coerced** to the type of its target: a string to an integer, a number or a boolean where the type is one, a number or a boolean to a string where it is a string, a string to the items of a list. A value that is not of the type refuses the operation. An element payload is used as it is, as the text has it.
+- **A refusal is of the whole patch.** The first operation that is outside the profile, or does not apply, refuses the patch: nothing is written, and a file named with `-o` is left as it was. Every operation's form and selector is read before the first operation is applied, so a selector outside the profile is what a patch is refused for whatever the operations before it would have done. The refusal names the operation counted from 1, with how many there are, its kind, its selector and the reason, and the reason's kind as one word (`selector`, `feature`, `not-found`, `out-of-bounds`, `ambiguous`, `shape`, `exists`, `payload`, `value`, `namespaces`, `result`; `dashjson::PatchRefusal`).
+- **The patched document must still convert.** The JSON MPD is converted with the table before the patch (`dashjson::to_xml` with `schema_model()`), and what does not convert is no JSON MPD: status 2. After the last operation the result is converted the same way; where it no longer converts, the patch is refused, and the operation after which it stopped converting is named (the patch is applied once more with a conversion after each operation, to find it). **This is the one use of XML, after the operations and not for them, and it is no validation**: neither the MPD XSD nor the draft's JSON Schema is applied, so a patch that removes a required attribute, or brings an attribute's value of the wrong type inside an element payload, is applied. Where the conversion of the result writes more notes than that of the document did, the processor says so in a note of its own, with the notes' kind: a payload held something the converter had to choose about.
+- **Numbers are written as they were read.** A number the patch does not touch comes out with the characters it had, an integer beyond 64 bits with every digit and `5.0` as `5.0`; a number in a payload likewise. Only a string coerced to a number is written anew, an integer with its digits and a double in its shortest form, as `to-json` writes them. `json::Value` (D-079) is unchanged: the patch processor has a document type of its own, which tells a long number from a string of digits by the JSON text itself.
+- **Exit status**: 0 patched; 1 the patch refused; 2 what is not the subcommand's input: the command line, a file that cannot be fetched, a first argument that is no JSON MPD the converter accepts, a patch that is not JSON or is no patch document (no `operations` array, an item that is no object with one operation, an operation without `sel`).
+
+**What it does not do:**
+
+- **Resolve remote elements.** The text has patches apply to the resolved MPD ("Patches are designed to be applied to the **resolved** MPD"); Mirage resolves no `xlink:href` ("What is not built yet"), and the patch is applied to the document as it is given.
+- **Fetch a patch.** The patch is a second argument; a `PatchLocation` is not followed, and the player does not apply patches (it plays no dynamic JSON MPD: "The player").
+- **Compare the patch's `mpdId` and `originalPublishTime` with the MPD for a refusal.** A difference is a note (point 36).
+- **Validate** the patch against the patch JSON Schema, a payload against the MPD's, or the result against either schema.
+
+#### The patch examples of the text
+
+`eval/json-mpd/run_patch_examples.py` reads, at run time, every `json` block of the part "MPD Patch Documents" from `spec/dash-json.md` of the pinned tag, validates each against the tag's patch JSON Schema with a validator of its own for the keywords that schema uses, and applies each with `mirage_mpdjson patch` to a JSON MPD written for the script; `eval/json-mpd/README.md` says how to run it and what a record holds. None of the specification's text is committed.
+
+```
+python3 -I eval/json-mpd/run_patch_examples.py --tool build/macos-headless/mirage_mpdjson \
+    --cache <a directory outside the repository> --out eval/json-mpd/<run directory>
+```
+
+The record of one run is committed, `eval/json-mpd/patch-2026-12-22-1de6d41/`, made from a clean working tree. From its `summary.json`:
+
+- The part has 13 `json` blocks: 1 patch document and 12 single operations, which hold 7 `add`, 7 `replace` and 5 `remove` operations. The text gives no MPD to apply any of them to, and none that one should leave: Mirage's results are compared with nothing.
+- Against the tag's patch JSON Schema 12 are valid and 1 is not, the operation that gives `$value` a number (E1 below).
+- Mirage accepts all 13 on the script's document, the one the schema refuses among them. Each changes the document, each result converts, and all 13 are valid against the tag's MPD XSD when converted.
+- A patch without operations writes the JSON MPD of a vector back byte for byte, for the 412 of the 415 vectors that `to-json` converts.
+
+**What the profile cannot be tested against.** There is no patch vector in the tag, and no document in the text to which an example is applied or which one should leave, so nothing outside Mirage says what a patch's result is: the run above shows that Mirage accepts the text's examples on a document of its own making and leaves XSD-valid documents, and no more. The reference implementation was not read (D-141, point 3) and no other implementation was run. Every kind of refusal, and the readings of the lists below as far as the next section says, are in the unit tests, whose documents and patches were written for them; none is held against anything outside Mirage.
+
+**The unit tests.** `eval/json-mpd/tests-2026-12-22-2ff127c.txt` is their run at `2ff127c`, whose sources are those of `1de6d41`, from a clean working tree, at the first try: in the headless build 874 of 875 test cases passed and 1 skipped, 704375 assertions; without the new test cases, `'~[audio]~[dash_json_patch]~[json_doc]'`, 845 of 846 test cases passed and 1 skipped, 702131 assertions; the new ones alone, all 29 test cases passed, 2246 assertions; in the release build 875 of 876 test cases passed and 1 skipped, 704544 assertions. One test that was there before was changed: the test of the tool's help, which has the fourth subcommand.
+
 ## What is not built yet
 
 - **Checks of a JSON MPD against the schema**: that a value has the type the schema gives it, that an array stands where the schema has `maxOccurs` above 1, that a required property is present, that at most one alternative of an `xs:choice` is there, and validation against the draft's JSON Schema. `to_xml` writes what it is given.
-- **MPD Patch documents** in JSON.
+- **Of the MPD Patch profile**: remote elements resolved before a patch is applied, a patch fetched from a `PatchLocation`, patches in the player, and any validation of a patch, of a payload or of the patched document against a schema ("The MPD Patch profile").
 - **Remote element loading**: an `xlink:href` is written to the XML and not resolved.
 - **Playback of a dynamic JSON MPD**, and the other things the player does not do with one ("The player"). The inspector's DASH check runs through the same code as `mirage_dashcheck` and so converts a JSON MPD too; its panel and its exports do not say so yet.
 - **The result of the measurement of parse time and size.** The harness, the script and a pilot run are committed ("The measurement of size and parse time"); the definitive run waits for the owner's confirmation of P-107: MEASUREMENT PENDING.
 
 ## Where the text does not decide
 
-D-141, point 2: where the text does not decide, Mirage takes the reading under which every test vector of the tag converts and converts back without a change of content. The record of `eval/json-mpd/vectors-2026-12-22-954f311/` shows that the readings below do ("The evaluation"). Points 1 to 15 are of JSON to XML, the readings of work package 1, the exploratory implementation's taken over and those that direction needed besides; where the table changes one, the point says so. Points 16 to 34 are of XML to JSON. Each names the clause, by the heading it stands under in the text.
+D-141, point 2: where the text does not decide, Mirage takes the reading under which every test vector of the tag converts and converts back without a change of content. The record of `eval/json-mpd/vectors-2026-12-22-954f311/` shows that the readings below do ("The evaluation"). Points 1 to 15 are of JSON to XML, the readings of work package 1, the exploratory implementation's taken over and those that direction needed besides; where the table changes one, the point says so. Points 16 to 34 are of XML to JSON. Each names the clause, by the heading it stands under in the text. Points 35 to 58, of the MPD Patch profile, have a section of their own after this one, and after it the places where the text's patch examples contradict it.
 
 For XML to JSON one rule decides wherever the text does not: **what Mirage writes converts back, by `to_xml` with the table, to the content it was written from; what cannot be written so is refused.** A document that is not as the schema has it is therefore still converted where the JSON can hold it, with a note, and the JSON then need not be valid against the draft's JSON Schema, as the XML was not against the XSD.
 
@@ -337,6 +385,198 @@ For XML to JSON one rule decides wherever the text does not: **what Mirage write
 
 34. **`UTCTiming` and `ServiceDescription`.** The text lists `UTCTiming` among the arrays; the schema of the tag makes both names an array under one parent and a single value under another ("The table of the MPD schema"). Reading: the schema's, by the parent's type.
 
+## Where the text does not decide: the MPD Patch profile
+
+Points 35 to 58 are of the part "MPD Patch Documents", with what the conformance clauses and the part on remote elements say of patches. D-141's rule for a place the text leaves open, the reading under which every test vector converts and converts back, has nothing to hold on to here: the tag has no patch vector. The rule taken instead is the conservative one: **what the text gives no meaning to is refused, and a refusal is of the whole patch.** Each point names the clause by the heading it stands under, says what the text does not say, and gives Mirage's reading; where a small input shows the question, it is given. The inputs are written for this list. `tests/test_dash_json_patch.cpp` has each of them or one like it, on a document of its own, but for the input of point 43, which was tried by hand. It has a case of every reading but these: a predicate on a property the schema does not declare (point 40); a value predicate on an element whose `$value` is a list (point 41); and point 58, which is of what Mirage does not do. Where RFC 5261 is quoted, it is for what the mechanism this part profiles says; the draft does not say that it applies where the draft is silent.
+
+35. **An operation that does not apply.**
+    - Index Conversion: "If the resulting index is out of bounds, the processor SHALL reject the operation with an error."
+    - Attribute Predicates and Type Coercion: "If the coercion fails (e.g., `[@id='abc']` against an integer property), no elements match."
+    - Unsupported Selector Constructs: "When a patch document contains an operation with an unsupported selector, the processor SHALL reject the **entire patch document** without applying any operations (atomic failure)."
+    - The text states the atomic failure for a selector outside the subset and for an unsupported RFC 5261 feature (Conforming JSON MPD Patch Processor, 3). For an operation whose selector is in the subset and names nothing (a position beyond the array, a predicate no element satisfies, a property that is not there), it says that the operation is rejected, or says nothing, and not what becomes of the operations before it, which are applied by then, and of those after it.
+    - Input: `{"operations": [{"remove": {"sel": "/MPD/@minimumUpdatePeriod"}}, {"remove": {"sel": "/MPD/Period[9]"}}]}` on an MPD with one Period: is `minimumUpdatePeriod` gone?
+    - Reading: the whole patch is refused and nothing is applied, as for an unsupported selector. RFC 5261, section 5: "once a particular patch operation fails, it is an error condition and processing of further patch operations is hardly sensible."
+
+36. **The patch's `mpdId`, `originalPublishTime` and `publishTime`.**
+    - Patch Schema: "The root type is `PatchType`." The patch schema requires the three, and the Complete Example has them. The part says nothing else of them: not that a processor compares `mpdId` with the MPD's `id` or `originalPublishTime` with its `publishTime`, not what it does when they differ, and not whether `publishTime` becomes the MPD's (the Complete Example changes `/MPD/@publishTime` with an operation of its own).
+    - Reading: none is compared for a refusal and none is applied to the MPD. A patch without them is applied, with a note; a `mpdId` that is not the MPD's `id`, or an `originalPublishTime` that is not its `publishTime`, compared as strings, is a note. Each must be a string where it is there. Refusing on a difference is the owner's to choose ("Open questions").
+
+37. **An item of `operations` that is none of the three, and an array without items.**
+    - Patch Operations: "The operations array contains `add`, `remove`, and `replace` operations. Each item in the array is an object with exactly one property whose key identifies the operation type."
+    - Repeating Choice Mapping lists a fourth alternative of an item, "extension object (xs:any from other namespaces)", and the patch schema has it: any object without one of the three keys. Execution Model, 4: "SHALL reject a patch document that uses selectors or operations outside the supported subset defined in this section."
+    - The text does not say whether an extension item is such an operation, or is passed over.
+    - Input: `{"operations": [{"remove": {"sel": "/MPD/Period[2]"}}, {"ext:move": {"sel": "/MPD/Period[1]"}}]}`.
+    - Reading: refused, as an operation outside the profile; an item with one of the three keys and another property is no patch document (status 2). An empty `operations` array, which the patch schema forbids (`minItems`), is applied with a note: nothing is changed.
+
+38. **A predicate on a single element.**
+    - Array Elements vs. Singletons: "These are direct object properties; no positional predicate is needed or permitted."
+    - Supported Selector Subset: "`[@id='p1']` | Find array element where property matches value"; "`[.='value']` | Match `$value` property of simpleContent array elements".
+    - The text forbids the positional predicate on a single element and speaks of the other two for array elements; it does not say whether they may stand on a single one. Its own example of a value predicate on a plain-text element, `Title`, is a single element (E5).
+    - Input: `/MPD/Period[1]/AdaptationSet[1]/SegmentTemplate[@timescale='90000']`.
+    - Reading: an attribute or a value predicate on a single element tests that element, and one it does not satisfy names nothing. A positional predicate on a single element is refused, `[1]` too, which XPath takes for the element itself: a selector an XML patch may hold is refused here.
+
+39. **A step through an array without a predicate.**
+    - Array Elements vs. Singletons: "A selector step targeting an array element without a predicate selects the **entire array** (valid only for `remove` operations)."
+    - This says what such a step is as the last one. It does not say what `/MPD/Period/AdaptationSet[1]` is, where the step is not the last: in XPath the first AdaptationSet of every Period, which is an error under RFC 5261 only when that is more than one node (E3 has the sentence).
+    - Reading: refused, also where the array has one item. As the last step of an `add` or a `replace` it is refused too ("valid only for `remove`").
+
+40. **The type a predicate's value is coerced to.**
+    - Attribute Predicates and Type Coercion: "the processor SHALL coerce the predicate's string value to the JSON type of the target property before comparison", with a table of `integer`, `number`, `boolean` and `string`.
+    - Not said: whether "the JSON type of the target property" is the schema's or that of the value the document holds, which differ where the document is not as the schema has it and for a property the schema does not declare; what the type of a list is, which is an array in JSON (`audioSamplingRate`); and how far "Parse predicate value as integer" goes.
+    - Reading: by the value in the document. A string is compared as it is; a boolean with `true` and `1`, `false` and `0`; a number by its value, digit for digit where both are integers, and only with an integer where the schema's type is one (`[@id='1.0']` does not match the `id: 1` of an AdaptationSet); an array item by item with the predicate's value split at white space.
+    - What follows from the clause itself, and is no choice of Mirage's: the comparison is no longer the string comparison of the XML patch. `[@id='01']` matches `id: 1`, and in Mirage so does `[@id='+1']`; and `[@id='1']` matches an AdaptationSet written `id="01"` in the XML form, which the same selector does not match there.
+
+41. **What a value predicate compares, and as what.**
+    - Value Predicates: "For simpleContent elements (e.g., `BaseURL`, `Location`): the predicate compares against the `$value` property."; "For plain-text elements (e.g., `Title`): the predicate compares against the string value itself."
+    - Not said: whether the value is coerced as an attribute predicate's is (the MPD schema has elements whose `$value` is a list, an array in JSON), and what the predicate is on an element that has neither.
+    - Reading: coerced as in point 40; the text of mixed content, which is in `$value`, is compared like any other; an element without `$value` that is no string satisfies no value predicate.
+
+42. **Names of other namespaces in a selector.**
+    - Supported Selector Subset, the grammar: "element-name = QName        ; unqualified for DASH namespace, prefixed for extensions" and "attr-name    = NCName"; the table: "Child element step | `Period`, `AdaptationSet` | Access named property on current object".
+    - Extension Content Representation: "**All extension content is grouped under the prefix key.**", "**Children within extension content inherit the namespace.** Nested extension elements do not repeat the prefix in their JSON key names."
+    - MPD Patch Updates: "**Patch operations that modify an element's `xlink` property** (e.g., changing the `href`) invalidate any previously resolved content."
+    - Not said:
+      - (a) which document binds a prefix. The patch schema gives a patch document a `$ns` of its own, and the part never names it. RFC 5261, section 4.2.1: "If it does use a prefix, the prefix must be looked up in the diff document namespace declarations."
+      - (b) which property a prefixed step accesses: the element is not a "named property on current object" but a member of the object under the prefix key, and inside an element of its own namespace a member without the prefix.
+      - (c) how a selector names an element that declares a default namespace (`defaultNs`), whose key is its own name.
+      - (d) whether an element of another namespace is an array: it has no schema (point 23).
+      - (e) how a selector names an attribute of another namespace. `attr-name` is a name without a prefix, so no selector of the grammar names `xlink:href` or the `cenc:default_KID` of the text's own example, and the text's `type` is `"@attr-name"`; the patch schema's pattern for `type` admits a prefix. The part on remote elements speaks of patches that change an `href`, and does not say with which selector.
+    - Input: `/MPD/Period[1]/AdaptationSet[1]/ContentProtection[1]/cenc:pssh`, and `/MPD/Period[1]/@xlink:href`.
+    - Reading:
+      - (a) a prefix is the MPD's: the key the JSON MPD has. A patch's own `$ns` must agree with the MPD's: every namespace it lists is in the MPD's `$ns` with the same prefix, or the patch is refused. Its `attributes` and `defaultNs` are not read.
+      - (b) in an element of the DASH namespace, `p:name` is the member `name` of the object under the key `p`; inside an element of the namespace of `p`, the member `name` of that element; a step without a prefix inside an element of another namespace names nothing. A scalar under a name the namespace lists as an attribute is no element.
+      - (c) refused.
+      - (d) by the document: an array takes the predicates of an array; a single value takes `[1]`, and the two other predicates test it.
+      - (e) a qualified attribute name is refused, as a last step, in a predicate and in `type`: the grammar is taken as it stands. An attribute of an element of another namespace is named without a prefix where the namespace's `attributes` list has it (`.../cenc:pssh/@kind`, where `kind` is in the list). An `xlink` property is changed by replacing the element that has it.
+
+43. **Content of a namespace the MPD does not declare.**
+    - Unsupported Selector Constructs: "`namespace::*` | Namespace nodes have no JSON equivalent; `$ns` is structural metadata, not patchable content."
+    - Conforming JSON MPD Document, 3: "Extension content (under namespace prefix keys) is properly declared in `$ns`."
+    - A payload with content of a namespace the MPD's `$ns` lacks, or with an attribute its `attributes` list lacks, leaves a document that is not conforming, and the text has no operation that changes `$ns`. RFC 5261, section 4.2.3, has the processor see to it: "The agent processing the diff document MUST ensure that the target document also contains the same namespace declaration."
+    - Input: `{"add": {"sel": "/MPD/Period[1]/AdaptationSet[1]", "ContentProtection": {"schemeIdUri": "urn:example", "ext": {"key": "AAAA"}}}}` on an MPD whose `$ns` has no prefix `ext`.
+    - Reading: `$ns` is never changed. The payload is used as it is; the converter then takes `ext` for a child element of the DASH namespace and says so, and the processor notes that the patched document converts with more notes than the document did. It is not refused: an element payload is not checked against the schema (point 54).
+
+44. **`add` of an attribute the element has, or its type has not.**
+    - `add` Operation: "When `type` is present and starts with `@`, the operation adds a new attribute (primitive property) to the target element. The `$value` carries the value, coerced to the JSON Schema type of the target property." Its effect is given as an assignment, `mpd.mediaPresentationDuration = 'PT3600S'`.
+    - The sentence has "a new attribute", and the effect an assignment that would as well overwrite one: the text does not say what an `add` of an attribute that is there does. Nor what the type of a property is that the element's type does not declare.
+    - Reading: refused where the element has the attribute (`replace` changes it), and where its type does not declare it.
+
+45. **`type` that does not begin with `@`, and `pos` beside `type`.**
+    - `add` Operation: "When `type` is present and starts with `@`". The patch schema's pattern for `type` also admits `namespace::` and a prefix; the table of unsupported features names "`namespace::*` selectors" and no `type`.
+    - Reading: a `type` with `namespace::`, with a prefix, or without `@` is refused. `pos` beside `type` is refused: an attribute has no position (RFC 5261, section 4.3, of `pos`: "It is not used when adding attributes or namespaces.").
+
+46. **`add` of an element that is a single value, and into a parent that has no array yet.**
+    - `add` Operation: "When `sel` targets a parent element and no `pos` is specified, the new element is appended to the end of the target array." The effect is `mpd.Period.push(...)`.
+    - The text speaks of arrays. It does not say what the `add` of a `SegmentTemplate` to an AdaptationSet is, nor of a `Location` to an MPD that has none, where there is no array to push to.
+    - Reading: a single element is set where the parent has none, and refused where it has one (`replace` changes it); an array is made where the parent has none.
+
+47. **`pos`.**
+    - `add` Operation: "When `pos` is `"before"` or `"after"`, `sel` identifies a sibling element. The new element is inserted before or after the sibling in the parent array. When `pos` is `"prepend"`, `sel` identifies the parent element and the new element is inserted at the beginning of the target array."
+    - Sibling Order of Distinct Child Elements: "this sibling order between different element types cannot be guaranteed."
+    - Not said: what `before` and `after` are where the payload is of another name than the sibling, which an XML patch may well hold and where the JSON has no order to place it in; and where the sibling is a single element.
+    - Input: `{"add": {"sel": "/MPD/Period[1]", "pos": "before", "BaseURL": {"$value": "https://example.com/"}}}`.
+    - Reading: the payload must be of the sibling's name, and is refused otherwise; beside a single element of the schema it is refused; `prepend` with a single element is as without `pos`.
+
+48. **More than one payload property.**
+    - `add` Operation: "The payload property name identifies the element type and its value is the element content in MPD JSON form."
+    - The patch schema admits any number of further properties in an `add` and in a `replace` (`additionalProperties`), where the patch XSD has any number of nodes in an `add` and at most one in a `replace`. The text describes one.
+    - Reading: exactly one, in both; none, with no `$value`, is refused too.
+
+49. **`$value` in an `add` without `type`.**
+    - `add` Operation, the table: "`value` | scalar | No | Scalar value for attribute or `simpleContent` target". No sentence says what an `add` does with a scalar for a `simpleContent` target.
+    - Reading: refused. An element's text is changed with `replace`.
+
+50. **`replace`: the payload's name, a target that is not there, and the root.**
+    - `replace` Operation: "Replaces an attribute value or element identified by `sel`."; "When `sel` targets an element (not an attribute), the payload is a replacement JSON object conforming to the element's schema type." The one example names the payload like the element.
+    - Root Element (of selectors): "the `/MPD` segment is consumed during selector parsing and does not correspond to a property access."
+    - Not said: whether the payload's name must be the element's; what an array as the payload is; what a `replace` of an attribute that is not there does; and whether `/MPD` can be replaced or removed, the root object having no property name a payload could carry.
+    - Reading: the payload is named like the element and is one value, an object or, for a text-only element, a scalar; an attribute that is not there is not replaced; the root is neither replaced nor removed.
+
+51. **The targets of `$value`.**
+    - Payload Type Coercion: "If a `$value` payload targets a `simpleContent` element (e.g., `BaseURL`, `PatchLocation`), the value is assigned to the `$value` property of the target object, not to the object itself. The processor identifies `simpleContent` targets by consulting the JSON Schema: if the target element's schema defines a `$value` property, the replacement is applied to `$value`."
+    - `replace` Operation, the table: "`$value` | scalar | No | Replacement scalar value (for attributes / text)".
+    - Not said: what `$value` is for a text-only element, which is a string and has no `$value` property; and for an element whose type has no text.
+    - Reading: a text-only element's string is replaced by the value; where the schema gives the element a `$value` (simple content, and the mixed content of an Event) the value goes there and the other members stay; an element whose type has no text takes no `$value` and the operation is refused. An element of another namespace: its string, or its `$value` where it is an object.
+
+52. **The coercion of `$value`.**
+    - Payload Type Coercion, the table: "`integer` | Parse as integer; reject if not integral | `9` or `"9"` → `9`"; "`boolean` | `true`/`"true"`/`"1"` → `true`; `false`/`"false"`/`"0"` → `false`"; "`string` | Use value as-is (or convert to string)"; "`number` | Parse as number".
+    - Payloads Are JSON, Not XML: "Use `$value` with a scalar value (string, number, or boolean)."
+    - Not said:
+      - a target of a list type, an array in the mapping, when `$value` is a scalar. The MPD schema has attributes of list types and elements whose `$value` is one.
+      - whether `5.0` and `1e3`, JSON numbers that are integral, are integers; whether the numbers `1` and `0` are booleans; which string a number becomes for a string target; what `INF` is for an `xs:double`.
+    - Reading: for a list, a string is split at white space and each item coerced, a number or a boolean is a list of one, and an array as `$value` is refused, being no scalar. An integral JSON number is an integer, up to the largest that every double below it holds exactly; a string must be an integer's digits (`"9.0"` is refused). A number is no boolean. A number given for a string is the characters the patch wrote; a boolean, `true` or `false`. `INF`, `-INF` and `NaN` for a double stay strings, as `to-json` writes them (point 18). White space around a string that becomes a number or a boolean is dropped; a string for a string target is kept as it is.
+
+53. **An array that `remove` empties.**
+    - `remove` Operation: the effects are `mpd.Period = mpd.Period.filter((p) => p.id !== 'old')` and `.SegmentTimeline.S.splice(0, 1)`, which leave an empty array when the last item goes. The conversion from XML writes a property for an element that is there, and so never an empty array.
+    - Reading: the array stays, empty, as the effects leave it; it converts to no element, and a later `add` fills it. Removing the whole array (a step without a predicate) or a single element removes the property; the object under a prefix key goes with its last member.
+
+54. **Whether the processor checks a payload and the result.**
+    - Conforming JSON MPD Patch Processor, 7: "After successful application of all operations, the resulting JSON MPD SHALL be a conforming JSON MPD document".
+    - Payload Type Coercion: "the object is used as-is and SHALL conform to the JSON Schema for that element type."
+    - The text does not say that the processor verifies either, nor what it does with a result that is not conforming, the operations being applied by then.
+    - Reading: an element payload is used as it is, and only its outer shape is held against the schema: an object for an element of a complex type, a scalar for a text-only one, an array only where the schema has an array, and a name the parent's type declares. The result must convert with the table (`to_xml`), or the whole patch is refused; it is not validated ("The MPD Patch profile").
+
+55. **"XML fragment payloads".**
+    - Unsupported RFC 5261 Features: "A conforming processor SHALL reject patch documents that require these features." with "XML fragment payloads | Payloads MUST be native JSON. `$value` is never parsed as XML."
+    - A processor that never parses `$value` as XML cannot tell markup from text that holds `<`, and the text does not say by what a patch that "requires" a fragment is known.
+    - Input: `{"replace": {"sel": "/MPD/ProgramInformation[1]/Title", "$value": "<b>live</b>"}}`.
+    - Reading: no string is refused for what it looks like. `$value` is text, and the Title above is then the eleven characters. Markup given for an element that has no text is refused for that (point 51).
+
+56. **`ws`.**
+    - `remove` Operation: "the `ws` attribute SHALL be accepted for compatibility but SHALL have no effect on the JSON operation. Processors MUST NOT reject a patch that includes `ws`."
+    - The patch schema allows `before`, `after` and `both`. The text does not say whether a `ws` of another value, or of another kind than a string, is "a patch that includes `ws`".
+    - Reading: in a `remove`, `ws` is accepted whatever it holds. Any other property beside `sel` in a `remove` is refused.
+
+57. **How a selector is written.**
+    - Supported Selector Subset: "**Grammar (informational).** The supported selectors conform to this simplified production (not all valid RFC 5261 XPaths are accepted)".
+    - Root Element: "All selectors MUST begin with `/MPD`."
+    - The table of constructs is the normative part and the grammar is informational. Between them is not said: white space inside a predicate, which XPath allows; `child::Period`, the child axis written out, when "Only forward child-axis navigation is supported"; `/MPD[1]`; and a quote inside a predicate's value.
+    - Reading: the grammar is the subset. No white space but in a value; no axis written out; no predicate on the root step; a value ends at the first quote of its kind, and every other character in it is the value's, `/` and `]` too.
+
+58. **What a patch is applied to.**
+    - MPD Patch Updates: "Patches are designed to be applied to the **resolved** MPD - that is, the MPD as it exists in the client's working memory after all applicable remote element resolutions have been performed."
+    - The text does not say what a processor that is no client, and has resolved nothing, applies a patch to.
+    - Reading: to the document it is given. Mirage resolves no remote element ("What is not built yet").
+
+## Where the patch examples contradict the text, the schema or each other
+
+Each of these is in the text of the tag as it stands, `spec/dash-json.md`, and is named by the heading it stands under. For each: the two places, a small input on which they differ, and what Mirage does. E1 is the one a committed record shows (`eval/json-mpd/patch-2026-12-22-1de6d41/`); the others are read from the text and the schemas, which are not committed.
+
+- **E1. `$value`: a string, or a value of its native type.**
+  - Execution Model, 3: "The `$value` property is always a plain string value." The patch schema gives `$value`, in `add` and in `replace`, the type `string`.
+  - Payloads Are JSON, Not XML: "Use `$value` with a scalar value (string, number, or boolean)." The example under "Replacing an attribute on a deeply nested element" has `"$value": 9`, and the note below it: "`$value` is `9` (integer), not `"9"` (string). In the JSON patch model, producers SHOULD use the native JSON type matching the schema."
+  - Conforming JSON MPD Patch Document, 1: "It validates against the DASH MPD Patch JSON Schema".
+  - So that example of the text is not valid against the patch schema, and a producer that follows the SHOULD writes a patch that is not conforming. In the record, of the 13 examples of the text 12 are valid against the patch schema and this one is not, its first failure at `#/$defs/replace/properties/$value/type` (`examples.tsv`, the example at line 2148); Mirage accepts all 13.
+  - Input: `{"replace": {"sel": "/MPD/Period[1]/AdaptationSet[1]/@id", "$value": 9}}`.
+  - Mirage: takes a string, a number or a boolean, and coerces it (point 52).
+
+- **E2. `value`, or `$value`.**
+  - `add` Operation, the table of properties: "`value` | scalar | No | Scalar value for attribute or `simpleContent` target".
+  - The paragraph below it ("The `$value` carries the value"), every example, the table of `replace` and the patch schema: `$value`.
+  - Input: `{"add": {"sel": "/MPD", "type": "@mediaPresentationDuration", "value": "PT1H"}}`, which by the table gives the attribute its value and by the rest gives it none.
+  - Mirage: `$value`. A property `value` is an element payload's name like any other, and the input above is refused.
+
+- **E3. The first element that satisfies a predicate, or every one.**
+  - Array Elements vs. Singletons, the table of the path's resolution: "`/Period[@id='1']` | `.Period.find(p => p.id === '1')`", the first.
+  - `remove` Operation, "Removing an array element": `mpd.Period = mpd.Period.filter((p) => p.id !== 'old')`, every one.
+  - RFC 5261, section 4.1, has neither: "it is an error condition if multiple nodes are found during the evaluation of this selector value."
+  - Input: `{"remove": {"sel": "/MPD/Period[1]/AdaptationSet[@contentType='video']"}}` on a Period with two video AdaptationSets: one removed, both, or an error.
+  - Mirage: refused. A selector names one element.
+
+- **E4. `UTCTiming` in the list of array elements.**
+  - Array Elements vs. Singletons: "**Array elements** (`maxOccurs` > 1): `Period`, [...] `UTCTiming`, [...]. A selector step targeting an array element without a predicate selects the **entire array**"; and of the single elements, "no positional predicate is needed or permitted."
+  - The same section: "Whether a path step requires array indexing is determined by the JSON Schema (which reflects the XSD `maxOccurs`)". In the XSD of the tag `UTCTiming` is unbounded in the MPD and once at most in a ProducerReferenceTime (point 34).
+  - Input: `/MPD/Period[1]/AdaptationSet[1]/ProducerReferenceTime[1]/UTCTiming[1]`: by the list the position is how one `UTCTiming` is named, and by the schema it is not permitted there.
+  - Mirage: the schema, by the parent's type. The selector above is refused, and the same without `[1]` names the element.
+
+- **E5. A value predicate on `Title`.**
+  - Supported Selector Subset, the table: "`[.='value']` | Match `$value` property of simpleContent array elements".
+  - Value Predicates: "For plain-text elements (e.g., `Title`): the predicate compares against the string value itself." A `Title` has no `$value`, and it is no array element: the schema has one at most in a ProgramInformation.
+  - Input: `/MPD/ProgramInformation[1]/Title[.='News']`.
+  - Mirage: as the section has it (points 38 and 41).
+
+**Besides, in the patch schema.** Not an example's contradiction, and found on the way: the patch schema gives `sel` the pattern of the patch XSD (RFC 5261's). XML Schema matches a pattern against the whole value; JSON Schema searches for it. So the patch schema takes for a `sel` any string in which a selector of RFC 5261 is found somewhere. In the record, of the script's own strings, the pattern searched for takes 5 of 7, `not a selector` and `//Period` among them, and matched whole it takes 3 (`summary.json`, `sel_pattern_of_the_patch_schema`). That the pattern, matched whole, admits `text()` and the other constructs the profile excludes is as the text has it: the subset is a condition of its own (Conforming JSON MPD Patch Document, 2).
+
 ## A lexical difference that `check` reports
 
 `mirage_mpdjson check --compare model` compares what `dash::parse_mpd` keeps as written, and one such field shows a difference that is lexical in the MPD and not in the reader: `AdaptationSet@segmentAlignment` and `@subsegmentAlignment` are kept as text, and `dash::AdaptationSet::aligned()` takes any text but `false` as aligned. An XML MPD may write the boolean false as `0`, which the JSON MPD of the same document gives as `false`. `check` then reports the field, and the reader takes the XML MPD's AdaptationSet as declared aligned and the JSON MPD's as not.
@@ -379,3 +619,18 @@ New with work package 4, all of the player ("The player"):
 - **Cookies** of the JSON MPD's response are not carried to the segments' requests.
 - **The names**: `MediaSession::opened_manifest()` in place of `hls_master()`; the row "Read as" and the line under SOURCE in the N inspector; the log lines of `ManifestParser` and `Demuxer` for a JSON MPD; the launch screen's "JSON MPD not played, ...".
 - **`README.md`** still says, where it lists the player's inputs, that Homebrew's `ffmpeg-full` has no DASH demuxer; the build this work used has one (`eval/json-mpd/window-2026-12-22-a464a1b/environment.txt`). Only the line for the JSON MPD was added there.
+
+New with work package 5, all of the patch profile ("The MPD Patch profile"; the points are those of "Where the text does not decide: the MPD Patch profile"):
+
+- **The rule itself**: that what the text gives no meaning to is refused, and that an operation which does not apply refuses the whole patch (point 35). Every reading of points 35 to 58 is the owner's to confirm or change; the ones below are those where the other choice is as easy to defend.
+- **`mpdId` and `originalPublishTime`** (point 36): a difference from the MPD's `id` and `publishTime` is a note, and the patch is applied. Refusing would keep a patch from an MPD it was not made for, on the strength of a rule the draft does not state; and the two times would have to be compared as times, not as strings.
+- **More than one element satisfying a predicate** (E3): refused. The text's two examples have the first and every one.
+- **A qualified attribute name** (point 42, e): refused, by the grammar, so that an `xlink:href` cannot be changed but by replacing its element. Taking `@prefix:name` would be a selector outside the grammar the text gives.
+- **Prefixes are the MPD's, and a patch's `$ns` must agree** (point 42, a), where RFC 5261 has a patch's prefixes bound by the patch.
+- **An array emptied by `remove` stays** (point 53), as the text's effects leave it, where the conversion from XML would write no property.
+- **Numbers as they were written.** `patch` writes a number it did not touch with the characters it had (`5.0` stays `5.0`), where `to-json` writes the shortest form (`5`, point 19): one program, two forms of a number.
+- **A second document type.** The patch processor reads the JSON into `json::Node` (`src/JsonDoc.h`), which keeps every number as its literal, and not into `json::Value`, which is unchanged, as are its readers; a long number is told from a string of digits by the JSON text. Whether the two types should be one, with a number's literal in `json::Value`, belongs with the open question of work package 1 on integers beyond 64 bits.
+- **The exit status of a refused patch**: 1, as `check` has 1 for differences found, and 2 for what is no JSON MPD or no patch document; and the reason's one word in brackets at the end of the refusal's line, which the evaluation's script reads.
+- **The check of the result** is a conversion with the table and no validation: a patch that leaves a document the MPD XSD refuses is applied. `xmllint` could validate the result where it is installed; the tool would then depend on a program outside the build and on the XSD, which is not committed.
+- **What the processor notes**: a patch without the three members the patch schema requires, a `mpdId` or `originalPublishTime` that is not the MPD's, a patch without operations, and a result that converts with more notes than the document did.
+- **The generator was not extended** for the patch document's types: its members are fixed by the text and all strings. If a later draft types them, `tools/gen_dash_json_table.py` would read the patch XSD too.

@@ -2,7 +2,7 @@
 
 Two scripts over the test vectors of one draft. `run_vectors.py`: does the conversion give a document back? `run_parse.py`, further down: how large are the two forms of an MPD, and how long do Mirage's two parsers take on them?
 
-And, in the last two sections, two records of work package 4 that are not over the vectors: the player's window on a public MPD and its JSON form, and the unit tests at that work package.
+And, in the two sections after those, two records of work package 4 that are not over the vectors: the player's window on a public MPD and its JSON form, and the unit tests at that work package. Then a third script, `run_patch_examples.py`, of work package 5: does Mirage's patch processor take the patch examples of the draft's own text, there being no patch vector? With its record, and the unit tests at that work package.
 
 Does Mirage's conversion between an XML MPD and its JSON representation give a document back? `mirage_mpdjson` (`docs/JSON_MPD.md`, `docs/DECISIONS.md` D-141) over every test vector of the one draft it implements: "JSON Representation of DASH MPD", DASH-IF Community Review draft v0.9, tag `v0.9-cr`, commit `3ea53ad` of `Dash-Industry-Forum/dash-json-schema`.
 
@@ -236,5 +236,57 @@ In the form of `eval/test_runs/`: each command, then its output and exit status,
 - Headless build without the new test cases, `'~[audio]~[dash_json_play]'`: 836 of 837 test cases passed and 1 skipped, 698621 assertions. No test that was there before work package 4 was changed.
 - Headless build, the new test cases alone, `'[dash_json_play]'`: all 9 test cases passed, 3513 assertions.
 - Release build, `'~[audio]'`: 846 of 847 test cases passed and 1 skipped, 702272 assertions.
+
+Each at its first run.
+
+## The third script: `run_patch_examples.py`
+
+Does Mirage's patch processor (`mirage_mpdjson patch`; `docs/JSON_MPD.md`, "The MPD Patch profile") accept the patch examples of the draft? **The tag has no patch test vector, in XML or in JSON**: the examples in the specification's own text are what there is, and they are few, each without the document it applies to and without the document it should leave. So a record of this script says less than one of `run_vectors.py`: that Mirage takes the text's examples, on a document the script brings, and what the tag's patch JSON Schema says of them.
+
+```
+python3 -I eval/json-mpd/run_patch_examples.py --tool build/macos-headless/mirage_mpdjson \
+    --cache <a directory outside the repository> --out eval/json-mpd/<run directory>
+```
+
+- `--cache` and `--clone` are those of `run_vectors.py`, whose functions fetch and verify the clone; `spec/` is verified as well. It stops unless the working tree is clean (`--allow-dirty` for a trial). Nothing in the clone is run, and **nothing of the specification is written to the run directory**: an example is named by the line of `spec/dash-json.md` it starts at and by its SHA-256.
+- **The examples**: every fenced block marked `json` of the part "MPD Patch Documents", from that heading to the next of its level. One that is an object with `operations` is a patch document; one that is an object with the one property `add`, `replace` or `remove` is an operation; any other is counted and not used. The blocks marked `javascript`, which give an operation's effect in a line, are not run.
+- For each patch document and each operation:
+  1. **the tag's patch JSON Schema** (`schemas/json/dash-mpd-patch.schema.json`): a patch document against the schema, an operation against the schema of an item of `operations`. Mirage has no JSON Schema validator and the build gets no new dependency, so the script has one of its own for the keywords that schema uses (`validate()`): `$ref` into the schema itself, `type`, `properties`, `additionalProperties`, `required`, `items`, `minItems`, `oneOf`, `anyOf`, `not`, `enum`, `pattern`. It looks at the schema first and validates nothing if it has another keyword that asserts something. `pattern` is searched for with Python's `re`, not anchored, as JSON Schema applies a pattern; `format` asserts nothing, as JSON Schema has it by default. It is not a validator of JSON Schema at large.
+  2. **`mirage_mpdjson patch`**, on `FIXTURE`, a JSON MPD written for the script and no part of the specification: a live presentation that has what the selectors of the examples name and lacks what they add. The script checks at each run that its XML is valid against the tag's MPD XSD. An operation is wrapped in a patch document that names the fixture. Accepted (exit status 0), refused (1, with the reason's word) or no patch (2).
+  3. where accepted: whether the patched MPD differs from the fixture, as parsed JSON; whether `mirage_mpdjson to-xml` converts it; and whether that XML is valid against the tag's MPD XSD (`xmllint --nonet --noout --schema`).
+- **Mirage's result is compared with nothing**: the text gives no document an example should leave. The record says how many examples have one (none), so that a later version of the text that gives one is noticed.
+- **The pattern of `sel`**: the script holds a few strings of its own against the pattern the patch schema gives `sel`, searched for as JSON Schema applies it and matched whole as XML Schema applies the pattern it was taken from.
+- **Part 2, the writer**: for every `.mpd` under `test-vectors/` that `mirage_mpdjson to-json` converts, a patch without operations applied to that JSON MPD must write it back byte for byte. That puts every vector through the document the processor changes and through its writer (`src/JsonDoc.h`).
+
+### What a run directory holds
+
+| File | Contents |
+|---|---|
+| `environment.txt` | the date, the command, Mirage's commit and whether its tree was clean, the tool's SHA-256 and build type, the compiler, the specification's repository, tag and commit and how the clone was come by, the SHA-256 of the text, of the patch JSON Schema and of the MPD XSD, the lines of the part, whether the schema's keywords are all applied, the fixture's SHA-256 and XSD validity, macOS, `xmllint`, Python and git |
+| `examples.tsv` | a row an example: the line it starts at, its lines and SHA-256, `patch` or `operation`, its operations by kind, the schema's verdict with the place of the first failure (the instance's JSON Pointer and the keyword's place in the schema), Mirage's verdict with the reason's word and the operation refused, the processor's notes, and for an accepted one whether the MPD changed, converted and was XSD-valid |
+| `summary.json` | the counts |
+
+## The run of 2026-12-22: `patch-2026-12-22-1de6d41/`
+
+`mirage_mpdjson` of commit `1de6d41`, the `macos-headless` build, from a clean working tree, on macOS 26.6.2 with the system's `xmllint`; the clone was made by the run (`environment.txt`). Every number below is of `summary.json`, and `examples.tsv` has the row behind it.
+
+- **The part** "MPD Patch Documents" is lines 1607 to 2427 of `spec/dash-json.md` and has 27 fenced blocks: 13 marked `json`, 12 `javascript`, 2 without a mark. Of the 13, 1 is a patch document and 12 are one operation each; none is anything else, and no patch document or operation stands in a `json` block outside the part.
+- **The operations**: 7 `add`, 7 `replace` and 5 `remove`, the patch document's 7 among them.
+- **No document and no expected result**: the text gives an MPD to apply an example to for 0 of the 13, and the MPD an example should leave for 0.
+- **The patch JSON Schema**: 12 valid, 1 invalid. The invalid one is the operation at line 2148, a `replace` whose `$value` is not a string: its first failure is the instance `/replace/$value` at `#/$defs/replace/properties/$value/type`. The patch document is valid.
+- **Mirage**: all 13 accepted, without a note. The one the schema refuses is among them, and none the schema takes is refused. Each changed the fixture, each result converted with `to-xml`, and all 13 are valid against the tag's MPD XSD when converted.
+- **The pattern of `sel`**, on the script's 7 strings: searched for, it takes 5, `/MPD/Period[1]`, `/MPD/Period[1]/@id`, `/MPD/Period[1]/text()`, `//Period` and `not a selector`; matched whole, it takes the first 3 of these. Neither way takes `!` or the empty string.
+- **The writer**: of the 415 vectors, the 412 that `to-json` converts come back byte for byte from a patch without operations; the other 3 are not converted, as in the run of `run_vectors.py`.
+
+What the run does not show: that any result is the one the draft means, since the text gives none to compare with; anything of a selector or an operation the examples do not use, which is most of what `docs/JSON_MPD.md` lists as undecided for the patch profile (the unit tests' own documents have those, as far as that document says: `tests/test_dash_json_patch.cpp`); and what another JSON Schema validator makes of the patch schema, the script's own applying the keywords of this one schema only.
+
+## The unit tests at work package 5: `tests-2026-12-22-2ff127c.txt`
+
+In the form of `eval/test_runs/`: each command, then its output and exit status, from a clean working tree at `2ff127c`, whose sources are those of `1de6d41`, with `uptime` first and last. It builds both presets (the headless one had nothing to rebuild; the release one compiled `src/DashJsonPatch.cpp`, linked, and printed no warning) and runs `mirage_tests` in the form of `docs/BUILD.md`, step 4, each run's standard output into a temporary file whose last lines it keeps; the logs of FFmpeg and the encoders, on standard error, are not kept.
+
+- Headless build, `'~[audio]'`: 874 of 875 test cases passed and 1 skipped, 704375 assertions.
+- Headless build without the new test cases, `'~[audio]~[dash_json_patch]~[json_doc]'`: 845 of 846 test cases passed and 1 skipped, 702131 assertions. One test that was there before work package 5 was changed, the test of `mirage_mpdjson`'s help, for the fourth subcommand.
+- Headless build, the new test cases alone, `'[dash_json_patch],[json_doc]'`: all 29 test cases passed, 2246 assertions.
+- Release build, `'~[audio]'`: 875 of 876 test cases passed and 1 skipped, 704544 assertions.
 
 Each at its first run.
