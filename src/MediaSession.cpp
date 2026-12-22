@@ -503,8 +503,21 @@ bool MediaSession::open_media(const std::string& open_path, const MediaSessionOp
         if (manifest_fetch.joinable()) manifest_fetch.join();
     };
 
-    if (!demuxer.open(open_path, master_copy)) {
-        err = cancelled() ? std::string("Open cancelled") : "Failed to open: " + open_path;
+    // A JSON MPD (docs/JSON_MPD.md, "The player"): FFmpeg knows no format for
+    // it. Asked only once FFmpeg has read the input and refused it, so every
+    // input FFmpeg opens is opened as before. A name that reads as a
+    // manifest's has its text on the way already; any other input is read
+    // now, its beginning first.
+    auto json_mpd_xml = [&]() -> std::string {
+        if (manifest_fetch.joinable()) manifest_fetch.join();
+        else if (!manifest.parse_json_mpd(open_path, &manifest_abort_)) return {};
+        return manifest.mpd_xml();
+    };
+    if (!demuxer.open(open_path, master_copy, json_mpd_xml)) {
+        err = cancelled() ? std::string("Open cancelled")
+            : manifest.json_mpd() && !manifest.json_mpd_error().empty()
+                  ? std::format("JSON MPD not played, {}: {}", manifest.json_mpd_error(), open_path)
+                  : "Failed to open: " + open_path;
         drop_manifest();
         return false;
     }
@@ -520,6 +533,7 @@ bool MediaSession::open_media(const std::string& open_path, const MediaSessionOp
         hls_kept    = std::move(kept);
         hls_master_ = std::move(master_copy);
     }
+    json_mpd_ = demuxer.opened_given_text();
 
     if (cancelled()) return false;
 
@@ -643,7 +657,7 @@ bool MediaSession::start(const MediaSessionOptions& opt, std::string& err)
                      demuxer.video_time_base(),
                      duration,
                      thumb_src,
-                     hls_master_);
+                     opened_manifest());
 
     // Dedicated single-frame decoder for smooth scrubbing.
     // Opened once; receives request() calls during mouse drags. It follows
@@ -654,7 +668,7 @@ bool MediaSession::start(const MediaSessionOptions& opt, std::string& err)
                        vidx,
                        demuxer.video_time_base(),
                        scrub_src,
-                       hls_master_);
+                       opened_manifest());
 
     build_info();
 

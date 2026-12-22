@@ -1,5 +1,6 @@
 #include "NetInspector.h"
 
+#include "DashJson.h"
 #include "ManifestParser.h"
 #include "NetInspectorUi.h"
 #include "NetworkLogger.h"
@@ -118,12 +119,14 @@ void NetInspector::sync(const Inputs& in)
 
     // Manifest catalog (rebuilt when the parsed manifest changes), with what
     // the newest response of each playlist lists.
+    // A JSON MPD is a manifest whatever its name (docs/JSON_MPD.md).
+    json_mpd_ = in.manifest && in.manifest->json_mpd();
     if (in.manifest) {
-        const std::string key = std::format("{}|{}|{}", in.media_url, in.manifest->variants().size(),
-                                            in.manifest->renditions().size());
+        const std::string key = std::format("{}|{}|{}{}", in.media_url, in.manifest->variants().size(),
+                                            in.manifest->renditions().size(), json_mpd_ ? "|json" : "");
         if (key != cat_key_) {
             cat_key_ = key;
-            cat_ = NetCatalog::build(ManifestParser::is_manifest(in.media_url) ? in.media_url : std::string(),
+            cat_ = NetCatalog::build(ManifestParser::is_manifest(in.media_url) || json_mpd_ ? in.media_url : std::string(),
                                      in.manifest->variants(), in.manifest->renditions());
             learned_ids_.clear();
             std::set<const NetRendition*> taught;
@@ -894,6 +897,7 @@ void NetInspector::draw_details(float w, float h)
             std::string type = net_kind_name(row->d.kind);
             if (row->d.media != NetMedia::None) type += std::format(" · {}", media_name(row->d.media));
             kv_row("Type", type);
+            if (json_mpd_ && row->d.kind == NetKind::Manifest) kv_row("Read as", dashjson::input_line());
             if (!row->d.rendition.empty()) kv_row("Stream", row->d.rendition);
             kv_row("Initiator", net_initiator_name(r.initiator));
             if (!r.mime.empty()) kv_row("Content-Type", r.mime);
@@ -1058,9 +1062,10 @@ void NetInspector::draw_manifest(const Inputs& in, Out& out, float w, float h)
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(6.0f, 4.0f));
     ImGui::BeginChild("##manifest", ImVec2(w, h), ImGuiChildFlags_AlwaysUseWindowPadding);
     if (!has) {
-        draw_empty_state(in.local_media || !ManifestParser::is_manifest(in.media_url) ? "Not an adaptive stream"
-                                                                                       : "No manifest data",
-                         in.local_media || !ManifestParser::is_manifest(in.media_url)
+        const bool manifest_name = ManifestParser::is_manifest(in.media_url) || (m && m->json_mpd());
+        draw_empty_state(in.local_media || !manifest_name ? "Not an adaptive stream"
+                                                          : "No manifest data",
+                         in.local_media || !manifest_name
                              ? "Variants, renditions and timeline tags appear here for HLS (.m3u8) and DASH (.mpd) sources."
                              : "The manifest could not be fetched or parsed.",
                          w - 2.0f * (kPad + 2.0f), h - 20.0f);
@@ -1091,6 +1096,14 @@ void NetInspector::draw_manifest(const Inputs& in, Out& out, float w, float h)
                 resp_mode_ = 0;
             }
             break;
+        }
+        // A JSON MPD: what the tables below were read from.
+        if (m->json_mpd()) {
+            ImGui::Dummy(ImVec2(0.0f, 2.0f));
+            ImGui::PushStyleColor(ImGuiCol_Text, th::vec4(th::kTextDim));
+            ImGui::TextWrapped("Read as %s; %zu note%s of the conversion.", dashjson::input_line().c_str(),
+                               m->json_mpd_notes(), m->json_mpd_notes() == 1 ? "" : "s");
+            ImGui::PopStyleColor();
         }
     }
 

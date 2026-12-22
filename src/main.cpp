@@ -3498,7 +3498,7 @@ static std::unique_ptr<MediaSession> run_session(App& app, MediaSession& ms)
                 // network input only when asked: it downloads all of it.
                 const bool cut = frames_model.started() && frames_model.state() == FrameScan::State::Stopped;
                 if (!network && (!frames_model.started() || frames_model.stream() != vstream || cut))
-                    frames_model.start(open_path, vstream, ms.hls_master());
+                    frames_model.start(open_path, vstream, ms.opened_manifest());
                 frames_model.update(glfwGetTime());
                 FramesPanelInputs bi;
                 bi.model   = &frames_model;
@@ -3512,7 +3512,7 @@ static std::unique_ptr<MediaSession> run_session(App& app, MediaSession& ms)
                 const auto bo = frames_panel.draw(bi);
                 frames_h = bo.height;
                 if (bo.close)      s_show_frames.store(false);
-                if (bo.start_scan) frames_model.start(open_path, vstream, ms.hls_master());
+                if (bo.start_scan) frames_model.start(open_path, vstream, ms.opened_manifest());
                 if (bo.seek_to >= 0.0 && !scrubbing) s_seek_to.store(bo.seek_to);
             } else if (frames_model.started() && frames_model.state() == FrameScan::State::Running) {
                 frames_model.stop();   // closed: the scan must not go on reading (a network one downloads)
