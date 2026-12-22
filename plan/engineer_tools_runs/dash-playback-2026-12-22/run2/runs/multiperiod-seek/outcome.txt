@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 27.0 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays the second Period until the seek to 60 s, after which no frame is shown [last-period-only seek-freeze]
+  opens: as expected: first frame at 8.7 s, PTS 250.083; exit status 0
+  starts-at:250: as expected: first frame PTS 250.083
+  seek-freezes: as expected: seek to 60 s (PTS 310.083): no frame after it; 2 snapshot(s) at the seek's PTS
+result: as expected

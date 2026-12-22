@@ -1,0 +1,123 @@
+[+   0.224s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.237s] [INFO]  Opening https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd (t=0.168)
+[+   1.129s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 9 variants from https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+[+  19.716s] [INFO]  Demuxer: avformat_open_input 19479 ms (10 streams, 1 programs) (t=19.648)
+[+  19.737s] [h264 @ 0x9ad8e4a80] Increasing reorder buffer to 2
+[+  19.740s] [h264 @ 0x9ad8e5880] Increasing reorder buffer to 2
+[+  19.744s] [h264 @ 0x9ad8e6680] Increasing reorder buffer to 2
+[+  19.750s] [h264 @ 0x9ad8e7480] Increasing reorder buffer to 2
+[+  19.751s] [h264 @ 0x9ae9b8380] Increasing reorder buffer to 2
+[+  19.753s] [h264 @ 0x9ae9b9180] Increasing reorder buffer to 2
+[+  19.760s] [h264 @ 0x9ae9b9f80] Increasing reorder buffer to 2
+[+  19.770s] [h264 @ 0x9ae9bad80] Increasing reorder buffer to 2
+[+  19.771s] [h264 @ 0x9ae9bbb80] Increasing reorder buffer to 2
+[+  20.038s] [INFO]  Demuxer: avformat_find_stream_info 322 ms (t=19.970)
+[+  20.038s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+  20.038s] [INFO]  Duration:  00:03:13
+[+  20.038s] [INFO]  Video:     h264 1920×1080 @ 25.000 fps  pixel_fmt=yuv420p
+[+  20.038s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+  20.038s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  20.038s] [INFO]  Decoder opened: h264 (1920×1080)  [HW: VideoToolbox requested]
+[+  20.124s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+  20.124s] [INFO]  Decoder opened: aac (0×0)
+[+  20.124s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+  20.125s] [INFO]  Opened https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd in 19888 ms (t=20.057)
+[+  20.126s] [INFO]  VideoRenderer: 1920×1080 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+  20.126s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  20.127s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+  20.128s] [dash @ 0x9acdd8500] No longer receiving stream_index 0
+[+  20.129s] [dash @ 0x9acdd8500] No longer receiving stream_index 1
+[+  20.129s] [dash @ 0x9acdd8500] No longer receiving stream_index 2
+[+  20.130s] [dash @ 0x9acdd8500] No longer receiving stream_index 3
+[+  20.134s] [dash @ 0x9acdd8500] No longer receiving stream_index 4
+[+  20.135s] [dash @ 0x9acdd8500] No longer receiving stream_index 5
+[+  20.135s] [dash @ 0x9acdd8500] No longer receiving stream_index 7
+[+  20.136s] [dash @ 0x9acdd8500] No longer receiving stream_index 8
+[+  20.224s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  20.230s] [INFO]  first-frame: pts=0.080 1920x1080 VideoToolbox, 104 ms after open (t=20.162)
+[+  20.231s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  22.568s] [INFO]  loading-indicator: "Buffering" (t=22.499)
+[+  22.759s] [INFO]  loading-indicator: hidden (t=22.691)
+[+  24.248s] [INFO]  --speed-seq: t=4.02 event 10 0
+[+  24.579s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.560 1920x1080
+[+  25.209s] [INFO]  loading-indicator: "Buffering" (t=25.141)
+[+  25.409s] [INFO]  loading-indicator: hidden (t=25.341)
+[+  27.843s] [INFO]  loading-indicator: "Buffering" (t=27.774)
+[+  28.058s] [INFO]  loading-indicator: hidden (t=27.990)
+[+  30.238s] [INFO]  --speed-seq: t=10.01 event 10 0
+[+  30.679s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=8.000 1920x1080
+[+  32.941s] [INFO]  loading-indicator: "Buffering" (t=32.873)
+[+  33.279s] [INFO]  loading-indicator: hidden (t=33.210)
+[+  35.715s] [INFO]  loading-indicator: "Buffering" (t=35.646)
+[+  35.905s] [INFO]  loading-indicator: hidden (t=35.836)
+[+  38.343s] [INFO]  loading-indicator: "Buffering" (t=38.274)
+[+  38.693s] [INFO]  loading-indicator: hidden (t=38.624)
+[+  39.525s] [dash @ 0x9aa70b980] No longer receiving stream_index 0
+[+  39.526s] [dash @ 0x9aa70b980] No longer receiving stream_index 1
+[+  39.527s] [dash @ 0x9aa70b980] No longer receiving stream_index 2
+[+  39.528s] [dash @ 0x9aa70b980] No longer receiving stream_index 3
+[+  39.528s] [dash @ 0x9aa70b980] No longer receiving stream_index 4
+[+  39.529s] [dash @ 0x9aa70b980] No longer receiving stream_index 5
+[+  39.530s] [dash @ 0x9aa70b980] No longer receiving stream_index 7
+[+  39.533s] [dash @ 0x9aa70b980] No longer receiving stream_index 8
+[+  39.533s] [dash @ 0x9aa70b980] No longer receiving stream_index 9
+[+  39.538s] [h264 @ 0x9b12ae680] Increasing reorder buffer to 2
+[+  39.630s] [dash @ 0x9aa70b200] No longer receiving stream_index 0
+[+  39.631s] [dash @ 0x9aa70b200] No longer receiving stream_index 1
+[+  39.632s] [dash @ 0x9aa70b200] No longer receiving stream_index 2
+[+  39.632s] [dash @ 0x9aa70b200] No longer receiving stream_index 3
+[+  39.633s] [dash @ 0x9aa70b200] No longer receiving stream_index 4
+[+  39.634s] [dash @ 0x9aa70b200] No longer receiving stream_index 5
+[+  39.634s] [dash @ 0x9aa70b200] No longer receiving stream_index 7
+[+  39.635s] [dash @ 0x9aa70b200] No longer receiving stream_index 8
+[+  39.636s] [dash @ 0x9aa70b200] No longer receiving stream_index 9
+[+  39.640s] [h264 @ 0x9b12af480] Increasing reorder buffer to 2
+[+  41.121s] [INFO]  loading-indicator: "Buffering" (t=41.053)
+[+  41.415s] [INFO]  loading-indicator: hidden (t=41.347)
+[+  43.911s] [INFO]  loading-indicator: "Buffering" (t=43.843)
+[+  44.371s] [INFO]  loading-indicator: hidden (t=44.303)
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 768x432, 1306 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1024x576, 1976 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 2 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 3348 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 3 (Video: h264 (avc1 / 0x31637661), none, 320x180, 234 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 4 (Video: h264 (avc1 / 0x31637661), none, 320x180, 346 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 5 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 4579 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 7 (Video: h264 (avc1 / 0x31637661), none, 512x288, 561 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.584s] [dash @ 0x9aa70b980] Could not find codec parameters for stream 8 (Video: h264 (avc1 / 0x31637661), none, 640x360, 871 kb/s): unspecified pixel format
+[+  44.584s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  44.585s] [INFO]  ThumbnailStrip: open 19398 ms, probe 5060 ms (t=44.516)
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 768x432, 1306 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1024x576, 1976 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 2 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 3348 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 3 (Video: h264 (avc1 / 0x31637661), none, 320x180, 234 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 4 (Video: h264 (avc1 / 0x31637661), none, 320x180, 346 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 5 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 4579 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 7 (Video: h264 (avc1 / 0x31637661), none, 512x288, 561 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [dash @ 0x9aa70b200] Could not find codec parameters for stream 8 (Video: h264 (avc1 / 0x31637661), none, 640x360, 871 kb/s): unspecified pixel format
+[+  45.160s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  45.160s] [INFO]  ScrubDecoder: ready (open 19503 ms, probe 5531 ms) (t=45.092)
+[+  45.272s] [INFO]  --av-report: wrote av.json (25.0 s, 467 frames)
+[+  45.311s] [INFO]  MediaSession: closing https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+[+  45.380s] [dash @ 0x9acdd8500] Error when loading first fragment of playlist
+[+  45.424s] [INFO]  MediaSession: threads stopped (113 ms)
+[+  45.434s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  45.436s] [https @ 0x9af75c300] Error reading HTTP response: Input/output error
+[+  45.437s] [dash @ 0x9aa70b980] Error when loading first fragment of playlist
+[+  45.437s] [dash @ 0x9aa70b980] Now receiving stream_index 6
+[+  45.437s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 6 — seek-sampling 20 points (stride 9.65 s)
+[+  45.438s] [INFO]  ThumbnailStrip: decode complete (0 thumbnails)
+[+  45.442s] [INFO]  --net-report: wrote net.json (45.2 s, cut short by quit)

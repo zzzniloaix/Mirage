@@ -1,0 +1,71 @@
+[+   0.218s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.230s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd (t=0.167)
+[+   1.120s] [INFO]  ManifestParser: parsed DASH MPD — 1 tags, 6 variants from https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+[+   8.650s] [INFO]  Demuxer: avformat_open_input 8420 ms (4 streams, 1 programs) (t=8.587)
+[+   8.687s] [INFO]  Demuxer: avformat_find_stream_info 37 ms (t=8.624)
+[+   8.687s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   8.687s] [INFO]  Duration:  00:09:54
+[+   8.687s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   8.687s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   8.687s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   8.687s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   8.770s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   8.770s] [INFO]  Decoder opened: aac (0×0)
+[+   8.770s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   8.771s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd in 8540 ms (t=8.708)
+[+   8.771s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   8.772s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   8.772s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   8.774s] [dash @ 0x752de0500] No longer receiving stream_index 0
+[+   8.775s] [dash @ 0x752de0500] No longer receiving stream_index 1
+[+   8.873s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   8.875s] [INFO]  first-frame: pts=250.083 1280x720 VideoToolbox, 103 ms after open (t=8.813)
+[+   8.876s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  12.910s] [INFO]  --speed-seq: t=4.03 event 10 0
+[+  13.264s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=253.375 1280x720
+[+  17.177s] [dash @ 0x751268280] No longer receiving stream_index 0
+[+  17.180s] [dash @ 0x751268280] No longer receiving stream_index 1
+[+  17.181s] [dash @ 0x751268280] No longer receiving stream_index 3
+[+  17.417s] [dash @ 0x751268000] No longer receiving stream_index 0
+[+  17.419s] [dash @ 0x751268000] No longer receiving stream_index 1
+[+  17.421s] [dash @ 0x751268000] No longer receiving stream_index 3
+[+  17.757s] [INFO]  loading-indicator: "Buffering" (t=17.694)
+[+  17.838s] [INFO]  loading-indicator: hidden (t=17.775)
+[+  18.877s] [INFO]  --speed-seq: t=10.00 event 10 0
+[+  19.353s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=257.958 1280x720
+[+  19.353s] [INFO]  loading-indicator: "Buffering" (t=19.291)
+[+  19.433s] [INFO]  loading-indicator: hidden (t=19.371)
+[+  21.045s] [dash @ 0x751268280] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 724 kb/s): unspecified pixel format
+[+  21.045s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.045s] [dash @ 0x751268280] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1508 kb/s): unspecified pixel format
+[+  21.045s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.045s] [INFO]  ScrubDecoder: ready (open 8402 ms, probe 3871 ms) (t=20.982)
+[+  21.530s] [dash @ 0x751268000] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 724 kb/s): unspecified pixel format
+[+  21.530s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.530s] [dash @ 0x751268000] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1508 kb/s): unspecified pixel format
+[+  21.530s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.530s] [INFO]  ThumbnailStrip: open 8640 ms, probe 4118 ms (t=21.467)
+[+  22.156s] [INFO]  loading-indicator: "Buffering" (t=22.093)
+[+  22.213s] [INFO]  loading-indicator: hidden (t=22.150)
+[+  22.519s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 12.38 s)
+[+  23.575s] [INFO]  loading-indicator: "Buffering" (t=23.512)
+[+  23.630s] [INFO]  loading-indicator: hidden (t=23.567)
+[+  25.827s] [https @ 0x7531b6e80] HTTP error 404 Not Found
+[+  25.830s] [dash @ 0x751268000] Failed to open fragment of playlist
+[+  27.934s] [https @ 0x7531b6e80] HTTP error 404 Not Found
+[+  27.938s] [dash @ 0x751268000] Failed to open fragment of playlist
+[+  30.187s] [https @ 0x7531b6e80] HTTP error 404 Not Found
+[+  30.190s] [dash @ 0x751268000] Failed to open fragment of playlist
+[+  31.180s] [INFO]  loading-indicator: "Buffering" (t=31.116)
+[+  31.336s] [INFO]  loading-indicator: hidden (t=31.273)
+[+  32.581s] [https @ 0x7531b6e80] HTTP error 404 Not Found
+[+  32.585s] [dash @ 0x751268000] Failed to open fragment of playlist
+[+  33.886s] [INFO]  --av-report: wrote av.json (25.0 s, 445 frames)
+[+  33.897s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+[+  33.954s] [INFO]  MediaSession: threads stopped (55 ms)
+[+  33.956s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  34.019s] [https @ 0x7531b6e80] Error reading HTTP response: Input/output error
+[+  34.022s] [dash @ 0x751268000] Error when loading first fragment of playlist
+[+  34.022s] [dash @ 0x751268000] Now receiving stream_index 2
+[+  34.024s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  34.038s] [INFO]  --net-report: wrote net.json (33.8 s, cut short by quit)

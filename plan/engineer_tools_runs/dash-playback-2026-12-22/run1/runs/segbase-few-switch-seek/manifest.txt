@@ -1,0 +1,7 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[exit status 0]
+2095 bytes
+MPD type="static" mediaPresentationDuration="PT0H10M54.00S": 1 Period(s), 4 Representation(s) in all
+Period 1 id="" duration="PT0H10M54.00S": BaseURL here: 0
+  AdaptationSet video/mp4: 3 Representation(s); SegmentBase; BaseURL elements: 3
+  AdaptationSet audio/mp4: 1 Representation(s); SegmentBase; BaseURL elements: 1

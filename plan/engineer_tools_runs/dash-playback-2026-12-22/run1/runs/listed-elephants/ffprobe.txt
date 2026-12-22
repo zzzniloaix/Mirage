@@ -1,0 +1,13 @@
+$ <ffmpeg>/bin/ffprobe -hide_banner -loglevel verbose https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd   (time limit 60 s)
+[tcp @ 0x7f300c480] Starting connection attempt to 184.30.148.165 port 443
+[tcp @ 0x7f300c480] Successfully connected to 184.30.148.165 port 443
+[dash @ 0x7f3088000] DASH request for url 'https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/ElephantsDream_en.vtt/ED_SD_480p_reenc-avc1.42c01e-0s-848x480-h264-1500000bps_seg.mp4', offset 0
+[tcp @ 0x7f300c600] Starting connection attempt to 184.30.148.165 port 443
+[tcp @ 0x7f300c600] Successfully connected to 184.30.148.165 port 443
+[https @ 0x7f2514100] HTTP error 404 Not Found
+[dash @ 0x7f3088000] Failed to open fragment of playlist
+[dash @ 0x7f3088000] Error when loading first fragment of playlist
+[AVIOContext @ 0x7f34a0000] Statistics: 2492 bytes read, 0 seeks
+https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd: Invalid data found when processing input
+
+[exit status 1; exited by itself after 1.9 s]

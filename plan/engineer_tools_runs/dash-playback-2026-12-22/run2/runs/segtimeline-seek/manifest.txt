@@ -1,0 +1,7 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+[exit status 0]
+2371 bytes
+MPD type="static" mediaPresentationDuration="PT0H9M54.00S": 1 Period(s), 4 Representation(s) in all
+Period 1 id="" duration="PT0H9M54.00S": BaseURL here: 0
+  AdaptationSet video/mp4: 3 Representation(s); SegmentTemplate with a SegmentTimeline (1 S, one of them r="-1"), $Time; BaseURL elements: 0
+  AdaptationSet audio/mp4: 1 Representation(s); SegmentTemplate with a SegmentTimeline (1 S, one of them r="-1"), $Time; BaseURL elements: 0

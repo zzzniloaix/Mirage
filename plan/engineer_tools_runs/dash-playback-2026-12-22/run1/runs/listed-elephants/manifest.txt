@@ -1,0 +1,8 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd
+[exit status 0]
+2492 bytes
+MPD type="static" mediaPresentationDuration="PT653.696S": 1 Period(s), 7 Representation(s) in all
+Period 1: BaseURL here: 0
+  AdaptationSet text/vtt: 1 Representation(s); no segment element; BaseURL elements: 1
+  AdaptationSet video/mp4: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio/mp4: 5 Representation(s); SegmentBase; BaseURL elements: 5

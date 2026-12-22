@@ -1,0 +1,229 @@
+$ <ffmpeg>/bin/ffprobe -hide_banner -loglevel verbose https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd   (time limit 120 s)
+[tcp @ 0xbd7003520] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003520] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_240p_242k_h264.mp4', offset 0
+[tcp @ 0xbd7003660] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003660] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a30000] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd7a24380] Reinit context to 304x240, pix_fmt: yuv420p
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_360p_400k_h264.mp4', offset 0
+[tcp @ 0xbd70037a0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd70037a0] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a30a00] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd7a25500] Reinit context to 464x368, pix_fmt: yuv420p
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_144p_108k_h264.mp4', offset 0
+[tcp @ 0xbd70038e0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd70038e0] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a30500] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd7a26680] Reinit context to 192x144, pix_fmt: yuv420p
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_480p_1M_h264.mp4', offset 0
+[tcp @ 0xbd7003a20] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003a20] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a31680] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd7a27800] Reinit context to 608x480, pix_fmt: yuv420p
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_576p_1.5M_h264.mp4', offset 0
+[tcp @ 0xbd7003c00] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003c00] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a31180] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd80e0e00] Reinit context to 720x576, pix_fmt: yuv420p
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_240p_151k_vp9.webm', offset 0
+[tcp @ 0xbd7003ca0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003ca0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_360p_277k_vp9.webm', offset 0
+[tcp @ 0xbd7003de0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd7003de0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_576p_768k_vp9.webm', offset 0
+[tcp @ 0xbd83dc000] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc000] Starting connection attempt to 192.178.231.207 port 443
+[tcp @ 0xbd83dc000] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_144p_96k_vp9.webm', offset 0
+[tcp @ 0xbd83dc0a0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc0a0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/video_480p_512k_vp9.webm', offset 0
+[tcp @ 0xbd83dc1e0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc1e0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_es_2c_128k_aac.mp4', offset 0
+[tcp @ 0xbd83dc320] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc320] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a32580] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_de_2c_128k_aac.mp4', offset 0
+[tcp @ 0xbd83dc460] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc460] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a33980] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_en_2c_128k_aac.mp4', offset 0
+[tcp @ 0xbd83dc5a0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc5a0] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a32a80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_fr_2c_64k_opus.webm', offset 0
+[tcp @ 0xbd83dc820] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc820] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_es_2c_64k_opus.webm', offset 0
+[tcp @ 0xbd83dc8c0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dc8c0] Starting connection attempt to 192.178.231.207 port 443
+[tcp @ 0xbd83dc8c0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_en_2c_64k_opus.webm', offset 0
+[tcp @ 0xbd83dca00] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dca00] Starting connection attempt to 192.178.231.207 port 443
+[tcp @ 0xbd83dca00] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_fr_2c_128k_aac.mp4', offset 0
+[tcp @ 0xbd83dcb40] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dcb40] Starting connection attempt to 192.178.231.207 port 443
+[tcp @ 0xbd83dcb40] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd7a32f80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_de_2c_64k_opus.webm', offset 0
+[tcp @ 0xbd83dcc80] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dcc80] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_it_2c_64k_opus.webm', offset 0
+[tcp @ 0xbd83dcdc0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dcdc0] Successfully connected to 172.217.75.207 port 443
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/audio_it_2c_128k_aac.mp4', offset 0
+[tcp @ 0xbd83dcf00] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dcf00] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd8f7af80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/text_el.mp4', offset 0
+[tcp @ 0xbd83dd040] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dd040] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd8f7b980] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/text_fr.mp4', offset 0
+[tcp @ 0xbd83dd180] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dd180] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd8f78280] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/text_en.mp4', offset 0
+[tcp @ 0xbd83dd2c0] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dd2c0] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd8f78780] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0xbd7048000] DASH request for url 'https://storage.googleapis.com/shaka-demo-assets/angel-one/text_pt-BR.mp4', offset 0
+[tcp @ 0xbd83dd400] Starting connection attempt to 172.217.75.207 port 443
+[tcp @ 0xbd83dd400] Successfully connected to 172.217.75.207 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0xbd8f78c80] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0xbd7a24e00] Reinit context to 304x240, pix_fmt: yuv420p
+[h264 @ 0xbd7a25c00] Reinit context to 464x368, pix_fmt: yuv420p
+[h264 @ 0xbd7a27100] Reinit context to 192x144, pix_fmt: yuv420p
+[h264 @ 0xbd80e0700] Reinit context to 608x480, pix_fmt: yuv420p
+[h264 @ 0xbd80e1500] Reinit context to 720x576, pix_fmt: yuv420p
+Input #0, dash, from 'https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd':
+  Duration: 00:01:00.00, start: -0.299000, bitrate: 1 kb/s
+  Program 0 
+  Stream #0:0: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 300x240 [SAR 1:1 DAR 5:4], 489 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+    Metadata:
+      variant_bitrate : 492476
+      id              : 6
+  Stream #0:1: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 450x360 [SAR 1:1 DAR 5:4], 988 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+    Metadata:
+      variant_bitrate : 991296
+      id              : 7
+  Stream #0:2: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 180x144 [SAR 1:1 DAR 5:4], 159 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+    Metadata:
+      variant_bitrate : 162364
+      id              : 12
+  Stream #0:3: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 600x480 [SAR 1:1 DAR 5:4], 2750 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+    Metadata:
+      variant_bitrate : 2752882
+      id              : 14
+  Stream #0:4: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(progressive, left), 720x576 [SAR 1:1 DAR 5:4], 4493 kb/s, 25 fps, 25 tbr, 12800 tbn (default)
+    Metadata:
+      variant_bitrate : 4495918
+      id              : 15
+  Stream #0:5: Video: vp9 (Profile 0), 1 reference frame, yuv420p(tv), 300x240, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      variant_bitrate : 174400
+      id              : 8
+  Stream #0:6: Video: vp9 (Profile 0), 1 reference frame, yuv420p(tv), 450x360, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      variant_bitrate : 314524
+      id              : 9
+  Stream #0:7: Video: vp9 (Profile 0), 1 reference frame, yuv420p(tv), 720x576, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      variant_bitrate : 860874
+      id              : 10
+  Stream #0:8: Video: vp9 (Profile 0), 1 reference frame, yuv420p(tv), 180x144, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      variant_bitrate : 110774
+      id              : 11
+  Stream #0:9: Video: vp9 (Profile 0), 1 reference frame, yuv420p(tv), 600x480, 25 fps, 25 tbr, 1k tbn (default)
+    Metadata:
+      variant_bitrate : 577558
+      id              : 20
+  Stream #0:10(es): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 112 kb/s (default)
+    Metadata:
+      variant_bitrate : 130405
+      id              : 4
+  Stream #0:11(de): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 107 kb/s (default)
+    Metadata:
+      variant_bitrate : 130432
+      id              : 5
+  Stream #0:12(en): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 102 kb/s (default)
+    Metadata:
+      variant_bitrate : 130803
+      id              : 13
+  Stream #0:13(fr): Audio: opus, 48000 Hz, stereo, fltp, delay 14337, start -0.299000 (default)
+    Metadata:
+      variant_bitrate : 72662
+      id              : 16
+  Stream #0:14(es): Audio: opus, 48000 Hz, stereo, fltp, delay 14337, start -0.299000 (default)
+    Metadata:
+      variant_bitrate : 75654
+      id              : 17
+  Stream #0:15(en): Audio: opus, 48000 Hz, stereo, fltp, delay 14337, start -0.299000 (default)
+    Metadata:
+      variant_bitrate : 84024
+      id              : 18
+  Stream #0:16(fr): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 104 kb/s (default)
+    Metadata:
+      variant_bitrate : 130446
+      id              : 19
+  Stream #0:17(de): Audio: opus, 48000 Hz, stereo, fltp, delay 14337, start -0.299000 (default)
+    Metadata:
+      variant_bitrate : 68678
+      id              : 21
+  Stream #0:18(it): Audio: opus, 48000 Hz, stereo, fltp, delay 14337, start -0.299000 (default)
+    Metadata:
+      variant_bitrate : 64544
+      id              : 22
+  Stream #0:19(it): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 127 kb/s (default)
+    Metadata:
+      variant_bitrate : 130582
+      id              : 23
+  Stream #0:20(el): Data: none (wvtt / 0x74747677), 0 kb/s (default)
+    Metadata:
+      id              : 0
+  Stream #0:21(fr): Data: none (wvtt / 0x74747677), 0 kb/s (default)
+    Metadata:
+      id              : 1
+  Stream #0:22(en): Data: none (wvtt / 0x74747677), 0 kb/s (default)
+    Metadata:
+      id              : 2
+  Stream #0:23(pt-BR): Data: none (wvtt / 0x74747677), 0 kb/s (default)
+    Metadata:
+      id              : 3
+Unsupported codec with id 0 for input stream 20
+Unsupported codec with id 0 for input stream 21
+Unsupported codec with id 0 for input stream 22
+Unsupported codec with id 0 for input stream 23
+[AVIOContext @ 0xbd79f4dc0] Statistics: 33432 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4f00] Statistics: 33904 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5040] Statistics: 33440 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5180] Statistics: 33903 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f52c0] Statistics: 33430 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5400] Statistics: 33431 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5540] Statistics: 33431 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5680] Statistics: 33430 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f57c0] Statistics: 33910 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5900] Statistics: 33910 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4140] Statistics: 131727 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4640] Statistics: 230023 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4500] Statistics: 66659 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f43c0] Statistics: 486863 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4280] Statistics: 645713 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4780] Statistics: 33426 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f48c0] Statistics: 66654 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4a00] Statistics: 136175 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4b40] Statistics: 33430 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4c80] Statistics: 99429 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5b80] Statistics: 6578 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5cc0] Statistics: 5381 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5e00] Statistics: 5260 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f5f40] Statistics: 5418 bytes read, 0 seeks
+[AVIOContext @ 0xbd79f4000] Statistics: 11431 bytes read, 0 seeks
+
+[exit status 0; exited by itself after 34.4 s]

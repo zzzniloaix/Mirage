@@ -1,0 +1,103 @@
+-- hls-play: Apple's advanced fMP4 example (bipbop) (HLS, the control)
+   attempt 1: exit status 0, exited by itself, 60.6 s
+   opens: as expected: first frame at 35.1 s, PTS 10.017; exit status 0
+   advances: as expected: snapshots at PTS 11.050 and 16.600
+   audio: as expected: has_audio True, audio clock moved 21.567 s
+   hls-play: as expected
+-- hls-seek-switch: Apple's advanced fMP4 example (bipbop) (HLS, the control)
+   attempt 1: exit status 0, exited by itself, 60.3 s
+   opens: as expected: first frame at 34.9 s, PTS 10.017; exit status 0
+   seek-lands: as expected: seek to 60 s: first frame PTS 70.017 after 8042 ms
+   switch-near:7: as expected: switch asked at PTS 70.900: first packet PTS 70.017, new frame PTS 73.400 after 8796 ms
+   hls-seek-switch: as expected
+-- segtemplate-play: Envivio Dash3 (one of the three DASH streams of the owner's list of test streams) (DASH static, SegmentTemplate with @duration)
+   attempt 1: exit status 0, exited by itself, 45.5 s
+   opens: as expected: first frame at 20.2 s, PTS 0.080; exit status 0
+   advances: as expected: snapshots at PTS 3.560 and 8.000
+   audio: as expected: has_audio True, audio clock moved 18.795 s
+   segtemplate-play: as expected
+-- segtemplate-seek-switch: Envivio Dash3 (DASH static, SegmentTemplate with @duration)
+   attempt 1: exit status 0, exited by itself, 45.3 s
+   opens: as expected: first frame at 20.0 s, PTS 0.080; exit status 0
+   seek-lands: as expected: seek to 60 s: first frame PTS 60.080 after 2165 ms
+   switch-near:3: as expected: switch asked at PTS 64.880: first packet PTS 66.080, new frame PTS 66.120 after 3740 ms
+   segtemplate-seek-switch: as expected
+-- segtimeline-play: DASH-IF test case 1c (qualcomm 2, MultiRate) (DASH static, SegmentTemplate with a SegmentTimeline)
+   attempt 1: exit status 0, exited by itself, 34.2 s
+   opens: as expected: first frame at 8.9 s, PTS 0.000; exit status 0
+   advances: as expected: snapshots at PTS 4.125 and 9.958
+   audio: as expected: has_audio True, audio clock moved 20.736 s
+   segtimeline-play: as expected
+-- segtimeline-seek: DASH-IF test case 1c (qualcomm 2, MultiRate) (DASH static, SegmentTemplate with a SegmentTimeline)
+   attempt 1: exit status 0, exited by itself, 38.1 s
+   opens: as expected: first frame at 12.9 s, PTS 0.000; exit status 0
+   seek-freezes: as expected: seek to 60 s (PTS 60.000): no frame after it; 2 snapshot(s) at the seek's PTS
+   segtimeline-seek: as expected
+-- segtimeline-switch: DASH-IF test case 1c (qualcomm 2, MultiRate) (DASH static, SegmentTemplate with a SegmentTimeline)
+   attempt 1: exit status 0, exited by itself, 48.2 s
+   opens: as expected: first frame at 20.9 s, PTS 0.042; exit status 0
+   switch-rereads:5: DIFFERS: switch asked at PTS 1.958: first packet PTS 0.000, new frame PTS 2.042 after 11693 ms
+   segtimeline-switch: differs
+-- segbase-few-play: DASH-IF test case 2a (qualcomm 1, MultiResMPEG2) (DASH static, SegmentBase, few Representations)
+   attempt 1: exit status 0, exited by itself, 38.6 s
+   opens: as expected: first frame at 13.1 s, PTS 0.000; exit status 0
+   advances: as expected: snapshots at PTS 4.083 and 5.875
+   audio: as expected: has_audio True, audio clock moved 9.63 s
+   segbase-few-play: as expected
+-- segbase-few-switch-seek: DASH-IF test case 2a (qualcomm 1, MultiResMPEG2) (DASH static, SegmentBase, few Representations)
+   attempt 1: exit status 0, exited by itself, 32.2 s
+   opens: as expected: first frame at 5.8 s, PTS 0.000; exit status 0
+   switch-rereads:0: as expected: switch asked at PTS 4.542: first packet PTS 0.000, new frame PTS 4.792 after 4770 ms
+   seek-lands: DIFFERS: seek to 60 s (PTS 60.000): no frame after it; 1 snapshot(s) at the seek's PTS
+   segbase-few-switch-seek: differs
+-- segbase-few-seek-far: DASH-IF test case 2a (qualcomm 1, MultiResMPEG2) (DASH static, SegmentBase, few Representations)
+   attempt 1: exit status 0, exited by itself, 43.7 s
+   opens: as expected: first frame at 9.5 s, PTS 0.000; exit status 0
+   seek-freezes: as expected: seek to 300 s (PTS 300.000): no frame after it; 2 snapshot(s) at the seek's PTS
+   segbase-few-seek-far: as expected
+-- segbase-many: Shaka's angel-one (DASH static, SegmentBase, many Representations)
+   attempt 1: exit status 0, exited by itself, 21.6 s
+   ffprobe: exit status 0, exited by itself after 38.9 s
+   open-stalled: as expected: open given up at 21.4 s; snapshot: launcher, after a failed open; exit status 0
+   ffprobe-opens: as expected: ffprobe: exit status 0, exited by itself after 38.9 s
+   segbase-many: as expected
+-- multiperiod-play: DASH-IF test case 5a (nomor 1) (DASH static, two Periods)
+   attempt 1: exit status 0, exited by itself, 34.1 s
+   ffprobe: exit status 0, exited by itself after 8.5 s
+   opens: as expected: first frame at 8.8 s, PTS 250.083; exit status 0
+   advances: as expected: snapshots at PTS 253.375 and 257.958
+   audio: as expected: has_audio True, audio clock moved 19.607 s
+   starts-at:250: as expected: first frame PTS 250.083
+   ffprobe-opens: as expected: ffprobe: exit status 0, exited by itself after 8.5 s
+   multiperiod-play: as expected
+-- multiperiod-seek: DASH-IF test case 5a (nomor 1) (DASH static, two Periods)
+   attempt 1: exit status 0, exited by itself, 26.9 s
+   opens: as expected: first frame at 8.7 s, PTS 250.083; exit status 0
+   starts-at:250: as expected: first frame PTS 250.083
+   seek-freezes: as expected: seek to 60 s (PTS 310.083): no frame after it; 2 snapshot(s) at the seek's PTS
+   multiperiod-seek: as expected
+-- live-play: DASH-IF livesim2 (testpic_2s) (DASH dynamic (live), SegmentTemplate with @duration)
+   attempt 1: exit status 0, exited by itself, 32.0 s
+   opens: as expected: first frame at 6.7 s, PTS 1797914238.000; exit status 0
+   advances: as expected: snapshots at PTS 1797914241.900 and 1797914246.200
+   audio: as expected: has_audio True, audio clock moved 1797914256.96 s
+   epoch-time: as expected: first frame PTS 1797914238.000
+   live-play: as expected
+-- listed-elephants: Elephants Dream (one of the three DASH streams of the owner's list of test streams) (DASH static, SegmentBase, with a text AdaptationSet that has its own BaseURL)
+   attempt 1: exit status 0, exited by itself, 3.6 s
+   ffprobe: exit status 1, exited by itself after 1.9 s
+   open-fails: as expected: avformat_open_input failed at 3.3 s (Invalid data found when processing input); snapshot: launcher, after a failed open; exit status 0
+   http-404: as expected: 1 HTTP 404 line(s)
+   ffprobe-fails: as expected: ffprobe: exit status 1, exited by itself after 1.9 s
+   listed-elephants: as expected
+-- listed-bbc: BBC testcard (one of the three DASH streams of the owner's list of test streams) (DASH static, SegmentTemplate with $Number$)
+   attempt 1: exit status -15, stopped at the time limit: SIGTERM to its process id, 150.1 s
+   ffprobe: exit status -9, stopped at its time limit of 60 s after 60.0 s
+   still-opening: as expected: no first frame, no failed open, no stalled-open message; stopped at the time limit: SIGTERM to its process id
+   http-404: as expected: 41 HTTP 404 line(s)
+   ffprobe-fails: as expected: ffprobe: exit status -9, stopped at its time limit of 60 s after 60.0 s
+   listed-bbc: as expected
+FAIL: differs: segtimeline-switch, segbase-few-switch-seek
+runs in the list: 16; as expected: 14; differs: 2
+player processes started: 16; of them on an MPD that reached a first frame: 11
+crashes (exit by a signal the script did not send): 0; of them the known crash at open: 0

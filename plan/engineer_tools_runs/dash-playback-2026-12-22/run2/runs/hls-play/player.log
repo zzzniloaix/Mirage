@@ -1,0 +1,234 @@
+[+   0.214s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.226s] [INFO]  Opening https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8 (t=0.166)
+[+   1.145s] [INFO]  ManifestParser: parsed HLS — 0 tags, 24 variants from https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+[+   1.145s] [INFO]  HLS: multivariant playlist lists 24 variants over 8 playlists — opening a copy with 10 of them
+[+   1.145s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v5/prog_index.m3u8' for reading
+[+   2.062s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8' for reading
+[+   2.316s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v8/prog_index.m3u8' for reading
+[+   2.674s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v7/prog_index.m3u8' for reading
+[+   3.042s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v6/prog_index.m3u8' for reading
+[+   3.295s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/prog_index.m3u8' for reading
+[+   3.650s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v3/prog_index.m3u8' for reading
+[+   4.007s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/prog_index.m3u8' for reading
+[+   4.375s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/prog_index.m3u8' for reading
+[+   4.622s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/prog_index.m3u8' for reading
+[+   4.862s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/prog_index.m3u8' for reading
+[+   5.113s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a2/prog_index.m3u8' for reading
+[+   5.485s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a3/prog_index.m3u8' for reading
+[+   5.858s] [https @ 0xae353c000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/prog_index.m3u8' for reading
+[+   6.219s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v5/main.mp4' for reading
+[+   7.252s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v5/main.mp4' for reading
+[+   8.458s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+   9.378s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  10.581s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v8/main.mp4' for reading
+[+  11.621s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v8/main.mp4' for reading
+[+  12.830s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v7/main.mp4' for reading
+[+  13.866s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v7/main.mp4' for reading
+[+  15.079s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v6/main.mp4' for reading
+[+  16.000s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v6/main.mp4' for reading
+[+  17.201s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/main.mp4' for reading
+[+  18.246s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/main.mp4' for reading
+[+  19.462s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v3/main.mp4' for reading
+[+  20.714s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v3/main.mp4' for reading
+[+  21.934s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  22.964s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  24.167s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  25.093s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  26.294s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  27.208s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  28.407s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  29.440s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  30.697s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a2/main.mp4' for reading
+[+  31.757s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a2/main.mp4' for reading
+[+  32.970s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a3/main.mp4' for reading
+[+  34.034s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a3/main.mp4' for reading
+[+  35.258s] [INFO]  Demuxer: avformat_open_input 34114 ms (14 streams, 10 programs, deduplicated multivariant playlist) (t=35.199)
+[+  35.314s] [INFO]  Demuxer: avformat_find_stream_info 55 ms (t=35.254)
+[+  35.314s] [INFO]  Container: Apple HTTP Live Streaming
+[+  35.314s] [INFO]  Duration:  00:10:00
+[+  35.314s] [INFO]  Video:     h264 1920×1080 @ 60.000 fps  pixel_fmt=yuv420p
+[+  35.314s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+  35.314s] [INFO]  Subtitles: 1 embedded track(s)
+[+  35.314s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  35.314s] [INFO]  Decoder opened: h264 (1920×1080)  [HW: VideoToolbox requested]
+[+  35.437s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+  35.437s] [INFO]  Decoder opened: aac (0×0)
+[+  35.437s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+  35.438s] [INFO]  Opened https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8 in 35212 ms (t=35.378)
+[+  35.439s] [INFO]  VideoRenderer: 1920×1080 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+  35.439s] [INFO]  MediaSession: helpers open variant playlists — scrub https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8, thumbnails https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/prog_index.m3u8 (stream 7)
+[+  35.440s] [INFO]  SubtitleDecoder opened: webvtt (text)
+[+  35.440s] [INFO]  Subtitles: stream 13 read from the start
+[+  35.440s] [hls @ 0xae25d2f80] Now receiving playlist 13, segment 0
+[+  35.440s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence0.webvtt' for reading
+[+  35.440s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  35.440s] [INFO]  Subtitles: 1 choice(s); initial 13 · en · WebVTT (default)
+[+  35.540s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  35.541s] [INFO]  first-frame: pts=10.017 1920x1080 VideoToolbox, 102 ms after open (t=35.482)
+[+  35.542s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  36.361s] mime type is not rfc8216 compliant
+[+  36.362s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  36.363s] mime type is not rfc8216 compliant
+[+  36.363s] [hls @ 0xadfb61e00] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  36.368s] [INFO]  Keyframes: stream 1 — 100 segments (600.0 s, independent) in https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8
+[+  36.473s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence1.webvtt' for reading
+[+  36.677s] [INFO]  loading-indicator: "Buffering" (t=36.617)
+[+  37.275s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  37.278s] [hls @ 0xadfb61e00] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  37.506s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  37.513s] [INFO]  loading-indicator: hidden (t=37.453)
+[+  38.041s] [INFO]  loading-indicator: "Buffering" (t=37.982)
+[+  38.418s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae25d3c00] Packet corrupt (stream = 0, dts = 643000).
+[+  38.418s] [NULL @ 0xae34ef800] Invalid NAL unit size (27017 > 12697).
+[+  38.418s] [NULL @ 0xae34ef800] missing picture in access unit with size 12771
+[+  38.418s] [hls @ 0xae25d2f80] Packet corrupt (stream = 2, dts = 643000).
+[+  38.418s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9c280] Packet corrupt (stream = 0, dts = 644000).
+[+  38.418s] [NULL @ 0xae3e68a80] Invalid NAL unit size (11523 > 5834).
+[+  38.418s] [NULL @ 0xae3e68a80] missing picture in access unit with size 5909
+[+  38.418s] [hls @ 0xae25d2f80] Packet corrupt (stream = 3, dts = 644000).
+[+  38.418s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9c780] Packet corrupt (stream = 0, dts = 646000).
+[+  38.418s] [NULL @ 0xae3e69c00] Invalid NAL unit size (12966 > 3427).
+[+  38.418s] [NULL @ 0xae3e69c00] missing picture in access unit with size 3501
+[+  38.418s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae25d3200] Packet corrupt (stream = 0, dts = 647000).
+[+  38.418s] [NULL @ 0xae34ed500] Invalid NAL unit size (3254 > 1470).
+[+  38.418s] [NULL @ 0xae34ed500] missing picture in access unit with size 1545
+[+  38.418s] [hls @ 0xae25d2f80] Packet corrupt (stream = 4, dts = 646000).
+[+  38.418s] [hls @ 0xae25d2f80] Packet corrupt (stream = 0, dts = 647000).
+[+  38.418s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9cc80] Packet corrupt (stream = 0, dts = 326000).
+[+  38.418s] [NULL @ 0xae3e6ad80] missing picture in access unit with size 105
+[+  38.418s] [hls @ 0xae25d2f80] Packet corrupt (stream = 5, dts = 326000).
+[+  38.419s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence2.webvtt' for reading
+[+  38.434s] [INFO]  loading-indicator: hidden (t=38.374)
+[+  38.650s] [INFO]  ThumbnailStrip: sampling variant playlist https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/prog_index.m3u8 (270p), open + probe 3211 ms (t=38.591)
+[+  38.651s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 0 — seek-sampling 48 points (stride 12.50 s)
+[+  38.651s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  38.743s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 11.000 (t=38.683)
+[+  39.225s] [INFO]  ScrubDecoder: ready — variant playlist https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8 (open + probe 3785 ms) (t=39.165)
+[+  39.253s] [INFO]  loading-indicator: "Buffering" (t=39.193)
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9d180] Packet corrupt (stream = 0, dts = 338000).
+[+  39.438s] [NULL @ 0xae4710000] Invalid NAL unit size (1999 > 75).
+[+  39.438s] [NULL @ 0xae4710000] missing picture in access unit with size 175
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 6, dts = 338000).
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9f980] Packet corrupt (stream = 0, dts = 544512).
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9f480] Packet corrupt (stream = 0, dts = 544512).
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 11, dts = 542976).
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 12, dts = 542976).
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9d680] Packet corrupt (stream = 0, dts = 344000).
+[+  39.438s] [NULL @ 0xae4711180] Invalid NAL unit size (4416 > 2933).
+[+  39.438s] [NULL @ 0xae4711180] missing picture in access unit with size 3033
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9db80] Packet corrupt (stream = 0, dts = 344000).
+[+  39.438s] [NULL @ 0xae4712300] Invalid NAL unit size (4416 > 2933).
+[+  39.438s] [NULL @ 0xae4712300] missing picture in access unit with size 3033
+[+  39.438s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xae0d9e080] Packet corrupt (stream = 0, dts = 344000).
+[+  39.438s] [NULL @ 0xae4713480] Invalid NAL unit size (4416 > 2933).
+[+  39.438s] [NULL @ 0xae4713480] missing picture in access unit with size 3033
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 7, dts = 344000).
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 8, dts = 344000).
+[+  39.438s] [hls @ 0xae25d2f80] Packet corrupt (stream = 9, dts = 344000).
+[+  39.438s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  39.445s] [INFO]  loading-indicator: hidden (t=39.385)
+[+  39.555s] [INFO]  --speed-seq: t=4.01 event 10 0
+[+  39.565s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  39.694s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=11.083 1920x1080
+[+  40.467s] [INFO]  loading-indicator: "Buffering" (t=40.407)
+[+  40.581s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  40.588s] [INFO]  loading-indicator: hidden (t=40.528)
+[+  40.869s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  41.097s] [INFO]  subtitle-trace: cleared at pts 12.000 (t=41.037)
+[+  41.113s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 12.017 (t=41.053)
+[+  41.785s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  42.097s] [INFO]  subtitle-trace: cleared at pts 13.000 (t=42.037)
+[+  42.113s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 13.017 (t=42.054)
+[+  42.696s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  42.979s] [https @ 0xae493a000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  42.983s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  43.097s] [INFO]  subtitle-trace: cleared at pts 14.000 (t=43.037)
+[+  43.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 14.017 (t=43.054)
+[+  43.196s] [https @ 0xae3545000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  43.414s] [INFO]  Keyframes: stream 1 — 100 playlist segment starts confirmed (1 read where predicted, first at 10.017 s): listed with the 4 keyframes read
+[+  43.902s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  44.097s] [INFO]  subtitle-trace: cleared at pts 15.000 (t=44.037)
+[+  44.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 15.017 (t=44.054)
+[+  44.498s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence3.webvtt' for reading
+[+  44.814s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  45.097s] [INFO]  subtitle-trace: cleared at pts 16.000 (t=45.037)
+[+  45.101s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  45.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 16.017 (t=45.054)
+[+  45.547s] [INFO]  --speed-seq: t=10.01 event 10 0
+[+  45.683s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=16.450 1920x1080
+[+  46.013s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  46.099s] [INFO]  subtitle-trace: cleared at pts 17.000 (t=46.040)
+[+  46.117s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 17.017 (t=46.057)
+[+  46.931s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  47.097s] [INFO]  subtitle-trace: cleared at pts 18.000 (t=47.037)
+[+  47.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 18.017 (t=47.054)
+[+  47.217s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  48.097s] [INFO]  subtitle-trace: cleared at pts 19.000 (t=48.037)
+[+  48.115s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 19.017 (t=48.055)
+[+  48.132s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  48.267s] [https @ 0xae5555000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  48.489s] [https @ 0xae5540000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  48.707s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence4.webvtt' for reading
+[+  49.049s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  49.098s] [INFO]  subtitle-trace: cleared at pts 20.000 (t=49.038)
+[+  49.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 20.017 (t=49.055)
+[+  49.367s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  50.097s] [INFO]  subtitle-trace: cleared at pts 21.000 (t=50.037)
+[+  50.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 21.017 (t=50.054)
+[+  50.281s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  51.098s] [INFO]  subtitle-trace: cleared at pts 22.000 (t=51.038)
+[+  51.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 22.017 (t=51.055)
+[+  51.192s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  51.477s] [INFO]  ThumbnailStrip: coarse pass done (6 thumbnails)
+[+  51.478s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  51.478s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  51.574s] [https @ 0xae493a000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  51.789s] [https @ 0xae3545000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  52.006s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence5.webvtt' for reading
+[+  52.097s] [INFO]  subtitle-trace: cleared at pts 23.000 (t=52.037)
+[+  52.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 23.017 (t=52.054)
+[+  53.097s] [INFO]  subtitle-trace: cleared at pts 24.000 (t=53.037)
+[+  53.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 24.017 (t=53.054)
+[+  53.554s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  54.097s] [INFO]  subtitle-trace: cleared at pts 25.000 (t=54.037)
+[+  54.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 25.017 (t=54.054)
+[+  54.469s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  54.756s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  54.756s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  55.097s] [INFO]  subtitle-trace: cleared at pts 26.000 (t=55.037)
+[+  55.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 26.017 (t=55.054)
+[+  55.671s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  56.097s] [INFO]  subtitle-trace: cleared at pts 27.000 (t=56.037)
+[+  56.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 27.017 (t=56.054)
+[+  56.192s] [https @ 0xae5555000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/a1/main.mp4' for reading
+[+  56.407s] [https @ 0xae5540000] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4' for reading
+[+  56.584s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  56.624s] [hls @ 0xae25d2f80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/s1/en/fileSequence6.webvtt' for reading
+[+  56.871s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  56.871s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  57.097s] [INFO]  subtitle-trace: cleared at pts 28.000 (t=57.037)
+[+  57.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 28.017 (t=57.054)
+[+  58.022s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  58.097s] [INFO]  subtitle-trace: cleared at pts 29.000 (t=58.037)
+[+  58.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 29.017 (t=58.054)
+[+  58.960s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xadf2d6f80] Found duplicated MOOV Atom. Skipped it
+[+  59.097s] [INFO]  subtitle-trace: cleared at pts 30.000 (t=59.037)
+[+  59.114s] [INFO]  subtitle-trace: "Subtitles: Bip!" at pts 30.017 (t=59.054)
+[+  59.247s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  59.247s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  60.097s] [INFO]  subtitle-trace: cleared at pts 31.000 (t=60.037)
+[+  60.114s] [INFO]  subtitle-trace: "Subtitles: Bop!" at pts 31.017 (t=60.054)
+[+  60.162s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  60.549s] [INFO]  --av-report: wrote av.json (25.0 s, 1287 frames)
+[+  60.564s] [INFO]  MediaSession: closing https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+[+  60.625s] [INFO]  MediaSession: threads stopped (61 ms)
+[+  60.627s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  60.706s] [https @ 0xae55daa00] Error reading HTTP response: Input/output error
+[+  60.707s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  60.707s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  60.709s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  60.709s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  60.711s] [hls @ 0xadfb61b80] The m3u8 list sequence may have been wrapped.
+[+  60.711s] [hls @ 0xadfb61b80] Opening 'https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v2/main.mp4' for reading
+[+  60.713s] [INFO]  ThumbnailStrip: decode complete (9 thumbnails)
+[+  60.736s] [INFO]  --net-report: wrote net.json (60.5 s, cut short by quit)

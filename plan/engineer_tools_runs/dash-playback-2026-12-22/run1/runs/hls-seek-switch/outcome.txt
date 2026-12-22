@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 60.3 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays; the seek to 60 s lands; the switch to 720p resumes at the playhead
+  opens: as expected: first frame at 34.9 s, PTS 10.017; exit status 0
+  seek-lands: as expected: seek to 60 s: first frame PTS 70.017 after 8042 ms
+  switch-near:7: as expected: switch asked at PTS 70.900: first packet PTS 70.017, new frame PTS 73.400 after 8796 ms
+result: as expected

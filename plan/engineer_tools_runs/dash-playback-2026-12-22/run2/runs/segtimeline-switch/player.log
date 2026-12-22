@@ -1,0 +1,78 @@
+[+   0.208s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.221s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd (t=0.164)
+[+   1.145s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+[+   8.584s] [INFO]  Demuxer: avformat_open_input 8363 ms (4 streams, 1 programs) (t=8.527)
+[+   8.593s] [INFO]  Demuxer: avformat_find_stream_info 9 ms (t=8.536)
+[+   8.593s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   8.593s] [INFO]  Duration:  00:09:54
+[+   8.593s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   8.593s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   8.593s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   8.593s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   8.674s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   8.674s] [INFO]  Decoder opened: aac (0×0)
+[+   8.674s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   8.675s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd in 8455 ms (t=8.619)
+[+   8.676s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   8.677s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   8.677s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   8.679s] [dash @ 0xbe9145e00] No longer receiving stream_index 0
+[+   8.680s] [dash @ 0xbe9145e00] No longer receiving stream_index 1
+[+   8.765s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   8.772s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 95 ms after open (t=8.716)
+[+   8.773s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  11.780s] [INFO]  --speed-seq: t=3.01 event 10 0
+[+  11.981s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.083 1280x720
+[+  17.471s] [dash @ 0xbea1a4780] No longer receiving stream_index 0
+[+  17.472s] [dash @ 0xbea1a4780] No longer receiving stream_index 1
+[+  17.474s] [dash @ 0xbea1a4780] No longer receiving stream_index 3
+[+  18.778s] [dash @ 0xbea1a4500] No longer receiving stream_index 0
+[+  18.779s] [dash @ 0xbea1a4500] No longer receiving stream_index 1
+[+  18.780s] [dash @ 0xbea1a4500] No longer receiving stream_index 3
+[+  20.625s] [dash @ 0xbea1a4780] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  20.625s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  20.625s] [dash @ 0xbea1a4780] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  20.625s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  20.625s] [INFO]  ScrubDecoder: ready (open 8793 ms, probe 3155 ms) (t=20.569)
+[+  21.446s] [dash @ 0xbea1a4500] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  21.446s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.446s] [dash @ 0xbea1a4500] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  21.446s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.446s] [INFO]  ThumbnailStrip: open 10100 ms, probe 2669 ms (t=21.390)
+[+  22.425s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 12.38 s)
+[+  22.780s] [INFO]  --speed-seq: t=14.01 event 10 0
+[+  23.293s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=14.083 1280x720
+[+  23.786s] [INFO]  --qa-switch: t=15.01 v#0
+[+  23.787s] [INFO]  switch-trace: request video -> stream 0 at pts 15.042 (t=23.730)
+[+  23.795s] [INFO]  Video stream switched to index 0 (seamless, resume at 17.542) (t=23.738)
+[+  23.952s] [INFO]  loading-indicator: "Switching to 1280×720 · 24 fps" (t=23.896)
+[+  25.663s] [INFO]  switch-trace: repositioned to 17.542 (t=25.606)
+[+  25.863s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  25.863s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+  25.863s] [INFO]  switch-trace: video decoder reopened, new frames from 17.542 (t=25.807)
+[+  26.595s] [dash @ 0xbe9145e00] Now receiving stream_index 0
+[+  26.596s] [dash @ 0xbe9145e00] No longer receiving stream_index 2
+[+  26.764s] [INFO]  switch-trace: first video packet pts=5.000 key (t=26.707)
+[+  26.764s] [INFO]  switch-trace: first video keyframe pts=5.000 (t=26.707)
+[+  26.770s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  32.313s] [INFO]  switch-trace: first decoded frame pts=17.542 1280x720 (t=32.257)
+[+  32.319s] [INFO]  switch-trace: first new frame presented pts=17.542 1280x720 — video switch took 8532 ms (t=32.262)
+[+  32.319s] [INFO]  switch-trace: fetch took 1101 ms — next seamless lead 2.17 s
+[+  32.319s] [INFO]  switch-trace: scrubbing and keyframe steps follow stream 0 (1280x720, 0.042 s frames) (t=32.262)
+[+  32.319s] [INFO]  loading-indicator: hidden (t=32.263)
+[+  32.319s] [INFO]  ScrubDecoder: following stream 0 (1280x720) — same context (t=32.263)
+[+  32.776s] [INFO]  --speed-seq: t=24.00 event 10 0
+[+  33.062s] [INFO]  ui-snapshot: wrote snap_3.png (2560×1440) — pts=19.958 1280x720
+[+  33.063s] [INFO]  loading-indicator: "Buffering" (t=33.006)
+[+  34.449s] [INFO]  loading-indicator: hidden (t=34.393)
+[+  35.807s] [INFO]  --av-report: wrote av.json (27.0 s, 473 frames)
+[+  35.848s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+[+  35.882s] [https @ 0xbe405c540] Error reading HTTP response: Input/output error
+[+  35.883s] [dash @ 0xbe9145e00] Error when loading first fragment of playlist
+[+  35.932s] [INFO]  MediaSession: threads stopped (85 ms)
+[+  35.934s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  36.028s] [https @ 0xbe6f6c540] Error reading HTTP response: Input/output error
+[+  36.029s] [dash @ 0xbea1a4500] Error when loading first fragment of playlist
+[+  36.029s] [dash @ 0xbea1a4500] Now receiving stream_index 2
+[+  36.034s] [INFO]  ThumbnailStrip: decode complete (2 thumbnails)
+[+  36.037s] [INFO]  --net-report: wrote net.json (35.8 s, cut short by quit)

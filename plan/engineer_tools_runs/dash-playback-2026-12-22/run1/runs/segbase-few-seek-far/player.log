@@ -1,0 +1,53 @@
+[+   0.221s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.232s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd (t=0.165)
+[+   1.169s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+   9.296s] [INFO]  Demuxer: avformat_open_input 9063 ms (4 streams, 1 programs) (t=9.228)
+[+   9.300s] [INFO]  Demuxer: avformat_find_stream_info 5 ms (t=9.232)
+[+   9.301s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   9.301s] [INFO]  Duration:  00:10:54
+[+   9.301s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   9.301s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   9.301s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   9.301s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   9.395s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   9.395s] [INFO]  Decoder opened: aac (0×0)
+[+   9.395s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   9.396s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd in 9163 ms (t=9.328)
+[+   9.396s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   9.397s] [aac @ 0xaae2dd880] Could not update timestamps for skipped samples.
+[+   9.397s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   9.397s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   9.398s] [dash @ 0xaac1b4000] No longer receiving stream_index 0
+[+   9.399s] [dash @ 0xaac1b4000] No longer receiving stream_index 1
+[+   9.497s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   9.499s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 102 ms after open (t=9.431)
+[+   9.500s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  12.501s] [INFO]  --speed-seq: t=3.00 event 10 0
+[+  12.639s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.083 1280x720
+[+  13.540s] [INFO]  --speed-seq: seek to position 300.000 (pts 300.000)
+[+  13.540s] [INFO]  --speed-seq: t=4.04 event 3 300
+[+  13.836s] [INFO]  loading-indicator: "Buffering" (t=13.768)
+[+  18.907s] [dash @ 0xaab2e5180] No longer receiving stream_index 0
+[+  18.910s] [dash @ 0xaab2e5180] No longer receiving stream_index 1
+[+  18.912s] [dash @ 0xaab2e5180] No longer receiving stream_index 3
+[+  20.607s] [dash @ 0xaab2e4f00] No longer receiving stream_index 0
+[+  20.611s] [dash @ 0xaab2e4f00] No longer receiving stream_index 1
+[+  20.613s] [dash @ 0xaab2e4f00] No longer receiving stream_index 3
+[+  24.236s] [INFO]  ScrubDecoder: ready (open 9508 ms, probe 5331 ms) (t=24.168)
+[+  24.501s] [INFO]  --speed-seq: t=15.00 event 10 0
+[+  24.841s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=300.000 1280x720
+[+  28.581s] [INFO]  ThumbnailStrip: open 11209 ms, probe 7975 ms (t=28.513)
+[+  28.581s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 13.62 s)
+[+  39.506s] [INFO]  --speed-seq: t=30.01 event 10 0
+[+  39.838s] [INFO]  ui-snapshot: wrote snap_3.png (2560×1440) — pts=300.000 1280x720
+[+  43.507s] [INFO]  --av-report: wrote av.json (34.0 s, 100 frames)
+[+  43.515s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  43.537s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xaaac0e080] root atom offset 0x8a3a66f: partial file
+[+  43.537s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xaaac0e080] root atom offset 0x8a3a66f: partial file
+[+  43.543s] [WARN]  Demuxer: seek to 300.000 failed: Operation not permitted — reading on from where it was
+[+  43.596s] [INFO]  MediaSession: threads stopped (81 ms)
+[+  43.600s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  43.605s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xaa9abaa80] root atom offset 0x31e3157: partial file
+[+  43.605s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xaa9abaa80] root atom offset 0x31e3157: partial file
+[+  43.609s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  43.616s] [INFO]  --net-report: wrote net.json (43.4 s, cut short by quit)

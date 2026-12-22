@@ -1,0 +1,26 @@
+{
+  "window_s": 19.000,
+  "total": {"requests":15,"failed":0,"playlists":2,"media":13,"bytes":22862},
+  "by_initiator": {
+    "playback": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":11431},
+    "manifest": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":11431},
+    "other": {"requests":13,"failed":0,"playlists":0,"media":13,"bytes":0}
+  },
+  "requests": [
+    {"t_ms":0.1,"end_ms":1066.3,"initiator":"manifest","status":206,"bytes":11431,"range":"0-","partial":false,"failed":false,"url":"https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd"},
+    {"t_ms":0.2,"end_ms":1023.9,"initiator":"playback","status":206,"bytes":11431,"range":"0-","partial":false,"failed":false,"url":"https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd"},
+    {"t_ms":1474.8,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_240p_242k_h264.mp4"},
+    {"t_ms":2808.5,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_360p_400k_h264.mp4"},
+    {"t_ms":4104.1,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_144p_108k_h264.mp4"},
+    {"t_ms":5380.0,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_480p_1M_h264.mp4"},
+    {"t_ms":6705.7,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_576p_1.5M_h264.mp4"},
+    {"t_ms":8036.3,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_240p_151k_vp9.webm"},
+    {"t_ms":9364.2,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_360p_277k_vp9.webm"},
+    {"t_ms":10859.8,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_576p_768k_vp9.webm"},
+    {"t_ms":12618.5,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_144p_96k_vp9.webm"},
+    {"t_ms":13882.3,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/video_480p_512k_vp9.webm"},
+    {"t_ms":15501.3,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/audio_es_2c_128k_aac.mp4"},
+    {"t_ms":16832.9,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/audio_de_2c_128k_aac.mp4"},
+    {"t_ms":18150.7,"end_ms":-1.0,"initiator":"other","status":206,"bytes":0,"range":"0-","partial":false,"failed":false,"url":"http://storage.googleapis.com/shaka-demo-assets/angel-one/audio_en_2c_128k_aac.mp4"}
+  ]
+}

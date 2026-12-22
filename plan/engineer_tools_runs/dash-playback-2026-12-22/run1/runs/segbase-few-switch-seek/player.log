@@ -1,0 +1,74 @@
+[+   0.224s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.235s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd (t=0.168)
+[+   1.187s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+   5.598s] [INFO]  Demuxer: avformat_open_input 5362 ms (4 streams, 1 programs) (t=5.530)
+[+   5.599s] [INFO]  Demuxer: avformat_find_stream_info 1 ms (t=5.531)
+[+   5.599s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   5.599s] [INFO]  Duration:  00:10:54
+[+   5.599s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   5.599s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   5.599s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   5.599s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   5.683s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   5.683s] [INFO]  Decoder opened: aac (0×0)
+[+   5.683s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   5.684s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd in 5449 ms (t=5.616)
+[+   5.685s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   5.686s] [aac @ 0x8a3ddbb80] Could not update timestamps for skipped samples.
+[+   5.686s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   5.686s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   5.687s] [dash @ 0x8a3230780] No longer receiving stream_index 0
+[+   5.688s] [dash @ 0x8a3230780] No longer receiving stream_index 1
+[+   5.780s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   5.784s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 99 ms after open (t=5.717)
+[+   5.785s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+   8.790s] [INFO]  --speed-seq: t=3.01 event 10 0
+[+   8.938s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.083 1280x720
+[+  10.809s] [INFO]  --qa-switch: t=5.03 v288
+[+  10.809s] [INFO]  switch-trace: request video -> stream 0 at pts 4.542 (t=10.742)
+[+  10.829s] [INFO]  Video stream switched to index 0 (seamless, resume at 4.792) (t=10.762)
+[+  10.829s] [INFO]  switch-trace: repositioned to 4.792 (t=10.762)
+[+  10.837s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  10.838s] [INFO]  Decoder opened: h264 (512×288)  [HW: VideoToolbox requested]
+[+  10.838s] [INFO]  switch-trace: video decoder reopened, new frames from 4.792 (t=10.770)
+[+  10.985s] [INFO]  loading-indicator: "Switching to 512×288 · 24 fps" (t=10.917)
+[+  13.125s] [dash @ 0x8a3fc0500] No longer receiving stream_index 0
+[+  13.128s] [dash @ 0x8a3fc0500] No longer receiving stream_index 1
+[+  13.130s] [dash @ 0x8a3fc0500] No longer receiving stream_index 3
+[+  13.378s] [dash @ 0x8a3230780] Now receiving stream_index 0
+[+  13.382s] [dash @ 0x8a3230780] No longer receiving stream_index 2
+[+  13.382s] [INFO]  switch-trace: first video packet pts=0.000 key (t=13.314)
+[+  13.382s] [INFO]  switch-trace: first video keyframe pts=0.000 (t=13.314)
+[+  13.391s] [INFO]  switch-trace: skipped 47 packets to the keyframe at 2.000 before 4.792 (t=13.324)
+[+  13.396s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  15.109s] [INFO]  switch-trace: skipped 5 packets to the keyframe at 4.000 before 4.792 (t=15.041)
+[+  15.575s] [INFO]  switch-trace: first decoded frame pts=4.792 512x288 (t=15.507)
+[+  15.580s] [INFO]  switch-trace: first new frame presented pts=4.792 512x288 — video switch took 4770 ms (t=15.512)
+[+  15.580s] [INFO]  switch-trace: fetch took 2553 ms — next seamless lead 3.11 s
+[+  15.580s] [INFO]  switch-trace: scrubbing and keyframe steps follow stream 0 (512x288, 0.042 s frames) (t=15.512)
+[+  15.580s] [INFO]  loading-indicator: hidden (t=15.512)
+[+  16.814s] [INFO]  --speed-seq: t=11.03 event 10 0
+[+  16.822s] [dash @ 0x8a3fc0780] No longer receiving stream_index 0
+[+  16.826s] [dash @ 0x8a3fc0780] No longer receiving stream_index 1
+[+  16.828s] [dash @ 0x8a3fc0780] No longer receiving stream_index 3
+[+  17.157s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=6.125 512x288
+[+  19.814s] [INFO]  --speed-seq: seek to position 60.000 (pts 60.000)
+[+  19.814s] [INFO]  --speed-seq: t=14.03 event 3 60
+[+  20.113s] [INFO]  loading-indicator: "Buffering" (t=20.045)
+[+  21.063s] [INFO]  ThumbnailStrip: open 7437 ms, probe 7940 ms (t=20.995)
+[+  21.063s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 13.62 s)
+[+  26.356s] [INFO]  ScrubDecoder: ready (open 11134 ms, probe 9536 ms) (t=26.289)
+[+  26.356s] [INFO]  ScrubDecoder: following stream 0 (512x288) — same context (t=26.289)
+[+  27.790s] [INFO]  --speed-seq: t=22.01 event 10 0
+[+  28.112s] [INFO]  ui-snapshot: wrote snap_3.png (2560×1440) — pts=60.000 512x288
+[+  30.797s] [INFO]  --av-report: wrote av.json (25.0 s, 216 frames)
+[+  30.804s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  30.808s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0x8a573e580] root atom offset 0x4924ad: partial file
+[+  30.808s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0x8a573e580] root atom offset 0x4924ad: partial file
+[+  32.070s] [WARN]  Demuxer: seek to 60.000 failed: Operation not permitted — reading on from where it was
+[+  32.071s] [INFO]  MediaSession: threads stopped (1268 ms)
+[+  32.078s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  32.137s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0x8a535f480] root atom offset 0x31e3157: partial file
+[+  32.137s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0x8a535f480] root atom offset 0x31e3157: partial file
+[+  32.150s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  32.177s] [INFO]  --net-report: wrote net.json (31.9 s, cut short by quit)

@@ -1,0 +1,9 @@
+exit status: 0
+how it ended: exited by itself
+wall: 36.1 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays; the switch at 15 s ends, after reading the new Representation again from PTS 5 s [switch-reread]
+  opens: as expected: first frame at 8.8 s, PTS 0.000; exit status 0
+  switch-rereads:5: as expected: switch asked at PTS 15.042: first packet PTS 5.000, new frame PTS 17.542 after 8532 ms
+result: as expected

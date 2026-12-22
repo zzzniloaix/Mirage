@@ -1,0 +1,49 @@
+[+   0.221s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.232s] [INFO]  Opening https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd (t=0.167)
+[+   1.291s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 1 variants from https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+[+   6.210s] [INFO]  Demuxer: avformat_open_input 5977 ms (2 streams, 1 programs) (t=6.145)
+[+   6.216s] [INFO]  Demuxer: avformat_find_stream_info 6 ms (t=6.150)
+[+   6.216s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   6.216s] [INFO]  Video:     h264 640×360 @ 30.000 fps  pixel_fmt=yuv420p
+[+   6.216s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   6.216s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   6.216s] [INFO]  Decoder opened: h264 (640×360)  [HW: VideoToolbox requested]
+[+   6.305s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   6.306s] [INFO]  Decoder opened: aac (0×0)
+[+   6.306s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   6.306s] [INFO]  Opened https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd in 6074 ms (t=6.241)
+[+   6.307s] [INFO]  VideoRenderer: 640×360 SDR (yuv420p → RGB24 sRGB)  matrix=BT.601  limited-range
+[+   6.308s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   6.398s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   6.403s] [INFO]  first-frame: pts=1797915068.000 640x360 VideoToolbox, 96 ms after open (t=6.338)
+[+   6.404s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.601 matrix, limited-range)
+[+   8.111s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  10.412s] [INFO]  --speed-seq: t=4.01 event 10 0
+[+  10.553s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=1797915071.900 640x360
+[+  10.553s] [INFO]  loading-indicator: "Buffering" (t=10.488)
+[+  10.611s] [INFO]  loading-indicator: hidden (t=10.546)
+[+  12.362s] [dash @ 0xb6b153980] No longer receiving stream_index 1
+[+  12.736s] [dash @ 0xb6b153700] No longer receiving stream_index 1
+[+  13.041s] [INFO]  loading-indicator: "Buffering" (t=12.976)
+[+  13.407s] [INFO]  loading-indicator: hidden (t=13.342)
+[+  15.550s] [INFO]  ScrubDecoder: ready (open 6052 ms, probe 3190 ms) (t=15.484)
+[+  15.867s] [INFO]  loading-indicator: "Buffering" (t=15.802)
+[+  15.955s] [INFO]  ThumbnailStrip: open 6428 ms, probe 3220 ms (t=15.890)
+[+  16.203s] [INFO]  loading-indicator: hidden (t=16.138)
+[+  16.424s] [INFO]  --speed-seq: t=10.02 event 10 0
+[+  16.553s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=1797915076.200 640x360
+[+  17.681s] [WARN]  ThumbnailStrip: no keyframe index for stream 0 and unknown duration
+[+  18.642s] [INFO]  loading-indicator: "Buffering" (t=18.577)
+[+  19.772s] [INFO]  loading-indicator: hidden (t=19.707)
+[+  22.190s] [INFO]  loading-indicator: "Buffering" (t=22.122)
+[+  23.311s] [INFO]  loading-indicator: hidden (t=23.246)
+[+  25.747s] [INFO]  loading-indicator: "Buffering" (t=25.682)
+[+  26.465s] [INFO]  loading-indicator: hidden (t=26.400)
+[+  28.925s] [INFO]  loading-indicator: "Buffering" (t=28.860)
+[+  29.292s] [INFO]  loading-indicator: hidden (t=29.227)
+[+  31.404s] [INFO]  --av-report: wrote av.json (25.0 s, 535 frames)
+[+  31.416s] [INFO]  MediaSession: closing https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+[+  31.442s] [dash @ 0xb6b151180] Error when loading first fragment of playlist
+[+  31.482s] [INFO]  MediaSession: threads stopped (66 ms)
+[+  31.485s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  31.488s] [INFO]  --net-report: wrote net.json (31.3 s, cut short by quit)

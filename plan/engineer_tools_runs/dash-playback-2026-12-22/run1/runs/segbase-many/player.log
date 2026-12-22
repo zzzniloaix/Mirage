@@ -1,0 +1,9 @@
+[+   0.217s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.228s] [INFO]  Opening https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd (t=0.161)
+[+   1.367s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 10 variants from https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+[+  19.234s] [INFO]  --net-report: wrote net.json (19.0 s)
+[+  21.373s] [WARN]  Open stalled: No data from the server for 20 s — gave up opening https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd (t=21.305)
+[+  21.373s] [INFO]  Open cancelled: https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+[+  21.450s] [dash @ 0xa1b139180] Error when loading first fragment of playlist
+[+  21.462s] [ERROR] avformat_open_input failed: Immediate exit requested
+[+  21.531s] [INFO]  ui-snapshot: wrote snap.png (launcher, after a failed open)

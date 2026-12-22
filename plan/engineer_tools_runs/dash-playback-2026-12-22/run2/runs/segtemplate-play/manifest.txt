@@ -1,0 +1,7 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
+[exit status 0]
+2726 bytes
+MPD type="static" mediaPresentationDuration="PT193.680S" availabilityStartTime="2016-01-20T21:10:02Z": 1 Period(s), 10 Representation(s) in all
+Period 1 id="period0": BaseURL here: 0
+  AdaptationSet video/mp4: 9 Representation(s); SegmentTemplate with @duration="179704" @timescale="90000", $Number, @startNumber="1"; BaseURL elements: 0
+  AdaptationSet audio/mp4: 1 Representation(s); SegmentTemplate with @duration="179704" @timescale="90000", $Number, @startNumber="1"; BaseURL elements: 0

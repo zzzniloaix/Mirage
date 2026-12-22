@@ -1,0 +1,22 @@
+{
+  "file": "1.mpd",
+  "initial_speed": 1,
+  "speed_seq": [{"snap":0,"at_s":3},{"seek":60,"at_s":5},{"snap":0,"at_s":11},{"snap":0,"at_s":16}],
+  "started": true,
+  "wall_s": 18.003,
+  "hw_decode": true,
+  "video_decode_errors": 0,
+  "video_decode_last_error": "",
+  "video_corrupt_frames": 0,
+  "video_hw_error_run_max": 0,
+  "has_audio": true,
+  "audio_output_latency_s": 0.0300,
+  "audio_underruns": 6,
+  "audio_silent_frames": 2688,
+  "audio_dropped_frames": 0,
+  "audio_decode_errors": 0,
+  "overall": {"speed":1,"t_start":0.000,"wall_s":5.014,"video_media_s":4.208,"audio_media_s":4.964,"video_rate":0.8393,"audio_rate":0.9900,"frames_presented":99,"frames_dropped_late":3,"av_diff_media_s":{"mean":-0.005352,"p95_abs":0.095333,"max_abs":0.286333,"n":98},"av_diff_wall_ms":{"mean":-5.352041,"p95_abs":95.333333,"max_abs":286.333333,"n":98},"av_diff_wall_ms_settled":{"n":0},"underruns_settled":-1,"silent_frames_settled":-1,"video_rate_settled":0.0000,"audio_rate_settled":0.0000},
+  "segments": [
+    {"speed":1,"t_start":0.000,"wall_s":5.014,"video_media_s":4.208,"audio_media_s":4.964,"video_rate":0.8393,"audio_rate":0.9900,"frames_presented":99,"frames_dropped_late":3,"av_diff_media_s":{"mean":0.002224,"p95_abs":0.101000,"max_abs":0.744667,"n":99},"av_diff_wall_ms":{"mean":2.223906,"p95_abs":101.000000,"max_abs":744.666667,"n":99},"av_diff_wall_ms_settled":{"mean":-8.668478,"p95_abs":59.333333,"max_abs":137.000000,"n":92},"underruns_settled":6,"silent_frames_settled":2688,"video_rate_settled":0.9843,"audio_rate_settled":0.9862}
+  ]
+}

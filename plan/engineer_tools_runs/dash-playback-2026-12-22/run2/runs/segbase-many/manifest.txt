@@ -1,0 +1,21 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+[exit status 0]
+11431 bytes
+MPD type="static" mediaPresentationDuration="PT60S": 1 Period(s), 24 Representation(s) in all
+Period 1 id="0": BaseURL here: 0
+  AdaptationSet text: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet video: 5 Representation(s); SegmentBase; BaseURL elements: 5
+  AdaptationSet video: 5 Representation(s); SegmentBase; BaseURL elements: 5
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentBase; BaseURL elements: 1

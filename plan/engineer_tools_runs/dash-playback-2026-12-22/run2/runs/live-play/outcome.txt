@@ -1,0 +1,11 @@
+exit status: 0
+how it ended: exited by itself
+wall: 31.6 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays, with the date in seconds as its time [live-epoch-time]
+  opens: as expected: first frame at 6.4 s, PTS 1797915068.000; exit status 0
+  advances: as expected: snapshots at PTS 1797915071.900 and 1797915076.200
+  audio: as expected: has_audio True, audio clock moved 1797915085.961 s
+  epoch-time: as expected: first frame PTS 1797915068.000
+result: as expected

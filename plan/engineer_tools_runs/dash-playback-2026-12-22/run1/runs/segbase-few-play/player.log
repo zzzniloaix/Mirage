@@ -1,0 +1,73 @@
+[+   0.225s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.237s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd (t=0.170)
+[+   2.086s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  12.928s] [INFO]  Demuxer: avformat_open_input 12691 ms (4 streams, 1 programs) (t=12.861)
+[+  12.932s] [INFO]  Demuxer: avformat_find_stream_info 4 ms (t=12.865)
+[+  12.933s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+  12.933s] [INFO]  Duration:  00:10:54
+[+  12.933s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+  12.933s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+  12.933s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  12.933s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+  13.024s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+  13.024s] [INFO]  Decoder opened: aac (0×0)
+[+  13.024s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+  13.024s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd in 12787 ms (t=12.957)
+[+  13.025s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+  13.026s] [aac @ 0xc91df1880] Could not update timestamps for skipped samples.
+[+  13.026s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  13.026s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+  13.027s] [dash @ 0xc9062b480] No longer receiving stream_index 0
+[+  13.028s] [dash @ 0xc9062b480] No longer receiving stream_index 1
+[+  13.118s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  13.126s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 100 ms after open (t=13.059)
+[+  13.127s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  17.130s] [INFO]  --speed-seq: t=4.00 event 10 0
+[+  17.459s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=4.083 1280x720
+[+  19.752s] [dash @ 0xc8f334f00] No longer receiving stream_index 0
+[+  19.754s] [dash @ 0xc8f334f00] No longer receiving stream_index 1
+[+  19.756s] [dash @ 0xc8f334f00] No longer receiving stream_index 3
+[+  19.804s] [tls @ 0xc91228000] Error in the pull function.
+[+  19.804s] [tls @ 0xc91228000] IO error: Operation timed out
+[+  19.809s] [dash @ 0xc8f335180] Failed to open fragment of playlist
+[+  19.809s] [dash @ 0xc8f335180] Error when loading first fragment of playlist
+[+  19.812s] [ERROR] ScrubDecoder: failed to open 'https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd'
+[+  20.206s] [INFO]  loading-indicator: "Buffering" (t=20.139)
+[+  20.304s] [INFO]  loading-indicator: hidden (t=20.237)
+[+  22.763s] [INFO]  loading-indicator: "Buffering" (t=22.696)
+[+  23.133s] [INFO]  --speed-seq: t=10.01 event 10 0
+[+  23.548s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=5.875 1280x720
+[+  23.716s] [INFO]  loading-indicator: hidden (t=23.649)
+[+  25.552s] [INFO]  ThumbnailStrip: open 6724 ms, probe 5802 ms (t=25.484)
+[+  25.552s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 13.62 s)
+[+  28.405s] [INFO]  loading-indicator: "Buffering" (t=28.338)
+[+  29.053s] [INFO]  loading-indicator: hidden (t=28.986)
+[+  29.554s] [INFO]  loading-indicator: "Buffering" (t=29.487)
+[+  29.835s] [INFO]  loading-indicator: hidden (t=29.768)
+[+  30.337s] [INFO]  loading-indicator: "Buffering" (t=30.270)
+[+  30.663s] [INFO]  loading-indicator: hidden (t=30.595)
+[+  31.182s] [INFO]  loading-indicator: "Buffering" (t=31.115)
+[+  31.294s] [INFO]  loading-indicator: hidden (t=31.227)
+[+  31.847s] [INFO]  loading-indicator: "Buffering" (t=31.780)
+[+  32.605s] [INFO]  loading-indicator: hidden (t=32.538)
+[+  33.574s] [INFO]  loading-indicator: "Buffering" (t=33.507)
+[+  33.641s] [INFO]  loading-indicator: hidden (t=33.574)
+[+  34.684s] [INFO]  loading-indicator: "Buffering" (t=34.616)
+[+  34.907s] [INFO]  loading-indicator: hidden (t=34.840)
+[+  35.629s] [INFO]  loading-indicator: "Buffering" (t=35.562)
+[+  35.884s] [INFO]  loading-indicator: hidden (t=35.817)
+[+  36.393s] [INFO]  loading-indicator: "Buffering" (t=36.326)
+[+  36.404s] [INFO]  loading-indicator: hidden (t=36.337)
+[+  37.191s] [INFO]  loading-indicator: "Buffering" (t=37.124)
+[+  38.129s] [INFO]  loading-indicator: hidden (t=38.062)
+[+  38.133s] [INFO]  --av-report: wrote av.json (25.0 s, 211 frames)
+[+  38.133s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  38.217s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xc8ed5e080] Packet corrupt (stream = 0, dts = 121856).
+[+  38.217s] [h264 @ 0xc914d7480] Invalid NAL unit size (173477 > 19461).
+[+  38.217s] [h264 @ 0xc914d7480] missing picture in access unit with size 19465
+[+  38.217s] [dash @ 0xc9062b480] Packet corrupt (stream = 2, dts = 121856).
+[+  38.265s] [INFO]  MediaSession: threads stopped (132 ms)
+[+  38.272s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xc8d9bb700] root atom offset 0x31e3157: partial file
+[+  38.272s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xc8d9bb700] root atom offset 0x31e3157: partial file
+[+  38.506s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  38.514s] [INFO]  --net-report: wrote net.json (38.3 s, cut short by quit)

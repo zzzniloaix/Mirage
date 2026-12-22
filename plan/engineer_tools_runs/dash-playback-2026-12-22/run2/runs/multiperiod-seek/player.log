@@ -1,0 +1,68 @@
+[+   0.227s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.239s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd (t=0.169)
+[+   1.161s] [INFO]  ManifestParser: parsed DASH MPD — 1 tags, 6 variants from https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+[+   8.490s] [INFO]  Demuxer: avformat_open_input 8251 ms (4 streams, 1 programs) (t=8.420)
+[+   8.517s] [INFO]  Demuxer: avformat_find_stream_info 27 ms (t=8.447)
+[+   8.517s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   8.517s] [INFO]  Duration:  00:09:54
+[+   8.517s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   8.517s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   8.517s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   8.517s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   8.599s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   8.599s] [INFO]  Decoder opened: aac (0×0)
+[+   8.599s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   8.599s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd in 8360 ms (t=8.530)
+[+   8.600s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   8.601s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   8.601s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   8.602s] [dash @ 0x90622f480] No longer receiving stream_index 0
+[+   8.603s] [dash @ 0x90622f480] No longer receiving stream_index 1
+[+   8.701s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   8.704s] [INFO]  first-frame: pts=250.083 1280x720 VideoToolbox, 103 ms after open (t=8.634)
+[+   8.705s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  11.737s] [INFO]  --speed-seq: t=3.03 event 10 0
+[+  12.037s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=252.375 1280x720
+[+  13.718s] [INFO]  --speed-seq: seek to position 60.000 (pts 310.083)
+[+  13.718s] [INFO]  --speed-seq: t=5.01 event 3 60
+[+  14.017s] [INFO]  loading-indicator: "Buffering" (t=13.947)
+[+  16.802s] [dash @ 0x904799180] No longer receiving stream_index 0
+[+  16.803s] [dash @ 0x904799180] No longer receiving stream_index 1
+[+  16.804s] [dash @ 0x904799180] No longer receiving stream_index 3
+[+  16.928s] [dash @ 0x904799400] No longer receiving stream_index 0
+[+  16.929s] [dash @ 0x904799400] No longer receiving stream_index 1
+[+  16.930s] [dash @ 0x904799400] No longer receiving stream_index 3
+[+  17.565s] [INFO]  Demuxer: no keyframe at or before 310.083 after where the seek landed — reading again from 309.083 (t=17.495)
+[+  19.647s] [INFO]  Demuxer: no keyframe at or before 310.083 after where the seek landed — reading again from 308.083 (t=19.578)
+[+  19.709s] [INFO]  --speed-seq: t=11.00 event 10 0
+[+  20.186s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=310.083 1280x720
+[+  21.107s] [dash @ 0x904799180] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 724 kb/s): unspecified pixel format
+[+  21.107s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.107s] [dash @ 0x904799180] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1508 kb/s): unspecified pixel format
+[+  21.107s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.107s] [INFO]  ThumbnailStrip: open 8201 ms, probe 4305 ms (t=21.037)
+[+  21.342s] [dash @ 0x904799400] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 724 kb/s): unspecified pixel format
+[+  21.342s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.342s] [dash @ 0x904799400] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1508 kb/s): unspecified pixel format
+[+  21.342s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  21.342s] [INFO]  ScrubDecoder: ready (open 8326 ms, probe 4415 ms) (t=21.272)
+[+  21.514s] [INFO]  Demuxer: no keyframe at or before 310.083 after where the seek landed — reading again from 306.083 (t=21.444)
+[+  22.051s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 12.38 s)
+[+  23.454s] [INFO]  Demuxer: no keyframe at or before 310.083 after where the seek landed — reading again from 302.083 (t=23.384)
+[+  24.712s] [INFO]  --speed-seq: t=16.01 event 10 0
+[+  25.178s] [INFO]  ui-snapshot: wrote snap_3.png (2560×1440) — pts=310.083 1280x720
+[+  25.363s] [INFO]  Demuxer: no keyframe at or before 310.083 after where the seek landed — reading again from 294.083 (t=25.293)
+[+  25.852s] [https @ 0x903b112c0] HTTP error 404 Not Found
+[+  25.856s] [dash @ 0x904799180] Failed to open fragment of playlist
+[+  26.709s] [INFO]  --av-report: wrote av.json (18.0 s, 99 frames)
+[+  26.719s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+[+  26.790s] [dash @ 0x90622f480] Error when loading first fragment of playlist
+[+  26.791s] [dash @ 0x90622f480] Now receiving stream_index 3
+[+  26.791s] [WARN]  Demuxer: seek to 278.083 for a keyframe before 310.083 failed: Operation not permitted — reading on from where it was
+[+  26.792s] [INFO]  MediaSession: threads stopped (73 ms)
+[+  26.797s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  26.845s] [https @ 0x903de4180] Error reading HTTP response: Input/output error
+[+  26.850s] [dash @ 0x904799180] Error when loading first fragment of playlist
+[+  26.850s] [dash @ 0x904799180] Now receiving stream_index 2
+[+  26.853s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  26.864s] [INFO]  --net-report: wrote net.json (26.6 s, cut short by quit)

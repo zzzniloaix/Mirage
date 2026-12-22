@@ -1,0 +1,6 @@
+date: 2026-12-22 12:51:40 +0800
+attempt: 1
+directory: <out>/runs/listed-elephants
+system output volume at the start: 0, muted: true
+time limit: 60 s (SIGTERM to the process id, SIGKILL 3 s later)
+$ HOME=<out>.home <build>/mirage --qa-no-focus --window 1280x720 --ui-overlays D --ui-snapshot snap.png 30 --net-report net.json 600 https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd

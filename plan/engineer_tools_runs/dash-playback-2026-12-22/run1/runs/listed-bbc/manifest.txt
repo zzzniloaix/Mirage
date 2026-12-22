@@ -1,0 +1,27 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+[exit status 0]
+17875 bytes
+MPD type="static" mediaPresentationDuration="PT1H": 1 Period(s), 42 Representation(s) in all
+Period 1 id="first": BaseURL here: 0
+  AdaptationSet video: 9 Representation(s); SegmentTemplate with @duration="768" @timescale="200", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentTemplate with @duration="2000" @timescale="200", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentTemplate with @duration="2000" @timescale="200", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 2 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="184320" @timescale="48000", $Number, no @startNumber; BaseURL elements: 1
+  AdaptationSet text: 1 Representation(s); SegmentTemplate with @duration="2000" @timescale="200", $Number, no @startNumber; BaseURL elements: 1

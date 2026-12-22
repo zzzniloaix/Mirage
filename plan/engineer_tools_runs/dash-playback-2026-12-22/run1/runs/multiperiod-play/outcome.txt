@@ -1,0 +1,12 @@
+exit status: 0
+how it ended: exited by itself
+wall: 34.1 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays the second Period only: the first frame is the second Period's first, and ffprobe lists one Period's streams [last-period-only]
+  opens: as expected: first frame at 8.8 s, PTS 250.083; exit status 0
+  advances: as expected: snapshots at PTS 253.375 and 257.958
+  audio: as expected: has_audio True, audio clock moved 19.607 s
+  starts-at:250: as expected: first frame PTS 250.083
+  ffprobe-opens: as expected: ffprobe: exit status 0, exited by itself after 8.5 s
+result: as expected

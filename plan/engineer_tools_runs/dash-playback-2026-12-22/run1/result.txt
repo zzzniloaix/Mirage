@@ -1,0 +1,4 @@
+FAIL: differs: segtimeline-switch, segbase-few-switch-seek
+runs in the list: 16; as expected: 14; differs: 2
+player processes started: 16; of them on an MPD that reached a first frame: 11
+crashes (exit by a signal the script did not send): 0; of them the known crash at open: 0

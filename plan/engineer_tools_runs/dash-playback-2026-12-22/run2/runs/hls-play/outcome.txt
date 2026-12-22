@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 60.8 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays
+  opens: as expected: first frame at 35.5 s, PTS 10.017; exit status 0
+  advances: as expected: snapshots at PTS 11.083 and 16.450
+  audio: as expected: has_audio True, audio clock moved 21.417 s
+result: as expected

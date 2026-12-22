@@ -1,0 +1,81 @@
+[+   0.230s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.242s] [INFO]  Opening https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd (t=0.173)
+[+   2.144s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 9 variants from https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+[+   4.162s] [https @ 0x74db283c0] HTTP error 404 Not Found
+[+   4.163s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+   7.551s] [https @ 0x74df200c0] HTTP error 404 Not Found
+[+   7.552s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  12.427s] [https @ 0x74e65c180] HTTP error 404 Not Found
+[+  12.428s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  15.594s] [https @ 0x74e340d80] HTTP error 404 Not Found
+[+  15.598s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  18.980s] [https @ 0x74e994600] HTTP error 404 Not Found
+[+  18.981s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  22.465s] [https @ 0x74ee683c0] HTTP error 404 Not Found
+[+  22.468s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  25.815s] [https @ 0x74f1843c0] HTTP error 404 Not Found
+[+  25.816s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  29.143s] [https @ 0x74f4b4e40] HTTP error 404 Not Found
+[+  29.147s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  32.559s] [https @ 0x74f8006c0] HTTP error 404 Not Found
+[+  32.565s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  37.285s] [https @ 0x74fb300c0] HTTP error 404 Not Found
+[+  37.289s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  40.672s] [https @ 0x74fe68000] HTTP error 404 Not Found
+[+  40.676s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  44.121s] [https @ 0x7501b9200] HTTP error 404 Not Found
+[+  44.125s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  47.501s] [https @ 0x7504f89c0] HTTP error 404 Not Found
+[+  47.503s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  50.982s] [https @ 0x750828240] HTTP error 404 Not Found
+[+  50.986s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  54.510s] [https @ 0x750b4c0c0] HTTP error 404 Not Found
+[+  54.514s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  59.437s] [https @ 0x750e7d140] HTTP error 404 Not Found
+[+  59.441s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  64.125s] [https @ 0x7511a49c0] HTTP error 404 Not Found
+[+  64.129s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  68.660s] [https @ 0x7514d4240] HTTP error 404 Not Found
+[+  68.665s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  73.029s] [https @ 0x7518080c0] HTTP error 404 Not Found
+[+  73.033s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  77.637s] [https @ 0x751b60180] HTTP error 404 Not Found
+[+  77.640s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  82.258s] [https @ 0x751eb4d80] HTTP error 404 Not Found
+[+  82.264s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  87.120s] [https @ 0x7521e06c0] HTTP error 404 Not Found
+[+  87.122s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  91.465s] [https @ 0x752530540] HTTP error 404 Not Found
+[+  91.469s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+  95.711s] [https @ 0x7528503c0] HTTP error 404 Not Found
+[+  95.714s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 100.320s] [https @ 0x752b84e40] HTTP error 404 Not Found
+[+ 100.325s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 104.806s] [https @ 0x752eb4600] HTTP error 404 Not Found
+[+ 104.810s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 109.425s] [https @ 0x7531e0000] HTTP error 404 Not Found
+[+ 109.429s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 113.252s] [https @ 0x753514000] HTTP error 404 Not Found
+[+ 113.257s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 116.545s] [https @ 0x753851140] HTTP error 404 Not Found
+[+ 116.550s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 120.011s] [https @ 0x753b789c0] HTTP error 404 Not Found
+[+ 120.014s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 123.136s] [https @ 0x753eb0240] HTTP error 404 Not Found
+[+ 123.139s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 126.544s] [https @ 0x7541e40c0] HTTP error 404 Not Found
+[+ 126.548s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 129.828s] [https @ 0x75451d140] HTTP error 404 Not Found
+[+ 129.832s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 133.195s] [https @ 0x7548549c0] HTTP error 404 Not Found
+[+ 133.197s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 136.570s] [https @ 0x754b80240] HTTP error 404 Not Found
+[+ 136.573s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 140.013s] [https @ 0x754ed40c0] HTTP error 404 Not Found
+[+ 140.016s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 140.245s] [INFO]  --net-report: wrote net.json (140.0 s)
+[+ 143.482s] [https @ 0x755220180] HTTP error 404 Not Found
+[+ 143.487s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 146.949s] [https @ 0x755574d80] HTTP error 404 Not Found
+[+ 146.955s] [dash @ 0x74cdd8500] Failed to open fragment of playlist
+[+ 150.056s] 

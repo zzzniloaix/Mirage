@@ -1,0 +1,6 @@
+date: 2026-12-22 12:34:16 +0800
+attempt: 1
+directory: <out>/runs/segbase-few-seek-far
+system output volume at the start: 0, muted: true
+time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+$ HOME=<out>.home <build>/mirage --qa-no-focus --window 1280x720 --ui-overlays D --ui-snapshot snap.png 30 --net-report net.json 600 --speed-seq snap@3,seek:300@4,snap@15,snap@30 --av-report av.json 34 https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd

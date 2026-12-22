@@ -1,0 +1,11 @@
+[+   0.225s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.237s] [INFO]  Opening https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd (t=0.171)
+[+   1.121s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 1 variants from https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd
+[+   3.220s] [https @ 0xc261bbe00] HTTP error 404 Not Found
+[+   3.221s] [dash @ 0xc2711db80] Failed to open fragment of playlist
+[+   3.221s] [dash @ 0xc2711db80] Error when loading first fragment of playlist
+[+   3.221s] [ERROR] avformat_open_input failed: Invalid data found when processing input
+[+   3.223s] [INFO]  Opened https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd in 2986 ms (t=3.157)
+[+   3.223s] [INFO]  MediaSession: closing https://dash.akamaized.net/akamai/test/caption_test/ElephantsDream/elephants_dream_480p_heaac5_1.mpd
+[+   3.223s] [INFO]  MediaSession: threads stopped (0 ms)
+[+   3.376s] [INFO]  ui-snapshot: wrote snap.png (launcher, after a failed open)

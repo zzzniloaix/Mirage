@@ -1,0 +1,10 @@
+exit status: -15
+how it ended: stopped at the time limit: SIGTERM to its process id
+wall: 150.1 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: does not open: FFmpeg asks for URLs the server does not have, in the player and in ffprobe; the player stays on its "Opening" card until the run is stopped [ffmpeg-open-404 open-never-ends]
+  still-opening: as expected: no first frame, no failed open, no stalled-open message; stopped at the time limit: SIGTERM to its process id
+  http-404: as expected: 38 HTTP 404 line(s)
+  ffprobe-fails: as expected: ffprobe: exit status -9, stopped at its time limit of 60 s after 60.0 s
+result: as expected
