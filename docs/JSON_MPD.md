@@ -11,7 +11,7 @@ Mirage reads and writes the JSON representation of an MPEG-DASH MPD that the DAS
 
 ## What is built
 
-Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels. Of work package 3, the measurement of size and parse time, the method and a pilot run (its section below).
+Work packages 1 and 2 of D-141's order: both conversions, the tools, and the check of equivalence at two levels. Of work package 3, the measurement of size and parse time, the method and a pilot run (its section below). Work package 4: the player plays a static JSON MPD ("The player").
 
 - **`dashjson::to_xml`** (`src/DashJson.h`): the text of a JSON MPD to the text of an XML MPD, or an error with its place (the line and column of text that is not JSON, else a JSON Pointer to the value) and its reason, and notes for what was dropped or chosen. The JSON is read by the repository's reader (`src/JsonRead.h`, D-079); nothing was added to the build's dependencies. What it needs of the MPD schema is behind one interface, `dashjson::Model`, which has two implementations ("Two models").
 - **`dashjson::to_json`** (`src/DashJson.h`, `src/DashJsonFromXml.cpp`): the text of an XML MPD to the text of a JSON MPD, or an error with its place (the line and column of text that is not XML, else a path of element names such as `/MPD/Period[2]/@start`) and its reason, and notes. It reads the XML with pugixml into a tree with its namespaces resolved (`src/DashXmlTree.h`) and converts by the table: a value by the type of its attribute or element, an array where the schema lets more than one element stand, `$value` for the text of simple content, the namespaces hoisted to the root's `$ns`.
@@ -78,12 +78,86 @@ Work package 3 of D-141's order. `eval/json-mpd/run_parse.py` runs a harness, `m
 - It is a measurement, on one machine, of two C++ parsers: pugixml, and the repository's own JSON reader, which was written to be correct and not to be fast. It says nothing of a browser's `JSON.parse` against its `DOMParser`, the case the draft has in mind where it motivates the JSON form by the cost of parsing.
 - One run is committed, `eval/json-mpd/parse-2026-12-22-b362cfd/`, and it is a pilot: it tries the method, on a machine that was not quiet and ran on its battery. Its numbers are in its `summary.json` and described in `eval/json-mpd/README.md`; they are not the result of the measurement, and none is repeated here. The definitive run is not made: MEASUREMENT PENDING.
 
+### The player
+
+Work package 4 of D-141's order: the player opens and plays a static JSON MPD given by a URL or by a path. `tests/test_dash_json_play.cpp` has the open path without a window; `tests/jsonmpd_gui.sh` is the check in the window, with one committed run ("The window check" below).
+
+**What it does**, in the order it does it (`MediaSession::open_media`, `Demuxer::open`, `ManifestParser`, `src/DashJsonPlay.h`, `src/FfOpen.h`):
+
+1. **FFmpeg is asked first, as for every input.** The player opens what it is given as it always did. Only when FFmpeg has read the input and found no format in it that it can open (`avformat_open_input` returns `AVERROR_INVALIDDATA`) is the input looked at as a JSON MPD. So the change is additive: an input FFmpeg opens is opened by the same calls, with the same log lines, and is never looked at. FFmpeg does not open a JSON MPD: its DASH demuxer wants the text `<MPD`, and its reader of TED captions, which takes a JSON text with a member named `duration` for one of its own, stops at the first member's name. (Read from the sources of FFmpeg 8.1.1, `dashdec.c` and `tedcaptionsdec.c`; `tests/test_dash_json_play.cpp` has FFmpeg refuse one.)
+2. **A JSON MPD is told by its content.** The draft defines no media type and no file extension, so neither is looked at. The text is the one the manifest view is already fetching where the name reads as a manifest's (`.mpd`), and else a fetch of its own, which reads the beginning of the input and goes on only if its first byte that is not white space is `{` (`dashjson::looks_like_json`), up to 64 MiB, as `mirage_mpdjson` reads one. Only an http(s) address or a local path is read that way.
+3. **It is converted with the table** (`dashjson::to_xml` with `schema_model()`, "Two models"), not by the naming convention: FFmpeg's DASH demuxer reads the child elements of a Period and of an AdaptationSet in the order they stand, so that a `BaseURL` or a `SegmentTemplate` standing after the elements it applies to would not be applied, and the draft leaves the order of a JSON object's members free.
+4. **Relative addresses resolve against the JSON MPD's own address**, the one it was served from after redirects, by making every `BaseURL` absolute (`dashjson::for_playback`):
+   - every `BaseURL` of the MPD against that address, and an MPD without one gets one that names the address's directory, in the schema's place;
+   - every `BaseURL` of a Period, an AdaptationSet and a Representation against the first `BaseURL` of the level above (RFC 3986, section 5.2), as ISO/IEC 23009-1 has it. FFmpeg's demuxer prefixes a relative one only where the outermost is an http(s) address, so for a JSON MPD read from a local path the lower ones have to be absolute too;
+   - a local path becomes a `file:` address of its absolute form, and references against it are joined as paths of the file system: nothing is percent-decoded, `?` and `#` are ordinary characters, and no `dir/..` is removed.
+5. **The XML is handed to FFmpeg's DASH demuxer as a `data:` URL** with the demuxer forced, the way the deduplicated HLS multivariant playlist already is (`ffopen::manifest_input`). "The carrier" below has why, and what it costs.
+6. **The context may open only what an MPD from that origin could.** FFmpeg takes the protocols a manifest's context may use from the protocol the manifest was read with, and a `data:` URL has none: without more, a JSON MPD fetched from the network could name local files, which FFmpeg does not allow an MPD it fetched itself, and a local one could name the network. The option `protocol_whitelist` is therefore set to the list FFmpeg 8.1.1 gives the origin's protocol (its `http.c` and `file.c`): for an http(s) address `http,https,tls,rtp,tcp,udp,crypto,httpproxy,data`, for a local path `file,crypto,data`. `tests/test_dash_json_play.cpp` has both directions.
+
+**Every place that opens the media again**, and what it does with a JSON MPD:
+
+| Place | With a JSON MPD |
+|---|---|
+| Playback (`Demuxer::open`) | the converted XML, as above |
+| The thumbnail strip (`ThumbnailStrip`) | the same XML (`MediaSession::opened_manifest()`, through `ffopen::open_input`), so its stream indices are playback's |
+| The scrub preview (`ScrubDecoder`), and its reopening when the video is switched | the same XML |
+| A video switch | no reopening: it stays inside the demuxer's context, as for an XML MPD |
+| The frame scan of the B panel (`FrameScan`) | the same XML |
+| The manifest view (`ManifestParser`, the N inspector's Manifest tab) | reads the converted XML; `text()` stays the JSON as fetched. The tab says under SOURCE that it was read as a JSON MPD converted in memory, with the number of the conversion's notes |
+| The N inspector's Network tab | the JSON MPD's requests are listed as the manifest whatever its name, their response is the JSON as received, and their details have a row "Read as". The converted XML is no request and is not listed |
+| The N inspector's Conformance tab | does not offer its HLS check of the playing stream for a JSON MPD. Its DASH MPD mode checks an MPD given by URL and converts a JSON MPD as `mirage_dashcheck` does. The launch screen's "Check it" after a failed open is offered by the name (`.mpd`, `.m3u8`), so not for a JSON MPD under another name |
+| The VMAF analyzer (`V`) | its manifest mode reads the Representations the manifest view lists, as for an XML MPD. **Its single-file mode opens the session's address itself and does not open a JSON MPD** |
+| The timeline panel (`E`), the Alignment tab | HLS only, for any MPD |
+
+**What the N inspector's request list shows of it**: two requests for the JSON MPD's address, FFmpeg's refused attempt (initiator `playback`) and the player's own fetch (`manifest`), where an XML MPD has four, since the two helpers get the text and fetch nothing (`eval/json-mpd/window-2026-12-22-a464a1b/record.txt`).
+
+**What it does not do:**
+
+- **A dynamic (live) JSON MPD is refused**, with its reason in the log and on the launch screen ("JSON MPD not played, its type is "dynamic" ..."). FFmpeg's demuxer fetches a live MPD again from the address it opened, which here is the converted text and never changes. Playing it once without a refresh would need to be shown safe for every kind of addressing; refusing is the conservative of the two.
+- **A name FFmpeg takes by its extension is never looked at.** FFmpeg opens a `.txt` as the output of a text terminal, and other extensions as other formats, whatever is in the file; such an input is "opened" or fails as that format. A JSON MPD is recognised under a name FFmpeg makes nothing of: `.json`, `.mpd`, or none.
+- **A name that reads as an HLS playlist's** (`.m3u8`) has its text read as a playlist by the manifest view, and is not converted.
+- **An address the MPD gives outside a `BaseURL` and relative to itself**, an `xlink:href` or a `Location`, is left as it is. FFmpeg reads neither.
+- **Cookies.** FFmpeg sends the cookies a manifest's response sets with the later requests of the context that fetched it. The context that opens the converted text fetched nothing, so the requests for the segments do not carry them; the log says so when the response sets any.
+- **An input FFmpeg refuses that is no JSON MPD** costs one more read of its beginning (a request in the N inspector's list, no log line), and where its name reads as a manifest's the failed open now waits for the manifest's fetch to end instead of abandoning it. A text that begins as JSON does and is no MPD is reported as a JSON MPD that is not played, with the reason.
+- **An MPD that lists an address for every segment** (`SegmentList`) is slow to open when it is large ("The carrier").
+
+**The carrier.** A window-less trial before the code was written (its files are scratch, and no committed record has its timings) showed:
+
+- FFmpeg's DASH demuxer accepts a `data:` URL carrying an MPD, with the demuxer forced and also by probing. `tests/test_dash_json_play.cpp` opens a JSON MPD of more than a mebibyte that way; the larger sizes of the trial are in no committed record.
+- A local temporary file is not opened as it stands: FFmpeg gives a manifest read from a file the protocols `file,crypto,data`, and the segments' http requests are refused until `protocol_whitelist` is widened.
+- FFmpeg sizes every address buffer of a DASH context by the length of the address the MPD was opened from (`max_url_size` in its `dashdec.c`), which for a `data:` URL is the length of the MPD. An MPD with a `SegmentTemplate` pays nothing for that. One that lists an address for every segment is read in a time that grows with the square of its size: it opened many times slower from a `data:` URL than from a file.
+
+The `data:` URL was chosen: it is the mechanism the player already has for a manifest it holds as text, so the helpers needed no change; nothing of the MPD, whose addresses can hold tokens, is written to disk, and nothing is left there by a session that ends in a crash; and its protocols are set explicitly either way. What it costs is the last point above, and a temporary file is the remedy if such MPDs matter ("Open questions").
+
+**The defects inherited from DASH playback.** What FFmpeg's DASH demuxer and the player do with an XML MPD they do with the XML of a JSON MPD. None of these is changed by this work; they are known from two investigations of 2026-12-21 whose files are not in the repository, so no committed record backs them but where one is named:
+
+- **A crash at the start of a session.** The player opens an MPD three times, and the two helpers open it at the same moment; FFmpeg's DASH demuxer calls libxml2's process-wide cleanup after each parse. With a JSON MPD the two helpers have the text already and parse it without waiting for a fetch. Trial runs of the window check ended this way, with the JSON MPD and with the XML MPD served from 127.0.0.1; they were made before the script was committed and are in no record. The committed run has no crash. `tests/jsonmpd_gui.sh` keeps such a run in its record as what it is and makes it again.
+- **The open watchdog** gives up an open that it sees no progress in, which it does for an MPD of many `SegmentBase` Representations.
+- **A seek can freeze the picture** on some shapes of MPD: a `SegmentTimeline` with `r="-1"`, an MPD of several Periods, a far seek with `SegmentBase`.
+- **Only one Period is read.**
+- **How BaseURLs nest.** This is a difference and not an inheritance: FFmpeg resolves the BaseURLs of an XML MPD its own way, and a JSON MPD's arrive absolute, resolved as the standard has it (point 4). Where BaseURLs nest, the two forms of one MPD can therefore be resolved differently; no test here has such an MPD played both ways.
+
+**What of the playback path was changed** (`docs/DECISIONS.md` D-007): `Demuxer::open`, on the branch where `avformat_open_input` has failed, and what the helpers pass to `ffopen::open_input`. Nothing of the read loop, the decoders or the renderer.
+
+**The window check.** `tests/jsonmpd_gui.sh [build dir] [output dir]` plays one public static MPD, a DASH-IF test vector, three times for 20 s each: from its own address (`xml_public`); with a `BaseURL` of its server's directory, as XML from the script's own server on 127.0.0.1 (`xml_local`, the control); and that XML converted by `mirage_mpdjson to-json`, from the same server (`json_local`), the segments still coming from the public server through the `BaseURL`. A fourth run is the JSON MPD with its type made `dynamic`. It mutes the output and sets its volume back, runs the player with `HOME` in a temporary directory, sends no key, gives each run a hard time limit, and captures only the player's own window. **A record of it depends on a public server and on the network of its day.**
+
+One run is committed, `eval/json-mpd/window-2026-12-22-a464a1b/`, made from a clean working tree; its `environment.txt` has the commit, the build, FFmpeg and the MPD. The check passed. From its `record.txt`:
+
+| Run | First picture, from the start of the process | Frames presented in 20 s | Audio clock advanced | A/V difference, mean / 95th percentile | Exit status |
+|---|---|---|---|---|---|
+| `xml_public` | 8.828 s | 482 | 20.000 s | -1.388 / 6.667 ms | 0 |
+| `xml_local` | 8.041 s | 482 | 20.010 s | -1.303 / 5.021 ms | 0 |
+| `json_local` | 8.003 s | 482 | 20.010 s | -1.367 / 6.667 ms | 0 |
+| `json_dynamic` | none: refused | | | | 0 |
+
+The three played runs have the same 4 streams and the same duration; the JSON run's snapshot (`snapshots/json_local_snap.png`) shows the picture beside the Manifest tab saying what it was read as, and the dynamic run's (`snapshots/json_dynamic_launcher.png`) the launch screen with the reason. The sound was never heard: the output was muted. It is one run of each, on one day's network: it shows that a JSON MPD plays as its XML form does, and it measures nothing.
+
 ## What is not built yet
 
 - **Checks of a JSON MPD against the schema**: that a value has the type the schema gives it, that an array stands where the schema has `maxOccurs` above 1, that a required property is present, that at most one alternative of an `xs:choice` is there, and validation against the draft's JSON Schema. `to_xml` writes what it is given.
 - **MPD Patch documents** in JSON.
 - **Remote element loading**: an `xlink:href` is written to the XML and not resolved.
-- **Playback.** The player does not open a JSON MPD. The inspector's DASH check runs through the same code as `mirage_dashcheck` and so converts a JSON MPD too; its panel and its exports do not say so yet.
+- **Playback of a dynamic JSON MPD**, and the other things the player does not do with one ("The player"). The inspector's DASH check runs through the same code as `mirage_dashcheck` and so converts a JSON MPD too; its panel and its exports do not say so yet.
 - **The result of the measurement of parse time and size.** The harness, the script and a pilot run are committed ("The measurement of size and parse time"); the definitive run waits for the owner's confirmation of P-107: MEASUREMENT PENDING.
 
 ## Where the text does not decide
@@ -289,3 +363,17 @@ New with work package 2:
 New with work package 3:
 
 - **P-107**, the choice of what the measurement of size and parse time measures, how often, on which documents and what counts as its result, with the questions it lists as open: which of the two ways from a JSON MPD to the model is reported as Mirage's, whether the destruction of a result is timed, the scheduling class the harness asks for, the bounds of the size classes, the values of the repetition rule, and whether the definitive run needs mains power.
+
+
+New with work package 4, all of the player ("The player"):
+
+- **FFmpeg first.** A JSON MPD is looked for only in an input FFmpeg has refused, which keeps every other input as it was and costs a JSON MPD one refused attempt, and a name FFmpeg takes by its extension is never looked at. Looking at the content first would cost every input a read.
+- **The carrier.** A `data:` URL, and so an MPD that lists an address for every segment opens slowly when it is large; a temporary file would not have that cost and would put the MPD's text on disk.
+- **BaseURLs absolute at every level**, resolved as the standard has it, so that a JSON MPD and its XML form can be resolved differently where BaseURLs nest, FFmpeg resolving the XML form's its own way.
+- **The protocols a JSON MPD's context may open** are a list copied from FFmpeg 8.1.1 and would have to follow another version's. The deduplicated HLS multivariant playlist is opened from a `data:` URL without such a list, as before; whether a playlist from the network can name local files that way was not examined.
+- **A dynamic JSON MPD is refused**, not played once without a refresh.
+- **The crash at the start of a DASH session** hits a JSON MPD too, and the two helpers' opens are closer together for one. Whether the helpers' opens are made one after the other is the owner's, with the other defects of DASH playback.
+- **An input FFmpeg refuses** is read once more at its beginning, and a failed open of a manifest's name waits for the manifest's fetch.
+- **Cookies** of the JSON MPD's response are not carried to the segments' requests.
+- **The names**: `MediaSession::opened_manifest()` in place of `hls_master()`; the row "Read as" and the line under SOURCE in the N inspector; the log lines of `ManifestParser` and `Demuxer` for a JSON MPD; the launch screen's "JSON MPD not played, ...".
+- **`README.md`** still says, where it lists the player's inputs, that Homebrew's `ffmpeg-full` has no DASH demuxer; the build this work used has one (`eval/json-mpd/window-2026-12-22-a464a1b/environment.txt`). Only the line for the JSON MPD was added there.

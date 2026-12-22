@@ -29,6 +29,7 @@ The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, t
 # Homebrew's ffmpeg-full has not; the N inspector's Conformance tab checks
 # an MPD by URL without playing it
 ./build/macos-debug/mirage https://example.com/manifest.mpd
+./build/macos-debug/mirage https://example.com/manifest.json   # a static JSON MPD (DASH-IF draft v0.9-cr): told by its content, converted to XML in memory (docs/JSON_MPD.md, "The player")
 
 # VMAF analysis (auto-start, writes .vmaf.json on completion)
 ./build/macos-debug/mirage /path/to/distorted.mp4 --vmaf /path/to/reference.mp4
