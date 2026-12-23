@@ -1428,8 +1428,6 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner (that they are fixed; that the agent decides the means); agent (the means)
 - **Date**: 2026-12-22; addition 2026-12-23
 
-D-141 and D-142 are on branches not yet merged; whoever merges later puts the entries in number order.
-
 ### D-143 The Linux build is made on GitHub's hosted runners
 
 - **Decision**
