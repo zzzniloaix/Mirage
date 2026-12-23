@@ -46,8 +46,8 @@ for tag in "$@"; do
     echo "$repo:$tag"
     echo "  Docker-Content-Digest: $digest"
     echo "  Content-Type:          $type"
-    echo "  sha256 of the body:    sha256:$(shasum -a 256 "$work/$tag.json" 2>/dev/null | cut -d ' ' -f 1 ||
-                                            sha256sum "$work/$tag.json" | cut -d ' ' -f 1)"
+    echo "  sha256 of the body:    sha256:$({ shasum -a 256 "$work/$tag.json" 2>/dev/null ||
+                                              sha256sum "$work/$tag.json"; } | cut -d ' ' -f 1)"
     [ -n "$first" ] || first=$tag
 done
 echo
