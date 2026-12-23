@@ -1,0 +1,3 @@
+# The command of this eval/consistency/ladder_check.py run, from <repo>; <mirage_vmaf> is the program of environment.txt, and <pairs>, if it appears, is the pairs file copied to pairs.txt. It has every option; those the command line didn't give had ladder_check.py's defaults.
+# Given on the command line: --ladder --pairs --frames --jobs --ladder-jobs
+$ python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> --ladder https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 --pairs eval/consistency/pairs/elephants_dream_v4.txt --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 1 --ladder-jobs 2 --timeout 21600

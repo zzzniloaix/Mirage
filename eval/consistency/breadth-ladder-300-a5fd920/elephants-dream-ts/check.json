@@ -1,0 +1,243 @@
+{
+  "report_version": 1,
+  "tool": "eval/consistency/ladder_check.py",
+  "status": "FAIL",
+  "problems": [
+    "b1427000_vs_b2962000: the ladder's pair differs in alignment",
+    "b688000_vs_b2962000: the ladder's pair differs in alignment",
+    "b331000_vs_b2962000: the ladder's pair differs in alignment"
+  ],
+  "pairs": [
+    {
+      "pair": "b1427000_vs_b2962000",
+      "ref": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+      "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8",
+      "ladder_index": 0,
+      "entries": [
+        1
+      ],
+      "frames": {
+        "ladder": 300,
+        "alone": 300
+      },
+      "differing": [
+        "alignment"
+      ],
+      "differing_frames": 0,
+      "largest_score_difference": 0.0,
+      "status": "DIFFERS"
+    },
+    {
+      "pair": "b688000_vs_b2962000",
+      "ref": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+      "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8",
+      "ladder_index": 1,
+      "entries": [
+        2
+      ],
+      "frames": {
+        "ladder": 300,
+        "alone": 300
+      },
+      "differing": [
+        "alignment"
+      ],
+      "differing_frames": 0,
+      "largest_score_difference": 0.0,
+      "status": "DIFFERS"
+    },
+    {
+      "pair": "b331000_vs_b2962000",
+      "ref": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+      "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8",
+      "ladder_index": 2,
+      "entries": [
+        3
+      ],
+      "frames": {
+        "ladder": 300,
+        "alone": 300
+      },
+      "differing": [
+        "alignment"
+      ],
+      "differing_frames": 0,
+      "largest_score_difference": 0.0,
+      "status": "DIFFERS"
+    }
+  ],
+  "extra_pairs": [],
+  "entries_accounted_once": true,
+  "params": {
+    "ladder": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8",
+    "mezzanine": null,
+    "pairs_file": {
+      "path": "eval/consistency/pairs/elephants_dream_v4.txt",
+      "sha256": "bfc4e4626e4a45daaacd90ff9603937e78780a1db94aa1d00954bf010386d958"
+    },
+    "settings": [
+      "--frames",
+      "300",
+      "--scaler",
+      "bicubic",
+      "--model",
+      "vmaf_v0.6.1"
+    ]
+  },
+  "ladder": {
+    "reference_mode": "top-rung",
+    "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8",
+    "location": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8",
+    "sha256": "c4f38ad415a042a108bf0f269e91dc81f6f807b6f381ac2512f610a2c63fa39d",
+    "reference": {
+      "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+      "entries": [
+        0
+      ]
+    },
+    "skipped": [],
+    "warnings": [],
+    "entries": [
+      {
+        "index": 0,
+        "line": 8,
+        "uri": "media/b2962000-video.m3u8",
+        "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8",
+        "bandwidth": 2962000,
+        "average_bandwidth": null,
+        "resolution": "1280x720",
+        "codecs": "avc1.66.30",
+        "frame_rate": null,
+        "video": true,
+        "role": "reference"
+      },
+      {
+        "index": 1,
+        "line": 10,
+        "uri": "media/b1427000-video.m3u8",
+        "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8",
+        "bandwidth": 1427000,
+        "average_bandwidth": null,
+        "resolution": "768x432",
+        "codecs": "avc1.66.30",
+        "frame_rate": null,
+        "video": true,
+        "role": "pair 0"
+      },
+      {
+        "index": 2,
+        "line": 12,
+        "uri": "media/b688000-video.m3u8",
+        "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8",
+        "bandwidth": 688000,
+        "average_bandwidth": null,
+        "resolution": "448x252",
+        "codecs": "avc1.66.30",
+        "frame_rate": null,
+        "video": true,
+        "role": "pair 1"
+      },
+      {
+        "index": 3,
+        "line": 14,
+        "uri": "media/b331000-video.m3u8",
+        "url": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8",
+        "bandwidth": 331000,
+        "average_bandwidth": null,
+        "resolution": "284x160",
+        "codecs": "avc1.66.30",
+        "frame_rate": null,
+        "video": true,
+        "role": "pair 2"
+      }
+    ],
+    "pairs": [
+      {
+        "index": 0,
+        "entries": [
+          1
+        ],
+        "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8",
+        "frames_scored": 300,
+        "pooled_mean": 89.81651825641943
+      },
+      {
+        "index": 1,
+        "entries": [
+          2
+        ],
+        "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8",
+        "frames_scored": 300,
+        "pooled_mean": 74.71043259420189
+      },
+      {
+        "index": 2,
+        "entries": [
+          3
+        ],
+        "dis": "https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8",
+        "frames_scored": 300,
+        "pooled_mean": 49.8343268527575
+      }
+    ]
+  },
+  "runs": {
+    "ladder": {
+      "started_utc": "2026-12-23T06:08:57Z",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_s": 21600,
+      "error": null,
+      "elapsed_s": 36.232,
+      "ended_utc": "2026-12-23T06:09:33Z"
+    },
+    "b1427000_vs_b2962000": {
+      "started_utc": "2026-12-23T06:09:33Z",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_s": 21600,
+      "error": null,
+      "elapsed_s": 20.998,
+      "ended_utc": "2026-12-23T06:09:54Z"
+    },
+    "b688000_vs_b2962000": {
+      "started_utc": "2026-12-23T06:09:54Z",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_s": 21600,
+      "error": null,
+      "elapsed_s": 12.979,
+      "ended_utc": "2026-12-23T06:10:07Z"
+    },
+    "b331000_vs_b2962000": {
+      "started_utc": "2026-12-23T06:10:07Z",
+      "exit_code": 0,
+      "timed_out": false,
+      "timeout_s": 21600,
+      "error": null,
+      "elapsed_s": 11.393,
+      "ended_utc": "2026-12-23T06:10:19Z"
+    }
+  },
+  "command": "python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> --ladder https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 --pairs eval/consistency/pairs/elephants_dream_v4.txt --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 1 --ladder-jobs 2 --timeout 21600",
+  "started_utc": "2026-12-23T06:08:57Z",
+  "ended_utc": "2026-12-23T06:10:19Z",
+  "git": {
+    "head_start": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "head_end": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "clean_start": true,
+    "clean_end": true
+  },
+  "environment": {
+    "os": "macOS 26.6.2 (25G83)",
+    "cpu": "Apple M3 Pro",
+    "kernel": "Darwin 25.6.0 arm64",
+    "python": "3.14.7"
+  },
+  "mirage_vmaf": {
+    "path": "build/macos-headless/mirage_vmaf",
+    "sha256": "09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea",
+    "libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib"
+  },
+  "redactions": {}
+}

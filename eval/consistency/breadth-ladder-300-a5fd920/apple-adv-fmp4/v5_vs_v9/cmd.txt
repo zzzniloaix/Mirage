@@ -1,0 +1,2 @@
+# v5_vs_v9: the command eval/consistency/ladder_check.py ran, in <out_dir>/v5_vs_v9. Its stderr log is kept xz-compressed (mirage.stderr.log.xz), as is a report over 1 MiB (mirage.json.xz).
+$ <mirage_vmaf> --ref https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8 --dis https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v5/prog_index.m3u8 --out mirage.json --frames 300 --scaler bicubic --model vmaf_v0.6.1 > mirage.stdout.txt 2> mirage.stderr.log
