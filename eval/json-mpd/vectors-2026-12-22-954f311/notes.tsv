@@ -1,0 +1,5 @@
+conversion	note	vectors	occurrences
+to-json	not an attribute of <type> in the schema: kept as a string	11	66
+to-json	INF, -INF or NaN has no JSON number: kept as a string	1	2
+to-json	"..." is not an integer (xs:unsignedLong): kept as a string	1	1
+to-xml	xlink:type="..." and xlink:show="..." added: fixed in the MPD schema	20	20

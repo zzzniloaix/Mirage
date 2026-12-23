@@ -19,7 +19,10 @@
 //   literal (no fraction, no exponent) that fits in 64 bits is kept as an
 //   integer, other numbers as doubles; "-0" is the double -0. A number beyond
 //   the range of a double, too large or too close to zero to be one, is an
-//   error, as RFC 8259 §6 allows: json::number writes none.
+//   error, as RFC 8259 §6 allows: json::number writes none. A reader that
+//   writes numbers out again asks for BigIntegers::AsText, which keeps an
+//   integer literal beyond 64 bits as a string of its digits instead
+//   (src/DashJson.h: an xs:unsignedLong above 2^63 - 1).
 // - Objects keep their members in the text's order; a key given twice in one
 //   object is an error, as the tests' reader of reports has it
 //   (tests/test_vmaf_report.cpp).
@@ -85,8 +88,18 @@ struct Error {
 // "line 3, column 14: expected ':' after an object's key"
 std::string error_text(const Error& e);
 
+// What parse() makes of an integer literal (no fraction, no exponent) that
+// doesn't fit in 64 bits.
+enum class BigIntegers : std::uint8_t {
+    AsDouble,   // the double std::from_chars reads from it, as above
+    AsText,     // a string holding the literal as written, its '-' and every
+                // digit: no digit is lost, and the value no longer says that
+                // the text had a number there and not a string
+};
+
 // The value of the JSON text `text`; nullopt, with `err` set, when `text`
 // isn't exactly one JSON value as above.
-std::optional<Value> parse(std::string_view text, Error& err, std::size_t max_depth = kMaxDepth);
+std::optional<Value> parse(std::string_view text, Error& err, std::size_t max_depth = kMaxDepth,
+                           BigIntegers big = BigIntegers::AsDouble);
 
 } // namespace json

@@ -1,0 +1,8 @@
+<work>/mpd/with_base.mpd
+<work>/served/manifest.json
+the second is a JSON MPD (DASH-IF JSON Representation of DASH MPD, draft v0.9-cr), converted to XML in memory
+XML:  static MPD, 1 Period, 2 AdaptationSets, 4 Representations, 476 segments
+JSON: static MPD, 1 Period, 2 AdaptationSets, 4 Representations, 476 segments
+0 differences: the two describe the same presentation
+structure: 0 differences: the same elements, attributes and text
+exit status: 0

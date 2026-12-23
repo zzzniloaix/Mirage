@@ -205,6 +205,9 @@ if(NOT MIRAGE_HEADLESS)
         src/DashMpd.cpp
         src/DashConform.cpp
         src/DashConformProbe.cpp
+        src/DashJson.cpp
+        src/DashJsonModel.cpp
+        src/DashJsonPlay.cpp
         src/JsonText.cpp
         src/DemuxRetry.cpp
         src/PipelineState.cpp
@@ -338,12 +341,15 @@ target_link_libraries(mirage_hlscheck PRIVATE
 
 # mirage_dashcheck: the same check for an MPEG-DASH MPD (src/DashConform.h):
 # its Representations' declarations against their media, as a table,
-# findings and a JSON report. Links FFmpeg and pugixml.
+# findings and a JSON report. Links FFmpeg and pugixml. It reads a JSON MPD
+# too (src/DashJson.h, DECISIONS.md D-141), with the repository's JSON reader.
 add_executable(mirage_dashcheck
     tools/mirage_dashcheck.cpp
     src/DashMpd.cpp
     src/DashConform.cpp
     src/DashConformProbe.cpp
+    src/DashJson.cpp
+    src/JsonRead.cpp
     src/HlsConform.cpp
     src/HlsConformProbe.cpp
     src/HlsAlign.cpp
@@ -361,11 +367,13 @@ target_link_libraries(mirage_dashcheck PRIVATE
 
 # mirage_crosscheck: an HLS master playlist against a DASH MPD of the same
 # presentation (src/CrossManifest.h), the manifests only. Links FFmpeg (the
-# requests) and pugixml.
+# requests) and pugixml. It reads a JSON MPD too, as mirage_dashcheck does.
 add_executable(mirage_crosscheck
     tools/mirage_crosscheck.cpp
     src/CrossManifest.cpp
     src/DashMpd.cpp
+    src/DashJson.cpp
+    src/JsonRead.cpp
     src/HlsConform.cpp
     src/HlsConformProbe.cpp
     src/HlsAlign.cpp
@@ -377,6 +385,40 @@ add_executable(mirage_crosscheck
 target_include_directories(mirage_crosscheck PRIVATE src)
 
 target_link_libraries(mirage_crosscheck PRIVATE
+    PkgConfig::FFMPEG
+    pugixml
+)
+
+# mirage_mpdjson: the DASH-IF JSON representation of the MPD (DECISIONS.md
+# D-141): a JSON MPD written as XML and an XML MPD as JSON (src/DashJson.h),
+# by the table generated from the MPD schema (src/DashJsonModel.h), and an
+# XML MPD and a JSON MPD compared as dash::parse_mpd reads them and as XML
+# trees (src/MpdJsonCli.h, src/DashXmlCompare.h), and a JSON MPD patch applied
+# to a JSON MPD (src/DashJsonPatch.h, src/JsonDoc.h). The manifests only.
+# Links FFmpeg (the requests) and pugixml.
+add_executable(mirage_mpdjson
+    tools/mirage_mpdjson.cpp
+    src/MpdJsonCli.cpp
+    src/DashJson.cpp
+    src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashJsonPatch.cpp
+    src/JsonDoc.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
+    src/JsonRead.cpp
+    src/DashMpd.cpp
+    src/HlsConform.cpp
+    src/HlsConformProbe.cpp
+    src/HlsAlign.cpp
+    src/HlsMarkers.cpp
+    src/NetworkLogger.cpp
+    src/JsonText.cpp
+)
+
+target_include_directories(mirage_mpdjson PRIVATE src)
+
+target_link_libraries(mirage_mpdjson PRIVATE
     PkgConfig::FFMPEG
     pugixml
 )
@@ -426,6 +468,12 @@ add_executable(mirage_tests
     tests/test_hls_conform.cpp
     tests/test_dash_conform.cpp
     tests/test_cross_manifest.cpp
+    tests/test_dash_json.cpp
+    tests/test_dash_json_schema.cpp
+    tests/test_dash_json_from_xml.cpp
+    tests/test_dash_json_patch.cpp
+    tests/test_json_doc.cpp
+    tests/test_dash_json_play.cpp
     tests/test_frame_scan.cpp
     tests/test_loudness_meter.cpp
     tests/test_json_text.cpp
@@ -447,6 +495,7 @@ add_executable(mirage_tests
     tests/test_timeline_build.cpp
     tests/test_timeline_doc.cpp
     tests/test_json_read.cpp
+    tests/test_parse_bench.cpp
     tests/test_ladder_report_read.cpp
     tests/test_playlist_events.cpp
     tests/test_scte35.cpp
@@ -493,6 +542,15 @@ add_executable(mirage_tests
     src/DashMpd.cpp
     src/DashConform.cpp
     src/DashConformProbe.cpp
+    src/DashJson.cpp
+    src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashJsonPatch.cpp
+    src/JsonDoc.cpp
+    src/DashJsonPlay.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
+    src/MpdJsonCli.cpp
     src/CrossManifest.cpp
     src/DemuxRetry.cpp
     src/TrackGroups.cpp
@@ -553,6 +611,39 @@ target_compile_definitions(mirage_tests PRIVATE
     $<$<BOOL:${MIRAGE_HEADLESS}>:MIRAGE_HEADLESS>
 )
 add_dependencies(mirage_tests mirage_vmaf)
+
+# mpd_parse_bench: the harness of eval/json-mpd/run_parse.py, which measures
+# the sizes and the parse times of the XML and the JSON form of the same MPDs
+# (DECISIONS.md P-107). No tool of Mirage's: its source is beside the tests',
+# as snapshot_diff's is, and it is built in every configuration, the headless
+# one included. mirage_mpdjson's sources without its main(); its repetition
+# rule (tests/ParseBench.h) is unit-tested in tests/test_parse_bench.cpp.
+add_executable(mpd_parse_bench
+    tests/mpd_parse_bench.cpp
+    src/MpdJsonCli.cpp
+    src/DashJson.cpp
+    src/DashJsonModel.cpp
+    src/DashJsonFromXml.cpp
+    src/DashJsonPatch.cpp
+    src/JsonDoc.cpp
+    src/DashXmlTree.cpp
+    src/DashXmlCompare.cpp
+    src/JsonRead.cpp
+    src/DashMpd.cpp
+    src/HlsConform.cpp
+    src/HlsConformProbe.cpp
+    src/HlsAlign.cpp
+    src/HlsMarkers.cpp
+    src/NetworkLogger.cpp
+    src/JsonText.cpp
+)
+
+target_include_directories(mpd_parse_bench PRIVATE src tests)
+
+target_link_libraries(mpd_parse_bench PRIVATE
+    PkgConfig::FFMPEG
+    pugixml
+)
 
 # The player's HW-vs-SW snapshot check, not in the headless configuration.
 if(NOT MIRAGE_HEADLESS)

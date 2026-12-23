@@ -293,8 +293,10 @@ bool NetInspector::export_html(const std::string& path)
 
 bool NetInspector::conform_ready(const Inputs& in) const
 {
+    // An MPD playing, by its name or as a JSON MPD under any name, is not an
+    // HLS playlist to check.
     return in.manifest && !in.manifest->text().empty() && !in.manifest->variants().empty()
-        && !ManifestParser::is_dash(in.media_url);
+        && !ManifestParser::is_dash(in.media_url) && !in.manifest->json_mpd();
 }
 
 void NetInspector::start_conform(const Inputs& in)

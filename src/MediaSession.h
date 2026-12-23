@@ -119,9 +119,13 @@ public:
     // demuxer's program p is EXT-X-STREAM-INF hls_kept[p] of `manifest`.
     // Empty: the multivariant playlist as served (program p = variant p).
     std::vector<int> hls_kept;
-    // The multivariant playlist copy playback opened (empty: as served), for helpers that
-    // open the input again and must see the same stream indices.
-    const std::string& hls_master() const { return hls_master_; }
+    // The manifest text playback opened in place of `path`'s own (empty:
+    // `path` as it is), for whoever opens the input again and must see the
+    // same streams (ffopen::open_input's `master`): the multivariant playlist
+    // copy, or the XML a JSON MPD was converted to (docs/JSON_MPD.md).
+    const std::string& opened_manifest() const { return json_mpd_ ? manifest.mpd_xml() : hls_master_; }
+    // Playback opened a JSON MPD, converted to XML in memory.
+    bool json_mpd() const { return json_mpd_; }
     std::chrono::steady_clock::time_point started_at{};   // start(): opened, threads running
 
     // Stream inspector panel content (static, built once); the Decode line is
@@ -209,6 +213,7 @@ private:
     std::atomic<bool> cancelled_{ false };
     std::atomic<bool> manifest_abort_{ false };   // the manifest fetch gives up (cancel / failed open)
     std::string       hls_master_;                // the multivariant playlist copy playback opened (hls_kept), for the helpers
+    bool              json_mpd_ = false;          // playback opened manifest.mpd_xml(), a JSON MPD's XML
     std::vector<hls::ProgramInfo> hls_programs_;  // programs of the HLS context, at start()
     std::vector<int>  hls_video_variant_;         // per stream: hls::variant_index_for, at start()
     bool              is_hls_        = false;

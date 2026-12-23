@@ -1,0 +1,1105 @@
+{
+  "kind": "pilot",
+  "what_is_measured": "on one machine, in one process and one thread: the bytes of the XML MPD and of the JSON MPD Mirage writes from it, and the time pugixml and Mirage's own JSON reader and MPD reader take on them; no browser, no other parser",
+  "draft": {
+    "repository": "https://github.com/Dash-Industry-Forum/dash-json-schema",
+    "tag": "v0.9-cr",
+    "commit": "3ea53adae4aa9296c534aed53122bb05b5f1605e"
+  },
+  "mirage_commit": "b362cfd5a7580e4e71d6d704bc0efef0f9bf06b5",
+  "vectors": 415,
+  "well_formed_and_measured": 412,
+  "rule": {
+    "batch_seconds": 5e-05,
+    "warmup": 3,
+    "min_batches": 30,
+    "min_seconds": 0.1
+  },
+  "statistics": "per vector and operation, the minimum and the median over the counted batches of a batch's time per repetition; of_minima and of_medians say which of the two a sum or a ratio is made of; min, q1, median, q3 and max are over the vectors, the quartiles by linear interpolation between the closest ranks",
+  "operations": {
+    "xml_tree": "pugixml reads the XML text into its tree",
+    "json_tree": "json::parse reads the compact JSON text into its tree",
+    "xml_model": "dash::parse_mpd on the XML text",
+    "json_model_convention": "dashjson::to_xml on the compact JSON text by the naming convention, then dash::parse_mpd",
+    "json_model_table": "dashjson::to_xml on the compact JSON text by the table of the MPD schema, then dash::parse_mpd",
+    "xml_to_json": "dashjson::to_json on the XML text, compact"
+  },
+  "size_classes": {
+    "under_4KiB": "XML of 0 to 4095 bytes",
+    "4KiB_to_64KiB": "XML of 4096 to 65535 bytes",
+    "64KiB_to_1MiB": "XML of 65536 to 1048575 bytes",
+    "1MiB_and_over": "XML of 1048576 bytes and more"
+  },
+  "model_check": {
+    "reference": "eval/json-mpd/vectors-2026-12-22-954f311/vectors.tsv",
+    "vectors_whose_model_differs": 9,
+    "differences_other_than_alignment_fields": 0
+  },
+  "all": {
+    "vectors": 412,
+    "bytes_total": {
+      "xml": 9396277,
+      "json_indented": 15707342,
+      "json_compact": 7500329,
+      "xml_gzip": 680537,
+      "json_indented_gzip": 775482,
+      "json_compact_gzip": 589574
+    },
+    "bytes_ratio_of_totals": {
+      "json_indented/xml": 1.6717,
+      "json_compact/xml": 0.7982,
+      "json_indented_gzip/xml_gzip": 1.1395,
+      "json_compact_gzip/xml_gzip": 0.8663
+    },
+    "bytes_ratio_per_vector": {
+      "json_indented/xml": {
+        "min": 0.8698,
+        "q1": 1.3904,
+        "median": 1.5261,
+        "q3": 1.6296,
+        "max": 2.7549
+      },
+      "json_compact/xml": {
+        "min": 0.5363,
+        "q1": 0.7764,
+        "median": 0.8361,
+        "q3": 0.8705,
+        "max": 0.9425
+      },
+      "json_indented_gzip/xml_gzip": {
+        "min": 0.6287,
+        "q1": 0.9561,
+        "median": 0.9875,
+        "q3": 1.0196,
+        "max": 1.561
+      },
+      "json_compact_gzip/xml_gzip": {
+        "min": 0.5032,
+        "q1": 0.8142,
+        "median": 0.8535,
+        "q3": 0.8706,
+        "max": 0.9565
+      }
+    },
+    "time_ns_sum_over_vectors": {
+      "xml_tree": {
+        "of_minima": 4717152.6,
+        "of_medians": 4781251.2
+      },
+      "json_tree": {
+        "of_minima": 16336538.3,
+        "of_medians": 16691312.7
+      },
+      "xml_model": {
+        "of_minima": 340271686.4,
+        "of_medians": 346471738.8
+      },
+      "json_model_convention": {
+        "of_minima": 403327550.2,
+        "of_medians": 410732466.2
+      },
+      "json_model_table": {
+        "of_minima": 405485467.1,
+        "of_medians": 411572241.5
+      },
+      "xml_to_json": {
+        "of_minima": 199292651.2,
+        "of_medians": 203051658.7
+      }
+    },
+    "time_ratio_of_sums": {
+      "json_tree/xml_tree": {
+        "of_minima": 3.4632,
+        "of_medians": 3.491
+      },
+      "json_model_convention/xml_model": {
+        "of_minima": 1.1853,
+        "of_medians": 1.1855
+      },
+      "json_model_table/xml_model": {
+        "of_minima": 1.1917,
+        "of_medians": 1.1879
+      }
+    },
+    "time_ratio_per_vector": {
+      "json_tree/xml_tree": {
+        "of_minima": {
+          "min": 2.8321,
+          "q1": 3.6517,
+          "median": 3.7516,
+          "q3": 3.8982,
+          "max": 4.6276
+        },
+        "of_medians": {
+          "min": 2.8347,
+          "q1": 3.6309,
+          "median": 3.7363,
+          "q3": 3.8785,
+          "max": 4.475
+        }
+      },
+      "json_model_convention/xml_model": {
+        "of_minima": {
+          "min": 0.9812,
+          "q1": 1.0761,
+          "median": 1.4322,
+          "q3": 2.3646,
+          "max": 9.6624
+        },
+        "of_medians": {
+          "min": 0.9743,
+          "q1": 1.0749,
+          "median": 1.4173,
+          "q3": 2.3343,
+          "max": 9.6646
+        }
+      },
+      "json_model_table/xml_model": {
+        "of_minima": {
+          "min": 0.971,
+          "q1": 1.0744,
+          "median": 1.4579,
+          "q3": 2.4254,
+          "max": 10.0824
+        },
+        "of_medians": {
+          "min": 0.9391,
+          "q1": 1.0739,
+          "median": 1.4259,
+          "q3": 2.3971,
+          "max": 9.6777
+        }
+      }
+    },
+    "median_over_min_per_vector": {
+      "xml_tree": {
+        "min": 1.0067,
+        "q1": 1.0137,
+        "median": 1.0208,
+        "q3": 1.0368,
+        "max": 1.1186
+      },
+      "json_tree": {
+        "min": 1.0054,
+        "q1": 1.0096,
+        "median": 1.0135,
+        "q3": 1.0322,
+        "max": 1.1022
+      },
+      "xml_model": {
+        "min": 1.0032,
+        "q1": 1.0114,
+        "median": 1.0181,
+        "q3": 1.0407,
+        "max": 1.1917
+      },
+      "json_model_convention": {
+        "min": 1.0024,
+        "q1": 1.0078,
+        "median": 1.0116,
+        "q3": 1.0311,
+        "max": 1.1491
+      },
+      "json_model_table": {
+        "min": 1.0034,
+        "q1": 1.0072,
+        "median": 1.0119,
+        "q3": 1.0335,
+        "max": 1.0972
+      },
+      "xml_to_json": {
+        "min": 1.0038,
+        "q1": 1.0112,
+        "median": 1.0148,
+        "q3": 1.0356,
+        "max": 1.1755
+      }
+    },
+    "repetitions_counted": {
+      "xml_tree": {
+        "fewest": 30,
+        "most": 466688,
+        "total": 29865832
+      },
+      "json_tree": {
+        "fewest": 30,
+        "most": 147456,
+        "total": 8069082
+      },
+      "xml_model": {
+        "fewest": 30,
+        "most": 142336,
+        "total": 2040706
+      },
+      "json_model_convention": {
+        "fewest": 30,
+        "most": 26768,
+        "total": 790919
+      },
+      "json_model_table": {
+        "fewest": 30,
+        "most": 27072,
+        "total": 771256
+      },
+      "xml_to_json": {
+        "fewest": 30,
+        "most": 18880,
+        "total": 767685
+      }
+    }
+  },
+  "by_size_class": {
+    "under_4KiB": {
+      "vectors": 274,
+      "bytes_total": {
+        "xml": 673046,
+        "json_indented": 994307,
+        "json_compact": 543274,
+        "xml_gzip": 229469,
+        "json_indented_gzip": 221915,
+        "json_compact_gzip": 191134
+      },
+      "bytes_ratio_of_totals": {
+        "json_indented/xml": 1.4773,
+        "json_compact/xml": 0.8072,
+        "json_indented_gzip/xml_gzip": 0.9671,
+        "json_compact_gzip/xml_gzip": 0.8329
+      },
+      "bytes_ratio_per_vector": {
+        "json_indented/xml": {
+          "min": 0.8698,
+          "q1": 1.3591,
+          "median": 1.4921,
+          "q3": 1.5519,
+          "max": 1.7612
+        },
+        "json_compact/xml": {
+          "min": 0.5363,
+          "q1": 0.7639,
+          "median": 0.822,
+          "q3": 0.8465,
+          "max": 0.9425
+        },
+        "json_indented_gzip/xml_gzip": {
+          "min": 0.6287,
+          "q1": 0.947,
+          "median": 0.9845,
+          "q3": 1.0021,
+          "max": 1.1175
+        },
+        "json_compact_gzip/xml_gzip": {
+          "min": 0.5032,
+          "q1": 0.8099,
+          "median": 0.8509,
+          "q3": 0.8663,
+          "max": 0.94
+        }
+      },
+      "time_ns_sum_over_vectors": {
+        "xml_tree": {
+          "of_minima": 304149.0,
+          "of_medians": 312847.6
+        },
+        "json_tree": {
+          "of_minima": 1146772.3,
+          "of_medians": 1173570.1
+        },
+        "xml_model": {
+          "of_minima": 49138799.2,
+          "of_medians": 50424953.0
+        },
+        "json_model_convention": {
+          "of_minima": 53263875.2,
+          "of_medians": 54479011.2
+        },
+        "json_model_table": {
+          "of_minima": 53230556.1,
+          "of_medians": 54421943.5
+        },
+        "xml_to_json": {
+          "of_minima": 12282696.2,
+          "of_medians": 12604012.2
+        }
+      },
+      "time_ratio_of_sums": {
+        "json_tree/xml_tree": {
+          "of_minima": 3.7704,
+          "of_medians": 3.7513
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": 1.0839,
+          "of_medians": 1.0804
+        },
+        "json_model_table/xml_model": {
+          "of_minima": 1.0833,
+          "of_medians": 1.0793
+        }
+      },
+      "time_ratio_per_vector": {
+        "json_tree/xml_tree": {
+          "of_minima": {
+            "min": 2.8321,
+            "q1": 3.6671,
+            "median": 3.7634,
+            "q3": 3.9073,
+            "max": 4.6276
+          },
+          "of_medians": {
+            "min": 2.8347,
+            "q1": 3.652,
+            "median": 3.7463,
+            "q3": 3.8932,
+            "max": 4.475
+          }
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": {
+            "min": 0.9812,
+            "q1": 1.0922,
+            "median": 1.5425,
+            "q3": 2.5899,
+            "max": 9.6624
+          },
+          "of_medians": {
+            "min": 0.9743,
+            "q1": 1.0779,
+            "median": 1.5423,
+            "q3": 2.5751,
+            "max": 9.6646
+          }
+        },
+        "json_model_table/xml_model": {
+          "of_minima": {
+            "min": 0.971,
+            "q1": 1.0914,
+            "median": 1.5821,
+            "q3": 2.6519,
+            "max": 10.0824
+          },
+          "of_medians": {
+            "min": 0.9391,
+            "q1": 1.0843,
+            "median": 1.5592,
+            "q3": 2.6607,
+            "max": 9.6777
+          }
+        }
+      },
+      "median_over_min_per_vector": {
+        "xml_tree": {
+          "min": 1.0072,
+          "q1": 1.0145,
+          "median": 1.0233,
+          "q3": 1.0422,
+          "max": 1.0972
+        },
+        "json_tree": {
+          "min": 1.0064,
+          "q1": 1.0101,
+          "median": 1.0148,
+          "q3": 1.0401,
+          "max": 1.1022
+        },
+        "xml_model": {
+          "min": 1.006,
+          "q1": 1.0132,
+          "median": 1.0208,
+          "q3": 1.044,
+          "max": 1.1917
+        },
+        "json_model_convention": {
+          "min": 1.0039,
+          "q1": 1.0087,
+          "median": 1.0132,
+          "q3": 1.0355,
+          "max": 1.1491
+        },
+        "json_model_table": {
+          "min": 1.0045,
+          "q1": 1.0081,
+          "median": 1.0136,
+          "q3": 1.0386,
+          "max": 1.0972
+        },
+        "xml_to_json": {
+          "min": 1.0084,
+          "q1": 1.0127,
+          "median": 1.0173,
+          "q3": 1.0401,
+          "max": 1.1755
+        }
+      },
+      "repetitions_counted": {
+        "xml_tree": {
+          "fewest": 47072,
+          "most": 466688,
+          "total": 26350952
+        },
+        "json_tree": {
+          "fewest": 12560,
+          "most": 147456,
+          "total": 7124280
+        },
+        "xml_model": {
+          "fewest": 32,
+          "most": 142336,
+          "total": 1926524
+        },
+        "json_model_convention": {
+          "fewest": 32,
+          "most": 26768,
+          "total": 734183
+        },
+        "json_model_table": {
+          "fewest": 32,
+          "most": 27072,
+          "total": 715876
+        },
+        "xml_to_json": {
+          "fewest": 1145,
+          "most": 18880,
+          "total": 681089
+        }
+      }
+    },
+    "4KiB_to_64KiB": {
+      "vectors": 130,
+      "bytes_total": {
+        "xml": 1678648,
+        "json_indented": 2777781,
+        "json_compact": 1437720,
+        "xml_gzip": 217393,
+        "json_indented_gzip": 223536,
+        "json_compact_gzip": 187622
+      },
+      "bytes_ratio_of_totals": {
+        "json_indented/xml": 1.6548,
+        "json_compact/xml": 0.8565,
+        "json_indented_gzip/xml_gzip": 1.0283,
+        "json_compact_gzip/xml_gzip": 0.8631
+      },
+      "bytes_ratio_per_vector": {
+        "json_indented/xml": {
+          "min": 1.0093,
+          "q1": 1.4993,
+          "median": 1.6442,
+          "q3": 1.6733,
+          "max": 2.7549
+        },
+        "json_compact/xml": {
+          "min": 0.556,
+          "q1": 0.8584,
+          "median": 0.8781,
+          "q3": 0.9056,
+          "max": 0.9303
+        },
+        "json_indented_gzip/xml_gzip": {
+          "min": 0.8361,
+          "q1": 0.9709,
+          "median": 1.0186,
+          "q3": 1.0563,
+          "max": 1.3053
+        },
+        "json_compact_gzip/xml_gzip": {
+          "min": 0.6975,
+          "q1": 0.8194,
+          "median": 0.8594,
+          "q3": 0.8963,
+          "max": 0.9565
+        }
+      },
+      "time_ns_sum_over_vectors": {
+        "xml_tree": {
+          "of_minima": 738629.6,
+          "of_medians": 758571.1
+        },
+        "json_tree": {
+          "of_minima": 2739976.0,
+          "of_medians": 2792492.6
+        },
+        "xml_model": {
+          "of_minima": 111098430.2,
+          "of_medians": 113434078.8
+        },
+        "json_model_convention": {
+          "of_minima": 122083633.0,
+          "of_medians": 124258267.5
+        },
+        "json_model_table": {
+          "of_minima": 122138284.0,
+          "of_medians": 124236151.5
+        },
+        "xml_to_json": {
+          "of_minima": 30967829.0,
+          "of_medians": 31549979.5
+        }
+      },
+      "time_ratio_of_sums": {
+        "json_tree/xml_tree": {
+          "of_minima": 3.7095,
+          "of_medians": 3.6813
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": 1.0989,
+          "of_medians": 1.0954
+        },
+        "json_model_table/xml_model": {
+          "of_minima": 1.0994,
+          "of_medians": 1.0952
+        }
+      },
+      "time_ratio_per_vector": {
+        "json_tree/xml_tree": {
+          "of_minima": {
+            "min": 3.1473,
+            "q1": 3.6336,
+            "median": 3.7484,
+            "q3": 3.8928,
+            "max": 4.2417
+          },
+          "of_medians": {
+            "min": 3.1385,
+            "q1": 3.6095,
+            "median": 3.7338,
+            "q3": 3.8756,
+            "max": 4.1668
+          }
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": {
+            "min": 1.003,
+            "q1": 1.0706,
+            "median": 1.1078,
+            "q3": 1.6229,
+            "max": 3.3365
+          },
+          "of_medians": {
+            "min": 1.0044,
+            "q1": 1.0712,
+            "median": 1.1069,
+            "q3": 1.611,
+            "max": 3.4639
+          }
+        },
+        "json_model_table/xml_model": {
+          "of_minima": {
+            "min": 0.9987,
+            "q1": 1.0677,
+            "median": 1.1115,
+            "q3": 1.6474,
+            "max": 3.4039
+          },
+          "of_medians": {
+            "min": 0.9992,
+            "q1": 1.0673,
+            "median": 1.1071,
+            "q3": 1.635,
+            "max": 3.483
+          }
+        }
+      },
+      "median_over_min_per_vector": {
+        "xml_tree": {
+          "min": 1.0067,
+          "q1": 1.0123,
+          "median": 1.0178,
+          "q3": 1.033,
+          "max": 1.1186
+        },
+        "json_tree": {
+          "min": 1.0063,
+          "q1": 1.0085,
+          "median": 1.0111,
+          "q3": 1.027,
+          "max": 1.0922
+        },
+        "xml_model": {
+          "min": 1.0032,
+          "q1": 1.0095,
+          "median": 1.0142,
+          "q3": 1.037,
+          "max": 1.0833
+        },
+        "json_model_convention": {
+          "min": 1.0026,
+          "q1": 1.0065,
+          "median": 1.0091,
+          "q3": 1.0263,
+          "max": 1.0777
+        },
+        "json_model_table": {
+          "min": 1.0034,
+          "q1": 1.0063,
+          "median": 1.0089,
+          "q3": 1.0288,
+          "max": 1.0688
+        },
+        "xml_to_json": {
+          "min": 1.0038,
+          "q1": 1.0075,
+          "median": 1.0103,
+          "q3": 1.031,
+          "max": 1.0991
+        }
+      },
+      "repetitions_counted": {
+        "xml_tree": {
+          "fewest": 2776,
+          "most": 56800,
+          "total": 3498516
+        },
+        "json_tree": {
+          "fewest": 831,
+          "most": 16264,
+          "total": 939716
+        },
+        "xml_model": {
+          "fewest": 30,
+          "most": 5604,
+          "total": 113265
+        },
+        "json_model_convention": {
+          "fewest": 30,
+          "most": 1858,
+          "total": 56183
+        },
+        "json_model_table": {
+          "fewest": 30,
+          "most": 1769,
+          "total": 54835
+        },
+        "xml_to_json": {
+          "fewest": 69,
+          "most": 1751,
+          "total": 86137
+        }
+      }
+    },
+    "64KiB_to_1MiB": {
+      "vectors": 7,
+      "bytes_total": {
+        "xml": 737021,
+        "json_indented": 1069352,
+        "json_compact": 551770,
+        "xml_gzip": 35614,
+        "json_indented_gzip": 48878,
+        "json_compact_gzip": 29316
+      },
+      "bytes_ratio_of_totals": {
+        "json_indented/xml": 1.4509,
+        "json_compact/xml": 0.7486,
+        "json_indented_gzip/xml_gzip": 1.3724,
+        "json_compact_gzip/xml_gzip": 0.8232
+      },
+      "bytes_ratio_per_vector": {
+        "json_indented/xml": {
+          "min": 1.2972,
+          "q1": 1.4623,
+          "median": 1.5414,
+          "q3": 1.5454,
+          "max": 1.5563
+        },
+        "json_compact/xml": {
+          "min": 0.6427,
+          "q1": 0.6666,
+          "median": 0.6939,
+          "q3": 0.7287,
+          "max": 0.8956
+        },
+        "json_indented_gzip/xml_gzip": {
+          "min": 1.039,
+          "q1": 1.4803,
+          "median": 1.5355,
+          "q3": 1.5484,
+          "max": 1.561
+        },
+        "json_compact_gzip/xml_gzip": {
+          "min": 0.6926,
+          "q1": 0.8126,
+          "median": 0.8486,
+          "q3": 0.8534,
+          "max": 0.8885
+        }
+      },
+      "time_ns_sum_over_vectors": {
+        "xml_tree": {
+          "of_minima": 306916.0,
+          "of_medians": 311103.5
+        },
+        "json_tree": {
+          "of_minima": 989582.0,
+          "of_medians": 1013021.0
+        },
+        "xml_model": {
+          "of_minima": 6861623.0,
+          "of_medians": 6982561.0
+        },
+        "json_model_convention": {
+          "of_minima": 10928167.0,
+          "of_medians": 11066771.0
+        },
+        "json_model_table": {
+          "of_minima": 11138627.0,
+          "of_medians": 11208896.5
+        },
+        "xml_to_json": {
+          "of_minima": 11766959.0,
+          "of_medians": 11850729.0
+        }
+      },
+      "time_ratio_of_sums": {
+        "json_tree/xml_tree": {
+          "of_minima": 3.2243,
+          "of_medians": 3.2562
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": 1.5927,
+          "of_medians": 1.5849
+        },
+        "json_model_table/xml_model": {
+          "of_minima": 1.6233,
+          "of_medians": 1.6053
+        }
+      },
+      "time_ratio_per_vector": {
+        "json_tree/xml_tree": {
+          "of_minima": {
+            "min": 2.9453,
+            "q1": 3.1197,
+            "median": 3.2486,
+            "q3": 3.3063,
+            "max": 3.4071
+          },
+          "of_medians": {
+            "min": 3.1321,
+            "q1": 3.1934,
+            "median": 3.2317,
+            "q3": 3.2742,
+            "max": 3.4006
+          }
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": {
+            "min": 1.3988,
+            "q1": 1.6201,
+            "median": 1.6864,
+            "q3": 1.7248,
+            "max": 1.9043
+          },
+          "of_medians": {
+            "min": 1.3596,
+            "q1": 1.6752,
+            "median": 1.6881,
+            "q3": 1.7237,
+            "max": 1.8963
+          }
+        },
+        "json_model_table/xml_model": {
+          "of_minima": {
+            "min": 1.3953,
+            "q1": 1.7053,
+            "median": 1.7202,
+            "q3": 1.7611,
+            "max": 1.9446
+          },
+          "of_medians": {
+            "min": 1.3578,
+            "q1": 1.7059,
+            "median": 1.7225,
+            "q3": 1.7602,
+            "max": 1.9361
+          }
+        }
+      },
+      "median_over_min_per_vector": {
+        "xml_tree": {
+          "min": 1.0113,
+          "q1": 1.0122,
+          "median": 1.0148,
+          "q3": 1.0156,
+          "max": 1.0159
+        },
+        "json_tree": {
+          "min": 1.0054,
+          "q1": 1.0068,
+          "median": 1.0076,
+          "q3": 1.0397,
+          "max": 1.0792
+        },
+        "xml_model": {
+          "min": 1.0039,
+          "q1": 1.0044,
+          "median": 1.0055,
+          "q3": 1.0082,
+          "max": 1.0364
+        },
+        "json_model_convention": {
+          "min": 1.0024,
+          "q1": 1.0053,
+          "median": 1.0058,
+          "q3": 1.0094,
+          "max": 1.0704
+        },
+        "json_model_table": {
+          "min": 1.0034,
+          "q1": 1.0049,
+          "median": 1.0052,
+          "q3": 1.0064,
+          "max": 1.0085
+        },
+        "xml_to_json": {
+          "min": 1.0051,
+          "q1": 1.0061,
+          "median": 1.0073,
+          "q3": 1.0081,
+          "max": 1.0091
+        }
+      },
+      "repetitions_counted": {
+        "xml_tree": {
+          "fewest": 1440,
+          "most": 2726,
+          "total": 16334
+        },
+        "json_tree": {
+          "fewest": 424,
+          "most": 842,
+          "total": 5056
+        },
+        "xml_model": {
+          "fewest": 37,
+          "most": 147,
+          "total": 887
+        },
+        "json_model_convention": {
+          "fewest": 30,
+          "most": 88,
+          "total": 523
+        },
+        "json_model_table": {
+          "fewest": 30,
+          "most": 87,
+          "total": 515
+        },
+        "xml_to_json": {
+          "fewest": 41,
+          "most": 71,
+          "total": 429
+        }
+      }
+    },
+    "1MiB_and_over": {
+      "vectors": 1,
+      "bytes_total": {
+        "xml": 6307562,
+        "json_indented": 10865902,
+        "json_compact": 4967565,
+        "xml_gzip": 198061,
+        "json_indented_gzip": 281153,
+        "json_compact_gzip": 181502
+      },
+      "bytes_ratio_of_totals": {
+        "json_indented/xml": 1.7227,
+        "json_compact/xml": 0.7876,
+        "json_indented_gzip/xml_gzip": 1.4195,
+        "json_compact_gzip/xml_gzip": 0.9164
+      },
+      "bytes_ratio_per_vector": {
+        "json_indented/xml": {
+          "min": 1.7227,
+          "q1": 1.7227,
+          "median": 1.7227,
+          "q3": 1.7227,
+          "max": 1.7227
+        },
+        "json_compact/xml": {
+          "min": 0.7876,
+          "q1": 0.7876,
+          "median": 0.7876,
+          "q3": 0.7876,
+          "max": 0.7876
+        },
+        "json_indented_gzip/xml_gzip": {
+          "min": 1.4195,
+          "q1": 1.4195,
+          "median": 1.4195,
+          "q3": 1.4195,
+          "max": 1.4195
+        },
+        "json_compact_gzip/xml_gzip": {
+          "min": 0.9164,
+          "q1": 0.9164,
+          "median": 0.9164,
+          "q3": 0.9164,
+          "max": 0.9164
+        }
+      },
+      "time_ns_sum_over_vectors": {
+        "xml_tree": {
+          "of_minima": 3367458.0,
+          "of_medians": 3398729.0
+        },
+        "json_tree": {
+          "of_minima": 11460208.0,
+          "of_medians": 11712229.0
+        },
+        "xml_model": {
+          "of_minima": 173172834.0,
+          "of_medians": 175630146.0
+        },
+        "json_model_convention": {
+          "of_minima": 217051875.0,
+          "of_medians": 220928416.5
+        },
+        "json_model_table": {
+          "of_minima": 218978000.0,
+          "of_medians": 221705250.0
+        },
+        "xml_to_json": {
+          "of_minima": 144275167.0,
+          "of_medians": 147046938.0
+        }
+      },
+      "time_ratio_of_sums": {
+        "json_tree/xml_tree": {
+          "of_minima": 3.4032,
+          "of_medians": 3.4461
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": 1.2534,
+          "of_medians": 1.2579
+        },
+        "json_model_table/xml_model": {
+          "of_minima": 1.2645,
+          "of_medians": 1.2623
+        }
+      },
+      "time_ratio_per_vector": {
+        "json_tree/xml_tree": {
+          "of_minima": {
+            "min": 3.4032,
+            "q1": 3.4032,
+            "median": 3.4032,
+            "q3": 3.4032,
+            "max": 3.4032
+          },
+          "of_medians": {
+            "min": 3.4461,
+            "q1": 3.4461,
+            "median": 3.4461,
+            "q3": 3.4461,
+            "max": 3.4461
+          }
+        },
+        "json_model_convention/xml_model": {
+          "of_minima": {
+            "min": 1.2534,
+            "q1": 1.2534,
+            "median": 1.2534,
+            "q3": 1.2534,
+            "max": 1.2534
+          },
+          "of_medians": {
+            "min": 1.2579,
+            "q1": 1.2579,
+            "median": 1.2579,
+            "q3": 1.2579,
+            "max": 1.2579
+          }
+        },
+        "json_model_table/xml_model": {
+          "of_minima": {
+            "min": 1.2645,
+            "q1": 1.2645,
+            "median": 1.2645,
+            "q3": 1.2645,
+            "max": 1.2645
+          },
+          "of_medians": {
+            "min": 1.2623,
+            "q1": 1.2623,
+            "median": 1.2623,
+            "q3": 1.2623,
+            "max": 1.2623
+          }
+        }
+      },
+      "median_over_min_per_vector": {
+        "xml_tree": {
+          "min": 1.0093,
+          "q1": 1.0093,
+          "median": 1.0093,
+          "q3": 1.0093,
+          "max": 1.0093
+        },
+        "json_tree": {
+          "min": 1.022,
+          "q1": 1.022,
+          "median": 1.022,
+          "q3": 1.022,
+          "max": 1.022
+        },
+        "xml_model": {
+          "min": 1.0142,
+          "q1": 1.0142,
+          "median": 1.0142,
+          "q3": 1.0142,
+          "max": 1.0142
+        },
+        "json_model_convention": {
+          "min": 1.0179,
+          "q1": 1.0179,
+          "median": 1.0179,
+          "q3": 1.0179,
+          "max": 1.0179
+        },
+        "json_model_table": {
+          "min": 1.0125,
+          "q1": 1.0125,
+          "median": 1.0125,
+          "q3": 1.0125,
+          "max": 1.0125
+        },
+        "xml_to_json": {
+          "min": 1.0192,
+          "q1": 1.0192,
+          "median": 1.0192,
+          "q3": 1.0192,
+          "max": 1.0192
+        }
+      },
+      "repetitions_counted": {
+        "xml_tree": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        },
+        "json_tree": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        },
+        "xml_model": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        },
+        "json_model_convention": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        },
+        "json_model_table": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        },
+        "xml_to_json": {
+          "fewest": 30,
+          "most": 30,
+          "total": 30
+        }
+      }
+    }
+  }
+}

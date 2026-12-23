@@ -1,0 +1,113 @@
+# The sizes and the parse times of the XML and the JSON form of the draft's test vectors: the environment
+
+date (UTC): 2026-12-21T17:53:55Z
+date (local): 2026-12-22 01:53:55 +0800
+command: python3 -I eval/json-mpd/run_parse.py --harness build/macos-headless/mpd_parse_bench --clone <clone> --out eval/json-mpd/parse-2026-12-22-b362cfd --kind pilot --machine "NOT a quiet machine. Other background work of the same project was running on it this night, in other sessions; the operator of this run does not know what that work was doing at each moment. The session that made this run ran nothing else of its own during the timed pass. Whatever else was open on the machine is not known to the operator and is not listed."
+
+## What this run is
+
+kind: pilot
+A pilot: a run that tries the method of DECISIONS.md P-107. Its numbers are not the result of the measurement.
+what else was running, as the operator states it: NOT a quiet machine. Other background work of the same project was running on it this night, in other sessions; the operator of this run does not know what that work was doing at each moment. The session that made this run ran nothing else of its own during the timed pass. Whatever else was open on the machine is not known to the operator and is not listed.
+The script lists no other program. During the timed pass it started nothing but the harness; before it, it ran xmllint, the harness without timing and gzip, and waited for each to end.
+What is measured: one machine, one process, one thread; pugixml for the XML and Mirage's own reader for the JSON, which was written to be correct and not to be fast. Not measured: a browser's JSON.parse or DOMParser, or any other parser.
+
+## Mirage
+
+commit: b362cfd5a7580e4e71d6d704bc0efef0f9bf06b5
+working tree: clean
+harness: <repo>/build/macos-headless/mpd_parse_bench
+harness SHA-256: a08d4a1bee64fa2c64a0cbb28dc95d487379d0393d11b6497aa70f3045cbfeb2
+build: CMAKE_BUILD_TYPE:STRING=Release
+build: CMAKE_CXX_FLAGS:STRING=
+build: CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+build: CMAKE_OSX_DEPLOYMENT_TARGET:STRING=
+build: MIRAGE_HEADLESS:BOOL=ON
+compiled, tests/mpd_parse_bench.cpp: FLAGS = -O3 -DNDEBUG -std=gnu++20 -arch arm64
+compiled, src/JsonRead.cpp, as every source of src/ in the harness: FLAGS = -O3 -DNDEBUG -std=gnu++20 -arch arm64
+compiled, pugixml: FLAGS = -O3 -DNDEBUG -std=gnu++20 -arch arm64 -fPIC
+
+$ /usr/bin/c++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+$ <repo>/build/macos-headless/mpd_parse_bench --describe
+pugixml: PUGIXML_VERSION 1140
+clock: std::chrono::steady_clock, period 1/1000000000 s, is_steady true
+clock: the smallest step between two readings, of 100000 pairs: 41 ns
+compiled by: Apple LLVM 21.0.0 (clang-2100.1.1.101)
+compiled with optimisation: yes (__OPTIMIZE__)
+assertions: off (NDEBUG)
+the rule's defaults: --batch-seconds 5e-05 --warmup 3 --min-batches 30 --min-seconds 0.1; at most 1048576 repetitions in a batch and 100000 batches
+
+## The measurement
+
+the harness, with timing: <repo>/build/macos-headless/mpd_parse_bench --root <clone>/test-vectors --list <work>/list.txt --now 1797897600 --batch-seconds 5e-05 --warmup 3 --min-batches 30 --min-seconds 0.1
+what it said:
+  mpd_parse_bench: quality-of-service class user-interactive asked for the thread, status 0
+  mpd_parse_bench: the rule: a batch of at least 5e-05 s, 3 batches of warm-up, at least 30 batches and 0.1 s counted
+the clock a dynamic MPD's segments are listed at (--now): 1797897600, 2026-12-22T00:00:00Z, fixed
+operations, in the order they are timed for each vector: xml_tree, json_tree, xml_model, json_model_convention, json_model_table, xml_to_json
+vectors, in the order they are timed: that of vectors.tsv
+timed pass: from 2026-12-21T17:49:04Z to 2026-12-21T17:53:55Z (UTC), 290.3 s
+compressed sizes: the system's gzip, gzip -n -c <file>, its default level, on the XML as fetched and on the two JSON texts the harness wrote
+
+## The machine
+
+hw.model: Mac15,7
+machdep.cpu.brand_string: Apple M3 Pro
+hw.physicalcpu: 12
+hw.logicalcpu: 12
+hw.perflevel0.name: Performance
+hw.perflevel0.physicalcpu: 6
+hw.perflevel1.name: Efficiency
+hw.perflevel1.physicalcpu: 6
+hw.memsize: 38654705664
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ uname -m
+arm64
+
+before the timed pass:
+  load averages (1, 5, 15 min): 7.35 6.70 7.46
+  power source: Now drawing from 'Battery Power'
+  battery: 17%, discharging
+  pmset -g, lowpowermode: 0
+  pmset -g therm: Note: No thermal warning level has been recorded; Note: No performance warning level has been recorded; Note: No CPU power status has been recorded
+after the timed pass:
+  load averages (1, 5, 15 min): 4.53 5.32 6.61
+  power source: Now drawing from 'Battery Power'
+  battery: 16%, discharging
+  pmset -g, lowpowermode: 0
+  pmset -g therm: Note: No thermal warning level has been recorded; Note: No performance warning level has been recorded; Note: No CPU power status has been recorded
+
+## The vectors
+
+repository: https://github.com/Dash-Industry-Forum/dash-json-schema
+tag: v0.9-cr
+commit: 3ea53adae4aa9296c534aed53122bb05b5f1605e
+clone: an existing clone, given with --clone; nothing was fetched
+verified: HEAD and the tag are that commit; git status reports nothing under test-vectors/ and schemas/
+.mpd files under test-vectors/: 415, each with the SHA-256, the size and the well-formedness that eval/json-mpd/vectors-2026-12-22-954f311/vectors.tsv gives it
+well-formed, and measured: 412
+
+## Tools
+
+$ xmllint --version
+xmllint: using libxml version 20913
+   compiled with: Threads Tree Output Push Reader Patterns Writer SAXv1 FTP HTTP DTDValid HTML Legacy C14N Catalog XPath XPointer XInclude ICU ISO8859X Unicode Regexps Automata Schemas Schematron Modules Debug Zlib
+
+$ gzip --version
+Apple gzip 479
+
+/usr/bin/xmllint
+/usr/bin/gzip
+python: 3.14.7
+$ git --version
+git version 2.50.1 (Apple Git-155)

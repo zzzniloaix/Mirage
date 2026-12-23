@@ -1006,7 +1006,7 @@ Demuxer::~Demuxer()
     close();
 }
 
-bool Demuxer::open(const std::string& url_or_path, const std::string& master)
+bool Demuxer::open(const std::string& url_or_path, const std::string& master, const Unrecognised& unrecognised)
 {
     // abort_io_ is not reset here: abort_io() may be called (from another
     // thread) before open() starts, and a Demuxer is opened only once.
@@ -1051,14 +1051,16 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
         return opts;
     };
     // One avformat_open_input attempt; on failure it frees the context and
-    // nulls fmt_ctx_.
-    auto try_open = [&](const std::string& url, const AVInputFormat* fmt) {
+    // nulls fmt_ctx_. `whitelist`: the context's protocol_whitelist, where
+    // one is given (ffopen::ManifestInput).
+    auto try_open = [&](const std::string& url, const AVInputFormat* fmt, const std::string& whitelist = {}) {
         fmt_ctx_ = avformat_alloc_context();
         if (!fmt_ctx_) return AVERROR(ENOMEM);
         fmt_ctx_->interrupt_callback.callback = interrupt_cb;
         fmt_ctx_->interrupt_callback.opaque   = this;
         NetworkLogger::hook_format_context(fmt_ctx_, NetInitiator::Playback);
         AVDictionary* opts = make_opts();
+        if (!whitelist.empty()) av_dict_set(&opts, "protocol_whitelist", whitelist.c_str(), 0);
         const int r = dashgate::open_input(&fmt_ctx_, url.c_str(), fmt, &opts);
         av_dict_free(&opts);
         return r;
@@ -1087,6 +1089,19 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
     if (!opened_copy_ && !abort_io_.load())
         ret = try_open(url_or_path, nullptr);
 
+    // FFmpeg read the input and knows no format for it: the caller may hold
+    // its manifest as text FFmpeg does read (a JSON MPD converted to XML),
+    // which is then opened in its place, like `master` as a data: URL.
+    opened_text_ = false;
+    if (ret == AVERROR_INVALIDDATA && unrecognised && !abort_io_.load()) {
+        if (const std::string text = unrecognised(); !text.empty() && !abort_io_.load()) {
+            const ffopen::ManifestInput in = ffopen::manifest_input(text, url_or_path);
+            ret = in.url.empty() ? AVERROR(ENOMEM)
+                                 : try_open(in.url, av_find_input_format(in.format), in.protocol_whitelist);
+            opened_text_ = ret >= 0;
+        }
+    }
+
     if (ret < 0) {
         char errbuf[256];
         av_strerror(ret, errbuf, sizeof(errbuf));
@@ -1096,7 +1111,9 @@ bool Demuxer::open(const std::string& url_or_path, const std::string& master)
     const double open_ms = ms_since(t_open);
     logger::info("Demuxer: avformat_open_input {:.0f} ms ({} streams, {} programs{}) (t={:.3f})",
                  open_ms, fmt_ctx_->nb_streams, fmt_ctx_->nb_programs,
-                 opened_copy_ ? ", deduplicated multivariant playlist" : "", logger::uptime());
+                 opened_copy_ ? ", deduplicated multivariant playlist"
+                 : opened_text_ ? ", manifest text given in place of an input FFmpeg does not read" : "",
+                 logger::uptime());
 
     const auto t_probe = Clock::now();
     ret = dashgate::find_stream_info(fmt_ctx_, nullptr);

@@ -26,23 +26,54 @@ static int interrupt_cb(void* opaque)
     return static_cast<const std::stop_token*>(opaque)->stop_requested() ? 1 : 0;
 }
 
-std::string hls_data_url(const std::string& playlist)
+// "data:<media type>;base64,<text>"; empty if encoding fails.
+static std::string data_url(const std::string& text, std::string_view media_type)
 {
-    const int n = static_cast<int>(playlist.size());
+    const int n = static_cast<int>(text.size());
     std::string b64(static_cast<std::size_t>(AV_BASE64_SIZE(n)), '\0');
     if (!av_base64_encode(b64.data(), static_cast<int>(b64.size()),
-                          reinterpret_cast<const uint8_t*>(playlist.data()), n))
+                          reinterpret_cast<const uint8_t*>(text.data()), n))
         return {};
     b64.resize(std::strlen(b64.c_str()));
-    return "data:application/vnd.apple.mpegurl;base64," + b64;
+    return std::string("data:").append(media_type).append(";base64,").append(b64);
+}
+
+std::string hls_data_url(const std::string& playlist)
+{
+    return data_url(playlist, "application/vnd.apple.mpegurl");
+}
+
+bool is_mpd_text(std::string_view text)
+{
+    if (text.starts_with("\xEF\xBB\xBF")) text.remove_prefix(3);
+    for (const char c : text) {
+        if (c == ' ' || c == '\t' || c == '\n' || c == '\r') continue;
+        return c == '<';
+    }
+    return false;
+}
+
+ManifestInput manifest_input(const std::string& text, const std::string& origin)
+{
+    ManifestInput in;
+    if (!is_mpd_text(text)) {
+        in.url = hls_data_url(text);
+        return in;
+    }
+    in.url    = data_url(text, "application/dash+xml");
+    in.format = "dash";
+    in.protocol_whitelist = origin.starts_with("http://") || origin.starts_with("https://")
+                          ? "http,https,tls,rtp,tcp,udp,crypto,httpproxy,data"
+                          : "file,crypto,data";
+    return in;
 }
 
 int open_input(AVFormatContext** out, const std::string& url, const std::stop_token& st,
                NetInitiator who, const std::string& master)
 {
     *out = nullptr;
-    const std::string data_url = master.empty() ? std::string() : hls_data_url(master);
-    if (!master.empty() && data_url.empty()) return AVERROR(ENOMEM);
+    const ManifestInput in = master.empty() ? ManifestInput{} : manifest_input(master, url);
+    if (!master.empty() && in.url.empty()) return AVERROR(ENOMEM);
     AVFormatContext* ctx = avformat_alloc_context();
     if (!ctx) return AVERROR(ENOMEM);
     ctx->interrupt_callback.callback = interrupt_cb;
@@ -64,10 +95,12 @@ int open_input(AVFormatContext** out, const std::string& url, const std::stop_to
         // is almost never the one read next.
         av_dict_set(&opts, "http_multiple",              "0",   0);
     }
+    if (!in.protocol_whitelist.empty())
+        av_dict_set(&opts, "protocol_whitelist", in.protocol_whitelist.c_str(), 0);
     // On failure avformat_open_input frees ctx and nulls the pointer.
-    const int ret = data_url.empty()
+    const int ret = in.url.empty()
         ? dashgate::open_input(&ctx, url.c_str(), nullptr, &opts)
-        : dashgate::open_input(&ctx, data_url.c_str(), av_find_input_format("hls"), &opts);
+        : dashgate::open_input(&ctx, in.url.c_str(), av_find_input_format(in.format), &opts);
     av_dict_free(&opts);
     if (ret < 0) return ret;
     *out = ctx;

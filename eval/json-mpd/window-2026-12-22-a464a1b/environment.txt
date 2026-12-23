@@ -1,0 +1,36 @@
+The JSON MPD in the player's window: the environment of the run
+
+date: 2026-12-22 03:34:41 UTC
+script: tests/jsonmpd_gui.sh
+repository commit: a464a1b278ade6f2714edc53c2a38378c1b3128c
+working tree, this output directory apart: clean
+build directory: <build> (macos-release)
+system: macOS 26.6.2 (25G83), Apple M3 Pro, 12 cores
+mirage links:
+  /opt/homebrew/opt/ffmpeg-full/lib/libavfilter.11.dylib (compatibility version 11.0.0, current version 11.14.101)
+  /opt/homebrew/opt/ffmpeg-full/lib/libswscale.9.dylib (compatibility version 9.0.0, current version 9.5.101)
+  /opt/homebrew/opt/ffmpeg-full/lib/libavformat.62.dylib (compatibility version 62.0.0, current version 62.12.101)
+  /opt/homebrew/opt/ffmpeg-full/lib/libavcodec.62.dylib (compatibility version 62.0.0, current version 62.28.101)
+  /opt/homebrew/opt/ffmpeg-full/lib/libswresample.6.dylib (compatibility version 6.0.0, current version 6.3.101)
+  /opt/homebrew/opt/ffmpeg-full/lib/libavutil.60.dylib (compatibility version 60.0.0, current version 60.26.101)
+ffmpeg of that prefix (/opt/homebrew/opt/ffmpeg-full/bin/ffmpeg):
+  ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg-full/8.1.1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gnutls --enable-gpl --enable-libaom --enable-libaribb24 --enable-libbluray --enable-libdav1d --enable-libharfbuzz --enable-libjxl --enable-libmp3lame --enable-libopus --enable-libplacebo --enable-librav1e --enable-librist --enable-librubberband --enable-libsnappy --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libtesseract --enable-libtheora --enable-libvidstab --enable-libvmaf --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxml2 --enable-libxvid --enable-lzma --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-libopencore-amrnb --enable-libopencore-amrwb --enable-libopenjpeg --enable-libspeex --enable-libsoxr --enable-libzmq --enable-libzimg --enable-whisper --disable-libjack --disable-indev=jack --enable-videotoolbox --enable-audiotoolbox --enable-neon
+its DASH demuxer:  D   dash            Dynamic Adaptive Streaming over HTTP
+
+the public MPD: https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+  fetched: 2371 bytes, SHA-256 ded44936257656b3d02716d39334af083af956fc636e6f1b0cbfa266b14854b5
+  Content-Type: application/dash+xml
+  ETag: "b3e743843bcadb69db5e17a7a11716dd:1482149752"
+  HTTP/1.1 200 OK
+  Last-Modified: Fri, 05 Feb 2016 16:08:31 GMT
+the BaseURL given to the local copies: https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/
+the XML with that BaseURL (xml_local): 2449 bytes, SHA-256 2065411bec106ff3e29555f785ba0a6736b53c5463cb8e29886c4b6462bb0b10
+the JSON MPD made from it (json_local): 3789 bytes, SHA-256 33705c62281c03f0d0002795032b9e096b8649d0e0ac51af522fefd3ff6c7a25
+  mirage_mpdjson check --compare both of the two: exit status 0 (check.txt)
+seconds of playback each run reports: 20; hard time limit of a run: 120 s
+
+THIS RECORD DEPENDS ON A PUBLIC SERVER AND ON THE NETWORK OF ITS DAY. The MPD and every
+media segment came from the server named above, over the network this machine had at the
+time; neither is under the repository's control. The frames, clocks and times recorded are
+of this one run. None of the MPD's or the media's bytes are in the record.

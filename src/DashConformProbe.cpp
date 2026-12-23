@@ -112,10 +112,21 @@ void DashProbe::check(const std::stop_token& st, const std::string& source, std:
         text = std::move(f.body);
         final_url = std::move(f.final_url);
     }
+    // A JSON MPD is read as the XML it converts to.
+    dashjson::MpdInput input = dashjson::read_mpd_text(text);
+    if (!input.ok()) {
+        std::string why = "the JSON MPD (draft " + std::string(dashjson::kDraftTag) + ") cannot be converted: " + input.error;
+        {
+            std::lock_guard lk(mtx_);
+            result_.input = std::move(input);
+        }
+        return finish(State::Failed, std::move(why));
+    }
     const double now = std::chrono::duration<double>(std::chrono::system_clock::now().time_since_epoch()).count();
     dash::Mpd m = dash::parse_mpd(text, final_url.empty() ? source : final_url, now);
     {
         std::lock_guard lk(mtx_);
+        result_.input = std::move(input);
         result_.mpd = m;
     }
     ++version_;

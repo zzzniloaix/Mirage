@@ -1,0 +1,94 @@
+$ uptime
+11:44  up 53 days,  6:14, 5 users, load averages: 4.06 4.54 5.04
+(exit status 0; 0.0 s)
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+(exit status 0; 0.0 s)
+
+$ git rev-parse HEAD
+24fe6a504b8dd16b823139220d0e2ce0b37402de
+(exit status 0; 0.1 s)
+
+$ git status --porcelain
+(no output)
+(exit status 0; 0.1 s)
+
+$ git diff --stat 3deebb7 HEAD -- src tools tests CMakeLists.txt CMakePresets.json
+ CMakeLists.txt                |   4 +
+ src/DashJsonPlay.cpp          | 155 +++++++++++
+ src/DashJsonPlay.h            |  66 +++++
+ src/Demuxer.cpp               |  25 +-
+ src/Demuxer.h                 |  14 +-
+ src/FfOpen.cpp                |  49 +++-
+ src/FfOpen.h                  |  30 ++-
+ src/ManifestParser.cpp        |  92 ++++++-
+ src/ManifestParser.h          |  37 ++-
+ src/MediaSession.cpp          |  22 +-
+ src/MediaSession.h            |  11 +-
+ src/NetInspector.cpp          |  25 +-
+ src/NetInspector.h            |   1 +
+ src/NetInspectorConform.cpp   |   4 +-
+ src/main.cpp                  |   4 +-
+ tests/gui_run.py              | 228 ++++++++++++++++
+ tests/gui_winid.swift         |  22 ++
+ tests/jsonmpd_gui.sh          | 261 ++++++++++++++++++
+ tests/jsonmpd_gui_record.py   | 270 +++++++++++++++++++
+ tests/test_dash_json_play.cpp | 606 ++++++++++++++++++++++++++++++++++++++++++
+ 20 files changed, 1889 insertions(+), 37 deletions(-)
+(exit status 0; 0.1 s)
+
+$ cmake --build --preset macos-headless
+ninja: no work to do.
+(exit status 0; 0.1 s)
+
+$ cmake --build --preset macos-release
+ninja: no work to do.
+(exit status 0; 0.1 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '~[audio]' > <tmp>/headless_all.out 2> /dev/null
+(no output)
+(exit status 0; 70.8 s)
+
+$ tail -n 3 <tmp>/headless_all.out
+test cases:    846 |    845 passed | 1 skipped
+assertions: 702121 | 702121 passed
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '~[audio]~[dash_json_play]' > <tmp>/headless_before.out 2> /dev/null
+(no output)
+(exit status 0; 70.6 s)
+
+$ tail -n 3 <tmp>/headless_before.out
+test cases:    837 |    836 passed | 1 skipped
+assertions: 698621 | 698621 passed
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-headless/mirage_tests '[dash_json_play]' > <tmp>/headless_new.out 2> /dev/null
+(no output)
+(exit status 0; 0.7 s)
+
+$ tail -n 3 <tmp>/headless_new.out
+===============================================================================
+All tests passed (3513 assertions in 9 test cases)
+(exit status 0; 0.0 s)
+
+$ perl -e 'alarm 900; exec @ARGV' build/macos-release/mirage_tests '~[audio]' > <tmp>/release_all.out 2> /dev/null
+(no output)
+(exit status 0; 71.2 s)
+
+$ tail -n 3 <tmp>/release_all.out
+test cases:    847 |    846 passed | 1 skipped
+assertions: 702272 | 702272 passed
+(exit status 0; 0.0 s)
+
+$ git status --porcelain
+(no output)
+(exit status 0; 0.1 s)
+
+$ uptime
+11:48  up 53 days,  6:18, 5 users, load averages: 4.46 4.61 4.96
+(exit status 0; 0.0 s)
+

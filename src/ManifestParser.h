@@ -1,6 +1,8 @@
 #pragma once
 
 #include <atomic>
+#include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -90,6 +92,31 @@ public:
     [[nodiscard]] static bool fetch(const std::string& url, std::string& out,
                                     const std::atomic<bool>* abort = nullptr);
 
+    // ── A JSON MPD (src/DashJsonPlay.h; docs/JSON_MPD.md, "The player") ──────
+    // The draft of the JSON representation defines no media type and no file
+    // extension, so a JSON MPD is told by its content (dashjson::
+    // looks_like_json). parse() of a URL it reads as DASH converts such a
+    // text and reads the XML it converts to; text() stays the JSON as it was
+    // fetched.
+    //
+    // parse_json_mpd(): the same for an input of any name, for the player to
+    // ask about an input FFmpeg did not recognise. It reads the beginning of
+    // `url` (an http(s) address or a local path; nothing else is read) and
+    // goes on only if that is how a JSON text begins, up to
+    // kMaxJsonMpdBytes; for any other input it returns false and logs
+    // nothing. True: a JSON MPD, converted and read.
+    static constexpr std::int64_t kMaxJsonMpdBytes = 64 * 1024 * 1024;   // as mirage_mpdjson reads one
+    [[nodiscard]] bool parse_json_mpd(const std::string& url, const std::atomic<bool>* abort = nullptr);
+    // text() was taken for a JSON MPD.
+    bool json_mpd() const { return json_mpd_; }
+    // The XML MPD it converts to, as FFmpeg's DASH demuxer is given it
+    // (ffopen::manifest_input); empty when it is not played.
+    const std::string& mpd_xml() const { return mpd_xml_; }
+    // Why it is not played (dashjson::Playable::error); empty when it is.
+    const std::string& json_mpd_error() const { return json_mpd_error_; }
+    // How many notes the conversion made (what it dropped or chose).
+    std::size_t json_mpd_notes() const { return json_mpd_notes_; }
+
     // Parse from already-fetched text — public so unit tests can drive them directly
     // without needing a network or filesystem.
     [[nodiscard]] bool parse_hls_text(const std::string& text,
@@ -104,8 +131,12 @@ private:
     // Fetch raw text content via FFmpeg avio. Returns true on success;
     // `final_url` is where it came from (the redirect target, if any),
     // `cookies` whether the response set any.
+    // `json_only`: stop, quietly, once the text does not begin as JSON
+    // does, and refuse one above kMaxJsonMpdBytes (parse_json_mpd).
     static bool fetch_text(const std::string& url, std::string& out, std::string& final_url,
-                           bool& cookies, const std::atomic<bool>* abort);
+                           bool& cookies, const std::atomic<bool>* abort, bool json_only = false);
+    // text_, a JSON MPD served from final_url_: converted and read.
+    [[nodiscard]] bool read_json_mpd(const std::string& url);
 
     // Resolve a possibly-relative variant URL against a base manifest URL.
     static std::string resolve_url(const std::string& base_url,
@@ -114,6 +145,10 @@ private:
     std::string                text_;
     std::string                final_url_;
     bool                       set_cookies_ = false;
+    bool                       json_mpd_ = false;
+    std::string                mpd_xml_;
+    std::string                json_mpd_error_;
+    std::size_t                json_mpd_notes_ = 0;
     std::vector<ManifestTag>   tags_;
     std::vector<VariantStream> variants_;
     std::vector<MediaRendition> renditions_;

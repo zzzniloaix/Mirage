@@ -91,7 +91,10 @@ std::pair<std::size_t, std::size_t> position(std::string_view s, std::size_t off
 // only) and returns false, as every caller then does.
 class Parser {
 public:
-    Parser(std::string_view text, std::size_t max_depth) : s_(text), max_depth_(max_depth) {}
+    Parser(std::string_view text, std::size_t max_depth, BigIntegers big)
+        : s_(text), max_depth_(max_depth), big_(big)
+    {
+    }
 
     std::optional<Value> document(Error& err)
     {
@@ -115,6 +118,7 @@ private:
     std::string_view s_;
     std::size_t      i_ = 0;
     std::size_t      max_depth_;
+    BigIntegers      big_;
     std::size_t      depth_ = 0;     // arrays and objects open around i_
     std::size_t      error_at_ = 0;
     std::string      what_;
@@ -426,6 +430,11 @@ private:
                 out.v = n;
                 return true;
             }
+            // Beyond 64 bits: its text when the caller asked for that.
+            if (ec == std::errc::result_out_of_range && big_ == BigIntegers::AsText) {
+                out.v = std::string(text);
+                return true;
+            }
             // Beyond 64 bits, or -0: a double.
         }
         double d = 0;
@@ -479,9 +488,9 @@ std::string error_text(const Error& e)
     return std::format("line {}, column {}: {}", e.line, e.column, e.what);
 }
 
-std::optional<Value> parse(std::string_view text, Error& err, std::size_t max_depth)
+std::optional<Value> parse(std::string_view text, Error& err, std::size_t max_depth, BigIntegers big)
 {
-    return Parser(text, max_depth).document(err);
+    return Parser(text, max_depth, big).document(err);
 }
 
 } // namespace json

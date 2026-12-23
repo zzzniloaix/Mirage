@@ -12,11 +12,14 @@
 // A dynamic MPD is read at the clock of the check. Encrypted
 // Representations (ContentProtection) are sized and their init segments
 // read, not their segments; WebM and text Representations are only listed.
+// An MPD that is a JSON MPD (the DASH-IF draft of src/DashJson.h) is converted
+// to XML in memory and read as any other; Result::input says so.
 // With a NetworkLogger installed every request is logged as the
 // inspector's. A check runs on its own thread with a few workers; stop()
 // aborts the requests in flight.
 
 #include "DashConform.h"
+#include "DashJson.h"
 #include "HlsConformProbe.h"
 
 class DashProbe {
@@ -34,6 +37,7 @@ public:
 
     struct Result {
         std::string                source;    // the MPD's URL as given
+        dashjson::MpdInput         input;     // a JSON MPD: that it was one, and the conversion's notes
         dash::Mpd                  mpd;
         std::vector<dash::RepRead> reads;     // parallel to mpd.reps
         dash::Report               report;    // once Done (Stopped: over what was read)

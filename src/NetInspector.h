@@ -158,6 +158,7 @@ private:
     NetworkLogger*     sync_log_ = nullptr;   // from the last sync(): bodies are copied from it
     NetCatalog         cat_;
     std::string        cat_key_;
+    bool               json_mpd_ = false;   // the manifest is a JSON MPD, converted in memory (sync)
     std::unordered_set<std::uint64_t> learned_ids_;   // playlist requests cat_ has learned from
     std::int64_t       base_t_ = -1;     // t_start of the first row (relative clock)
 

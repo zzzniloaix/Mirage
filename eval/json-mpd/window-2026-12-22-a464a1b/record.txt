@@ -1,0 +1,99 @@
+The JSON MPD in the player's window: the record of tests/jsonmpd_gui.sh
+
+environment.txt has the commit, the build, the system, FFmpeg and the public MPD; this record depends on
+that public server and on the network of the day of the run. Every value below is read from the files
+of runs/<run>/: player.log, av.json (the player's --av-report), net.json (--net-report), outcome.txt.
+
+Each played run reports 20 s of playback from its first picture.
+  first picture: seconds from the start of the process to the player's "first-frame:" log line,
+    and the milliseconds it names after the open
+  frames: frames presented in the reported seconds; late: frames dropped as late
+  audio clock: seconds the audio clock advanced in the reported seconds, and its rate against the wall clock
+  A/V: presented video time minus audible audio time in ms: mean / 95th percentile of the absolute value / maximum
+
+====================================================================================================
+run xml_public
+  date: 2026-12-22 11:34:43 CST
+  system output volume at start: 0, muted: true
+  hard time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+  command: HOME=<work>/home <build>/mirage --qa-no-focus --window 1280x720 --ui-net tab=manifest --ui-snapshot snap.png 1 --speed-seq snap@8 --av-report av.json 20 --net-report net.json 600 https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd
+  uptime before: 11:34  up 53 days,  6:04, 5 users, load averages: 4.16 5.09 5.71
+  exit status: 0; exited by itself; process gone after the wait: yes
+  opened: avformat_open_input 8378 ms, 4 streams
+  duration 00:09:54; video h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p; audio aac 48000 Hz  2 ch  fmt=fltp
+  first picture: 8.828 s after the start of the process, 103 ms after the open, pts 0.000
+  frames presented: 482 in 20.001 s (video rate 1.0041); late: 1; hardware decode: True
+  audio clock: advanced 20.000 s (rate 1.0000); underruns: 0; audio: True
+  A/V difference: mean -1.388 ms, p95 6.667 ms, max 143.333 ms, over 468 frames
+  the player's snapshot: snapshots/xml_public_snap.png at pts 8.083 (half size)
+  capture of the player's window from outside: snapshots/xml_public_shot_018s.png, screencapture exit status 0 (half size)
+  requests in net.json: 48; hosts: http://dash.akamaized.net, https://dash.akamaized.net
+  by initiator: playback 1, thumbnails 1, scrub 1, manifest 1, other 44
+  requests for the manifest's own address: 4 (playback, manifest, scrub, thumbnails)
+  in the log: 0 "Buffering" indicators, 0 HTTP 404, 0 [ERROR] lines
+====================================================================================================
+run xml_local
+  date: 2026-12-22 11:35:12 CST
+  system output volume at start: 0, muted: true
+  hard time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+  command: HOME=<work>/home <build>/mirage --qa-no-focus --window 1280x720 --ui-net tab=manifest --ui-snapshot snap.png 1 --speed-seq snap@8 --av-report av.json 20 --net-report net.json 600 http://127.0.0.1:62920/control.mpd
+  uptime before: 11:35  up 53 days,  6:04, 5 users, load averages: 3.91 4.95 5.64
+  exit status: 0; exited by itself; process gone after the wait: yes
+  opened: avformat_open_input 7601 ms, 4 streams
+  duration 00:09:54; video h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p; audio aac 48000 Hz  2 ch  fmt=fltp
+  first picture: 8.041 s after the start of the process, 90 ms after the open, pts 0.000
+  frames presented: 482 in 20.012 s (video rate 1.0036); late: 1; hardware decode: True
+  audio clock: advanced 20.010 s (rate 0.9999); underruns: 0; audio: True
+  A/V difference: mean -1.303 ms, p95 5.021 ms, max 143.333 ms, over 468 frames
+  the player's snapshot: snapshots/xml_local_snap.png at pts 8.083 (half size)
+  capture of the player's window from outside: snapshots/xml_local_shot_018s.png, screencapture exit status 0 (half size)
+  requests in net.json: 46; hosts: http://127.0.0.1:62920, http://dash.akamaized.net
+  by initiator: playback 1, thumbnails 1, scrub 1, manifest 1, other 42
+  requests for the manifest's own address: 4 (manifest, playback, scrub, thumbnails)
+  in the log: 0 "Buffering" indicators, 0 HTTP 404, 0 [ERROR] lines
+====================================================================================================
+run json_local
+  date: 2026-12-22 11:35:41 CST
+  system output volume at start: 0, muted: true
+  hard time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+  command: HOME=<work>/home <build>/mirage --qa-no-focus --window 1280x720 --ui-net tab=manifest --ui-snapshot snap.png 1 --speed-seq snap@8 --av-report av.json 20 --net-report net.json 600 http://127.0.0.1:62920/manifest.json
+  uptime before: 11:35  up 53 days,  6:05, 5 users, load averages: 3.82 4.83 5.57
+  exit status: 0; exited by itself; process gone after the wait: yes
+  opened: avformat_open_input 7569 ms, 4 streams; the manifest's text was given in place of the input (a JSON MPD converted)
+  ManifestParser: http://127.0.0.1:62920/manifest.json is a JSON MPD (DASH-IF JSON Representation of DASH MPD, draft v0.9-cr), converted to XML in memory (0 notes, 0 BaseURLs made absolute) — 0 tags, 3 variants
+  duration 00:09:54; video h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p; audio aac 48000 Hz  2 ch  fmt=fltp
+  first picture: 8.003 s after the start of the process, 91 ms after the open, pts 0.000
+  frames presented: 482 in 20.013 s (video rate 1.0035); late: 1; hardware decode: True
+  audio clock: advanced 20.010 s (rate 0.9999); underruns: 0; audio: True
+  A/V difference: mean -1.367 ms, p95 6.667 ms, max 143.333 ms, over 468 frames
+  the player's snapshot: snapshots/json_local_snap.png at pts 8.083 (half size)
+  capture of the player's window from outside: snapshots/json_local_shot_018s.png, screencapture exit status 0 (half size)
+  requests in net.json: 45; hosts: http://127.0.0.1:62920, http://dash.akamaized.net
+  by initiator: playback 1, manifest 1, other 43
+  requests for the manifest's own address: 2 (playback, manifest)
+  in the log: 0 "Buffering" indicators, 0 HTTP 404, 0 [ERROR] lines
+====================================================================================================
+run json_dynamic
+  date: 2026-12-22 11:36:10 CST
+  system output volume at start: 0, muted: true
+  hard time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+  command: HOME=<work>/home <build>/mirage --qa-no-focus --window 1280x720 --ui-snapshot launcher.png 30 http://127.0.0.1:62920/dynamic.json
+  uptime before: 11:36  up 53 days,  6:05, 5 users, load averages: 4.02 4.79 5.53
+  exit status: 0; exited by itself; process gone after the wait: yes
+  ManifestParser: http://127.0.0.1:62920/dynamic.json is taken for a JSON MPD (its text begins as JSON does) and is not played: its type is "dynamic" (live; only a static one is played)
+  first picture: none
+  no --av-report was written
+  the player's snapshot: snapshots/json_dynamic_launcher.png, of the launch screen after the failed open (half size)
+  in the log: 0 "Buffering" indicators, 0 HTTP 404, 1 [ERROR] lines
+    [ERROR] avformat_open_input failed: Invalid data found when processing input
+====================================================================================================
+
+Attempts made again: none
+Runs ended by a crash: 0 of 4
+output volume before: 69, muted: false
+output volume during the runs: 0, muted: true
+output volume after: 69, muted: false
+
+PASS: the public MPD played from its own address, as XML from 127.0.0.1 and as a JSON MPD from 127.0.0.1,
+      with the same streams and duration; the JSON run converted a JSON MPD in memory and the XML runs did not;
+      the dynamic JSON MPD was refused with its reason

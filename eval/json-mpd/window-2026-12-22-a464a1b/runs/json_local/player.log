@@ -1,0 +1,53 @@
+[+   0.211s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.223s] [INFO]  Opening http://127.0.0.1:62920/manifest.json (t=0.158)
+[+   0.224s] [tedcaptions @ 0xbe4fd9900] Syntax error near offset 16.
+[+   0.225s] [INFO]  ManifestParser: http://127.0.0.1:62920/manifest.json is a JSON MPD (DASH-IF JSON Representation of DASH MPD, draft v0.9-cr), converted to XML in memory (0 notes, 0 BaseURLs made absolute) — 0 tags, 3 variants
+[+   7.792s] [INFO]  Demuxer: avformat_open_input 7569 ms (4 streams, 1 programs, manifest text given in place of an input FFmpeg does not read) (t=7.728)
+[+   7.819s] [INFO]  Demuxer: avformat_find_stream_info 27 ms (t=7.754)
+[+   7.819s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   7.819s] [INFO]  Duration:  00:09:54
+[+   7.819s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   7.819s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   7.819s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   7.819s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   7.910s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   7.910s] [INFO]  Decoder opened: aac (0×0)
+[+   7.910s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   7.911s] [INFO]  Opened http://127.0.0.1:62920/manifest.json in 7688 ms (t=7.846)
+[+   7.912s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   7.912s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   7.913s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   7.913s] [dash @ 0xbe4fd9e00] No longer receiving stream_index 0
+[+   7.915s] [dash @ 0xbe4fd9e00] No longer receiving stream_index 1
+[+   8.003s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   8.003s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 91 ms after open (t=7.939)
+[+   8.004s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+  15.657s] [dash @ 0xbe3aa2d00] No longer receiving stream_index 0
+[+  15.660s] [dash @ 0xbe3aa2d00] No longer receiving stream_index 1
+[+  15.661s] [dash @ 0xbe3aa2d00] No longer receiving stream_index 3
+[+  16.016s] [INFO]  --speed-seq: t=8.01 event 10 0
+[+  16.247s] [INFO]  ui-snapshot: wrote snap.png (2560×1440) — pts=8.083 1280x720
+[+  16.581s] [dash @ 0xbe3aa2f80] No longer receiving stream_index 0
+[+  16.589s] [dash @ 0xbe3aa2f80] No longer receiving stream_index 1
+[+  16.591s] [dash @ 0xbe3aa2f80] No longer receiving stream_index 3
+[+  19.320s] [dash @ 0xbe3aa2f80] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  19.320s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  19.320s] [dash @ 0xbe3aa2f80] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  19.320s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  19.320s] [INFO]  ScrubDecoder: ready (open 8664 ms, probe 2744 ms) (t=19.256)
+[+  19.879s] [dash @ 0xbe3aa2d00] Could not find codec parameters for stream 0 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 1076 kb/s): unspecified pixel format
+[+  19.879s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  19.879s] [dash @ 0xbe3aa2d00] Could not find codec parameters for stream 1 (Video: h264 (avc1 / 0x31637661), none, 1280x720, 2380 kb/s): unspecified pixel format
+[+  19.879s] Consider increasing the value for the 'analyzeduration' (0) and 'probesize' (5000000) options
+[+  19.880s] [INFO]  ThumbnailStrip: open 7740 ms, probe 4227 ms (t=19.815)
+[+  21.107s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 12.38 s)
+[+  28.038s] [INFO]  --av-report: wrote av.json (20.0 s, 482 frames)
+[+  28.060s] [INFO]  MediaSession: closing http://127.0.0.1:62920/manifest.json
+[+  28.130s] [https @ 0xbe8c79ec0] Error reading HTTP response: Input/output error
+[+  28.134s] [dash @ 0xbe4fd9e00] Error when loading first fragment of playlist
+[+  28.182s] [INFO]  MediaSession: threads stopped (123 ms)
+[+  28.185s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  28.189s] [dash @ 0xbe3aa2d00] Error when loading first fragment of playlist
+[+  28.189s] [dash @ 0xbe3aa2d00] Now receiving stream_index 2
+[+  28.189s] [INFO]  ThumbnailStrip: decode complete (2 thumbnails)
+[+  28.203s] [INFO]  --net-report: wrote net.json (28.0 s, cut short by quit)

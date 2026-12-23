@@ -1,0 +1,3 @@
+t=0.0s first window seen: id=61771
+first-frame log line seen at t=8.8s
+t=18.8s windows of the player's process (id layer x y w h onscreen): 61772 0 0 0 0 0 false; 61771 0 224 116 1280 752 true

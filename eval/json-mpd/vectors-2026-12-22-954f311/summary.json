@@ -1,0 +1,111 @@
+{
+  "draft": {
+    "repository": "https://github.com/Dash-Industry-Forum/dash-json-schema",
+    "tag": "v0.9-cr",
+    "commit": "3ea53adae4aa9296c534aed53122bb05b5f1605e"
+  },
+  "mirage_commit": "954f311dddd0d6d34ad16978b519065ccab8c5e9",
+  "vectors": 415,
+  "well_formed_by_xmllint": {
+    "yes": 412,
+    "no": 3
+  },
+  "to_json": {
+    "ok": 412,
+    "refused": 3
+  },
+  "to_json_refused_and_well_formed": 0,
+  "to_json_converted_and_not_well_formed": 0,
+  "to_xml": {
+    "ok": 412
+  },
+  "round_trip_structure": {
+    "identical": 197,
+    "mandated": 183,
+    "lexical": 14,
+    "ordering": 18,
+    "other": 0,
+    "not compared": 0
+  },
+  "round_trip_structure_classes": {
+    "identical": "no difference, and no value written differently",
+    "mandated": "only what the draft's mapping does itself: XSI attributes dropped, fixed XLink attributes added",
+    "lexical": "besides, values equal by their type and written differently; no other difference",
+    "ordering": "besides, sibling elements of different names in another order; no other difference",
+    "other": "any other difference"
+  },
+  "structure_differences": {
+    "xsi_attribute": {
+      "vectors": 195,
+      "occurrences": 195
+    },
+    "xlink_fixed_attribute": {
+      "vectors": 20,
+      "occurrences": 40
+    },
+    "sibling_order": {
+      "vectors": 18,
+      "occurrences": 346
+    },
+    "other_differences": {
+      "vectors": 0,
+      "occurrences": 0
+    }
+  },
+  "equal_by_type_written_differently": {
+    "boolean": {
+      "vectors": 9,
+      "occurrences": 149
+    },
+    "number": {
+      "vectors": 5,
+      "occurrences": 6
+    },
+    "white_space": {
+      "vectors": 6,
+      "occurrences": 15
+    }
+  },
+  "model": {
+    "same": 403,
+    "differs": 9
+  },
+  "model_differences": {
+    "vectors": 9,
+    "occurrences": 149
+  },
+  "model_differences_of_alignment_fields": {
+    "vectors": 9,
+    "occurrences": 149
+  },
+  "model_vectors_differing_only_in_alignment_fields": 9,
+  "json_fixpoint": {
+    "no": 20,
+    "yes": 392
+  },
+  "xsd_inputs": {
+    "valid": 390,
+    "invalid": 22
+  },
+  "xsd_round_trip_of_valid_inputs": {
+    "valid": 390
+  },
+  "xsd_round_trip_of_invalid_inputs": {
+    "invalid": 13,
+    "valid": 9
+  },
+  "expected_json": {
+    "none": 411,
+    "equal": 1
+  },
+  "notes": {
+    "to_json": {
+      "vectors": 13,
+      "occurrences": 69
+    },
+    "to_xml": {
+      "vectors": 20,
+      "occurrences": 20
+    }
+  }
+}

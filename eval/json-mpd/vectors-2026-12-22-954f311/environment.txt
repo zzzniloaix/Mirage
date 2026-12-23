@@ -1,0 +1,55 @@
+# mirage_mpdjson over the test vectors of the draft: the environment
+
+date (UTC): 2026-12-21T17:18:26Z
+date (local): 2026-12-22 01:18:26 +0800
+command: python3 -I eval/json-mpd/run_vectors.py --tool build/macos-headless/mirage_mpdjson --cache <cache> --out eval/json-mpd/vectors-2026-12-22-954f311
+
+## Mirage
+
+commit: 954f311dddd0d6d34ad16978b519065ccab8c5e9
+working tree: clean
+tool: <repo>/build/macos-headless/mirage_mpdjson
+tool SHA-256: 5abff1a988d06c791dc787d66c43eb54fee11a43f7a39317423d63a0673b905a
+build: CMAKE_BUILD_TYPE:STRING=Release
+build: MIRAGE_HEADLESS:BOOL=ON
+
+$ /usr/bin/c++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+## The table of the MPD schema (src/DashJsonModelTable.inc)
+
+DASH-MPD.xsd: SHA-256 b675f6070f891660a045ac5a9eb9fa91e5d20cff6f6af813db78c43b326c31e6, as the table states
+DASH-MPD-UP.xsd: SHA-256 95dc3408232388b3819b13bc2fbf79d8c8c7c1e634638dff8343144b97e2f822, as the table states
+xlink.xsd: SHA-256 20962a26c66baddc2be1c2da883a2b5e8e003d95497a270c79c26e0c38408dd8, as the table states
+tools/gen_dash_json_table.py <clone> --check src/DashJsonModelTable.inc: <repo>/src/DashJsonModelTable.inc: as generated (exit status 0)
+
+## The vectors
+
+repository: https://github.com/Dash-Industry-Forum/dash-json-schema
+tag: v0.9-cr
+commit: 3ea53adae4aa9296c534aed53122bb05b5f1605e
+clone: cloned by this run from https://github.com/Dash-Industry-Forum/dash-json-schema.git, and checked out at the commit
+verified: HEAD and the tag are that commit; git status reports nothing under test-vectors/ and schemas/
+.mpd files under test-vectors/: 415
+
+## Tools
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		26.6.2
+BuildVersion:		25G83
+
+$ uname -m
+arm64
+
+$ xmllint --version
+xmllint: using libxml version 20913
+   compiled with: Threads Tree Output Push Reader Patterns Writer SAXv1 FTP HTTP DTDValid HTML Legacy C14N Catalog XPath XPointer XInclude ICU ISO8859X Unicode Regexps Automata Schemas Schematron Modules Debug Zlib
+
+xmllint: /usr/bin/xmllint
+python: 3.14.7
+$ git --version
+git version 2.50.1 (Apple Git-155)

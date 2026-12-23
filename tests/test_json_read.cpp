@@ -281,6 +281,55 @@ TEST_CASE("json::parse: numbers as json::number writes them", "[timeline][json_r
     }
 }
 
+TEST_CASE("json::parse: BigIntegers::AsText keeps the digits of an integer beyond 64 bits",
+          "[timeline][json_read]")
+{
+    const auto read_text = [](const std::string& text) {
+        json::Error err;
+        std::optional<json::Value> v = json::parse(text, err, json::kMaxDepth, json::BigIntegers::AsText);
+        INFO(text);
+        INFO(json::error_text(err));
+        REQUIRE(v);
+        return std::move(*v);
+    };
+    // The first integer above the 64 bits, the largest xs:unsignedLong, one
+    // past it, and one no double holds exactly: each as written.
+    for (const std::string& big : { "9223372036854775808"s, "18446744073709551615"s, "18446744073709551616"s,
+                                    "-9223372036854775809"s, "123456789012345678901234567890"s }) {
+        INFO(big);
+        const json::Value v = read_text(big);
+        REQUIRE(v.string());
+        CHECK(*v.string() == big);
+        CHECK_FALSE(v.number());
+        // The default still reads a double.
+        CHECK(read(big).string() == nullptr);
+        CHECK(read(big).number());
+    }
+    // An integer too long for a double is no error here: no double is made of it.
+    const std::string long_one = "1" + std::string(400, '0');
+    CHECK(*read_text(long_one).string() == long_one);
+    CHECK(error_of(long_one).what.find("beyond the range of a double") != std::string::npos);
+
+    // Everything else is read as without it: the integers of 64 bits, -0,
+    // fractions, exponents, and numbers inside arrays and objects.
+    CHECK(*read_text("9223372036854775807").integer() == std::numeric_limits<std::int64_t>::max());
+    CHECK(*read_text("-9223372036854775808").integer() == std::numeric_limits<std::int64_t>::min());
+    CHECK(std::signbit(*read_text("-0").number()));
+    CHECK(read_text("-0").string() == nullptr);
+    CHECK(*read_text("18446744073709551616.0").number() == 18446744073709551616.0);
+    CHECK(*read_text("2e19").number() == 2e19);
+    const json::Value o = read_text(R"({"a": [18446744073709551615, 7, "18446744073709551615"], "b": 1.5})");
+    const json::Value::Array& a = *o.find("a")->array();
+    CHECK(*a[0].string() == "18446744073709551615");
+    CHECK(*a[1].integer() == 7);
+    CHECK(a[0] == a[2]);   // the string and the literal read alike
+    CHECK(*o.find("b")->number() == 1.5);
+    // A number beyond a double that isn't an integer literal stays an error.
+    json::Error err;
+    CHECK_FALSE(json::parse("1e400", err, json::kMaxDepth, json::BigIntegers::AsText));
+    CHECK(err.what.find("beyond the range of a double") != std::string::npos);
+}
+
 TEST_CASE("json::parse: what json::number writes reads back as the same double, bit for bit",
           "[timeline][json_read]")
 {

@@ -9,6 +9,7 @@
 
 #include <stop_token>
 #include <string>
+#include <string_view>
 
 struct AVFormatContext;
 
@@ -20,15 +21,38 @@ bool is_network_url(const std::string& url);
 // Opens `url` into *out (nullptr on failure) and returns the FFmpeg status.
 // `st` must outlive the context: it is the interrupt callback's opaque.
 // `who` tags the context's traffic in the network inspector.
-// `master` (HLS): the playlist text playback opened in place of url's multivariant playlist
-// (a deduplicated copy, HlsMaster.h) — opened instead, so stream indices
-// match playback's; empty = `url` as is.
+// `master`: the manifest text playback opened in place of url's own, opened
+// here instead (manifest_input), so stream indices match playback's; empty =
+// `url` as is. HLS: a deduplicated copy of the multivariant playlist
+// (HlsMaster.h). DASH: the XML MPD a JSON MPD was converted to
+// (DashJsonPlay.h).
 int open_input(AVFormatContext** out, const std::string& url, const std::stop_token& st,
                NetInitiator who = NetInitiator::Other, const std::string& master = {});
 
 // A data: URL carrying HLS playlist text, for opening with the hls demuxer
 // forced (probing would not recognise it). Empty if encoding fails.
 std::string hls_data_url(const std::string& playlist);
+
+// Manifest text the player holds, as FFmpeg is given it in place of the
+// address it came from: a data: URL and the demuxer to force. What the text
+// is, its first character says: '<' an XML MPD (what a JSON MPD converts
+// to; an HLS playlist starts with "#EXTM3U").
+struct ManifestInput {
+    std::string url;                  // the data: URL; empty if encoding fails
+    const char* format = "hls";       // the demuxer: "hls" or "dash"
+    // An MPD: the protocols its context may open, as the option
+    // protocol_whitelist. FFmpeg takes that list from the protocol a manifest
+    // was read with, and a data: URL has none, so an MPD fetched from the
+    // network could name local files, and a local one the network. Given
+    // here it is the list of the protocol `origin` is read with (http.c and
+    // file.c of FFmpeg 8.1.1). Empty for HLS: not set, as before.
+    std::string protocol_whitelist;
+};
+// `origin`: the address the manifest was read from, an http(s) URL or a
+// local path.
+ManifestInput manifest_input(const std::string& text, const std::string& origin);
+// The text of an XML MPD (its first character that is not white space is '<').
+bool is_mpd_text(std::string_view text);
 
 // One HLS variant's media playlist, which a helper opens instead of the
 // multivariant playlist playback opened (see HlsVariants.h), and what its video stream must
