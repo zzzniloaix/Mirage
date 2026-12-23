@@ -1428,6 +1428,24 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: owner (that they are fixed; that the agent decides the means); agent (the means)
 - **Date**: 2026-12-22; addition 2026-12-23
 
+D-141 and D-142 are on branches not yet merged; whoever merges later puts the entries in number order.
+
+### D-143 The Linux build is made on GitHub's hosted runners
+
+- **Decision**
+  - (a) The Linux build and the image that D-031 left pending (#11b, #11c) are built and run on GitHub's hosted runners, not on the machine of the measurements. A workflow, `.github/workflows/linux-build.yml`, builds the image of `docker/Dockerfile` as it is, which configures and builds the `linux-release` preset; runs `mirage_tests '~[audio]'` in it with the 900 s limit of `docs/BUILD.md`; reruns the three 300-frame steps of `eval/run_all.sh` that read Apple's CDN, the command of `eval/run_all/2026-10-29-d055/`, and compares them with the committed outputs; and uploads the build log, the test output, the rerun's outputs and the environment as one artifact per job.
+  - (b) Two jobs, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64).
+  - (c) It starts by hand, or by a push to the branch `ci/linux-build`, and on no other push. It uses no secret, a token that can only read the repository, and GitHub's own `actions/checkout` and `actions/upload-artifact` by major version tag; pinning them by commit SHA is left open.
+  - (d) A result enters the repository only as the committed record of a named run, `eval/linux_ci/<date>-<runner>/`, which `eval/linux_ci/collect.sh` makes from a downloaded artifact with local paths replaced, and which a person reads and commits. Until one exists, every "not yet built on Linux" and MEASUREMENT PENDING statement of `docs/BUILD.md` and `docker/README.md` stays.
+  - (e) One change to the build for it: on Linux `CMakeLists.txt` undefines the macro `unix` for `src/Scte35Events.cpp` and `src/PlaylistEvents.cpp`. GCC and Clang predefine `unix` as 1 there in the GNU dialects, and the two files name a parameter and a variable `unix`, so neither would compile. No source file changes, and the macOS build's compile commands are the same as before; renaming the three names instead is the owner's to decide.
+  - (f) The number: D-141 and D-142 exist on other local branches, which are not merged here, so this entry is D-143.
+- **Owner's words**: none on this decision. The owner's words to the agent on 2026-12-23 were "put your best effort on it and make decisions by yourself"; the agent took this decision under them the same day.
+- **Alternatives**: a container runtime on the machine of the measurements: none is installed, and installing one was not decided; no Linux build at all, with D-031's known limit left as it is.
+- **Rationale**: the agent's. The Linux build and the image have been MEASUREMENT PENDING since D-031 for want of a machine that can run them, and a hosted runner is one that a public repository can use without changing the machine of the measurements. Two architectures, because every committed measurement was made on arm64 with Apple clang, and whether another compiler or another architecture gives the same scores is the image's first question (`docker/README.md`). The default rerun is the smallest that compares the per-frame scores of both sides with committed ones: it needs the head's program alone, where five of the other steps need three older commits built on Linux and four run for most of an hour each on the machine of the measurements (`eval/README.md`); the workflow offers every step but those four when started by hand.
+- **Known limits**: nothing has run. The workflow, `eval/linux_ci/run.sh` and `eval/linux_ci/collect.sh` were written and read on the machine of the measurements, which cannot run them, and a first run may fail. A hosted runner is a shared virtual machine, so its times are not measurements. Debian's packages in the image are not pinned (`docker/README.md`), nor are the two actions by SHA. The cost is a workflow and two scripts to keep, and runs that fetch sources and read public CDNs.
+- **Who**: agent, under the owner's words of 2026-12-23 ("put your best effort on it and make decisions by yourself"); to be confirmed by the owner
+- **Date**: 2026-12-23
+
 ---
 
 ## Measurement / process choices (proposed by the agent, confirmed by the owner)

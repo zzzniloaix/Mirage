@@ -5,6 +5,7 @@ This is the build as it works today (D-031):
 - **macOS on Apple Silicon**: the player, `mirage_vmaf` and the unit tests, with the presets `macos-debug` and `macos-release`, and `mirage_vmaf` and the unit tests alone with `macos-headless` (steps 1 to 5).
 - **Linux**: `mirage_vmaf` and the unit tests, without the player, with the preset `linux-release`. Written, **not yet built on Linux** (step 6).
 - **A Docker image** for rerunning the measurements on Linux: `docker/README.md`. Written, **not yet built** (step 7).
+- **GitHub's hosted runners**, where the Linux build, its unit tests and one rerun are to be made, since the machine of the records has no container runtime: `eval/linux_ci/README.md`. Written, **not yet run** (step 8).
 
 The macOS build was run from a clean worktree of a committed HEAD three times: at `647dfbf` (`eval/build_check/macos-2026-10-23.txt`), at `6a6661f`, after miniaudio and stb were pinned (`eval/build_check/macos-2026-10-23-6a6661f.txt`), and at `5ae44a4`, after glad's loader was committed and the headless configuration added (`eval/build_check/macos-2026-10-24-5ae44a4.txt`). Each record has the versions of everything involved and the outcome of every step; `eval/build_check/README.md` says how they were made (DECISIONS.md P-007, P-022, P-058). The two checks of 2026-10-23 ended as the build was then: the default Python stopped the build at glad's code generation, a venv of Python 3.13 built both presets, and one unit test failed in a clean checkout. The check at `5ae44a4`, with the packages of step 1 already installed, ran steps 2 to 4 as this file describes them and ended as they say. A clean worktree on a machine that already has the Homebrew packages is not a clean machine: none of the checks installed anything.
 
@@ -107,6 +108,15 @@ perl -e 'alarm 900; exec @ARGV' build/linux-release/mirage_tests '~[audio]'
 
 `docker/Dockerfile` builds a Debian image with FFmpeg 8.1.1 and libvmaf 3.1.0 from their release sources, checked by SHA-256, and `mirage_vmaf` from the repository with the `linux-release` preset, and runs `eval/run_all.sh` as its command. **It has not been built** (MEASUREMENT PENDING): the machine of the records has no container runtime (D-031). `docker/README.md` has the commands, the pins and where each comes from, and what differs from the macOS measurements.
 
+## 8. The hosted Linux build: not yet run
+
+A workflow makes steps 6 and 7 on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64), since the machine of the records has no container runtime (D-143). **It has not run** (MEASUREMENT PENDING): steps 6 and 7 stay as they are until a run's record is committed, and a first run may fail.
+
+- **What it does.** `.github/workflows/linux-build.yml` builds the image of step 7 from the checked-out commit, which configures and builds `linux-release` in it; runs `mirage_tests '~[audio]'` in the image with the 900 s limit of step 4; reruns the three 300-frame steps of `eval/run_all.sh` that read Apple's CDN (`--only defaults-300,pooling-defaults-300,ladder-300 --jobs 4`, the command of `eval/run_all/2026-10-29-d055/`) and compares them with the committed outputs; writes the environment; and uploads all of it as one artifact per runner. `eval/linux_ci/run.sh` has the phases, and runs them by hand on a Linux machine with Docker as well.
+- **One build option for it.** On Linux `CMakeLists.txt` undefines the macro `unix` for `src/Scte35Events.cpp` and `src/PlaylistEvents.cpp`, which name a parameter and a variable `unix`: GCC and Clang predefine that macro there in the GNU dialects, so the two files would not compile. The option is not given on macOS.
+- **How it is started.** By a push to the branch `ci/linux-build`, or by hand from the repository's Actions page once the workflow file is on the default branch. No other push starts it, and it needs no secret.
+- **Where its record goes.** `eval/linux_ci/collect.sh <artifact_dir>` makes `eval/linux_ci/<date>-<runner>/` from a downloaded artifact, with local paths replaced, to be read and committed by hand. No record exists. `eval/linux_ci/README.md` has the steps, the record's layout and the limits: a hosted runner is a shared machine, so its times are not measurements.
+
 ## Versions
 
 The versions the committed measurements were made with, from the environment captures committed next to them:
@@ -149,4 +159,5 @@ The FetchContent dependencies: how `CMakeLists.txt` pins each one, and the commi
 ## Not covered yet
 
 - Linux and the Docker image are written, not built or run (steps 6 and 7; MEASUREMENT PENDING).
+- The hosted Linux build is written, not run (step 8; MEASUREMENT PENDING).
 - Pinned versions of the Homebrew packages: Homebrew can't pin them (step 1). The Docker image pins FFmpeg, libvmaf and x264, not Debian's packages (`docker/README.md`).
