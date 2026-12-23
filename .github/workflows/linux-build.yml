@@ -1,0 +1,97 @@
+# The Linux build on GitHub's hosted runners (docs/DECISIONS.md D-143): the image
+# of docker/Dockerfile, which configures and builds the linux-release preset
+# (mirage_vmaf, the check tools and mirage_tests, no player); the unit tests in
+# it; one rerun of committed measurements with eval/run_all.sh; and the
+# environment. Each job uploads its outputs as one artifact, which
+# eval/linux_ci/collect.sh turns into a record (eval/linux_ci/README.md).
+#
+# NOT RUN YET: written on a machine without a container runtime. A first run
+# may fail, and nothing about Linux is measured until a run's record is
+# committed.
+#
+# It starts by hand (workflow_dispatch, once this file is on the default
+# branch) or by a push to the branch ci/linux-build, not on other pushes: the
+# rerun reads public CDNs and the build takes a while. It needs no secret and
+# no permission beyond reading the repository.
+
+name: Linux build
+
+on:
+  workflow_dispatch:
+    inputs:
+      rerun:
+        description: Steps of eval/run_all.sh to rerun
+        type: choice
+        default: 300-frame
+        options:
+          # eval/run_all.sh --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4
+          - 300-frame
+          # eval/run_all.sh --skip-full --jobs 4: every step but the four over
+          # every frame; builds three older commits in the image as well
+          - skip-full
+  push:
+    branches:
+      - ci/linux-build
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        runner:
+          - ubuntu-24.04      # x86-64
+          - ubuntu-24.04-arm  # arm64; delete this line if the repository is not offered the label
+    env:
+      LINUX_CI_RUNNER: ${{ matrix.runner }}
+    steps:
+      # The whole history: docker/Dockerfile clones the checked-out commit from
+      # .git, and eval/run_all.sh builds older commits from it. No credentials
+      # are left in .git, which is the image's build context.
+      - name: Check out the repository with its history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build the image (docker/Dockerfile; cmake --preset linux-release in it)
+        id: image
+        run: eval/linux_ci/run.sh image "$RUNNER_TEMP/linux-ci"
+
+      - name: Unit tests (mirage_tests '~[audio]', 900 s limit)
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        timeout-minutes: 30
+        run: eval/linux_ci/run.sh tests "$RUNNER_TEMP/linux-ci"
+
+      - name: Rerun of committed measurements (eval/run_all.sh)
+        if: ${{ !cancelled() && steps.image.outcome == 'success' }}
+        timeout-minutes: 150
+        env:
+          RERUN: ${{ inputs.rerun || '300-frame' }}
+        run: |
+          case "$RERUN" in
+            skip-full) set -- --skip-full --jobs 4 ;;
+            *)         set -- --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4 ;;
+          esac
+          eval/linux_ci/run.sh rerun "$RUNNER_TEMP/linux-ci" "$@"
+
+      - name: Environment
+        if: ${{ !cancelled() }}
+        run: eval/linux_ci/run.sh environment "$RUNNER_TEMP/linux-ci"
+
+      - name: Upload the outputs
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-ci-${{ matrix.runner }}
+          path: ${{ runner.temp }}/linux-ci
+          if-no-files-found: error
