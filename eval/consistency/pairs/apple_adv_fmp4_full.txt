@@ -1,0 +1,7 @@
+# Pairs for eval/consistency/run_delta.sh: <label> <reference> <distorted>, one per line.
+# Two pairs of Apple's advanced example in fragmented MP4 (pairs/apple_adv_fmp4.txt) for runs
+# over every frame (docs/DECISIONS.md P-108): v6 (1280x720, 60 fps), the largest rung at the
+# reference's frame rate that is not of the reference's size, and v4 (768x432, 30 fps), the
+# largest rung at half the reference's frame rate, each against v9.
+v6_vs_v9 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v6/prog_index.m3u8
+v4_vs_v9 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/prog_index.m3u8
