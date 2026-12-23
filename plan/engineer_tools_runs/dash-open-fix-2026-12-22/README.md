@@ -1,5 +1,7 @@
 # The two defects of DASH playback fixed by D-142: what shows that they are, and what does not
 
+**Added on 2026-12-23:** the window run that this record lacks is `../dash-open-window-2026-12-23/`, and the run with the lock taken out is now the committed test case `[.dash_race]`. Nothing below was changed.
+
 2026-12-22, branch `fix/dash-open`, on `docs/dash-playback-record`. The
 decision, the causes and the means are in `docs/DECISIONS.md`, D-142. This
 directory holds what was run. **Nothing here was run in the player's

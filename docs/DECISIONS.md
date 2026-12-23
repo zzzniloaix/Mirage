@@ -1385,7 +1385,7 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 
 ### D-142 The two defects of DASH playback in the player are fixed: the crash when an MPD is opened from several threads, and the open given up while it was going on
 
-- **Decision**: the two defects that the record of 2026-12-22 (`plan/engineer_tools_runs/dash-playback-2026-12-22/`) left open are fixed in the player. The owner decided that they are fixed; how is the agent's, below, and the owner has not yet read it.
+- **Decision**: the two defects that the record of 2026-12-22 (`plan/engineer_tools_runs/dash-playback-2026-12-22/`) left open are fixed in the player. The owner decided that they are fixed; how is the agent's, below (see the addition of 2026-12-23 at the end of this entry).
 - **Owner's words**, translated by the agent: "fix those two DASH defects as well", on 2026-12-22, after the agent had listed "whether to fix the player's two DASH defects" among the decisions that were the owner's because the fix touches the open path.
 - **The crash, its cause** (`plan/engineer_tools_runs/dash-open-fix-2026-12-22/crash-reports.txt`): FFmpeg's dash demuxer calls libxml2's `xmlCleanupParser()` each time it has parsed an MPD (`libavformat/dashdec.c`, `parse_manifest()`, FFmpeg 8.1.1), and that call frees libxml2's process-wide state. The player opens a DASH input three times, for playback, for the thumbnails and for the scrub preview, the last two at the same moment. All four crash reports of the player end in `xmlCleanupParser`, on the thumbnail thread or the scrub thread.
 - **The crash, the means**: one process-wide lock (`src/DashGate.h`) around every call that can make the demuxer parse an MPD:
@@ -1403,9 +1403,14 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
   - libxml2 used by anything else in the process while an MPD is parsed is not covered; Mirage itself parses XML with pugixml.
   - One request of the demuxer that takes over 20 s to give the demuxer what it wants, with no other URL answering meanwhile, is still taken for a stall.
   - Seeks that show no frame, a switch that reads from the start, the two Periods and the other limits of the record are not touched.
-- **Evidence** (`plan/engineer_tools_runs/dash-open-fix-2026-12-22/README.md`): the unit tests, the same test with the lock taken out, and `mirage_tests "[.net]"` on the record's streams. Not in it: the player's window. The README's table and `tests/dash_gui_streams.txt` say what the window showed before this entry and are changed only by a run of `tests/dash_gui.sh` after it.
-- **Who**: owner (that they are fixed); agent (the means, to be confirmed by the owner)
-- **Date**: 2026-12-22
+- **Evidence** (`plan/engineer_tools_runs/dash-open-fix-2026-12-22/README.md`): the unit tests, the same test with the lock taken out, and `mirage_tests "[.net]"` on the record's streams. Not in it: the player's window.
+- **Addition of 2026-12-23, after the window** (`plan/engineer_tools_runs/dash-open-window-2026-12-23/README.md`):
+  - `tests/dash_gui.sh` was run twice. The stream of 24 Representations opened and played, and no player process crashed. The README's table and one entry of `tests/dash_gui_streams.txt` were changed after these runs and not before.
+  - The first run showed the cost named above on a live MPD at its full size: the first frame came 19.7 s after the open, where the record of 2026-12-22 has it within a second, because playback's first read waited behind the two helpers' opens. **For a live MPD neither the thumbnail strip nor the scrub decoder is now opened** (`src/MediaSession.cpp`, `ThumbnailStrip::init_empty`). Neither could show anything for one: the demuxer cannot seek a live MPD, the strip had no index and no duration to sample by, and a backward step on a live stream already uses the frames kept. The alternative, giving playback's reads a turn before a helper's open, would leave the helpers reading a live MPD for the whole session, each read able to parse it again. In the second run the first frame came 112 ms after the open. A static MPD keeps both helpers, their opens one after the other.
+  - The run with the lock taken out is now a committed, hidden test case, `mirage_tests "[.dash_race]"`: five runs of five ended by a signal without the lock, none of five with it (`race.txt`).
+  - The owner's words of 2026-12-23, after the agent had asked whether to run the window check and had listed the means as awaiting confirmation: "put your best effort on it and make decisions by yourself". The means above, the live-MPD change included, therefore stand as the agent's under those words; the owner has not read them in detail and can reverse any of them.
+- **Who**: owner (that they are fixed; that the agent decides the means); agent (the means)
+- **Date**: 2026-12-22; addition 2026-12-23
 
 ---
 
