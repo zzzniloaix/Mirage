@@ -163,6 +163,30 @@ The `P`, `S`, `X`, `B` and `L` panels, the `N` inspector's Conformance tab and `
 
 ---
 
+## Event timeline
+
+`mirage_vmaf timeline` builds the event timeline of a ladder report that `mirage_vmaf --ladder` wrote and writes it as a timeline document: a JSON file of its own beside the report, which it names by two hashes and whose scores it doesn't copy. It reads each scored media playlist again, and each scored input once more without decoding, and places every event at a reference frame, under one of six sources: `vmaf`, `network`, `playlist`, `scte35`, `player`, `decoder`. With `--window` and `--min-points`, which have no default, it detects the drops of each pair's curve and writes, for each drop, an attribution: the events that meet its frames. `docs/TIMELINE_FORMAT.md` gives the document's layout key by key and its event vocabulary, `docs/schema/mirage-timeline-1.schema.json` is its JSON Schema, and `mirage_vmaf timeline --help` lists every option. `mirage_vmaf attribute` answers which events of a document meet an interval or a drop, without reading media.
+
+```bash
+# A ladder report, then its timeline document with drop detection, at the
+# values eval/timeline/run_all.sh pins for the tests' ladders (--threshold's
+# default is 6; W and N count points of a curve)
+./build/macos-debug/mirage_vmaf --ladder https://example.com/master.m3u8 --out ladder.json
+./build/macos-debug/mirage_vmaf timeline --report ladder.json --out timeline.json --threshold 6 --window 50 --min-points 12
+
+# With a scripted session: plan.json lists its spans in play order, each a
+# multivariant playlist entry with the first and last segment it plays; the
+# session's files are then fetched one at a time and each request is timed
+# (--fetch on, the default with --session)
+./build/macos-debug/mirage_vmaf timeline --report ladder.json --out timeline.json --session plan.json --window 50 --min-points 12
+```
+
+In the player, `--timeline <timeline.json>` loads a document and opens the timeline panel, and `E` hides and shows it. The panel is docked above the seek bar and the controls. It draws one VMAF curve per scored variant and one for a session, the document's detected drops shaded, one lane of events per source, and a playhead at the frame on screen; opened inside an ad that repeats the main content's timestamps, it draws no playhead, and a line says why. A pick on a curve shows a card: the attribution of the drop the picked frame lies in, or else the events that meet its segment, in the lines `mirage_vmaf attribute` prints for the same query. The player then seeks to the picked frame where a seek shows it; where none does, as inside an ad whose timestamps restart, the card says that the frame isn't reachable by a seek and offers the start of a segment instead. (`eval/timeline/ui-qa-2026-11-16/` and `eval/timeline/ui-qa-2026-11-23/`: scripted runs of the panel on the tests' synthetic ladders, with the runs' panel reports and snapshots, [this one](eval/timeline/ui-qa-2026-11-16/snapshots/session-run1.png) among them. Every panel report of a run made from a multivariant playlist gives the document as matched to it by its SHA-256. The runs script their picks with `--ui-timeline` and inject no mouse input over the panel: the first record's "Not checked here" lists what is left to a person.)
+
+The timeline is made offline, not recorded from a playing session. Its scores are the ladder report's, each variant scored once over its full length, and Mirage has no ABR: a session is a scripted plan of segment ranges, whose spans and switches are planned, not observed, and its requests are those of a fetch that `mirage_vmaf timeline` makes after scoring, the only events with a wall clock. The player's own session log is not part of it (`docs/PHASE3_STATUS.md`: not in Phase 3), and the panel fetches nothing: it reads a timeline document and the ladder report it names (`docs/DECISIONS.md` D-068, D-073, D-104, D-105, D-114; `docs/plans/timeline-ui.md`).
+
+---
+
 ## Project structure
 
 ```
@@ -186,6 +210,9 @@ Mirage/
 │   ├── VMAFAnalyzer.cpp/h — background VMAF analysis via libvmaf 3 C API
 │   ├── VMAF*.cpp/h        — the analyzer's frame pairing, color conversion, pooling,
 │   │                        ladder scoring, and mirage_vmaf's command line and report
+│   ├── Timeline*.cpp/h    — the event timeline: its model, its build from a ladder report, the
+│   │                        timeline document, mirage_vmaf's timeline and attribute
+│   │                        subcommands, and the player's timeline panel (E)
 │   ├── Queue.h            — thread-safe bounded queue (C++20)
 │   └── Logger.h           — std::format logger
 ├── tools/mirage_vmaf.cpp  — mirage_vmaf, the VMAF analyzer without a window
@@ -197,7 +224,8 @@ Mirage/
 ├── tests/                 — mirage_tests (Catch2), the HW-vs-SW snapshot check, and
 │                            mpd_parse_bench, the harness of eval/json-mpd/run_parse.py
 ├── third_party/glad/      — the OpenGL 4.1 core loader glad generated
-├── docs/                  — the build, the decision log, the Phase 1 status
+├── docs/                  — the build, the decision log, the Phase 1 status; the timeline
+│                            document's layout (TIMELINE_FORMAT.md) and JSON Schema (schema/)
 ├── eval/                  — the evaluation's scripts and committed measurements
 ├── docker/                — a Linux image for eval/run_all.sh (not built yet)
 ├── plan/                  — original implementation plan (reference only)
