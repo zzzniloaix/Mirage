@@ -2,7 +2,9 @@
 # they run, each with the outcome expected of it. The expectations are what
 # a first look at the player's window on these streams found on 2026-12-21,
 # an investigation that was not committed; a known limit is an expected
-# outcome here, named by the word in "limit". tests/dash_gui.sh says how a
+# outcome here, named by the word in "limit". One expectation has changed
+# since: [segbase-many] did not open until the open watchdog was changed
+# (docs/DECISIONS.md D-142). tests/dash_gui.sh says how a
 # run is made and how each word of "expect" is checked. "The owner's list of
 # test streams" is data/test_streams.md, which .gitignore keeps out of the
 # repository; its three DASH streams are here.
@@ -146,11 +148,9 @@ kind = DASH static, SegmentBase, many Representations
 url = https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
 args = --speed-seq snap@4,snap@10 --av-report av.json 25
 limit = 120
-net = 19
 ffprobe = 120
-expect = open-stalled ffprobe-opens
-limit-name = open-watchdog
-says = does not open: the player gives the open up after 20 s without a finished request, while ffprobe opens the same MPD
+expect = opens advances audio ffprobe-opens
+says = plays, once an open that takes about as long as ffprobe's has ended
 
 [multiperiod-play]
 stream = DASH-IF test case 5a (nomor 1)
