@@ -77,13 +77,11 @@ int interrupt_when_set(void* opaque)
 
 } // namespace
 
-TEST_CASE("dashgate::open_input — one MPD opened from eight threads at once", "[dash_gate]")
+// Eight threads, each opening the MPD at `path` 100 times: through the lock
+// (dashgate::open_input) or, `locked` false, by avformat_open_input() itself.
+// Returns the opens made.
+static int open_from_eight_threads(const std::string& path, bool locked)
 {
-    if (!av_find_input_format("dash")) SKIP("this FFmpeg has no dash demuxer");
-    // Without the lock this ends the process: the demuxer calls
-    // xmlCleanupParser() after each parse, and two of those at once free
-    // libxml2's state twice (DECISIONS.md D-142).
-    const std::string path = write_mpd("gate_race.mpd");
     const int old_level = av_log_get_level();
     av_log_set_level(AV_LOG_QUIET);   // each open fails on the missing file, and says so
     std::atomic<int> opens{ 0 };
@@ -92,14 +90,40 @@ TEST_CASE("dashgate::open_input — one MPD opened from eight threads at once", 
         threads.emplace_back([&] {
             for (int i = 0; i < 100; ++i) {
                 AVFormatContext* ctx = nullptr;
-                if (dashgate::open_input(&ctx, path.c_str(), nullptr, nullptr) >= 0) avformat_close_input(&ctx);
+                const int r = locked ? dashgate::open_input(&ctx, path.c_str(), nullptr, nullptr)
+                                     : avformat_open_input(&ctx, path.c_str(), nullptr, nullptr);
+                if (r >= 0) avformat_close_input(&ctx);
                 opens.fetch_add(1);
             }
         });
     for (auto& t : threads) t.join();
     av_log_set_level(old_level);
-    CHECK(opens.load() == 800);
+    return opens.load();
+}
+
+TEST_CASE("dashgate::open_input — one MPD opened from eight threads at once", "[dash_gate]")
+{
+    if (!av_find_input_format("dash")) SKIP("this FFmpeg has no dash demuxer");
+    // Without the lock this ends the process: the demuxer calls
+    // xmlCleanupParser() after each parse, and two of those at once free
+    // libxml2's state twice (DECISIONS.md D-142). The test below is that case.
+    const std::string path = write_mpd("gate_race.mpd");
+    CHECK(open_from_eight_threads(path, true) == 800);
     CHECK(dashgate::waiting() == 0);
+}
+
+// The same eight threads without the lock. Hidden: it is expected to end the
+// process by a signal, so it is run alone and by its tag,
+//     mirage_tests "[.dash_race]"
+// and its result is the process's exit status, not a line of Catch2's
+// (plan/engineer_tools_runs/dash-open-window-2026-12-23/race.sh runs both five
+// times). A run that survives says only that the threads did not meet this time.
+TEST_CASE("FFmpeg's dash demuxer — one MPD opened from eight threads at once, without the lock", "[.dash_race]")
+{
+    if (!av_find_input_format("dash")) SKIP("this FFmpeg has no dash demuxer");
+    const std::string path = write_mpd("gate_race_unlocked.mpd");
+    CHECK(open_from_eight_threads(path, false) == 800);
+    WARN("the process survived 800 opens without the lock");
 }
 
 TEST_CASE("dashgate::open_input — a wait for the lock given up by the interrupt callback", "[dash_gate]")
