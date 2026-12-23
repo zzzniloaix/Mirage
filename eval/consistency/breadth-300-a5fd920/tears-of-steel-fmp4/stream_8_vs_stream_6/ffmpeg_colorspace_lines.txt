@@ -1,0 +1,6 @@
+  Stream #0:0[0x0](und): Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 576x240 [SAR 1:1 DAR 12:5], 12 kb/s, 24 fps, 24 tbr, 90k tbn, start 1.483333 (default)
+  Stream #1:0[0x0](und): Video: h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 2592x1080 [SAR 1:1 DAR 12:5], 50 kb/s, 24 fps, 24 tbr, 90k tbn, start 1.483333 (default)
+[graph 0 input from stream 0:0 @ 0xaa8fec780] w:576 h:240 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1/1 csp:unknown range:unknown alpha:unspecified
+[graph 0 input from stream 1:0 @ 0xaa8fec900] w:2592 h:1080 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1/1 csp:unknown range:unknown alpha:unspecified
+[Parsed_scale_1 @ 0xaa8e6fd80] w:576 h:240 fmt:yuv420p csp:unknown range:unknown sar:1/1 -> w:2592 h:1080 fmt:yuv420p csp:unknown range:unknown sar:1/1 flags:0x00000004
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p(progressive), 2592x1080 [SAR 1:1 DAR 12:5], q=2-31, 200 kb/s, 24 fps, 24 tbn

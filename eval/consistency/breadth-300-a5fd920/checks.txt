@@ -1,0 +1,357 @@
+# Checks on the runs in this directory, made after them from <repo>: each command, then its output. Each of the four directories is one run of eval/consistency/run_delta.sh with --frames 300 on a pairs file of eval/consistency/pairs/, made with the mirage_vmaf of build.txt, built from a5fd920 (docs/DECISIONS.md P-108).
+
+# 1. The repository when these checks were made: HEAD and the working tree's state. The untracked entries are the records of 2026-12-23, this one among them, which were not committed yet; nothing else differs from HEAD.
+
+$ git rev-parse HEAD && git status --porcelain && echo '(end of git status)'
+a582b9a00ac564138d6c7c8b97cc4db15e70b672
+?? eval/consistency/breadth-300-a5fd920/
+?? eval/consistency/breadth-full-a5fd920/
+?? eval/consistency/breadth-ladder-300-a5fd920/
+?? eval/consistency/defaults-300-a5fd920/
+?? eval/consistency/defaults-full-a5fd920/
+?? eval/consistency/ladder-300-a5fd920/
+?? eval/test_runs/macos-2026-12-23-a5fd920.txt
+(end of git status)
+
+# 2. The program and the runs' repository: the SHA-256 that build.txt records, and from each run's environment.txt the commit at its start and its end, the working tree's state then, and the program's SHA-256; then each run's command (run.cmd.txt).
+
+$ grep -h -E '^[0-9a-f]{64}  build/macos-headless/mirage_vmaf$' eval/consistency/breadth-300-a5fd920/build.txt
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+$ python3 -I -c 'import re, sys
+for path in sys.argv[1:]:
+    t = open(path).read()
+    heads = re.findall(r"rev-parse HEAD\n([0-9a-f]{40})", t)
+    states = re.findall(r"status --porcelain[^\n]*\((start|end) of the run\)\n([^\n]*)", t)
+    sha = re.search(r"^sha256: ([0-9a-f]{64})", t, re.M).group(1)
+    print(path, "| HEAD at the start and the end", heads, "|", "; ".join(w + ": " + s for w, s in states), "| mirage_vmaf sha256", sha)' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4/environment.txt eval/consistency/breadth-300-a5fd920/apple-adv-hevc/environment.txt eval/consistency/breadth-300-a5fd920/elephants-dream-ts/environment.txt eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4/environment.txt
+eval/consistency/breadth-300-a5fd920/apple-adv-fmp4/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+eval/consistency/breadth-300-a5fd920/apple-adv-hevc/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+eval/consistency/breadth-300-a5fd920/elephants-dream-ts/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+
+$ tail -q -n 2 eval/consistency/breadth-300-a5fd920/apple-adv-fmp4/run.cmd.txt eval/consistency/breadth-300-a5fd920/apple-adv-hevc/run.cmd.txt eval/consistency/breadth-300-a5fd920/elephants-dream-ts/run.cmd.txt eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4/run.cmd.txt
+# Given on the command line: --frames --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+# Given on the command line: --frames --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 2 --pairs eval/consistency/pairs/apple_adv_hevc.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+# Given on the command line: --frames --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+# Given on the command line: --frames --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 2 --pairs eval/consistency/pairs/tears_of_steel_fmp4.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+# 3. The inputs of each pair as both programs read them: ffprobe's codec, size, pixel format, color range and matrix, frame rate, time base and start of the first video stream; the start mirage_vmaf measured each input from; what the pair was scored as; how each side converted the distorted frames' and the reference's color matrix (the delta report's summary); the time origin and the grid of mirage_vmaf's pairing; and every reason for which the delta tool fails the pair and every warning it gives.
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run)
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        r = json.load(open(d + "/delta.json"))
+        rep = load(d, "mirage.json")
+        for side in ("ref", "dis"):
+            p = json.load(open(d + "/ffprobe_" + side + ".json"))["streams"][0]
+            print(" ", s["pair"], side, "| ffprobe:", p.get("codec_name"), str(p.get("width")) + "x" + str(p.get("height")), p.get("pix_fmt"), "range", p.get("color_range"), "matrix", p.get("color_space"), "rate", p.get("r_frame_rate"), "time base", p.get("time_base"), "start", p.get("start_time"), "| alignment start", rep["alignment"]["reference" if side == "ref" else "distorted"]["start"], "from", rep["alignment"]["reference" if side == "ref" else "distorted"]["start_from"])
+        print(" ", s["pair"], "| scored as", rep["scored_as"], "| Mirage: distorted", s["mirage_distorted_csp"], "reference", s["mirage_reference_csp"], "| FFmpeg: distorted", s["ffmpeg_distorted_csp"], "reference", s["ffmpeg_reference_csp"], "| origin", rep["alignment"]["timestamp_origin"], "grid", rep["alignment"]["grid"], "| discontinuities", rep["alignment"]["discontinuities"])
+        for w in r["fail_reasons"]:
+            print("    fails:", w)
+        for w in r["warnings"]:
+            print("    warning:", w)' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 eval/consistency/breadth-300-a5fd920/apple-adv-hevc eval/consistency/breadth-300-a5fd920/elephants-dream-ts eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4
+eval/consistency/breadth-300-a5fd920/apple-adv-fmp4
+  v8_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v8_vs_v9 dis | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v8_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  v7_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v7_vs_v9 dis | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v7_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  v6_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v6_vs_v9 dis | ffprobe: h264 1280x720 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v6_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  v5_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v5_vs_v9 dis | ffprobe: h264 960x540 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v5_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  v4_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v4_vs_v9 dis | ffprobe: h264 768x432 yuv420p range None matrix None rate 30/1 time base 1/30000 start 10.033333 | alignment start 10.033333333333333 from container
+  v4_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid distorted | discontinuities 0
+    fails: PAIRING MISMATCH: 150 of Mirage's 300 pairs are not among FFmpeg's, and 150 of FFmpeg's 300 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared
+    fails: 1 of 150 frames have |delta| > 0.01
+    warning: the two sides' pairing treats 301 frames differently, Mirage's failures included (the pair's delta.md, "Pairing by timestamp")
+  v3_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v3_vs_v9 dis | ffprobe: h264 640x360 yuv420p range None matrix None rate 30/1 time base 1/30000 start 10.033333 | alignment start 10.033333333333333 from container
+  v3_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid distorted | discontinuities 0
+    fails: PAIRING MISMATCH: 150 of Mirage's 300 pairs are not among FFmpeg's, and 150 of FFmpeg's 300 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared
+    fails: 1 of 150 frames have |delta| > 0.01
+    warning: the two sides' pairing treats 301 frames differently, Mirage's failures included (the pair's delta.md, "Pairing by timestamp")
+  v2_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v2_vs_v9 dis | ffprobe: h264 480x270 yuv420p range None matrix None rate 30/1 time base 1/30000 start 10.033333 | alignment start 10.033333333333333 from container
+  v2_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid distorted | discontinuities 0
+    fails: PAIRING MISMATCH: 150 of Mirage's 300 pairs are not among FFmpeg's, and 150 of FFmpeg's 300 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared
+    fails: 1 of 150 frames have |delta| > 0.01
+    warning: the two sides' pairing treats 301 frames differently, Mirage's failures included (the pair's delta.md, "Pairing by timestamp")
+eval/consistency/breadth-300-a5fd920/apple-adv-hevc
+  v17_vs_v18 ref | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v17_vs_v18 dis | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v17_vs_v18 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference bt709 -> bt709 | FFmpeg: distorted bt709 -> bt709 reference bt709 -> bt709 | origin input-start grid reference | discontinuities 0
+  v16_vs_v18 ref | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v16_vs_v18 dis | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v16_vs_v18 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference bt709 -> bt709 | FFmpeg: distorted bt709 -> bt709 reference bt709 -> bt709 | origin input-start grid reference | discontinuities 0
+  v15_vs_v18 ref | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v15_vs_v18 dis | ffprobe: hevc 1280x720 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v15_vs_v18 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference bt709 -> bt709 | FFmpeg: distorted bt709 -> bt709 reference bt709 -> bt709 | origin input-start grid reference | discontinuities 0
+  v14_vs_v18 ref | ffprobe: hevc 1920x1080 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v14_vs_v18 dis | ffprobe: hevc 960x540 yuv420p10le range tv matrix bt709 rate 60/1 time base 1/6000 start 10.016667 | alignment start 10.016666666666667 from container
+  v14_vs_v18 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference bt709 -> bt709 | FFmpeg: distorted bt709 -> bt709 reference bt709 -> bt709 | origin input-start grid reference | discontinuities 0
+eval/consistency/breadth-300-a5fd920/elephants-dream-ts
+  b1427000_vs_b2962000 ref | ffprobe: h264 1280x720 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b1427000_vs_b2962000 dis | ffprobe: h264 768x432 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b1427000_vs_b2962000 | scored as {'width': 1280, 'height': 720, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference - | FFmpeg: distorted bt709 -> bt709 reference - | origin input-start grid reference | discontinuities 0
+  b688000_vs_b2962000 ref | ffprobe: h264 1280x720 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b688000_vs_b2962000 dis | ffprobe: h264 448x252 yuv420p range tv matrix smpte170m rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b688000_vs_b2962000 | scored as {'width': 1280, 'height': 720, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted smpte170m -> bt709 reference - | FFmpeg: distorted smpte170m -> bt709 reference - | origin input-start grid reference | discontinuities 0
+  b331000_vs_b2962000 ref | ffprobe: h264 1280x720 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b331000_vs_b2962000 dis | ffprobe: h264 284x160 yuv420p range tv matrix smpte170m rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b331000_vs_b2962000 | scored as {'width': 1280, 'height': 720, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted smpte170m -> bt709 reference - | FFmpeg: distorted smpte170m -> bt709 reference - | origin input-start grid reference | discontinuities 0
+eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4
+  stream_2_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_2_vs_stream_6 dis | ffprobe: h264 1728x720 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_2_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  stream_4_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_4_vs_stream_6 dis | ffprobe: h264 1382x576 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_4_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  stream_5_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_5_vs_stream_6 dis | ffprobe: h264 1152x480 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_5_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  stream_1_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_1_vs_stream_6 dis | ffprobe: h264 864x360 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_1_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  stream_8_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_8_vs_stream_6 dis | ffprobe: h264 576x240 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_8_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  stream_3_vs_stream_6 ref | ffprobe: h264 2592x1080 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_3_vs_stream_6 dis | ffprobe: h264 346x144 yuv420p range None matrix None rate 24/1 time base 1/90000 start 1.483333 | alignment start 1.4833333333333334 from container
+  stream_3_vs_stream_6 | scored as {'width': 2592, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+
+# 3b. The video streams as FFmpeg's verbose log names them in every pair of each run (ffmpeg_colorspace_lines.txt): the two input streams and the output stream, with how many pairs have that line, the bit rate and what follows it left out.
+
+$ grep -h 'Stream #[01]:[0-9].*Video' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4/*/ffmpeg_colorspace_lines.txt | sed 's/, [0-9]* kb\/s.*//; s/.*Video: //' | sort | uniq -c
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1280x720 [SAR 1:1 DAR 16:9]
+   9 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1920x1080 [SAR 1:1 DAR 16:9]
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 480x270 [SAR 1:1 DAR 16:9]
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 640x360 [SAR 1:1 DAR 16:9]
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 768x432 [SAR 1:1 DAR 16:9]
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 960x540 [SAR 1:1 DAR 16:9]
+   7 wrapped_avframe, 1 reference frame, yuv420p(progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31
+
+$ grep -h 'Stream #[01]:[0-9].*Video' eval/consistency/breadth-300-a5fd920/apple-adv-hevc/*/ffmpeg_colorspace_lines.txt | sed 's/, [0-9]* kb\/s.*//; s/.*Video: //' | sort | uniq -c
+   1 hevc (Main 10), 1 reference frame (hvc1 / 0x31637668), yuv420p10le(tv, bt709, progressive, left), 1280x720 [SAR 1:1 DAR 16:9]
+   6 hevc (Main 10), 1 reference frame (hvc1 / 0x31637668), yuv420p10le(tv, bt709, progressive, left), 1920x1080 [SAR 1:1 DAR 16:9]
+   1 hevc (Main 10), 1 reference frame (hvc1 / 0x31637668), yuv420p10le(tv, bt709, progressive, left), 960x540 [SAR 1:1 DAR 16:9]
+   4 wrapped_avframe, 1 reference frame, yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31
+
+$ grep -h 'Stream #[01]:[0-9].*Video' eval/consistency/breadth-300-a5fd920/elephants-dream-ts/*/ffmpeg_colorspace_lines.txt | sed 's/, [0-9]* kb\/s.*//; s/.*Video: //' | sort | uniq -c
+   3 h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, bt709, left), 1280x720 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+   1 h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, bt709, left), 768x432 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+   1 h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, smpte170m, left), 284x160 [SAR 1024:1022 DAR 4544:2555], 24 fps, 24 tbr, 90k tbn, start 0.042000
+   1 h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, smpte170m, left), 448x252 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+   1 wrapped_avframe, 1 reference frame, yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31
+   1 wrapped_avframe, 1 reference frame, yuv420p(tv, bt709/smpte170m/smpte170m, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31
+   1 wrapped_avframe, 1 reference frame, yuv420p(tv, bt709/smpte170m/smpte170m, progressive), 1280x720 [SAR 2556:2555 DAR 4544:2555], q=2-31
+
+$ grep -h 'Stream #[01]:[0-9].*Video' eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4/*/ffmpeg_colorspace_lines.txt | sed 's/, [0-9]* kb\/s.*//; s/.*Video: //' | sort | uniq -c
+   1 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1728x720 [SAR 1:1 DAR 12:5]
+   6 h264 (High), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 2592x1080 [SAR 1:1 DAR 12:5]
+   1 h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1152x480 [SAR 1:1 DAR 12:5]
+   1 h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1382x576 [SAR 1:1 DAR 691:288]
+   1 h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 346x144 [SAR 1:1 DAR 173:72]
+   1 h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 576x240 [SAR 1:1 DAR 12:5]
+   1 h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 864x360 [SAR 1:1 DAR 12:5]
+   4 wrapped_avframe, 1 reference frame, yuv420p(progressive), 2592x1080 [SAR 1:1 DAR 12:5], q=2-31
+   1 wrapped_avframe, 1 reference frame, yuv420p(progressive), 2592x1080 [SAR 3455:3456 DAR 691:288], q=2-31
+   1 wrapped_avframe, 1 reference frame, yuv420p(progressive), 2592x1080 [SAR 865:864 DAR 173:72], q=2-31
+
+# 4. Each pair: the delta tool's verdict; the frame pairs each side scored, those both scored (the same reference and distorted frames by their positions in the inputs, vmafdelta.compare_pairings), those only one side scored and those at other timestamps; the frames mirage_vmaf failed to pair; of the pairs both scored, those whose two scores are equal when Mirage's is written with the 6 decimals of FFmpeg's log; the largest |delta| and the pairs over D-019's 0.01.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run, "|", o["status"], "|", o["pairs_total"], "pairs,", o["pairs_failed"], "failed | frame limit", o["parameters"]["frames"], "| run warnings", o["warnings"])
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+        err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+        m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+        theirs, why = vd.ffmpeg_pairing(err, len(f))
+        st = vd.input_starts(err)
+        mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+        c = vd.compare_pairings(mine, theirs)
+        both = c["matched"]
+        size = [abs(m[i] - f[k]) for i, k in both]
+        same = sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in both)
+        a = rep["alignment"]
+        print(" ", s["pair"], s["status"], "| pairs: Mirage", len(m), "FFmpeg", len(f), "both", len(both), "only Mirage", len(c["only_mirage"]), "only FFmpeg", len(c["only_ffmpeg"]), "at other times", len(c["other_times"]), "| Mirage failed to pair", a["failed"], "| equal at 6 decimals", same, "of", len(both), "| max |delta|", format(max(size), ".6f") if size else "-", "| over 0.01:", sum(x > 0.01 for x in size))' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 eval/consistency/breadth-300-a5fd920/apple-adv-hevc eval/consistency/breadth-300-a5fd920/elephants-dream-ts eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4
+eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 | FAIL | 7 pairs, ['v4_vs_v9', 'v3_vs_v9', 'v2_vs_v9'] failed | frame limit 300 | run warnings []
+  v8_vs_v9 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v7_vs_v9 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v6_vs_v9 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v5_vs_v9 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v4_vs_v9 FAIL | pairs: Mirage 300 FFmpeg 300 both 150 only Mirage 150 only FFmpeg 150 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 149 of 150 | max |delta| 1.234456 | over 0.01: 1
+  v3_vs_v9 FAIL | pairs: Mirage 300 FFmpeg 300 both 150 only Mirage 150 only FFmpeg 150 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 149 of 150 | max |delta| 1.215205 | over 0.01: 1
+  v2_vs_v9 FAIL | pairs: Mirage 300 FFmpeg 300 both 150 only Mirage 150 only FFmpeg 150 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 149 of 150 | max |delta| 1.166403 | over 0.01: 1
+eval/consistency/breadth-300-a5fd920/apple-adv-hevc | PASS | 4 pairs, [] failed | frame limit 300 | run warnings []
+  v17_vs_v18 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v16_vs_v18 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v15_vs_v18 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  v14_vs_v18 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+eval/consistency/breadth-300-a5fd920/elephants-dream-ts | PASS | 3 pairs, [] failed | frame limit 300 | run warnings []
+  b1427000_vs_b2962000 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  b688000_vs_b2962000 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  b331000_vs_b2962000 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4 | PASS | 6 pairs, [] failed | frame limit 300 | run warnings []
+  stream_2_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  stream_4_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  stream_5_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  stream_1_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  stream_8_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+  stream_3_vs_stream_6 PASS | pairs: Mirage 300 FFmpeg 300 both 300 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+
+# 5. The pairs that fail, from their delta.json: the pairs both scored that are over the threshold, the three with the largest |delta|, the counts of the two sides' pairing, and the first and the last of the pairs only one side scored.
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4
+eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 | pairs that fail: ['v4_vs_v9', 'v3_vs_v9', 'v2_vs_v9']
+v4_vs_v9 FAIL | compared 150 | over the threshold 1 at Mirage pair indices [[149, 149]] | mean |delta| 0.008230
+   pair 149 (FFmpeg frame 149): Mirage 78.357049 FFmpeg 77.122593 delta 1.234456
+   pair 46 (FFmpeg frame 46): Mirage 83.667466 FFmpeg 83.667466 delta 0.000000
+   pair 94 (FFmpeg frame 94): Mirage 81.618384 FFmpeg 81.618384 delta -0.000000
+   pairs both / only Mirage / only FFmpeg / at other times: 150 / 150 / 150 / 0 | FFmpeg: reference frames in more than one pair 1 , pairs made by a reference frame after the distorted input ended 0 , pairs beyond the tolerance 150 | Mirage: reference frames off the grid 299 , failed 0
+   only Mirage: pair 150 reference 300 distorted 150
+   only Mirage: pair 299 reference 598 distorted 299
+   only FFmpeg: frame 150 reference 299 distorted 150 by a reference frame: False
+   only FFmpeg: frame 299 reference 299 distorted 299 by a reference frame: False
+v3_vs_v9 FAIL | compared 150 | over the threshold 1 at Mirage pair indices [[149, 149]] | mean |delta| 0.008102
+   pair 149 (FFmpeg frame 149): Mirage 73.478584 FFmpeg 72.263379 delta 1.215205
+   pair 144 (FFmpeg frame 144): Mirage 78.455460 FFmpeg 78.455460 delta -0.000000
+   pair 59 (FFmpeg frame 59): Mirage 66.878551 FFmpeg 66.878551 delta 0.000000
+   pairs both / only Mirage / only FFmpeg / at other times: 150 / 150 / 150 / 0 | FFmpeg: reference frames in more than one pair 1 , pairs made by a reference frame after the distorted input ended 0 , pairs beyond the tolerance 150 | Mirage: reference frames off the grid 299 , failed 0
+   only Mirage: pair 150 reference 300 distorted 150
+   only Mirage: pair 299 reference 598 distorted 299
+   only FFmpeg: frame 150 reference 299 distorted 150 by a reference frame: False
+   only FFmpeg: frame 299 reference 299 distorted 299 by a reference frame: False
+v2_vs_v9 FAIL | compared 150 | over the threshold 1 at Mirage pair indices [[149, 149]] | mean |delta| 0.007776
+   pair 149 (FFmpeg frame 149): Mirage 57.822813 FFmpeg 56.656410 delta 1.166403
+   pair 69 (FFmpeg frame 69): Mirage 53.355039 FFmpeg 53.355039 delta -0.000000
+   pair 44 (FFmpeg frame 44): Mirage 56.130467 FFmpeg 56.130467 delta 0.000000
+   pairs both / only Mirage / only FFmpeg / at other times: 150 / 150 / 150 / 0 | FFmpeg: reference frames in more than one pair 1 , pairs made by a reference frame after the distorted input ended 0 , pairs beyond the tolerance 150 | Mirage: reference frames off the grid 299 , failed 0
+   only Mirage: pair 150 reference 300 distorted 150
+   only Mirage: pair 299 reference 598 distorted 299
+   only FFmpeg: frame 150 reference 299 distorted 150 by a reference frame: False
+   only FFmpeg: frame 299 reference 299 distorted 299 by a reference frame: False
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-300-a5fd920/apple-adv-hevc
+eval/consistency/breadth-300-a5fd920/apple-adv-hevc | pairs that fail: []
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-300-a5fd920/elephants-dream-ts
+eval/consistency/breadth-300-a5fd920/elephants-dream-ts | pairs that fail: []
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4
+eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4 | pairs that fail: []
+
+# 5b. Lines of failed or retried network reads in the stderr logs of all four runs, both sides'. A read that was tried again and then answered is not a lost segment (P-104).
+
+$ python3 -I -c 'import glob, lzma, re, sys
+pat = re.compile(r"Failed to (open|resolve)|timed out|failed too many times|Connection .* failed|Error (reading|in the pull)|I/O error|Input/output error|keepalive request failed", re.I)
+logs = sorted(p for d in sys.argv[1:] for p in glob.glob(d + "/**/*.stderr.log.xz", recursive=True))
+hits = 0
+for p in logs:
+    lines = [l for l in lzma.open(p).read().decode("utf-8", "replace").splitlines() if pat.search(l)]
+    skipped = sum("failed too many times" in l for l in lines)
+    if lines:
+        hits += 1
+        print(p, "|", len(lines), "lines | segments the demuxer went on without:", skipped)
+        for l in lines:
+            print("   ", re.sub(r" @ 0x[0-9a-f]+\]", "]", l)[:230])
+print(len(logs), "stderr logs read |", hits, "with a line of a failed or retried read")' eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 eval/consistency/breadth-300-a5fd920/apple-adv-hevc eval/consistency/breadth-300-a5fd920/elephants-dream-ts eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4
+eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4/stream_5_vs_stream_6/ffmpeg.stderr.log.xz | 2 lines | segments the demuxer went on without: 0
+    [tls] Error in the pull function.
+    [in#0/hls] keepalive request failed for 'https://storage.googleapis.com/shaka-demo-assets/tos/video_480p_1M.mp4' with error: 'Input/output error' when opening url, retrying with new connection
+40 stderr logs read | 1 with a line of a failed or retried read
+
+# 6. The runs' checksums.
+
+$ (cd eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+82 OK
+
+$ (cd eval/consistency/breadth-300-a5fd920/apple-adv-hevc && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+49 OK
+
+$ (cd eval/consistency/breadth-300-a5fd920/elephants-dream-ts && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+38 OK
+
+$ (cd eval/consistency/breadth-300-a5fd920/tears-of-steel-fmp4 && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+71 OK
+

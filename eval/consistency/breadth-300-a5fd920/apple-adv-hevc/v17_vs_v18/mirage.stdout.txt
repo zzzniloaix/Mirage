@@ -1,0 +1,2 @@
+[INFO]  VMAFAnalyzer: 300 frames  mean=99.63  min=97.18  p5=97.48  [Analysis]
+mirage_vmaf: 300 frame pairs scored, report written to mirage.json
