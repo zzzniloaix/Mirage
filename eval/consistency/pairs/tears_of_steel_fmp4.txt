@@ -1,0 +1,14 @@
+# Pairs for eval/consistency/run_delta.sh: <label> <reference> <distorted>, one per line.
+# Tears of Steel in fragmented MP4 among Shaka Player's demo assets, multivariant playlist
+# https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8
+# (h065 of eval/public-ladders/candidates-2026-12-07.tsv; docs/DECISIONS.md P-108): its six
+# lower video playlists, each against stream_6 (2592x1080), the entry with the highest
+# BANDWIDTH, in the order of their BANDWIDTH: stream_2 1728x720, stream_4 1382x576,
+# stream_5 1152x480, stream_1 864x360, stream_8 576x240 and stream_3 346x144, all at 24 fps
+# (the playlist's attributes).
+stream_2_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_2.m3u8
+stream_4_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_4.m3u8
+stream_5_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_5.m3u8
+stream_1_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_1.m3u8
+stream_8_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_8.m3u8
+stream_3_vs_stream_6 https://storage.googleapis.com/shaka-demo-assets/tos/stream_6.m3u8 https://storage.googleapis.com/shaka-demo-assets/tos/stream_3.m3u8

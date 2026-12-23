@@ -1,0 +1,6 @@
+  Stream #0:1[0x0]: Video: h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, bt709, left), 768x432 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+  Stream #1:1[0x0]: Video: h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, bt709, left), 1280x720 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+[graph 0 input from stream 0:1 @ 0x833576880] w:768 h:432 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1024/1024 csp:bt709 range:tv alpha:unspecified
+[graph 0 input from stream 1:1 @ 0x833576a00] w:1280 h:720 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1024/1024 csp:bt709 range:tv alpha:unspecified
+[Parsed_scale_0 @ 0x833575ec0] w:768 h:432 fmt:yuv420p csp:bt709 range:tv sar:1024/1024 -> w:1280 h:720 fmt:yuv420p csp:bt709 range:tv sar:1/1 flags:0x00000004
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p(tv, bt709, progressive), 1280x720 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 24 fps, 24 tbn

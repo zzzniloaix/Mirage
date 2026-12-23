@@ -1,0 +1,20 @@
+  Stream #0:1[0x0]: Video: h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, smpte170m, left), 284x160 [SAR 1024:1022 DAR 4544:2555], 24 fps, 24 tbr, 90k tbn, start 0.042000
+  Stream #1:1[0x0]: Video: h264 (High), 1 reference frame ([27][0][0][0] / 0x001B), yuv420p(tv, bt709, left), 1280x720 [SAR 1024:1024 DAR 16:9], 24 fps, 24 tbr, 90k tbn, start 0.042000
+[graph 0 input from stream 0:1 @ 0x844a83240] w:284 h:160 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1024/1022 csp:smpte170m range:tv alpha:unspecified
+[graph 0 input from stream 1:1 @ 0x844a833c0] w:1280 h:720 pixfmt:yuv420p tb:1/90000 fr:24/1 sar:1024/1024 csp:bt709 range:tv alpha:unspecified
+[Parsed_scale_1 @ 0x844a82a00] w:284 h:160 fmt:yuv420p csp:smpte170m range:tv sar:1024/1022 -> w:1280 h:720 fmt:yuv420p csp:bt709 range:tv sar:2556/2555 flags:0x00000004
+[swscaler @ 0x842bf0000] YUV color matrix differs for YUV->YUV, using intermediate RGB to convert
+[swscaler @ 0x841460000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841480000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841490000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414a0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414b0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414c0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414d0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414e0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x8414f0000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841500000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841510000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841520000] No accelerated colorspace conversion found from yuv420p to bgr24.
+[swscaler @ 0x841460000] [swscaler @ 0x841530000] No accelerated colorspace conversion found from yuv420p to bgr24.
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p(tv, bt709/smpte170m/smpte170m, progressive), 1280x720 [SAR 2556:2555 DAR 4544:2555], q=2-31, 200 kb/s, 24 fps, 24 tbn

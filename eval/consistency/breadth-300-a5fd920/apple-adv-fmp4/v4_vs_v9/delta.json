@@ -1,0 +1,4690 @@
+{
+  "report_version": 1,
+  "pair": "v4_vs_v9",
+  "reference": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8",
+  "distorted": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/prog_index.m3u8",
+  "variant": "plain",
+  "status": "FAIL",
+  "fail_reasons": [
+    "PAIRING MISMATCH: 150 of Mirage's 300 pairs are not among FFmpeg's, and 150 of FFmpeg's 300 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared",
+    "1 of 150 frames have |delta| > 0.01"
+  ],
+  "warnings": [
+    "the two sides' pairing treats 301 frames differently, Mirage's failures included (the pair's delta.md, \"Pairing by timestamp\")"
+  ],
+  "threshold": 0.01,
+  "frame_limit": 300,
+  "frames": {
+    "mirage": 300,
+    "ffmpeg": 300,
+    "compared": 150,
+    "counts_match": true
+  },
+  "delta": {
+    "compared": 150,
+    "max_abs": 1.2344560195139564,
+    "max_abs_index": 149,
+    "mean_abs": 0.008229935213569491,
+    "mean_signed": 0.008229697024002482,
+    "over_threshold": 1,
+    "over_threshold_ranges": [
+      [
+        149,
+        149
+      ]
+    ],
+    "worst": [
+      {
+        "index": 149,
+        "ffmpeg_index": 149,
+        "mirage": 78.35704901951395,
+        "ffmpeg": 77.122593,
+        "delta": 1.2344560195139564
+      },
+      {
+        "index": 46,
+        "ffmpeg_index": 46,
+        "mirage": 83.66746648929588,
+        "ffmpeg": 83.667466,
+        "delta": 4.892958713753615e-07
+      },
+      {
+        "index": 94,
+        "ffmpeg_index": 94,
+        "mirage": 81.61838351616004,
+        "ffmpeg": 81.618384,
+        "delta": -4.838399689788275e-07
+      },
+      {
+        "index": 72,
+        "ffmpeg_index": 72,
+        "mirage": 83.64962248209638,
+        "ffmpeg": 83.649622,
+        "delta": 4.820963823704005e-07
+      },
+      {
+        "index": 62,
+        "ffmpeg_index": 62,
+        "mirage": 79.24120148095554,
+        "ffmpeg": 79.241201,
+        "delta": 4.809555349538641e-07
+      }
+    ],
+    "mean_mirage": 83.06483144369068,
+    "mean_ffmpeg": 83.05660174666666
+  },
+  "alignment": {
+    "compared_by": "the same reference and distorted frames (their positions in the inputs), at the same timestamps (seconds from each input's start)",
+    "tolerance": 0.008333333333333333,
+    "tolerance_from": "the reference's frame rate in mirage_vmaf's alignment",
+    "mirage": {
+      "pairs": 300,
+      "reference_in_several_pairs": 0,
+      "distorted_in_several_pairs": 0,
+      "pairs_beyond_tolerance": 0,
+      "rule": "reference-timeline",
+      "grid": "distorted",
+      "failed": 0,
+      "failure_rate": 0,
+      "threshold": 0.01,
+      "exceeded": false,
+      "unmatched_reference": 0,
+      "extra_distorted": 0,
+      "duplicate_distorted": 0,
+      "no_timestamp": 0,
+      "after_discontinuity": 0,
+      "discontinuities": 0,
+      "off_grid_reference": 299,
+      "off_grid_distorted": 0,
+      "vmaf_contexts": 1,
+      "reference_in_no_pair": 299,
+      "distorted_in_no_pair": 0,
+      "start": {
+        "reference": 10.016666666666667,
+        "distorted": 10.033333333333333
+      },
+      "start_from": {
+        "reference": "the report's alignment, start_from container",
+        "distorted": "the report's alignment, start_from container"
+      }
+    },
+    "ffmpeg": {
+      "pairs": 300,
+      "reference_in_several_pairs": 1,
+      "distorted_in_several_pairs": 0,
+      "pairs_beyond_tolerance": 150,
+      "reference_in_no_pair": 149,
+      "distorted_in_no_pair": 0,
+      "unscored": 0,
+      "by_reference": 0,
+      "rule": "framesync: each distorted frame with the reference frame at or before its time; the last frame of an input that has ended repeated",
+      "start": {
+        "reference": 10.016667,
+        "distorted": 10.033333
+      },
+      "time_base": {
+        "reference": "1/60000",
+        "distorted": "1/30000",
+        "framesync": "1/60000"
+      },
+      "frames": {
+        "reference": 300,
+        "distorted": 300
+      },
+      "corrections": 0
+    },
+    "pairs": {
+      "both": 150,
+      "only_mirage": 150,
+      "only_ffmpeg": 150,
+      "other_times": 0
+    },
+    "only_mirage": [
+      {
+        "index": 150,
+        "ref": 300,
+        "dis": 150,
+        "ref_time": 5.0,
+        "dis_time": 5.0
+      },
+      {
+        "index": 151,
+        "ref": 302,
+        "dis": 151,
+        "ref_time": 5.033333333333333,
+        "dis_time": 5.033333333333333
+      },
+      {
+        "index": 152,
+        "ref": 304,
+        "dis": 152,
+        "ref_time": 5.066666666666666,
+        "dis_time": 5.066666666666666
+      },
+      {
+        "index": 153,
+        "ref": 306,
+        "dis": 153,
+        "ref_time": 5.1,
+        "dis_time": 5.1
+      },
+      {
+        "index": 154,
+        "ref": 308,
+        "dis": 154,
+        "ref_time": 5.133333333333334,
+        "dis_time": 5.133333333333334
+      },
+      {
+        "index": 155,
+        "ref": 310,
+        "dis": 155,
+        "ref_time": 5.166666666666667,
+        "dis_time": 5.166666666666667
+      },
+      {
+        "index": 156,
+        "ref": 312,
+        "dis": 156,
+        "ref_time": 5.2,
+        "dis_time": 5.2
+      },
+      {
+        "index": 157,
+        "ref": 314,
+        "dis": 157,
+        "ref_time": 5.233333333333333,
+        "dis_time": 5.233333333333333
+      },
+      {
+        "index": 158,
+        "ref": 316,
+        "dis": 158,
+        "ref_time": 5.266666666666667,
+        "dis_time": 5.266666666666667
+      },
+      {
+        "index": 159,
+        "ref": 318,
+        "dis": 159,
+        "ref_time": 5.3,
+        "dis_time": 5.3
+      },
+      {
+        "index": 160,
+        "ref": 320,
+        "dis": 160,
+        "ref_time": 5.333333333333333,
+        "dis_time": 5.333333333333333
+      },
+      {
+        "index": 161,
+        "ref": 322,
+        "dis": 161,
+        "ref_time": 5.366666666666666,
+        "dis_time": 5.366666666666666
+      },
+      {
+        "index": 162,
+        "ref": 324,
+        "dis": 162,
+        "ref_time": 5.4,
+        "dis_time": 5.4
+      },
+      {
+        "index": 163,
+        "ref": 326,
+        "dis": 163,
+        "ref_time": 5.433333333333334,
+        "dis_time": 5.433333333333334
+      },
+      {
+        "index": 164,
+        "ref": 328,
+        "dis": 164,
+        "ref_time": 5.466666666666667,
+        "dis_time": 5.466666666666667
+      },
+      {
+        "index": 165,
+        "ref": 330,
+        "dis": 165,
+        "ref_time": 5.5,
+        "dis_time": 5.5
+      },
+      {
+        "index": 166,
+        "ref": 332,
+        "dis": 166,
+        "ref_time": 5.533333333333333,
+        "dis_time": 5.533333333333333
+      },
+      {
+        "index": 167,
+        "ref": 334,
+        "dis": 167,
+        "ref_time": 5.566666666666666,
+        "dis_time": 5.566666666666666
+      },
+      {
+        "index": 168,
+        "ref": 336,
+        "dis": 168,
+        "ref_time": 5.6,
+        "dis_time": 5.6
+      },
+      {
+        "index": 169,
+        "ref": 338,
+        "dis": 169,
+        "ref_time": 5.633333333333334,
+        "dis_time": 5.633333333333334
+      },
+      {
+        "index": 170,
+        "ref": 340,
+        "dis": 170,
+        "ref_time": 5.666666666666667,
+        "dis_time": 5.666666666666667
+      },
+      {
+        "index": 171,
+        "ref": 342,
+        "dis": 171,
+        "ref_time": 5.7,
+        "dis_time": 5.7
+      },
+      {
+        "index": 172,
+        "ref": 344,
+        "dis": 172,
+        "ref_time": 5.733333333333333,
+        "dis_time": 5.733333333333333
+      },
+      {
+        "index": 173,
+        "ref": 346,
+        "dis": 173,
+        "ref_time": 5.766666666666667,
+        "dis_time": 5.766666666666667
+      },
+      {
+        "index": 174,
+        "ref": 348,
+        "dis": 174,
+        "ref_time": 5.8,
+        "dis_time": 5.8
+      },
+      {
+        "index": 175,
+        "ref": 350,
+        "dis": 175,
+        "ref_time": 5.833333333333333,
+        "dis_time": 5.833333333333333
+      },
+      {
+        "index": 176,
+        "ref": 352,
+        "dis": 176,
+        "ref_time": 5.866666666666666,
+        "dis_time": 5.866666666666666
+      },
+      {
+        "index": 177,
+        "ref": 354,
+        "dis": 177,
+        "ref_time": 5.9,
+        "dis_time": 5.9
+      },
+      {
+        "index": 178,
+        "ref": 356,
+        "dis": 178,
+        "ref_time": 5.933333333333334,
+        "dis_time": 5.933333333333334
+      },
+      {
+        "index": 179,
+        "ref": 358,
+        "dis": 179,
+        "ref_time": 5.966666666666667,
+        "dis_time": 5.966666666666667
+      },
+      {
+        "index": 180,
+        "ref": 360,
+        "dis": 180,
+        "ref_time": 6.0,
+        "dis_time": 6.0
+      },
+      {
+        "index": 181,
+        "ref": 362,
+        "dis": 181,
+        "ref_time": 6.033333333333333,
+        "dis_time": 6.033333333333333
+      },
+      {
+        "index": 182,
+        "ref": 364,
+        "dis": 182,
+        "ref_time": 6.066666666666666,
+        "dis_time": 6.066666666666666
+      },
+      {
+        "index": 183,
+        "ref": 366,
+        "dis": 183,
+        "ref_time": 6.1,
+        "dis_time": 6.1
+      },
+      {
+        "index": 184,
+        "ref": 368,
+        "dis": 184,
+        "ref_time": 6.133333333333334,
+        "dis_time": 6.133333333333334
+      },
+      {
+        "index": 185,
+        "ref": 370,
+        "dis": 185,
+        "ref_time": 6.166666666666667,
+        "dis_time": 6.166666666666667
+      },
+      {
+        "index": 186,
+        "ref": 372,
+        "dis": 186,
+        "ref_time": 6.2,
+        "dis_time": 6.2
+      },
+      {
+        "index": 187,
+        "ref": 374,
+        "dis": 187,
+        "ref_time": 6.233333333333333,
+        "dis_time": 6.233333333333333
+      },
+      {
+        "index": 188,
+        "ref": 376,
+        "dis": 188,
+        "ref_time": 6.266666666666667,
+        "dis_time": 6.266666666666667
+      },
+      {
+        "index": 189,
+        "ref": 378,
+        "dis": 189,
+        "ref_time": 6.3,
+        "dis_time": 6.3
+      },
+      {
+        "index": 190,
+        "ref": 380,
+        "dis": 190,
+        "ref_time": 6.333333333333333,
+        "dis_time": 6.333333333333333
+      },
+      {
+        "index": 191,
+        "ref": 382,
+        "dis": 191,
+        "ref_time": 6.366666666666666,
+        "dis_time": 6.366666666666666
+      },
+      {
+        "index": 192,
+        "ref": 384,
+        "dis": 192,
+        "ref_time": 6.4,
+        "dis_time": 6.4
+      },
+      {
+        "index": 193,
+        "ref": 386,
+        "dis": 193,
+        "ref_time": 6.433333333333334,
+        "dis_time": 6.433333333333334
+      },
+      {
+        "index": 194,
+        "ref": 388,
+        "dis": 194,
+        "ref_time": 6.466666666666667,
+        "dis_time": 6.466666666666667
+      },
+      {
+        "index": 195,
+        "ref": 390,
+        "dis": 195,
+        "ref_time": 6.5,
+        "dis_time": 6.5
+      },
+      {
+        "index": 196,
+        "ref": 392,
+        "dis": 196,
+        "ref_time": 6.533333333333333,
+        "dis_time": 6.533333333333333
+      },
+      {
+        "index": 197,
+        "ref": 394,
+        "dis": 197,
+        "ref_time": 6.566666666666666,
+        "dis_time": 6.566666666666666
+      },
+      {
+        "index": 198,
+        "ref": 396,
+        "dis": 198,
+        "ref_time": 6.6,
+        "dis_time": 6.6
+      },
+      {
+        "index": 199,
+        "ref": 398,
+        "dis": 199,
+        "ref_time": 6.633333333333334,
+        "dis_time": 6.633333333333334
+      },
+      {
+        "index": 200,
+        "ref": 400,
+        "dis": 200,
+        "ref_time": 6.666666666666667,
+        "dis_time": 6.666666666666667
+      },
+      {
+        "index": 201,
+        "ref": 402,
+        "dis": 201,
+        "ref_time": 6.7,
+        "dis_time": 6.7
+      },
+      {
+        "index": 202,
+        "ref": 404,
+        "dis": 202,
+        "ref_time": 6.733333333333333,
+        "dis_time": 6.733333333333333
+      },
+      {
+        "index": 203,
+        "ref": 406,
+        "dis": 203,
+        "ref_time": 6.766666666666667,
+        "dis_time": 6.766666666666667
+      },
+      {
+        "index": 204,
+        "ref": 408,
+        "dis": 204,
+        "ref_time": 6.8,
+        "dis_time": 6.8
+      },
+      {
+        "index": 205,
+        "ref": 410,
+        "dis": 205,
+        "ref_time": 6.833333333333333,
+        "dis_time": 6.833333333333333
+      },
+      {
+        "index": 206,
+        "ref": 412,
+        "dis": 206,
+        "ref_time": 6.866666666666666,
+        "dis_time": 6.866666666666666
+      },
+      {
+        "index": 207,
+        "ref": 414,
+        "dis": 207,
+        "ref_time": 6.9,
+        "dis_time": 6.9
+      },
+      {
+        "index": 208,
+        "ref": 416,
+        "dis": 208,
+        "ref_time": 6.933333333333334,
+        "dis_time": 6.933333333333334
+      },
+      {
+        "index": 209,
+        "ref": 418,
+        "dis": 209,
+        "ref_time": 6.966666666666667,
+        "dis_time": 6.966666666666667
+      },
+      {
+        "index": 210,
+        "ref": 420,
+        "dis": 210,
+        "ref_time": 7.0,
+        "dis_time": 7.0
+      },
+      {
+        "index": 211,
+        "ref": 422,
+        "dis": 211,
+        "ref_time": 7.033333333333333,
+        "dis_time": 7.033333333333333
+      },
+      {
+        "index": 212,
+        "ref": 424,
+        "dis": 212,
+        "ref_time": 7.066666666666666,
+        "dis_time": 7.066666666666666
+      },
+      {
+        "index": 213,
+        "ref": 426,
+        "dis": 213,
+        "ref_time": 7.1,
+        "dis_time": 7.1
+      },
+      {
+        "index": 214,
+        "ref": 428,
+        "dis": 214,
+        "ref_time": 7.133333333333334,
+        "dis_time": 7.133333333333334
+      },
+      {
+        "index": 215,
+        "ref": 430,
+        "dis": 215,
+        "ref_time": 7.166666666666667,
+        "dis_time": 7.166666666666667
+      },
+      {
+        "index": 216,
+        "ref": 432,
+        "dis": 216,
+        "ref_time": 7.2,
+        "dis_time": 7.2
+      },
+      {
+        "index": 217,
+        "ref": 434,
+        "dis": 217,
+        "ref_time": 7.233333333333333,
+        "dis_time": 7.233333333333333
+      },
+      {
+        "index": 218,
+        "ref": 436,
+        "dis": 218,
+        "ref_time": 7.266666666666667,
+        "dis_time": 7.266666666666667
+      },
+      {
+        "index": 219,
+        "ref": 438,
+        "dis": 219,
+        "ref_time": 7.3,
+        "dis_time": 7.3
+      },
+      {
+        "index": 220,
+        "ref": 440,
+        "dis": 220,
+        "ref_time": 7.333333333333333,
+        "dis_time": 7.333333333333333
+      },
+      {
+        "index": 221,
+        "ref": 442,
+        "dis": 221,
+        "ref_time": 7.366666666666666,
+        "dis_time": 7.366666666666666
+      },
+      {
+        "index": 222,
+        "ref": 444,
+        "dis": 222,
+        "ref_time": 7.4,
+        "dis_time": 7.4
+      },
+      {
+        "index": 223,
+        "ref": 446,
+        "dis": 223,
+        "ref_time": 7.433333333333334,
+        "dis_time": 7.433333333333334
+      },
+      {
+        "index": 224,
+        "ref": 448,
+        "dis": 224,
+        "ref_time": 7.466666666666667,
+        "dis_time": 7.466666666666667
+      },
+      {
+        "index": 225,
+        "ref": 450,
+        "dis": 225,
+        "ref_time": 7.5,
+        "dis_time": 7.5
+      },
+      {
+        "index": 226,
+        "ref": 452,
+        "dis": 226,
+        "ref_time": 7.533333333333333,
+        "dis_time": 7.533333333333333
+      },
+      {
+        "index": 227,
+        "ref": 454,
+        "dis": 227,
+        "ref_time": 7.566666666666666,
+        "dis_time": 7.566666666666666
+      },
+      {
+        "index": 228,
+        "ref": 456,
+        "dis": 228,
+        "ref_time": 7.6,
+        "dis_time": 7.6
+      },
+      {
+        "index": 229,
+        "ref": 458,
+        "dis": 229,
+        "ref_time": 7.633333333333334,
+        "dis_time": 7.633333333333334
+      },
+      {
+        "index": 230,
+        "ref": 460,
+        "dis": 230,
+        "ref_time": 7.666666666666667,
+        "dis_time": 7.666666666666667
+      },
+      {
+        "index": 231,
+        "ref": 462,
+        "dis": 231,
+        "ref_time": 7.7,
+        "dis_time": 7.7
+      },
+      {
+        "index": 232,
+        "ref": 464,
+        "dis": 232,
+        "ref_time": 7.733333333333333,
+        "dis_time": 7.733333333333333
+      },
+      {
+        "index": 233,
+        "ref": 466,
+        "dis": 233,
+        "ref_time": 7.766666666666667,
+        "dis_time": 7.766666666666667
+      },
+      {
+        "index": 234,
+        "ref": 468,
+        "dis": 234,
+        "ref_time": 7.8,
+        "dis_time": 7.8
+      },
+      {
+        "index": 235,
+        "ref": 470,
+        "dis": 235,
+        "ref_time": 7.833333333333333,
+        "dis_time": 7.833333333333333
+      },
+      {
+        "index": 236,
+        "ref": 472,
+        "dis": 236,
+        "ref_time": 7.866666666666666,
+        "dis_time": 7.866666666666666
+      },
+      {
+        "index": 237,
+        "ref": 474,
+        "dis": 237,
+        "ref_time": 7.9,
+        "dis_time": 7.9
+      },
+      {
+        "index": 238,
+        "ref": 476,
+        "dis": 238,
+        "ref_time": 7.933333333333334,
+        "dis_time": 7.933333333333334
+      },
+      {
+        "index": 239,
+        "ref": 478,
+        "dis": 239,
+        "ref_time": 7.966666666666667,
+        "dis_time": 7.966666666666667
+      },
+      {
+        "index": 240,
+        "ref": 480,
+        "dis": 240,
+        "ref_time": 8.0,
+        "dis_time": 8.0
+      },
+      {
+        "index": 241,
+        "ref": 482,
+        "dis": 241,
+        "ref_time": 8.033333333333333,
+        "dis_time": 8.033333333333333
+      },
+      {
+        "index": 242,
+        "ref": 484,
+        "dis": 242,
+        "ref_time": 8.066666666666666,
+        "dis_time": 8.066666666666666
+      },
+      {
+        "index": 243,
+        "ref": 486,
+        "dis": 243,
+        "ref_time": 8.1,
+        "dis_time": 8.1
+      },
+      {
+        "index": 244,
+        "ref": 488,
+        "dis": 244,
+        "ref_time": 8.133333333333333,
+        "dis_time": 8.133333333333333
+      },
+      {
+        "index": 245,
+        "ref": 490,
+        "dis": 245,
+        "ref_time": 8.166666666666666,
+        "dis_time": 8.166666666666666
+      },
+      {
+        "index": 246,
+        "ref": 492,
+        "dis": 246,
+        "ref_time": 8.2,
+        "dis_time": 8.2
+      },
+      {
+        "index": 247,
+        "ref": 494,
+        "dis": 247,
+        "ref_time": 8.233333333333333,
+        "dis_time": 8.233333333333333
+      },
+      {
+        "index": 248,
+        "ref": 496,
+        "dis": 248,
+        "ref_time": 8.266666666666667,
+        "dis_time": 8.266666666666667
+      },
+      {
+        "index": 249,
+        "ref": 498,
+        "dis": 249,
+        "ref_time": 8.3,
+        "dis_time": 8.3
+      },
+      {
+        "index": 250,
+        "ref": 500,
+        "dis": 250,
+        "ref_time": 8.333333333333334,
+        "dis_time": 8.333333333333334
+      },
+      {
+        "index": 251,
+        "ref": 502,
+        "dis": 251,
+        "ref_time": 8.366666666666667,
+        "dis_time": 8.366666666666667
+      },
+      {
+        "index": 252,
+        "ref": 504,
+        "dis": 252,
+        "ref_time": 8.4,
+        "dis_time": 8.4
+      },
+      {
+        "index": 253,
+        "ref": 506,
+        "dis": 253,
+        "ref_time": 8.433333333333334,
+        "dis_time": 8.433333333333334
+      },
+      {
+        "index": 254,
+        "ref": 508,
+        "dis": 254,
+        "ref_time": 8.466666666666667,
+        "dis_time": 8.466666666666667
+      },
+      {
+        "index": 255,
+        "ref": 510,
+        "dis": 255,
+        "ref_time": 8.5,
+        "dis_time": 8.5
+      },
+      {
+        "index": 256,
+        "ref": 512,
+        "dis": 256,
+        "ref_time": 8.533333333333333,
+        "dis_time": 8.533333333333333
+      },
+      {
+        "index": 257,
+        "ref": 514,
+        "dis": 257,
+        "ref_time": 8.566666666666666,
+        "dis_time": 8.566666666666666
+      },
+      {
+        "index": 258,
+        "ref": 516,
+        "dis": 258,
+        "ref_time": 8.6,
+        "dis_time": 8.6
+      },
+      {
+        "index": 259,
+        "ref": 518,
+        "dis": 259,
+        "ref_time": 8.633333333333333,
+        "dis_time": 8.633333333333333
+      },
+      {
+        "index": 260,
+        "ref": 520,
+        "dis": 260,
+        "ref_time": 8.666666666666666,
+        "dis_time": 8.666666666666666
+      },
+      {
+        "index": 261,
+        "ref": 522,
+        "dis": 261,
+        "ref_time": 8.7,
+        "dis_time": 8.7
+      },
+      {
+        "index": 262,
+        "ref": 524,
+        "dis": 262,
+        "ref_time": 8.733333333333333,
+        "dis_time": 8.733333333333333
+      },
+      {
+        "index": 263,
+        "ref": 526,
+        "dis": 263,
+        "ref_time": 8.766666666666667,
+        "dis_time": 8.766666666666667
+      },
+      {
+        "index": 264,
+        "ref": 528,
+        "dis": 264,
+        "ref_time": 8.8,
+        "dis_time": 8.8
+      },
+      {
+        "index": 265,
+        "ref": 530,
+        "dis": 265,
+        "ref_time": 8.833333333333334,
+        "dis_time": 8.833333333333334
+      },
+      {
+        "index": 266,
+        "ref": 532,
+        "dis": 266,
+        "ref_time": 8.866666666666667,
+        "dis_time": 8.866666666666667
+      },
+      {
+        "index": 267,
+        "ref": 534,
+        "dis": 267,
+        "ref_time": 8.9,
+        "dis_time": 8.9
+      },
+      {
+        "index": 268,
+        "ref": 536,
+        "dis": 268,
+        "ref_time": 8.933333333333334,
+        "dis_time": 8.933333333333334
+      },
+      {
+        "index": 269,
+        "ref": 538,
+        "dis": 269,
+        "ref_time": 8.966666666666667,
+        "dis_time": 8.966666666666667
+      },
+      {
+        "index": 270,
+        "ref": 540,
+        "dis": 270,
+        "ref_time": 9.0,
+        "dis_time": 9.0
+      },
+      {
+        "index": 271,
+        "ref": 542,
+        "dis": 271,
+        "ref_time": 9.033333333333333,
+        "dis_time": 9.033333333333333
+      },
+      {
+        "index": 272,
+        "ref": 544,
+        "dis": 272,
+        "ref_time": 9.066666666666666,
+        "dis_time": 9.066666666666666
+      },
+      {
+        "index": 273,
+        "ref": 546,
+        "dis": 273,
+        "ref_time": 9.1,
+        "dis_time": 9.1
+      },
+      {
+        "index": 274,
+        "ref": 548,
+        "dis": 274,
+        "ref_time": 9.133333333333333,
+        "dis_time": 9.133333333333333
+      },
+      {
+        "index": 275,
+        "ref": 550,
+        "dis": 275,
+        "ref_time": 9.166666666666666,
+        "dis_time": 9.166666666666666
+      },
+      {
+        "index": 276,
+        "ref": 552,
+        "dis": 276,
+        "ref_time": 9.2,
+        "dis_time": 9.2
+      },
+      {
+        "index": 277,
+        "ref": 554,
+        "dis": 277,
+        "ref_time": 9.233333333333333,
+        "dis_time": 9.233333333333333
+      },
+      {
+        "index": 278,
+        "ref": 556,
+        "dis": 278,
+        "ref_time": 9.266666666666667,
+        "dis_time": 9.266666666666667
+      },
+      {
+        "index": 279,
+        "ref": 558,
+        "dis": 279,
+        "ref_time": 9.3,
+        "dis_time": 9.3
+      },
+      {
+        "index": 280,
+        "ref": 560,
+        "dis": 280,
+        "ref_time": 9.333333333333334,
+        "dis_time": 9.333333333333334
+      },
+      {
+        "index": 281,
+        "ref": 562,
+        "dis": 281,
+        "ref_time": 9.366666666666667,
+        "dis_time": 9.366666666666667
+      },
+      {
+        "index": 282,
+        "ref": 564,
+        "dis": 282,
+        "ref_time": 9.4,
+        "dis_time": 9.4
+      },
+      {
+        "index": 283,
+        "ref": 566,
+        "dis": 283,
+        "ref_time": 9.433333333333334,
+        "dis_time": 9.433333333333334
+      },
+      {
+        "index": 284,
+        "ref": 568,
+        "dis": 284,
+        "ref_time": 9.466666666666667,
+        "dis_time": 9.466666666666667
+      },
+      {
+        "index": 285,
+        "ref": 570,
+        "dis": 285,
+        "ref_time": 9.5,
+        "dis_time": 9.5
+      },
+      {
+        "index": 286,
+        "ref": 572,
+        "dis": 286,
+        "ref_time": 9.533333333333333,
+        "dis_time": 9.533333333333333
+      },
+      {
+        "index": 287,
+        "ref": 574,
+        "dis": 287,
+        "ref_time": 9.566666666666666,
+        "dis_time": 9.566666666666666
+      },
+      {
+        "index": 288,
+        "ref": 576,
+        "dis": 288,
+        "ref_time": 9.6,
+        "dis_time": 9.6
+      },
+      {
+        "index": 289,
+        "ref": 578,
+        "dis": 289,
+        "ref_time": 9.633333333333333,
+        "dis_time": 9.633333333333333
+      },
+      {
+        "index": 290,
+        "ref": 580,
+        "dis": 290,
+        "ref_time": 9.666666666666666,
+        "dis_time": 9.666666666666666
+      },
+      {
+        "index": 291,
+        "ref": 582,
+        "dis": 291,
+        "ref_time": 9.7,
+        "dis_time": 9.7
+      },
+      {
+        "index": 292,
+        "ref": 584,
+        "dis": 292,
+        "ref_time": 9.733333333333333,
+        "dis_time": 9.733333333333333
+      },
+      {
+        "index": 293,
+        "ref": 586,
+        "dis": 293,
+        "ref_time": 9.766666666666667,
+        "dis_time": 9.766666666666667
+      },
+      {
+        "index": 294,
+        "ref": 588,
+        "dis": 294,
+        "ref_time": 9.8,
+        "dis_time": 9.8
+      },
+      {
+        "index": 295,
+        "ref": 590,
+        "dis": 295,
+        "ref_time": 9.833333333333334,
+        "dis_time": 9.833333333333334
+      },
+      {
+        "index": 296,
+        "ref": 592,
+        "dis": 296,
+        "ref_time": 9.866666666666667,
+        "dis_time": 9.866666666666667
+      },
+      {
+        "index": 297,
+        "ref": 594,
+        "dis": 297,
+        "ref_time": 9.9,
+        "dis_time": 9.9
+      },
+      {
+        "index": 298,
+        "ref": 596,
+        "dis": 298,
+        "ref_time": 9.933333333333334,
+        "dis_time": 9.933333333333334
+      },
+      {
+        "index": 299,
+        "ref": 598,
+        "dis": 299,
+        "ref_time": 9.966666666666667,
+        "dis_time": 9.966666666666667
+      }
+    ],
+    "only_ffmpeg": [
+      {
+        "frame": 150,
+        "ref": 299,
+        "dis": 150,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.0,
+        "by_reference": false
+      },
+      {
+        "frame": 151,
+        "ref": 299,
+        "dis": 151,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.033333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 152,
+        "ref": 299,
+        "dis": 152,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.066666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 153,
+        "ref": 299,
+        "dis": 153,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.1,
+        "by_reference": false
+      },
+      {
+        "frame": 154,
+        "ref": 299,
+        "dis": 154,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.133333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 155,
+        "ref": 299,
+        "dis": 155,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.166666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 156,
+        "ref": 299,
+        "dis": 156,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.2,
+        "by_reference": false
+      },
+      {
+        "frame": 157,
+        "ref": 299,
+        "dis": 157,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.233333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 158,
+        "ref": 299,
+        "dis": 158,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.266666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 159,
+        "ref": 299,
+        "dis": 159,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.3,
+        "by_reference": false
+      },
+      {
+        "frame": 160,
+        "ref": 299,
+        "dis": 160,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.333333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 161,
+        "ref": 299,
+        "dis": 161,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.366666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 162,
+        "ref": 299,
+        "dis": 162,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.4,
+        "by_reference": false
+      },
+      {
+        "frame": 163,
+        "ref": 299,
+        "dis": 163,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.433333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 164,
+        "ref": 299,
+        "dis": 164,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.466666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 165,
+        "ref": 299,
+        "dis": 165,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.5,
+        "by_reference": false
+      },
+      {
+        "frame": 166,
+        "ref": 299,
+        "dis": 166,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.533333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 167,
+        "ref": 299,
+        "dis": 167,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.566666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 168,
+        "ref": 299,
+        "dis": 168,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.6,
+        "by_reference": false
+      },
+      {
+        "frame": 169,
+        "ref": 299,
+        "dis": 169,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.633333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 170,
+        "ref": 299,
+        "dis": 170,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.666666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 171,
+        "ref": 299,
+        "dis": 171,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.7,
+        "by_reference": false
+      },
+      {
+        "frame": 172,
+        "ref": 299,
+        "dis": 172,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.733333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 173,
+        "ref": 299,
+        "dis": 173,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.766666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 174,
+        "ref": 299,
+        "dis": 174,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.8,
+        "by_reference": false
+      },
+      {
+        "frame": 175,
+        "ref": 299,
+        "dis": 175,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.833333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 176,
+        "ref": 299,
+        "dis": 176,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.866666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 177,
+        "ref": 299,
+        "dis": 177,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.9,
+        "by_reference": false
+      },
+      {
+        "frame": 178,
+        "ref": 299,
+        "dis": 178,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.933333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 179,
+        "ref": 299,
+        "dis": 179,
+        "ref_time": 4.983333333333333,
+        "dis_time": 5.966666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 180,
+        "ref": 299,
+        "dis": 180,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.0,
+        "by_reference": false
+      },
+      {
+        "frame": 181,
+        "ref": 299,
+        "dis": 181,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.033333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 182,
+        "ref": 299,
+        "dis": 182,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.066666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 183,
+        "ref": 299,
+        "dis": 183,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.1,
+        "by_reference": false
+      },
+      {
+        "frame": 184,
+        "ref": 299,
+        "dis": 184,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.133333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 185,
+        "ref": 299,
+        "dis": 185,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.166666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 186,
+        "ref": 299,
+        "dis": 186,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.2,
+        "by_reference": false
+      },
+      {
+        "frame": 187,
+        "ref": 299,
+        "dis": 187,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.233333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 188,
+        "ref": 299,
+        "dis": 188,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.266666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 189,
+        "ref": 299,
+        "dis": 189,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.3,
+        "by_reference": false
+      },
+      {
+        "frame": 190,
+        "ref": 299,
+        "dis": 190,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.333333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 191,
+        "ref": 299,
+        "dis": 191,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.366666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 192,
+        "ref": 299,
+        "dis": 192,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.4,
+        "by_reference": false
+      },
+      {
+        "frame": 193,
+        "ref": 299,
+        "dis": 193,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.433333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 194,
+        "ref": 299,
+        "dis": 194,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.466666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 195,
+        "ref": 299,
+        "dis": 195,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.5,
+        "by_reference": false
+      },
+      {
+        "frame": 196,
+        "ref": 299,
+        "dis": 196,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.533333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 197,
+        "ref": 299,
+        "dis": 197,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.566666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 198,
+        "ref": 299,
+        "dis": 198,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.6,
+        "by_reference": false
+      },
+      {
+        "frame": 199,
+        "ref": 299,
+        "dis": 199,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.633333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 200,
+        "ref": 299,
+        "dis": 200,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.666666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 201,
+        "ref": 299,
+        "dis": 201,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.7,
+        "by_reference": false
+      },
+      {
+        "frame": 202,
+        "ref": 299,
+        "dis": 202,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.733333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 203,
+        "ref": 299,
+        "dis": 203,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.766666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 204,
+        "ref": 299,
+        "dis": 204,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.8,
+        "by_reference": false
+      },
+      {
+        "frame": 205,
+        "ref": 299,
+        "dis": 205,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.833333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 206,
+        "ref": 299,
+        "dis": 206,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.866666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 207,
+        "ref": 299,
+        "dis": 207,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.9,
+        "by_reference": false
+      },
+      {
+        "frame": 208,
+        "ref": 299,
+        "dis": 208,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.933333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 209,
+        "ref": 299,
+        "dis": 209,
+        "ref_time": 4.983333333333333,
+        "dis_time": 6.966666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 210,
+        "ref": 299,
+        "dis": 210,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.0,
+        "by_reference": false
+      },
+      {
+        "frame": 211,
+        "ref": 299,
+        "dis": 211,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.033333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 212,
+        "ref": 299,
+        "dis": 212,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.066666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 213,
+        "ref": 299,
+        "dis": 213,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.1,
+        "by_reference": false
+      },
+      {
+        "frame": 214,
+        "ref": 299,
+        "dis": 214,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.133333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 215,
+        "ref": 299,
+        "dis": 215,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.166666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 216,
+        "ref": 299,
+        "dis": 216,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.2,
+        "by_reference": false
+      },
+      {
+        "frame": 217,
+        "ref": 299,
+        "dis": 217,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.233333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 218,
+        "ref": 299,
+        "dis": 218,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.266666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 219,
+        "ref": 299,
+        "dis": 219,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.3,
+        "by_reference": false
+      },
+      {
+        "frame": 220,
+        "ref": 299,
+        "dis": 220,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.333333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 221,
+        "ref": 299,
+        "dis": 221,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.366666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 222,
+        "ref": 299,
+        "dis": 222,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.4,
+        "by_reference": false
+      },
+      {
+        "frame": 223,
+        "ref": 299,
+        "dis": 223,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.433333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 224,
+        "ref": 299,
+        "dis": 224,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.466666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 225,
+        "ref": 299,
+        "dis": 225,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.5,
+        "by_reference": false
+      },
+      {
+        "frame": 226,
+        "ref": 299,
+        "dis": 226,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.533333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 227,
+        "ref": 299,
+        "dis": 227,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.566666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 228,
+        "ref": 299,
+        "dis": 228,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.6,
+        "by_reference": false
+      },
+      {
+        "frame": 229,
+        "ref": 299,
+        "dis": 229,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.633333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 230,
+        "ref": 299,
+        "dis": 230,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.666666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 231,
+        "ref": 299,
+        "dis": 231,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.7,
+        "by_reference": false
+      },
+      {
+        "frame": 232,
+        "ref": 299,
+        "dis": 232,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.733333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 233,
+        "ref": 299,
+        "dis": 233,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.766666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 234,
+        "ref": 299,
+        "dis": 234,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.8,
+        "by_reference": false
+      },
+      {
+        "frame": 235,
+        "ref": 299,
+        "dis": 235,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.833333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 236,
+        "ref": 299,
+        "dis": 236,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.866666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 237,
+        "ref": 299,
+        "dis": 237,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.9,
+        "by_reference": false
+      },
+      {
+        "frame": 238,
+        "ref": 299,
+        "dis": 238,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.933333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 239,
+        "ref": 299,
+        "dis": 239,
+        "ref_time": 4.983333333333333,
+        "dis_time": 7.966666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 240,
+        "ref": 299,
+        "dis": 240,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.0,
+        "by_reference": false
+      },
+      {
+        "frame": 241,
+        "ref": 299,
+        "dis": 241,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.033333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 242,
+        "ref": 299,
+        "dis": 242,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.066666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 243,
+        "ref": 299,
+        "dis": 243,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.1,
+        "by_reference": false
+      },
+      {
+        "frame": 244,
+        "ref": 299,
+        "dis": 244,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.133333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 245,
+        "ref": 299,
+        "dis": 245,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.166666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 246,
+        "ref": 299,
+        "dis": 246,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.2,
+        "by_reference": false
+      },
+      {
+        "frame": 247,
+        "ref": 299,
+        "dis": 247,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.233333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 248,
+        "ref": 299,
+        "dis": 248,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.266666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 249,
+        "ref": 299,
+        "dis": 249,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.3,
+        "by_reference": false
+      },
+      {
+        "frame": 250,
+        "ref": 299,
+        "dis": 250,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.333333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 251,
+        "ref": 299,
+        "dis": 251,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.366666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 252,
+        "ref": 299,
+        "dis": 252,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.4,
+        "by_reference": false
+      },
+      {
+        "frame": 253,
+        "ref": 299,
+        "dis": 253,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.433333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 254,
+        "ref": 299,
+        "dis": 254,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.466666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 255,
+        "ref": 299,
+        "dis": 255,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.5,
+        "by_reference": false
+      },
+      {
+        "frame": 256,
+        "ref": 299,
+        "dis": 256,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.533333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 257,
+        "ref": 299,
+        "dis": 257,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.566666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 258,
+        "ref": 299,
+        "dis": 258,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.6,
+        "by_reference": false
+      },
+      {
+        "frame": 259,
+        "ref": 299,
+        "dis": 259,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.633333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 260,
+        "ref": 299,
+        "dis": 260,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.666666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 261,
+        "ref": 299,
+        "dis": 261,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.7,
+        "by_reference": false
+      },
+      {
+        "frame": 262,
+        "ref": 299,
+        "dis": 262,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.733333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 263,
+        "ref": 299,
+        "dis": 263,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.766666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 264,
+        "ref": 299,
+        "dis": 264,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.8,
+        "by_reference": false
+      },
+      {
+        "frame": 265,
+        "ref": 299,
+        "dis": 265,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.833333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 266,
+        "ref": 299,
+        "dis": 266,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.866666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 267,
+        "ref": 299,
+        "dis": 267,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.9,
+        "by_reference": false
+      },
+      {
+        "frame": 268,
+        "ref": 299,
+        "dis": 268,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.933333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 269,
+        "ref": 299,
+        "dis": 269,
+        "ref_time": 4.983333333333333,
+        "dis_time": 8.966666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 270,
+        "ref": 299,
+        "dis": 270,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.0,
+        "by_reference": false
+      },
+      {
+        "frame": 271,
+        "ref": 299,
+        "dis": 271,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.033333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 272,
+        "ref": 299,
+        "dis": 272,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.066666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 273,
+        "ref": 299,
+        "dis": 273,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.1,
+        "by_reference": false
+      },
+      {
+        "frame": 274,
+        "ref": 299,
+        "dis": 274,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.133333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 275,
+        "ref": 299,
+        "dis": 275,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.166666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 276,
+        "ref": 299,
+        "dis": 276,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.2,
+        "by_reference": false
+      },
+      {
+        "frame": 277,
+        "ref": 299,
+        "dis": 277,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.233333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 278,
+        "ref": 299,
+        "dis": 278,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.266666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 279,
+        "ref": 299,
+        "dis": 279,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.3,
+        "by_reference": false
+      },
+      {
+        "frame": 280,
+        "ref": 299,
+        "dis": 280,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.333333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 281,
+        "ref": 299,
+        "dis": 281,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.366666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 282,
+        "ref": 299,
+        "dis": 282,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.4,
+        "by_reference": false
+      },
+      {
+        "frame": 283,
+        "ref": 299,
+        "dis": 283,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.433333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 284,
+        "ref": 299,
+        "dis": 284,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.466666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 285,
+        "ref": 299,
+        "dis": 285,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.5,
+        "by_reference": false
+      },
+      {
+        "frame": 286,
+        "ref": 299,
+        "dis": 286,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.533333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 287,
+        "ref": 299,
+        "dis": 287,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.566666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 288,
+        "ref": 299,
+        "dis": 288,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.6,
+        "by_reference": false
+      },
+      {
+        "frame": 289,
+        "ref": 299,
+        "dis": 289,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.633333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 290,
+        "ref": 299,
+        "dis": 290,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.666666666666666,
+        "by_reference": false
+      },
+      {
+        "frame": 291,
+        "ref": 299,
+        "dis": 291,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.7,
+        "by_reference": false
+      },
+      {
+        "frame": 292,
+        "ref": 299,
+        "dis": 292,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.733333333333333,
+        "by_reference": false
+      },
+      {
+        "frame": 293,
+        "ref": 299,
+        "dis": 293,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.766666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 294,
+        "ref": 299,
+        "dis": 294,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.8,
+        "by_reference": false
+      },
+      {
+        "frame": 295,
+        "ref": 299,
+        "dis": 295,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.833333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 296,
+        "ref": 299,
+        "dis": 296,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.866666666666667,
+        "by_reference": false
+      },
+      {
+        "frame": 297,
+        "ref": 299,
+        "dis": 297,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.9,
+        "by_reference": false
+      },
+      {
+        "frame": 298,
+        "ref": 299,
+        "dis": 298,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.933333333333334,
+        "by_reference": false
+      },
+      {
+        "frame": 299,
+        "ref": 299,
+        "dis": 299,
+        "ref_time": 4.983333333333333,
+        "dis_time": 9.966666666666667,
+        "by_reference": false
+      }
+    ],
+    "other_times": [],
+    "frames_treated_differently": 301,
+    "frames": [
+      {
+        "input": "reference",
+        "index": 299,
+        "time": 4.983333333333333,
+        "mirage": "in no pair, not a failure",
+        "ffmpeg": "paired with distorted 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299 (in 150 pairs)"
+      },
+      {
+        "input": "reference",
+        "index": 300,
+        "time": null,
+        "mirage": "paired with distorted 150",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 302,
+        "time": null,
+        "mirage": "paired with distorted 151",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 304,
+        "time": null,
+        "mirage": "paired with distorted 152",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 306,
+        "time": null,
+        "mirage": "paired with distorted 153",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 308,
+        "time": null,
+        "mirage": "paired with distorted 154",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 310,
+        "time": null,
+        "mirage": "paired with distorted 155",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 312,
+        "time": null,
+        "mirage": "paired with distorted 156",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 314,
+        "time": null,
+        "mirage": "paired with distorted 157",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 316,
+        "time": null,
+        "mirage": "paired with distorted 158",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 318,
+        "time": null,
+        "mirage": "paired with distorted 159",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 320,
+        "time": null,
+        "mirage": "paired with distorted 160",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 322,
+        "time": null,
+        "mirage": "paired with distorted 161",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 324,
+        "time": null,
+        "mirage": "paired with distorted 162",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 326,
+        "time": null,
+        "mirage": "paired with distorted 163",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 328,
+        "time": null,
+        "mirage": "paired with distorted 164",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 330,
+        "time": null,
+        "mirage": "paired with distorted 165",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 332,
+        "time": null,
+        "mirage": "paired with distorted 166",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 334,
+        "time": null,
+        "mirage": "paired with distorted 167",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 336,
+        "time": null,
+        "mirage": "paired with distorted 168",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 338,
+        "time": null,
+        "mirage": "paired with distorted 169",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 340,
+        "time": null,
+        "mirage": "paired with distorted 170",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 342,
+        "time": null,
+        "mirage": "paired with distorted 171",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 344,
+        "time": null,
+        "mirage": "paired with distorted 172",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 346,
+        "time": null,
+        "mirage": "paired with distorted 173",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 348,
+        "time": null,
+        "mirage": "paired with distorted 174",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 350,
+        "time": null,
+        "mirage": "paired with distorted 175",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 352,
+        "time": null,
+        "mirage": "paired with distorted 176",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 354,
+        "time": null,
+        "mirage": "paired with distorted 177",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 356,
+        "time": null,
+        "mirage": "paired with distorted 178",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 358,
+        "time": null,
+        "mirage": "paired with distorted 179",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 360,
+        "time": null,
+        "mirage": "paired with distorted 180",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 362,
+        "time": null,
+        "mirage": "paired with distorted 181",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 364,
+        "time": null,
+        "mirage": "paired with distorted 182",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 366,
+        "time": null,
+        "mirage": "paired with distorted 183",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 368,
+        "time": null,
+        "mirage": "paired with distorted 184",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 370,
+        "time": null,
+        "mirage": "paired with distorted 185",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 372,
+        "time": null,
+        "mirage": "paired with distorted 186",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 374,
+        "time": null,
+        "mirage": "paired with distorted 187",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 376,
+        "time": null,
+        "mirage": "paired with distorted 188",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 378,
+        "time": null,
+        "mirage": "paired with distorted 189",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 380,
+        "time": null,
+        "mirage": "paired with distorted 190",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 382,
+        "time": null,
+        "mirage": "paired with distorted 191",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 384,
+        "time": null,
+        "mirage": "paired with distorted 192",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 386,
+        "time": null,
+        "mirage": "paired with distorted 193",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 388,
+        "time": null,
+        "mirage": "paired with distorted 194",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 390,
+        "time": null,
+        "mirage": "paired with distorted 195",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 392,
+        "time": null,
+        "mirage": "paired with distorted 196",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 394,
+        "time": null,
+        "mirage": "paired with distorted 197",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 396,
+        "time": null,
+        "mirage": "paired with distorted 198",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 398,
+        "time": null,
+        "mirage": "paired with distorted 199",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 400,
+        "time": null,
+        "mirage": "paired with distorted 200",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 402,
+        "time": null,
+        "mirage": "paired with distorted 201",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 404,
+        "time": null,
+        "mirage": "paired with distorted 202",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 406,
+        "time": null,
+        "mirage": "paired with distorted 203",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 408,
+        "time": null,
+        "mirage": "paired with distorted 204",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 410,
+        "time": null,
+        "mirage": "paired with distorted 205",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 412,
+        "time": null,
+        "mirage": "paired with distorted 206",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 414,
+        "time": null,
+        "mirage": "paired with distorted 207",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 416,
+        "time": null,
+        "mirage": "paired with distorted 208",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 418,
+        "time": null,
+        "mirage": "paired with distorted 209",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 420,
+        "time": null,
+        "mirage": "paired with distorted 210",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 422,
+        "time": null,
+        "mirage": "paired with distorted 211",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 424,
+        "time": null,
+        "mirage": "paired with distorted 212",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 426,
+        "time": null,
+        "mirage": "paired with distorted 213",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 428,
+        "time": null,
+        "mirage": "paired with distorted 214",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 430,
+        "time": null,
+        "mirage": "paired with distorted 215",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 432,
+        "time": null,
+        "mirage": "paired with distorted 216",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 434,
+        "time": null,
+        "mirage": "paired with distorted 217",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 436,
+        "time": null,
+        "mirage": "paired with distorted 218",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 438,
+        "time": null,
+        "mirage": "paired with distorted 219",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 440,
+        "time": null,
+        "mirage": "paired with distorted 220",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 442,
+        "time": null,
+        "mirage": "paired with distorted 221",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 444,
+        "time": null,
+        "mirage": "paired with distorted 222",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 446,
+        "time": null,
+        "mirage": "paired with distorted 223",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 448,
+        "time": null,
+        "mirage": "paired with distorted 224",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 450,
+        "time": null,
+        "mirage": "paired with distorted 225",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 452,
+        "time": null,
+        "mirage": "paired with distorted 226",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 454,
+        "time": null,
+        "mirage": "paired with distorted 227",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 456,
+        "time": null,
+        "mirage": "paired with distorted 228",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 458,
+        "time": null,
+        "mirage": "paired with distorted 229",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 460,
+        "time": null,
+        "mirage": "paired with distorted 230",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 462,
+        "time": null,
+        "mirage": "paired with distorted 231",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 464,
+        "time": null,
+        "mirage": "paired with distorted 232",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 466,
+        "time": null,
+        "mirage": "paired with distorted 233",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 468,
+        "time": null,
+        "mirage": "paired with distorted 234",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 470,
+        "time": null,
+        "mirage": "paired with distorted 235",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 472,
+        "time": null,
+        "mirage": "paired with distorted 236",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 474,
+        "time": null,
+        "mirage": "paired with distorted 237",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 476,
+        "time": null,
+        "mirage": "paired with distorted 238",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 478,
+        "time": null,
+        "mirage": "paired with distorted 239",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 480,
+        "time": null,
+        "mirage": "paired with distorted 240",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 482,
+        "time": null,
+        "mirage": "paired with distorted 241",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 484,
+        "time": null,
+        "mirage": "paired with distorted 242",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 486,
+        "time": null,
+        "mirage": "paired with distorted 243",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 488,
+        "time": null,
+        "mirage": "paired with distorted 244",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 490,
+        "time": null,
+        "mirage": "paired with distorted 245",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 492,
+        "time": null,
+        "mirage": "paired with distorted 246",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 494,
+        "time": null,
+        "mirage": "paired with distorted 247",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 496,
+        "time": null,
+        "mirage": "paired with distorted 248",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 498,
+        "time": null,
+        "mirage": "paired with distorted 249",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 500,
+        "time": null,
+        "mirage": "paired with distorted 250",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 502,
+        "time": null,
+        "mirage": "paired with distorted 251",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 504,
+        "time": null,
+        "mirage": "paired with distorted 252",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 506,
+        "time": null,
+        "mirage": "paired with distorted 253",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 508,
+        "time": null,
+        "mirage": "paired with distorted 254",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 510,
+        "time": null,
+        "mirage": "paired with distorted 255",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 512,
+        "time": null,
+        "mirage": "paired with distorted 256",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 514,
+        "time": null,
+        "mirage": "paired with distorted 257",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 516,
+        "time": null,
+        "mirage": "paired with distorted 258",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 518,
+        "time": null,
+        "mirage": "paired with distorted 259",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 520,
+        "time": null,
+        "mirage": "paired with distorted 260",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 522,
+        "time": null,
+        "mirage": "paired with distorted 261",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 524,
+        "time": null,
+        "mirage": "paired with distorted 262",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 526,
+        "time": null,
+        "mirage": "paired with distorted 263",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 528,
+        "time": null,
+        "mirage": "paired with distorted 264",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 530,
+        "time": null,
+        "mirage": "paired with distorted 265",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 532,
+        "time": null,
+        "mirage": "paired with distorted 266",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 534,
+        "time": null,
+        "mirage": "paired with distorted 267",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 536,
+        "time": null,
+        "mirage": "paired with distorted 268",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 538,
+        "time": null,
+        "mirage": "paired with distorted 269",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 540,
+        "time": null,
+        "mirage": "paired with distorted 270",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 542,
+        "time": null,
+        "mirage": "paired with distorted 271",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 544,
+        "time": null,
+        "mirage": "paired with distorted 272",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 546,
+        "time": null,
+        "mirage": "paired with distorted 273",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 548,
+        "time": null,
+        "mirage": "paired with distorted 274",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 550,
+        "time": null,
+        "mirage": "paired with distorted 275",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 552,
+        "time": null,
+        "mirage": "paired with distorted 276",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 554,
+        "time": null,
+        "mirage": "paired with distorted 277",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 556,
+        "time": null,
+        "mirage": "paired with distorted 278",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 558,
+        "time": null,
+        "mirage": "paired with distorted 279",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 560,
+        "time": null,
+        "mirage": "paired with distorted 280",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 562,
+        "time": null,
+        "mirage": "paired with distorted 281",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 564,
+        "time": null,
+        "mirage": "paired with distorted 282",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 566,
+        "time": null,
+        "mirage": "paired with distorted 283",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 568,
+        "time": null,
+        "mirage": "paired with distorted 284",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 570,
+        "time": null,
+        "mirage": "paired with distorted 285",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 572,
+        "time": null,
+        "mirage": "paired with distorted 286",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 574,
+        "time": null,
+        "mirage": "paired with distorted 287",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 576,
+        "time": null,
+        "mirage": "paired with distorted 288",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 578,
+        "time": null,
+        "mirage": "paired with distorted 289",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 580,
+        "time": null,
+        "mirage": "paired with distorted 290",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 582,
+        "time": null,
+        "mirage": "paired with distorted 291",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 584,
+        "time": null,
+        "mirage": "paired with distorted 292",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 586,
+        "time": null,
+        "mirage": "paired with distorted 293",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 588,
+        "time": null,
+        "mirage": "paired with distorted 294",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 590,
+        "time": null,
+        "mirage": "paired with distorted 295",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 592,
+        "time": null,
+        "mirage": "paired with distorted 296",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 594,
+        "time": null,
+        "mirage": "paired with distorted 297",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 596,
+        "time": null,
+        "mirage": "paired with distorted 298",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "reference",
+        "index": 598,
+        "time": null,
+        "mirage": "paired with distorted 299",
+        "ffmpeg": "not among its frames"
+      },
+      {
+        "input": "distorted",
+        "index": 150,
+        "time": 5.0,
+        "mirage": "paired with reference 300",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 151,
+        "time": 5.033333333333333,
+        "mirage": "paired with reference 302",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 152,
+        "time": 5.066666666666666,
+        "mirage": "paired with reference 304",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 153,
+        "time": 5.1,
+        "mirage": "paired with reference 306",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 154,
+        "time": 5.133333333333334,
+        "mirage": "paired with reference 308",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 155,
+        "time": 5.166666666666667,
+        "mirage": "paired with reference 310",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 156,
+        "time": 5.2,
+        "mirage": "paired with reference 312",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 157,
+        "time": 5.233333333333333,
+        "mirage": "paired with reference 314",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 158,
+        "time": 5.266666666666667,
+        "mirage": "paired with reference 316",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 159,
+        "time": 5.3,
+        "mirage": "paired with reference 318",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 160,
+        "time": 5.333333333333333,
+        "mirage": "paired with reference 320",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 161,
+        "time": 5.366666666666666,
+        "mirage": "paired with reference 322",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 162,
+        "time": 5.4,
+        "mirage": "paired with reference 324",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 163,
+        "time": 5.433333333333334,
+        "mirage": "paired with reference 326",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 164,
+        "time": 5.466666666666667,
+        "mirage": "paired with reference 328",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 165,
+        "time": 5.5,
+        "mirage": "paired with reference 330",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 166,
+        "time": 5.533333333333333,
+        "mirage": "paired with reference 332",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 167,
+        "time": 5.566666666666666,
+        "mirage": "paired with reference 334",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 168,
+        "time": 5.6,
+        "mirage": "paired with reference 336",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 169,
+        "time": 5.633333333333334,
+        "mirage": "paired with reference 338",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 170,
+        "time": 5.666666666666667,
+        "mirage": "paired with reference 340",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 171,
+        "time": 5.7,
+        "mirage": "paired with reference 342",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 172,
+        "time": 5.733333333333333,
+        "mirage": "paired with reference 344",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 173,
+        "time": 5.766666666666667,
+        "mirage": "paired with reference 346",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 174,
+        "time": 5.8,
+        "mirage": "paired with reference 348",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 175,
+        "time": 5.833333333333333,
+        "mirage": "paired with reference 350",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 176,
+        "time": 5.866666666666666,
+        "mirage": "paired with reference 352",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 177,
+        "time": 5.9,
+        "mirage": "paired with reference 354",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 178,
+        "time": 5.933333333333334,
+        "mirage": "paired with reference 356",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 179,
+        "time": 5.966666666666667,
+        "mirage": "paired with reference 358",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 180,
+        "time": 6.0,
+        "mirage": "paired with reference 360",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 181,
+        "time": 6.033333333333333,
+        "mirage": "paired with reference 362",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 182,
+        "time": 6.066666666666666,
+        "mirage": "paired with reference 364",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 183,
+        "time": 6.1,
+        "mirage": "paired with reference 366",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 184,
+        "time": 6.133333333333334,
+        "mirage": "paired with reference 368",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 185,
+        "time": 6.166666666666667,
+        "mirage": "paired with reference 370",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 186,
+        "time": 6.2,
+        "mirage": "paired with reference 372",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 187,
+        "time": 6.233333333333333,
+        "mirage": "paired with reference 374",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 188,
+        "time": 6.266666666666667,
+        "mirage": "paired with reference 376",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 189,
+        "time": 6.3,
+        "mirage": "paired with reference 378",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 190,
+        "time": 6.333333333333333,
+        "mirage": "paired with reference 380",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 191,
+        "time": 6.366666666666666,
+        "mirage": "paired with reference 382",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 192,
+        "time": 6.4,
+        "mirage": "paired with reference 384",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 193,
+        "time": 6.433333333333334,
+        "mirage": "paired with reference 386",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 194,
+        "time": 6.466666666666667,
+        "mirage": "paired with reference 388",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 195,
+        "time": 6.5,
+        "mirage": "paired with reference 390",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 196,
+        "time": 6.533333333333333,
+        "mirage": "paired with reference 392",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 197,
+        "time": 6.566666666666666,
+        "mirage": "paired with reference 394",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 198,
+        "time": 6.6,
+        "mirage": "paired with reference 396",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 199,
+        "time": 6.633333333333334,
+        "mirage": "paired with reference 398",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 200,
+        "time": 6.666666666666667,
+        "mirage": "paired with reference 400",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 201,
+        "time": 6.7,
+        "mirage": "paired with reference 402",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 202,
+        "time": 6.733333333333333,
+        "mirage": "paired with reference 404",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 203,
+        "time": 6.766666666666667,
+        "mirage": "paired with reference 406",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 204,
+        "time": 6.8,
+        "mirage": "paired with reference 408",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 205,
+        "time": 6.833333333333333,
+        "mirage": "paired with reference 410",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 206,
+        "time": 6.866666666666666,
+        "mirage": "paired with reference 412",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 207,
+        "time": 6.9,
+        "mirage": "paired with reference 414",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 208,
+        "time": 6.933333333333334,
+        "mirage": "paired with reference 416",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 209,
+        "time": 6.966666666666667,
+        "mirage": "paired with reference 418",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 210,
+        "time": 7.0,
+        "mirage": "paired with reference 420",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 211,
+        "time": 7.033333333333333,
+        "mirage": "paired with reference 422",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 212,
+        "time": 7.066666666666666,
+        "mirage": "paired with reference 424",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 213,
+        "time": 7.1,
+        "mirage": "paired with reference 426",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 214,
+        "time": 7.133333333333334,
+        "mirage": "paired with reference 428",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 215,
+        "time": 7.166666666666667,
+        "mirage": "paired with reference 430",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 216,
+        "time": 7.2,
+        "mirage": "paired with reference 432",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 217,
+        "time": 7.233333333333333,
+        "mirage": "paired with reference 434",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 218,
+        "time": 7.266666666666667,
+        "mirage": "paired with reference 436",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 219,
+        "time": 7.3,
+        "mirage": "paired with reference 438",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 220,
+        "time": 7.333333333333333,
+        "mirage": "paired with reference 440",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 221,
+        "time": 7.366666666666666,
+        "mirage": "paired with reference 442",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 222,
+        "time": 7.4,
+        "mirage": "paired with reference 444",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 223,
+        "time": 7.433333333333334,
+        "mirage": "paired with reference 446",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 224,
+        "time": 7.466666666666667,
+        "mirage": "paired with reference 448",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 225,
+        "time": 7.5,
+        "mirage": "paired with reference 450",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 226,
+        "time": 7.533333333333333,
+        "mirage": "paired with reference 452",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 227,
+        "time": 7.566666666666666,
+        "mirage": "paired with reference 454",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 228,
+        "time": 7.6,
+        "mirage": "paired with reference 456",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 229,
+        "time": 7.633333333333334,
+        "mirage": "paired with reference 458",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 230,
+        "time": 7.666666666666667,
+        "mirage": "paired with reference 460",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 231,
+        "time": 7.7,
+        "mirage": "paired with reference 462",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 232,
+        "time": 7.733333333333333,
+        "mirage": "paired with reference 464",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 233,
+        "time": 7.766666666666667,
+        "mirage": "paired with reference 466",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 234,
+        "time": 7.8,
+        "mirage": "paired with reference 468",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 235,
+        "time": 7.833333333333333,
+        "mirage": "paired with reference 470",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 236,
+        "time": 7.866666666666666,
+        "mirage": "paired with reference 472",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 237,
+        "time": 7.9,
+        "mirage": "paired with reference 474",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 238,
+        "time": 7.933333333333334,
+        "mirage": "paired with reference 476",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 239,
+        "time": 7.966666666666667,
+        "mirage": "paired with reference 478",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 240,
+        "time": 8.0,
+        "mirage": "paired with reference 480",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 241,
+        "time": 8.033333333333333,
+        "mirage": "paired with reference 482",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 242,
+        "time": 8.066666666666666,
+        "mirage": "paired with reference 484",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 243,
+        "time": 8.1,
+        "mirage": "paired with reference 486",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 244,
+        "time": 8.133333333333333,
+        "mirage": "paired with reference 488",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 245,
+        "time": 8.166666666666666,
+        "mirage": "paired with reference 490",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 246,
+        "time": 8.2,
+        "mirage": "paired with reference 492",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 247,
+        "time": 8.233333333333333,
+        "mirage": "paired with reference 494",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 248,
+        "time": 8.266666666666667,
+        "mirage": "paired with reference 496",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 249,
+        "time": 8.3,
+        "mirage": "paired with reference 498",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 250,
+        "time": 8.333333333333334,
+        "mirage": "paired with reference 500",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 251,
+        "time": 8.366666666666667,
+        "mirage": "paired with reference 502",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 252,
+        "time": 8.4,
+        "mirage": "paired with reference 504",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 253,
+        "time": 8.433333333333334,
+        "mirage": "paired with reference 506",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 254,
+        "time": 8.466666666666667,
+        "mirage": "paired with reference 508",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 255,
+        "time": 8.5,
+        "mirage": "paired with reference 510",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 256,
+        "time": 8.533333333333333,
+        "mirage": "paired with reference 512",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 257,
+        "time": 8.566666666666666,
+        "mirage": "paired with reference 514",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 258,
+        "time": 8.6,
+        "mirage": "paired with reference 516",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 259,
+        "time": 8.633333333333333,
+        "mirage": "paired with reference 518",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 260,
+        "time": 8.666666666666666,
+        "mirage": "paired with reference 520",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 261,
+        "time": 8.7,
+        "mirage": "paired with reference 522",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 262,
+        "time": 8.733333333333333,
+        "mirage": "paired with reference 524",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 263,
+        "time": 8.766666666666667,
+        "mirage": "paired with reference 526",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 264,
+        "time": 8.8,
+        "mirage": "paired with reference 528",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 265,
+        "time": 8.833333333333334,
+        "mirage": "paired with reference 530",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 266,
+        "time": 8.866666666666667,
+        "mirage": "paired with reference 532",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 267,
+        "time": 8.9,
+        "mirage": "paired with reference 534",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 268,
+        "time": 8.933333333333334,
+        "mirage": "paired with reference 536",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 269,
+        "time": 8.966666666666667,
+        "mirage": "paired with reference 538",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 270,
+        "time": 9.0,
+        "mirage": "paired with reference 540",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 271,
+        "time": 9.033333333333333,
+        "mirage": "paired with reference 542",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 272,
+        "time": 9.066666666666666,
+        "mirage": "paired with reference 544",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 273,
+        "time": 9.1,
+        "mirage": "paired with reference 546",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 274,
+        "time": 9.133333333333333,
+        "mirage": "paired with reference 548",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 275,
+        "time": 9.166666666666666,
+        "mirage": "paired with reference 550",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 276,
+        "time": 9.2,
+        "mirage": "paired with reference 552",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 277,
+        "time": 9.233333333333333,
+        "mirage": "paired with reference 554",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 278,
+        "time": 9.266666666666667,
+        "mirage": "paired with reference 556",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 279,
+        "time": 9.3,
+        "mirage": "paired with reference 558",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 280,
+        "time": 9.333333333333334,
+        "mirage": "paired with reference 560",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 281,
+        "time": 9.366666666666667,
+        "mirage": "paired with reference 562",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 282,
+        "time": 9.4,
+        "mirage": "paired with reference 564",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 283,
+        "time": 9.433333333333334,
+        "mirage": "paired with reference 566",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 284,
+        "time": 9.466666666666667,
+        "mirage": "paired with reference 568",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 285,
+        "time": 9.5,
+        "mirage": "paired with reference 570",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 286,
+        "time": 9.533333333333333,
+        "mirage": "paired with reference 572",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 287,
+        "time": 9.566666666666666,
+        "mirage": "paired with reference 574",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 288,
+        "time": 9.6,
+        "mirage": "paired with reference 576",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 289,
+        "time": 9.633333333333333,
+        "mirage": "paired with reference 578",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 290,
+        "time": 9.666666666666666,
+        "mirage": "paired with reference 580",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 291,
+        "time": 9.7,
+        "mirage": "paired with reference 582",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 292,
+        "time": 9.733333333333333,
+        "mirage": "paired with reference 584",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 293,
+        "time": 9.766666666666667,
+        "mirage": "paired with reference 586",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 294,
+        "time": 9.8,
+        "mirage": "paired with reference 588",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 295,
+        "time": 9.833333333333334,
+        "mirage": "paired with reference 590",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 296,
+        "time": 9.866666666666667,
+        "mirage": "paired with reference 592",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 297,
+        "time": 9.9,
+        "mirage": "paired with reference 594",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 298,
+        "time": 9.933333333333334,
+        "mirage": "paired with reference 596",
+        "ffmpeg": "paired with reference 299"
+      },
+      {
+        "input": "distorted",
+        "index": 299,
+        "time": 9.966666666666667,
+        "mirage": "paired with reference 598",
+        "ffmpeg": "paired with reference 299"
+      }
+    ]
+  },
+  "pooled": {
+    "mirage": {
+      "mean": 83.06751453958329,
+      "min": 73.82298584739075,
+      "harmonic_mean": 82.91999970040189
+    },
+    "ffmpeg": {
+      "mean": 49.190166,
+      "min": 0.0,
+      "harmonic_mean": 2.238481
+    },
+    "difference": {
+      "mean": 33.87734853958329,
+      "min": 73.82298584739075,
+      "harmonic_mean": 80.68151870040188
+    }
+  },
+  "relabel": null,
+  "ffmpeg_color": {
+    "graph_inputs": [
+      {
+        "input": 0,
+        "stream": 0,
+        "color_space": "unknown",
+        "color_range": "unknown"
+      },
+      {
+        "input": 1,
+        "stream": 0,
+        "color_space": "unknown",
+        "color_range": "unknown"
+      }
+    ],
+    "scale": [
+      {
+        "filter": "Parsed_scale_1",
+        "in": {
+          "width": 768,
+          "height": 432,
+          "pix_fmt": "yuv420p",
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "out": {
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "flags": "0x00000004"
+      }
+    ],
+    "conversions": []
+  },
+  "mirage_color": {
+    "dis_conversion": [
+      {
+        "from": {
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "to": {
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "matrix_changed": false,
+        "range_changed": false,
+        "first_index": 0,
+        "pairs": 300
+      }
+    ],
+    "ref_conversion": []
+  },
+  "inputs": {
+    "ref": {
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "time_base": "1/60000",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "start_time": "10.016667"
+      },
+      "mirage_vmaf": {
+        "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "unknown",
+        "color_range": "unknown",
+        "color_primaries": "unknown",
+        "color_trc": "unknown",
+        "time_base": "1/60000",
+        "ended": false
+      }
+    },
+    "dis": {
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 768,
+        "height": 432,
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "time_base": "1/30000",
+        "r_frame_rate": "30/1",
+        "avg_frame_rate": "30/1",
+        "start_time": "10.033333"
+      },
+      "mirage_vmaf": {
+        "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/prog_index.m3u8",
+        "width": 768,
+        "height": 432,
+        "pix_fmt": "yuv420p",
+        "color_space": "unknown",
+        "color_range": "unknown",
+        "color_primaries": "unknown",
+        "color_trc": "unknown",
+        "time_base": "1/30000",
+        "ended": false
+      }
+    }
+  },
+  "mirage_vmaf": {
+    "exit_code": 0,
+    "elapsed_s": 44.137,
+    "tool": "mirage_vmaf",
+    "reference_mode": "explicit-pair",
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    },
+    "model": "vmaf_v0.6.1",
+    "model_source": "built-in",
+    "model_sha256": null,
+    "scaler": "bicubic",
+    "n_threads": 4,
+    "n_subsample": 1,
+    "scored_as": {
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "bit_depth": 8
+    },
+    "frame_limit": 300,
+    "frames_scored": 300,
+    "ref_ended": false,
+    "dis_ended": false,
+    "first_ref_pts": 10.016666666666667,
+    "last_ref_pts": 19.983333333333334,
+    "pairs_with_different_pts": 300,
+    "warnings": []
+  },
+  "ffmpeg": {
+    "exit_code": 0,
+    "elapsed_s": 29.202,
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    }
+  }
+}

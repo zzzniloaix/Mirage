@@ -1,0 +1,237 @@
+{
+  "report_version": 1,
+  "tool": "eval/consistency/run_delta.py",
+  "variant": "plain",
+  "status": "PASS",
+  "pairs_total": 3,
+  "pairs_failed": [],
+  "parameters": {
+    "variant": "plain",
+    "frames": 300,
+    "threshold": 0.01,
+    "model": "vmaf_v0.6.1",
+    "scaler": "bicubic",
+    "threads": 4,
+    "model_file": null
+  },
+  "command": "eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600",
+  "started_utc": "2026-12-23T05:17:19Z",
+  "ended_utc": "2026-12-23T05:21:48Z",
+  "git": {
+    "head_start": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "head_end": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "clean_start": true,
+    "clean_end": true
+  },
+  "environment": {
+    "os": "macOS 26.6.2 (25G83)",
+    "cpu": "Apple M3 Pro",
+    "logical_cpus": "12",
+    "kernel": "Darwin 25.6.0 arm64",
+    "python": "3.14.7",
+    "ffmpeg_version": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    },
+    "ffprobe_version": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "ffmpeg_libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "ffmpeg_libvmaf_package_version": "3.1.0"
+  },
+  "mirage_vmaf": {
+    "path": "build/macos-headless/mirage_vmaf",
+    "sha256": "09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea",
+    "libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "options": [
+      "--config",
+      "--dis",
+      "--frames",
+      "--jobs",
+      "--ladder",
+      "--memory-limit",
+      "--mezzanine",
+      "--model",
+      "--model-file",
+      "--out",
+      "--ref",
+      "--scaler"
+    ],
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    }
+  },
+  "ffmpeg_libvmaf": {
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0"
+  },
+  "pairs_file": {
+    "path": "eval/consistency/pairs/elephants_dream_v4.txt",
+    "sha256": "bfc4e4626e4a45daaacd90ff9603937e78780a1db94aa1d00954bf010386d958"
+  },
+  "warnings": [],
+  "pairs": [
+    {
+      "pair": "b1427000_vs_b2962000",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.97497680385095e-07,
+      "max_abs_index": 121,
+      "mean_abs": 2.5795245610045945e-07,
+      "mean_signed": -2.35805794090993e-08,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 89.81651825641943,
+          "min": 86.53352747865809,
+          "harmonic_mean": 89.78850262201838
+        },
+        "ffmpeg": {
+          "mean": 89.816518,
+          "min": 86.533527,
+          "harmonic_mean": 89.788503
+        },
+        "difference": {
+          "mean": 2.5641942613674473e-07,
+          "min": 4.786580802829121e-07,
+          "harmonic_mean": -3.779816211135767e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "bt709 -> bt709",
+      "mirage_distorted_csp": "bt709 -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "b688000_vs_b2962000",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.978975738367808e-07,
+      "max_abs_index": 69,
+      "mean_abs": 2.4113688378217073e-07,
+      "mean_signed": -2.2464811593181367e-08,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 74.71043259420189,
+          "min": 69.23527117340743,
+          "harmonic_mean": 74.36630185985531
+        },
+        "ffmpeg": {
+          "mean": 74.710433,
+          "min": 69.235271,
+          "harmonic_mean": 74.366302
+        },
+        "difference": {
+          "mean": -4.0579810445251496e-07,
+          "min": 1.73407428860628e-07,
+          "harmonic_mean": -1.401446922955074e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [
+        "Parsed_scale_1: color_space smpte170m -> bt709"
+      ],
+      "ffmpeg_distorted_csp": "smpte170m -> bt709",
+      "mirage_distorted_csp": "smpte170m -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "b331000_vs_b2962000",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.976224303732124e-07,
+      "max_abs_index": 236,
+      "mean_abs": 2.400073992940103e-07,
+      "mean_signed": -3.90920284587537e-09,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 49.8343268527575,
+          "min": 39.61479105834632,
+          "harmonic_mean": 47.97247330692401
+        },
+        "ffmpeg": {
+          "mean": 49.834327,
+          "min": 39.614791,
+          "harmonic_mean": 47.972473
+        },
+        "difference": {
+          "mean": -1.4724250263498107e-07,
+          "min": 5.834632332835099e-08,
+          "harmonic_mean": 3.069240079867086e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [
+        "Parsed_scale_1: color_space smpte170m -> bt709"
+      ],
+      "ffmpeg_distorted_csp": "smpte170m -> bt709",
+      "mirage_distorted_csp": "smpte170m -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    }
+  ],
+  "redactions": {}
+}

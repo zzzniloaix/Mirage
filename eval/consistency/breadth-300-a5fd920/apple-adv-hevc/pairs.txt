@@ -1,0 +1,11 @@
+# Pairs for eval/consistency/run_delta.sh: <label> <reference> <distorted>, one per line.
+# Apple's advanced example with HEVC in fragmented MP4, multivariant playlist
+# https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8
+# (docs/DECISIONS.md P-108): of its playlists whose CODECS name hvc1, the four below v18 at
+# its frame rate, 60 fps, each against v18 (1920x1080), the one of them with the highest
+# BANDWIDTH, in the order of their BANDWIDTH. v17 and v16 are 1920x1080, v15 1280x720 and
+# v14 960x540 (the playlist's attributes).
+v17_vs_v18 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v18/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v17/prog_index.m3u8
+v16_vs_v18 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v18/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v16/prog_index.m3u8
+v15_vs_v18 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v18/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v15/prog_index.m3u8
+v14_vs_v18 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v18/prog_index.m3u8 https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/v14/prog_index.m3u8

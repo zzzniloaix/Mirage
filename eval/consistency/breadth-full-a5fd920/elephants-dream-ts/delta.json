@@ -1,0 +1,142 @@
+{
+  "report_version": 1,
+  "tool": "eval/consistency/run_delta.py",
+  "variant": "plain",
+  "status": "FAIL",
+  "pairs_total": 1,
+  "pairs_failed": [
+    "b1427000_vs_b2962000"
+  ],
+  "parameters": {
+    "variant": "plain",
+    "frames": null,
+    "threshold": 0.01,
+    "model": "vmaf_v0.6.1",
+    "scaler": "bicubic",
+    "threads": 4,
+    "model_file": null
+  },
+  "command": "eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4_full.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600",
+  "started_utc": "2026-12-23T05:57:23Z",
+  "ended_utc": "2026-12-23T06:22:09Z",
+  "git": {
+    "head_start": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "head_end": "a582b9a00ac564138d6c7c8b97cc4db15e70b672",
+    "clean_start": true,
+    "clean_end": true
+  },
+  "environment": {
+    "os": "macOS 26.6.2 (25G83)",
+    "cpu": "Apple M3 Pro",
+    "logical_cpus": "12",
+    "kernel": "Darwin 25.6.0 arm64",
+    "python": "3.14.7",
+    "ffmpeg_version": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    },
+    "ffprobe_version": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "ffmpeg_libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "ffmpeg_libvmaf_package_version": "3.1.0"
+  },
+  "mirage_vmaf": {
+    "path": "build/macos-headless/mirage_vmaf",
+    "sha256": "09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea",
+    "libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "options": [
+      "--config",
+      "--dis",
+      "--frames",
+      "--jobs",
+      "--ladder",
+      "--memory-limit",
+      "--mezzanine",
+      "--model",
+      "--model-file",
+      "--out",
+      "--ref",
+      "--scaler"
+    ],
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    }
+  },
+  "ffmpeg_libvmaf": {
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0"
+  },
+  "pairs_file": {
+    "path": "eval/consistency/pairs/elephants_dream_v4_full.txt",
+    "sha256": "18eb525c2d460c2c86ed8b68f4f9950433e5e9da49e4d6f771c3547602f14546"
+  },
+  "warnings": [],
+  "pairs": [
+    {
+      "pair": "b1427000_vs_b2962000",
+      "status": "FAIL",
+      "fail_reasons": [
+        "PAIRING MISMATCH: 592 of Mirage's 15552 pairs are not among FFmpeg's, and 592 of FFmpeg's 15552 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared",
+        "456 of 14960 frames have |delta| > 0.01"
+      ],
+      "warnings": [
+        "the two sides' pairing treats 1510 frames differently, Mirage's failures included (the pair's delta.md, \"Pairing by timestamp\")"
+      ],
+      "frames": {
+        "mirage": 15552,
+        "ffmpeg": 15552,
+        "compared": 14960,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 14960,
+        "only_mirage": 592,
+        "only_ffmpeg": 592,
+        "other_times": 0,
+        "frames_treated_differently": 1510,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 29.042203,
+      "max_abs_index": 730,
+      "mean_abs": 0.23289329635432837,
+      "mean_signed": 0.2160114938950454,
+      "over_threshold": 456,
+      "pooled": {
+        "mirage": {
+          "mean": 87.09112863120079,
+          "min": 32.079727080442716,
+          "harmonic_mean": 86.3543781188547
+        },
+        "ffmpeg": {
+          "mean": 84.349783,
+          "min": 0.0,
+          "harmonic_mean": 49.041723
+        },
+        "difference": {
+          "mean": 2.7413456312007867,
+          "min": 32.079727080442716,
+          "harmonic_mean": 37.3126551188547
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "bt709 -> bt709",
+      "mirage_distorted_csp": "bt709 -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    }
+  ],
+  "redactions": {}
+}

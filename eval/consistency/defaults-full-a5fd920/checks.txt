@@ -1,0 +1,193 @@
+# Checks on the run in this directory, made after it from <repo>: each command, then its output. The run is plain/, made by eval/consistency/run_delta.sh with the mirage_vmaf of build.txt, built from a5fd920. plain/ keeps the run's reports and the checksums of every file the run wrote (plain/SHA256SUMS). The four raw outputs of each pair are not kept (docs/DECISIONS.md P-108): mirage_vmaf's report, mirage.json.xz, is byte for byte the file of the same pair in the committed defaults-full-3ef0a5d/ (check 7), every metric of every frame of FFmpeg's libvmaf log is in the log committed there (check 5), and the two stderr logs hold no score. Checks 3, 5, 6 and 7 were made on the complete run before those files were set aside; <full> stands for its directory, outside the repository.
+
+# 1. The repository when these checks were made: HEAD and the working tree's state. The untracked entries are the records of 2026-12-23, this one among them, which were not committed yet; nothing else differs from HEAD.
+
+$ git rev-parse HEAD && git status --porcelain && echo '(end of git status)'
+a582b9a00ac564138d6c7c8b97cc4db15e70b672
+?? eval/consistency/breadth-300-a5fd920/
+?? eval/consistency/breadth-full-a5fd920/
+?? eval/consistency/breadth-ladder-300-a5fd920/
+?? eval/consistency/defaults-300-a5fd920/
+?? eval/consistency/defaults-full-a5fd920/
+?? eval/consistency/ladder-300-a5fd920/
+?? eval/test_runs/macos-2026-12-23-a5fd920.txt
+(end of git status)
+
+# 2. The program and the run's repository: the SHA-256 that build.txt records, and from the run's environment.txt the commit at its start and its end, the working tree's state then, and the program's SHA-256; then the run's command (run.cmd.txt).
+
+$ grep -h -E '^[0-9a-f]{64}  build/macos-headless/mirage_vmaf$' eval/consistency/defaults-full-a5fd920/build.txt
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+$ python3 -I -c 'import re, sys
+for path in sys.argv[1:]:
+    t = open(path).read()
+    heads = re.findall(r"rev-parse HEAD\n([0-9a-f]{40})", t)
+    states = re.findall(r"status --porcelain[^\n]*\((start|end) of the run\)\n([^\n]*)", t)
+    sha = re.search(r"^sha256: ([0-9a-f]{64})", t, re.M).group(1)
+    print(path, "| HEAD at the start and the end", heads, "|", "; ".join(w + ": " + s for w, s in states), "| mirage_vmaf sha256", sha)' eval/consistency/defaults-full-a5fd920/plain/environment.txt
+eval/consistency/defaults-full-a5fd920/plain/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+
+$ tail -n 2 eval/consistency/defaults-full-a5fd920/plain/run.cmd.txt
+# Given on the command line: --jobs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 4 --pairs eval/consistency/pairs/bipbop16x9.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+# 3. Each pair, on the complete run: the delta tool's verdict; the frame pairs each side scored, those both scored (the same reference and distorted frames by their positions in the inputs, vmafdelta.compare_pairings), those only one side scored and those at other timestamps; the frames mirage_vmaf failed to pair; of the pairs both scored, those whose two scores are equal when Mirage's is written with the 6 decimals of FFmpeg's log; the largest |delta| and the pairs over D-019's 0.01.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run, "|", o["status"], "|", o["pairs_total"], "pairs,", o["pairs_failed"], "failed | frame limit", o["parameters"]["frames"], "| run warnings", o["warnings"])
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+        err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+        m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+        theirs, why = vd.ffmpeg_pairing(err, len(f))
+        st = vd.input_starts(err)
+        mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+        c = vd.compare_pairings(mine, theirs)
+        both = c["matched"]
+        size = [abs(m[i] - f[k]) for i, k in both]
+        same = sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in both)
+        a = rep["alignment"]
+        print(" ", s["pair"], s["status"], "| pairs: Mirage", len(m), "FFmpeg", len(f), "both", len(both), "only Mirage", len(c["only_mirage"]), "only FFmpeg", len(c["only_ffmpeg"]), "at other times", len(c["other_times"]), "| Mirage failed to pair", a["failed"], "| equal at 6 decimals", same, "of", len(both), "| max |delta|", format(max(size), ".6f") if size else "-", "| over 0.01:", sum(x > 0.01 for x in size))' <full>
+<full> | PASS | 4 pairs, [] failed | frame limit None | run warnings []
+  gear4_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 53946 of 53946 | max |delta| 0.000000 | over 0.01: 0
+  gear3_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 53946 of 53946 | max |delta| 0.000000 | over 0.01: 0
+  gear2_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 53946 of 53946 | max |delta| 0.000000 | over 0.01: 0
+  gear1_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 53946 of 53946 | max |delta| 0.000000 | over 0.01: 0
+
+# 4. The same from the reports that are kept: each pair's delta.json.
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+o = json.load(open(run + "/delta.json"))
+print(run, "|", o["status"], "|", o["pairs_total"], "pairs,", o["pairs_failed"], "failed | frame limit", o["parameters"]["frames"], "| run warnings", o["warnings"])
+for s in o["pairs"]:
+    r = json.load(open(run + "/" + s["pair"] + "/delta.json"))
+    p, d = r["alignment"]["pairs"], r["delta"]
+    print(" ", s["pair"], r["status"], "| pairs: Mirage", r["frames"]["mirage"], "FFmpeg", r["frames"]["ffmpeg"], "both", p["both"], "only Mirage", p["only_mirage"], "only FFmpeg", p["only_ffmpeg"], "at other times", p["other_times"], "| Mirage failed to pair", r["alignment"]["mirage"]["failed"], "| max |delta|", format(d["max_abs"], ".6f"), "| mean |delta|", format(d["mean_abs"], ".6f"), "| over 0.01:", d["over_threshold"], "| pooled mean, Mirage / FFmpeg", format(r["pooled"]["mirage"]["mean"], ".6f"), "/", format(r["pooled"]["ffmpeg"]["mean"], ".6f"), "| fails", r["fail_reasons"], "| warnings", r["warnings"])' eval/consistency/defaults-full-a5fd920/plain
+eval/consistency/defaults-full-a5fd920/plain | PASS | 4 pairs, [] failed | frame limit None | run warnings []
+  gear4_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | max |delta| 0.000000 | mean |delta| 0.000000 | over 0.01: 0 | pooled mean, Mirage / FFmpeg 84.215790 / 84.215790 | fails [] | warnings []
+  gear3_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | max |delta| 0.000000 | mean |delta| 0.000000 | over 0.01: 0 | pooled mean, Mirage / FFmpeg 64.205911 / 64.205911 | fails [] | warnings []
+  gear2_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | max |delta| 0.000000 | mean |delta| 0.000000 | over 0.01: 0 | pooled mean, Mirage / FFmpeg 35.811040 / 35.811040 | fails [] | warnings []
+  gear1_vs_gear5 PASS | pairs: Mirage 53946 FFmpeg 53946 both 53946 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | max |delta| 0.000000 | mean |delta| 0.000000 | over 0.01: 0 | pooled mean, Mirage / FFmpeg 5.863899 / 5.863899 | fails [] | warnings []
+
+# 5. Against defaults-full-3ef0a5d/plain, every frame with the mirage_vmaf of 3ef0a5d, on 2026-12-10, on the complete run: per pair, mirage_vmaf's frames that have the same score at full precision, the same PTS of both frames and the same whole entry (index, positions in the inputs, PTS, score), and the frames of FFmpeg's libvmaf log that have every metric the same.
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+new, old, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for line in open(new + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label = line.split()[0]
+    a, b = load(new + "/" + label, "mirage.json")["frames"], load(old + "/" + label, "mirage.json")["frames"]
+    c, d = load(new + "/" + label, "ffmpeg.json")["frames"], load(old + "/" + label, "ffmpeg.json")["frames"]
+    n_m = min(n, len(a), len(b)) if n else min(len(a), len(b))
+    n_f = min(n, len(c), len(d)) if n else min(len(c), len(d))
+    print(label, "| Mirage frames", len(a), "/", len(b), "compared", n_m, "| the same score at full precision:", sum(a[i]["vmaf"] == b[i]["vmaf"] for i in range(n_m)), "| the same PTS of both frames:", sum((a[i]["ref_pts"], a[i]["dis_pts"]) == (b[i].get("ref_pts"), b[i].get("dis_pts")) for i in range(n_m)), "| the whole entry the same (index, positions in the inputs, PTS, score):", sum(a[i] == b[i] for i in range(n_m)), "| FFmpeg frames", len(c), "/", len(d), "compared", n_f, "with every metric the same:", sum(c[i] == d[i] for i in range(n_f)))' <full> eval/consistency/defaults-full-3ef0a5d/plain 0
+gear4_vs_gear5 | Mirage frames 53946 / 53946 compared 53946 | the same score at full precision: 53946 | the same PTS of both frames: 53946 | the whole entry the same (index, positions in the inputs, PTS, score): 53946 | FFmpeg frames 53946 / 53946 compared 53946 with every metric the same: 53946
+gear3_vs_gear5 | Mirage frames 53946 / 53946 compared 53946 | the same score at full precision: 53946 | the same PTS of both frames: 53946 | the whole entry the same (index, positions in the inputs, PTS, score): 53946 | FFmpeg frames 53946 / 53946 compared 53946 with every metric the same: 53946
+gear2_vs_gear5 | Mirage frames 53946 / 53946 compared 53946 | the same score at full precision: 53946 | the same PTS of both frames: 53946 | the whole entry the same (index, positions in the inputs, PTS, score): 53946 | FFmpeg frames 53946 / 53946 compared 53946 with every metric the same: 53946
+gear1_vs_gear5 | Mirage frames 53946 / 53946 compared 53946 | the same score at full precision: 53946 | the same PTS of both frames: 53946 | the whole entry the same (index, positions in the inputs, PTS, score): 53946 | FFmpeg frames 53946 / 53946 compared 53946 with every metric the same: 53946
+
+# 6. Against defaults-300-a5fd920/plain, the 300-frame run of the same program, over frames 0 to 298, on the complete run (frame 299 is the last of that run and not of this one, and libvmaf's motion2 for a frame also uses the next frame).
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+new, old, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for line in open(new + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label = line.split()[0]
+    a, b = load(new + "/" + label, "mirage.json")["frames"], load(old + "/" + label, "mirage.json")["frames"]
+    c, d = load(new + "/" + label, "ffmpeg.json")["frames"], load(old + "/" + label, "ffmpeg.json")["frames"]
+    n_m = min(n, len(a), len(b)) if n else min(len(a), len(b))
+    n_f = min(n, len(c), len(d)) if n else min(len(c), len(d))
+    print(label, "| Mirage frames", len(a), "/", len(b), "compared", n_m, "| the same score at full precision:", sum(a[i]["vmaf"] == b[i]["vmaf"] for i in range(n_m)), "| the same PTS of both frames:", sum((a[i]["ref_pts"], a[i]["dis_pts"]) == (b[i].get("ref_pts"), b[i].get("dis_pts")) for i in range(n_m)), "| the whole entry the same (index, positions in the inputs, PTS, score):", sum(a[i] == b[i] for i in range(n_m)), "| FFmpeg frames", len(c), "/", len(d), "compared", n_f, "with every metric the same:", sum(c[i] == d[i] for i in range(n_f)))' <full> eval/consistency/defaults-300-a5fd920/plain 299
+gear4_vs_gear5 | Mirage frames 53946 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 53946 / 300 compared 299 with every metric the same: 299
+gear3_vs_gear5 | Mirage frames 53946 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 53946 / 300 compared 299 with every metric the same: 299
+gear2_vs_gear5 | Mirage frames 53946 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 53946 / 300 compared 299 with every metric the same: 299
+gear1_vs_gear5 | Mirage frames 53946 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 53946 / 300 compared 299 with every metric the same: 299
+
+# 7. mirage_vmaf's reports against those of the program of 3ef0a5d, on the complete run: for one pair, the keys of the report whose values differ, and within alignment and pooled the keys that differ or that only one has; then the SHA-256 of each pair's mirage.json.xz in the complete run (the lines of plain/SHA256SUMS) and of the committed files of defaults-full-3ef0a5d/plain.
+
+$ python3 -I -c 'import json, lzma, sys
+a, b = (json.loads(lzma.open(p).read()) for p in sys.argv[1:3])
+print("keys that differ:", sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k)), "| frames the same:", sum(x == y for x, y in zip(a["frames"], b["frames"])), "of", len(a["frames"]), "/", len(b["frames"]))
+for k in ("alignment", "pooled"):
+    x, y = a.get(k) or {}, b.get(k) or {}
+    print(k, "| only in the first:", sorted(set(x) - set(y)), "| only in the second:", sorted(set(y) - set(x)), "| in both with other values:", sorted(i for i in set(x) & set(y) if x[i] != y[i]))' <full>/gear4_vs_gear5/mirage.json.xz eval/consistency/defaults-full-3ef0a5d/plain/gear4_vs_gear5/mirage.json.xz
+keys that differ: [] | frames the same: 53946 of 53946 / 53946
+alignment | only in the first: [] | only in the second: [] | in both with other values: []
+pooled | only in the first: [] | only in the second: [] | in both with other values: []
+
+$ grep 'mirage.json.xz$' eval/consistency/defaults-full-a5fd920/plain/SHA256SUMS; (cd eval/consistency/defaults-full-3ef0a5d/plain && shasum -a 256 */mirage.json.xz)
+df78dd5581bcfe3442e55fcf9ff308081cb887a41f48e838859b57b0d90876a1  gear1_vs_gear5/mirage.json.xz
+4ee3179fe295cbca74af86717916e45b84aff7080369713ce9a647ed55ada5f3  gear2_vs_gear5/mirage.json.xz
+8b6677ffcc58aaf027216b7dd6b17650c8f7150d87e31cce78f2278a640dfdcf  gear3_vs_gear5/mirage.json.xz
+b3e369f621afd06c1d79bf1267cda33bd4eb2e3dcbb35b7efa462fd2ed97c55f  gear4_vs_gear5/mirage.json.xz
+df78dd5581bcfe3442e55fcf9ff308081cb887a41f48e838859b57b0d90876a1  gear1_vs_gear5/mirage.json.xz
+4ee3179fe295cbca74af86717916e45b84aff7080369713ce9a647ed55ada5f3  gear2_vs_gear5/mirage.json.xz
+8b6677ffcc58aaf027216b7dd6b17650c8f7150d87e31cce78f2278a640dfdcf  gear3_vs_gear5/mirage.json.xz
+b3e369f621afd06c1d79bf1267cda33bd4eb2e3dcbb35b7efa462fd2ed97c55f  gear4_vs_gear5/mirage.json.xz
+
+# 7b. Lines of failed or retried network reads in the stderr logs of the complete run, both sides': two segments of one input were opened again after a read timed out, the demuxer went on without none, and that pair scored all 53946 frame pairs with the report of check 7.
+
+$ python3 -I -c 'import glob, lzma, re, sys
+pat = re.compile(r"Failed to (open|resolve)|timed out|failed too many times|Connection .* failed|Error (reading|in the pull)|I/O error|Input/output error|keepalive request failed", re.I)
+logs = sorted(p for d in sys.argv[1:] for p in glob.glob(d + "/**/*.stderr.log.xz", recursive=True))
+hits = 0
+for p in logs:
+    lines = [l for l in lzma.open(p).read().decode("utf-8", "replace").splitlines() if pat.search(l)]
+    skipped = sum("failed too many times" in l for l in lines)
+    if lines:
+        hits += 1
+        print(p, "|", len(lines), "lines | segments the demuxer went on without:", skipped)
+        for l in lines:
+            print("   ", re.sub(r" @ 0x[0-9a-f]+\]", "]", l)[:230])
+print(len(logs), "stderr logs read |", hits, "with a line of a failed or retried read")' <full>
+<full>/gear3_vs_gear5/mirage.stderr.log.xz | 7 lines | segments the demuxer went on without: 0
+    [tls] Error in the pull function.
+    [tls] IO error: Operation timed out
+    [hls] Failed to open segment 54 of playlist 0
+    [tls] Error in the pull function.
+    [tls] IO error: Operation timed out
+    [https] Error reading HTTP response: Operation timed out
+    [hls] Failed to open segment 69 of playlist 0
+8 stderr logs read | 1 with a line of a failed or retried read
+
+# 8. The run's checksums: the files that are kept against plain/SHA256SUMS, then the files it lists that are not kept.
+
+$ (cd eval/consistency/defaults-full-a5fd920/plain && shasum -a 256 --ignore-missing -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+33 OK
+
+$ (cd eval/consistency/defaults-full-a5fd920/plain && while read sum f; do [ -e "$f" ] || echo "not kept: $f  $sum"; done < SHA256SUMS)
+not kept: gear1_vs_gear5/ffmpeg.json.xz  53ceb5623dbbd081b87a301caa2cb4cc0425f8724bbeacede075b9e0596e9d31
+not kept: gear1_vs_gear5/ffmpeg.stderr.log.xz  fca7469ef6513608c6078bb3dfb57195c01757854833b60129167b3d393a260c
+not kept: gear1_vs_gear5/mirage.json.xz  df78dd5581bcfe3442e55fcf9ff308081cb887a41f48e838859b57b0d90876a1
+not kept: gear1_vs_gear5/mirage.stderr.log.xz  509a3daa0b858649a6a27bde5422a5d3f571ff1870683a7443f215eb94058f27
+not kept: gear2_vs_gear5/ffmpeg.json.xz  802403b3bd1396b4215b2a75e202b1d5eb36130e508b03a0013c583324723d1f
+not kept: gear2_vs_gear5/ffmpeg.stderr.log.xz  f38613fbfd53ee2ad02ac9864684d83c55ac7457132fe69609c0015651cfeaae
+not kept: gear2_vs_gear5/mirage.json.xz  4ee3179fe295cbca74af86717916e45b84aff7080369713ce9a647ed55ada5f3
+not kept: gear2_vs_gear5/mirage.stderr.log.xz  6c1fcd2657ef3a7255930d830ab360c7c99c8c9be98d4d28c6b5efa9d033d1b2
+not kept: gear3_vs_gear5/ffmpeg.json.xz  9d59902cac7062d990af4d8722b6e3ca7a3c7a4c9c22f233cc4d91a24fff5901
+not kept: gear3_vs_gear5/ffmpeg.stderr.log.xz  02ce4b4d6f7f48fa550380de355dbabbf3a3bc8780525be111dd1eb8bfbe8fb5
+not kept: gear3_vs_gear5/mirage.json.xz  8b6677ffcc58aaf027216b7dd6b17650c8f7150d87e31cce78f2278a640dfdcf
+not kept: gear3_vs_gear5/mirage.stderr.log.xz  302f43aaa50c8129b203f90fb887ee4af2aa4f2973493191c16d64ea4b09dab8
+not kept: gear4_vs_gear5/ffmpeg.json.xz  6f82e5d6cf26da7a1f6a8d069d18e951be0688ce9737140b7a0e4c2fac93c919
+not kept: gear4_vs_gear5/ffmpeg.stderr.log.xz  f17e0aa05a118451fd56abc47316c69ba82d11744897e8530a8843ab71cc0d04
+not kept: gear4_vs_gear5/mirage.json.xz  b3e369f621afd06c1d79bf1267cda33bd4eb2e3dcbb35b7efa462fd2ed97c55f
+not kept: gear4_vs_gear5/mirage.stderr.log.xz  2551dbcdd5b378a81415ca3845ed9b2d915dba0bed3d7a558c285ae4764b77d2
+

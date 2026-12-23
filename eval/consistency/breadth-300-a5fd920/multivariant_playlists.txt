@@ -1,0 +1,33 @@
+# The multivariant playlists of the four ladders of this record, as fetched with curl on 2026-12-23 before
+# docs/DECISIONS.md P-108 was committed, to write the pairs files of eval/consistency/pairs/. The copies are
+# not committed; this is their size in bytes and their SHA-256, each command with its output, from the
+# directory they were fetched into. h339, h029, h024 and h065 are the ladders' ids in
+# eval/public-survey/lists/candidates.tsv, in which line N is id hN or dN: lines 339, 29, 24 and 65.
+
+$ sed -n -e 339p -e 29p -e 24p -e 65p <repo>/eval/public-survey/lists/candidates.tsv
+https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8	hls	hls.js
+https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_adv_example_hevc/master.m3u8	hls	hls.js,shaka,vhs
+https://storage.googleapis.com/shaka-demo-assets/tos/hls.m3u8	hls	shaka
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8	hls	media3,vhs
+
+$ wc -c h339/master.m3u8 h029/master.m3u8 h024/index.m3u8 h065/hls.m3u8
+    6291 h339/master.m3u8
+   12818 h029/master.m3u8
+    1222 h024/index.m3u8
+    1769 h065/hls.m3u8
+   22100 total
+
+$ shasum -a 256 h339/master.m3u8 h029/master.m3u8 h024/index.m3u8 h065/hls.m3u8
+0bea46a8a069e3b9de0e34a58b027e3432d58eacc6cd9619a68c17563372b8f9  h339/master.m3u8
+c63bf1eaeb795f4dff660f50ddd9118f7e6a8b613b6b37845d82b658d36f10b4  h029/master.m3u8
+c4f38ad415a042a108bf0f269e91dc81f6f807b6f381ac2512f610a2c63fa39d  h024/index.m3u8
+e0b096f7eaba2432a11e330de174dc5a820d0d6a8863786e175453ca95aef260  h065/hls.m3u8
+
+$ grep -i generated h065/hls.m3u8
+## Generated with https://github.com/google/shaka-packager version v2.4.2-c60e988-release
+
+$ grep -c -e EXT-X-KEY -e EXT-X-SESSION-KEY h339/master.m3u8 h029/master.m3u8 h024/index.m3u8 h065/hls.m3u8
+h029/master.m3u8:0
+h024/index.m3u8:0
+h065/hls.m3u8:0
+h339/master.m3u8:0

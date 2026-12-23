@@ -1,0 +1,9 @@
+# Pairs for eval/consistency/run_delta.sh and ladder_check.py: <label> <reference> <distorted>, one per line.
+# Elephants Dream in MPEG-TS on JW Player's test host, multivariant playlist
+# https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8
+# (h024 of eval/public-ladders/; docs/DECISIONS.md P-108): its three lower video playlists,
+# 768x432, 448x252 and 284x160, each against the 1280x720 one, the entry with the highest
+# BANDWIDTH, in the playlist's order.
+b1427000_vs_b2962000 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8
+b688000_vs_b2962000 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8
+b331000_vs_b2962000 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8 https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8

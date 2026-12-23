@@ -1,0 +1,7 @@
+[INFO]  VMAFAnalyzer: 300 frames  mean=89.82  min=86.53  p5=88.45  [Analysis]
+mirage_vmaf: pair 1 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b1427000-video.m3u8: 300 frame pairs scored
+[INFO]  VMAFAnalyzer: 300 frames  mean=74.71  min=69.24  p5=70.45  [Analysis]
+mirage_vmaf: pair 2 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b688000-video.m3u8: 300 frame pairs scored
+[INFO]  VMAFAnalyzer: 300 frames  mean=49.83  min=39.61  p5=41.11  [Analysis]
+mirage_vmaf: pair 3 of 3, https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b331000-video.m3u8: 300 frame pairs scored
+mirage_vmaf: 3 of 3 pairs of the ladder scored against https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/media/b2962000-video.m3u8 (top-rung), 0 entries skipped, 2 at a time; the run is complete; report written to mirage.json

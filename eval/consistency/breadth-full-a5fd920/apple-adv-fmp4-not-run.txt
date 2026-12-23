@@ -1,0 +1,53 @@
+# The run over every frame of the two pairs of eval/consistency/pairs/apple_adv_fmp4_full.txt, v6 and v4 of
+# Apple's advanced example in fragmented MP4 against v9, which docs/DECISIONS.md P-108 fixed before the runs:
+# NOT A MEASUREMENT, and not run again. MEASUREMENT PENDING.
+#
+# The run was started on 2026-12-23 at 06:13:01Z (UTC) with
+#   eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/apple-adv-fmp4 --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4_full.txt
+# While it ran this machine lost its network: both mirage_vmaf processes logged that the stream's host could not
+# be resolved, and the hls demuxer went on without segments it could not open in 11 tries. FFmpeg's side of
+# v6_vs_v9 had ended before that, with all 36000 frames of both inputs; mirage_vmaf's side of v6_vs_v9 exited
+# with status 1; mirage_vmaf's side of v4_vs_v9 was still retrying, and FFmpeg's side of it had just started,
+# when the agent stopped the run at 06:30:08Z. By then the machine was on battery power, and the session that
+# started the agent had ruled out starting another long scoring run, so the run was not made again.
+# A run that this machine's network cuts short is not an observation of a stream (P-101, P-104, P-108): its
+# files are not kept, no score of it is quoted anywhere, and the two pairs are not counted in any table.
+# Below: what the two mirage_vmaf processes logged, as counts of their stderr lines with pointer values and
+# segment numbers left out, the first and last segment each went on without, and what mirage_vmaf and FFmpeg
+# said at the end of v6_vs_v9. Each command, then its output, from the run's directory.
+
+$ xz -dc v6_vs_v9/mirage.stderr.log.xz | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' | cut -c1-150 | sort | uniq -c | sort -rn
+ 466 [hls] Failed to open segment N of playlist 0
+ 464 [tcp] Failed to resolve hostname devstreaming-cdn.apple.com: nodename nor servname provided, or not known
+  42 [hls] segment N of playlist 0 failed too many times, skipping
+   2 mime type is not rfc8216 compliant
+   1 mirage_vmaf: warning: 47.00% of the frames failed to pair by timestamp (16920 of 36000: 16920 extra distorted), above the threshold of 1% (DECISIONS.m
+   1 mirage_vmaf: reading the reference stopped on an error: the hls demuxer went on without https://devstreaming-cdn.apple.com/videos/streaming/examples/i
+   1 [tls] IO error: Operation timed out
+   1 [tls] Error in the pull function.
+   1 [tcp] Connection to tcp://devstreaming-cdn.apple.com:443 failed: Operation timed out
+   1 [https] Error reading HTTP response: Operation timed out
+
+$ xz -dc v6_vs_v9/mirage.stderr.log.xz | grep -o 'Segment [0-9]* of playlist 0 failed too many times' | awk '{print $2}' | sort -n | sed -n '1p;$p'
+54
+95
+
+$ cat v4_vs_v9/mirage.stderr.log | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' | cut -c1-150 | sort | uniq -c | sort -rn
+ 117 [hls] Failed to open segment N of playlist 0
+ 116 [tcp] Failed to resolve hostname devstreaming-cdn.apple.com: nodename nor servname provided, or not known
+  10 [hls] segment N of playlist 0 failed too many times, skipping
+   2 mime type is not rfc8216 compliant
+   1 [tls] IO error: Operation timed out
+   1 [tls] Error in the pull function.
+   1 [tcp] Connection to tcp://devstreaming-cdn.apple.com:443 failed: Operation timed out
+
+$ cat v4_vs_v9/mirage.stderr.log | grep -o 'Segment [0-9]* of playlist 0 failed too many times' | awk '{print $2}' | sort -n | sed -n '1p;$p'
+4
+13
+
+$ grep WARN v6_vs_v9/mirage.stdout.txt
+[WARN]  VMAFAnalyzer: 47.00% of the frames failed to pair by timestamp (16920 of 36000: 16920 extra distorted), above the threshold of 1% (DECISIONS.md D-028); the scores are those of the 19080 frame pairs that paired
+
+$ xz -dc v6_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 36000 packets read (225050068 bytes); 36000 frames decoded; 0 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 36000 packets read (585028646 bytes); 36000 frames decoded; 0 decode errors; 

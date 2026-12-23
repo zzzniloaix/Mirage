@@ -4,7 +4,7 @@
 
 `ladder_check.py` checks `mirage_vmaf --ladder` (D-029) against the same pairs scored one by one, without FFmpeg ("Ladder check" below).
 
-`eval/run_all.sh` reruns every committed run below and compares it with the committed outputs (`eval/README.md`).
+`eval/run_all.sh` reruns the committed runs below and compares them with the committed outputs (`eval/README.md`); it has no step for the runs of `3ef0a5d` or for those of 2026-12-23, the last section.
 
 ## Running it
 
@@ -162,11 +162,12 @@ python3 -I -B eval/consistency/align_cases.py <clips_dir> [--ffmpeg <ffmpeg>] [-
 
 ```
 python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> [--ladder URL] [--mezzanine URL]
-    [--pairs <file>] [--frames N] [--scaler NAME] [--model NAME | --model-file FILE] [--jobs J] [--timeout S]
+    [--pairs <file>] [--frames N] [--scaler NAME] [--model NAME | --model-file FILE] [--jobs J] [--ladder-jobs N] [--timeout S]
 ```
 
 - It runs `mirage_vmaf --ladder <master> --out mirage.json` in `<out_dir>/ladder/` and, with the same settings, `mirage_vmaf --ref <reference> --dis <distorted> --out mirage.json` for each pair of the pairs file in `<out_dir>/<pair>/`; with `--mezzanine` the ladder run gets it too, and the pairs file's references must be that string. Every run gets `--scaler` and `--model` or `--model-file`, and `--frames` when given.
 - Defaults: bipbop 16x9's master, the pairs of D-018 (`pairs/bipbop16x9.txt`), every frame, bicubic, vmaf_v0.6.1, one process at a time, and a limit of 6 hours per process.
+- `--ladder-jobs N` gives the ladder run `--jobs N`, the pairs `mirage_vmaf` scores at a time inside that one process; without it the ladder run has `mirage_vmaf`'s default, the physical cores minus one, as every run made before 2026-12-23 had (P-108). `--jobs` is the check's own: how many `mirage_vmaf` processes it runs at a time.
 - A run passes when
   - every pair of the ladder report has, value for value, the keys of its own report that are a pair's: `scored_as`, `dis_conversion`, `ref_conversion`, `warnings`, `frames_scored`, `pooled`, `alignment`, `ref`, `dis` and `frames`, so every per-frame score at full precision and every frame's timestamps and positions;
   - the ladder report and each pair's report have the same `tool`, libvmaf and FFmpeg library versions, `config_file`, model, scaler, threads, subsampling and frame limit, and the pair's report is an `explicit-pair` report;
@@ -720,3 +721,197 @@ Two records, each a `checks.txt` with the commands and their output, made from a
 
 - `ffmpeg-scale-default/`: the scale filter given no `flags=` runs with the flags of `flags=bicubic`, not those of `flags=bilinear` (check 3). The runs above all give `flags=` explicitly.
 - `ffmpeg-libvmaf-filter/`: the libvmaf filter's options and defaults as `ffmpeg -h filter=libvmaf` prints them, among them the default model `version=vmaf_v0.6.1` and the framesync options that pair its two inputs by timestamp (check 3; `docs/plans/frame-alignment.md`), and the filter refusing two inputs of different sizes when no scale filter brings them to one (check 4).
+
+## The check at `a5fd920` and on other inputs, 2026-12-23 (P-108)
+
+Every §5 run above reads one ladder, Apple's bipbop 16x9 in MPEG-TS, four pairs of it, and the last program set against FFmpeg there was built from `3ef0a5d`. The records of this section were made on 2026-12-23 with one `mirage_vmaf`, built from `a5fd920` with the `macos-headless` preset (each record's `build.txt`; SHA-256 `09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea`). They are the record's own runs made again, and the same comparison on four ladders that no run here had read. In short: on the record's own inputs nothing moved; on the new inputs every pair of one frame rate passes its first 300 frames; and three things do not agree and are recorded as they are: `ladder_check.py`'s criterion against the time origins of D-133 (a), ladder mode against FFmpeg where a rung starts at another timestamp than the reference, and FFmpeg's pairing against Mirage's on 592 frames of one pair of Elephants Dream over every frame. Which ladders, which pairs, how many frames and what counts as agreement were written down in `docs/DECISIONS.md` P-108 and committed with the pairs files (`cf03740`) before any run on a new input was made; the two 300-frame runs on bipbop were made at `a5fd920` itself before that, on the record's own inputs. The other runs were made from `a582b9a`, which differs from `a5fd920` in documents, pairs files and `ladder_check.py`, and in nothing the program is built from (`build.txt`).
+
+| Record | What it is |
+|---|---|
+| `defaults-300-a5fd920/` | the four pairs of bipbop 16x9, first 300 frames, as `defaults-300/` was run |
+| `defaults-full-a5fd920/` | the same pairs, every frame, as `defaults-full/` was run |
+| `ladder-300-a5fd920/` | the ladder check of `ladder-300/`, before and after `ladder_check.py` got `--ladder-jobs` |
+| `breadth-300-a5fd920/` | the first 300 frames of 20 pairs of four other ladders: Apple's advanced example in fragmented MP4 with H.264 and with HEVC, Elephants Dream in MPEG-TS, Tears of Steel in fragmented MP4 |
+| `breadth-full-a5fd920/` | every frame of one of those pairs, on which the two tools do not agree; the run on two others was cut short by this machine's network and is not a measurement |
+| `breadth-ladder-300-a5fd920/` | ladder mode on two of those ladders, against the pairs scored one by one and against FFmpeg's logs of the same pairs |
+
+Each record has `build.txt`; its runs as `run_delta.sh` or `ladder_check.py` wrote them, in the layout of "Files of a run"; `checks.txt`, the commands behind every number below with their output; `summary.md`, the tables made from the runs' files; and `SHA256SUMS` over these and the runs' own `SHA256SUMS`. The unit tests of the build were run once: 780 of 781 test cases passed and 1 was skipped, the optional vectors case, with 695904 assertions (`eval/test_runs/macos-2026-12-23-a5fd920.txt`).
+
+**What the comparison checks, and what it does not.** Both programs score with the same libvmaf library (3.0.0 at run time, package 3.1.0) and the same model, `vmaf_v0.6.1`, and both decode with the same FFmpeg libraries (each run's `delta.md`). So scores that are equal do not validate the metric, and say nothing about the quality of any rung (D-005). They show that, on these inputs, what Mirage's own code does before libvmaf (opening the stream, decoding it, pairing the two inputs' frames by timestamp, converting pixel format and color, scaling the distorted frame) gives libvmaf the frames that FFmpeg's filter graph gives it. A difference in one of those steps shows as a difference in scores or in pairs. A defect the two paths share, in a decoder of libavcodec, in libswscale or in libvmaf, shows in neither.
+
+**Equal** below means: of the pairs both sides scored, the same reference and distorted frames by their positions in the inputs, Mirage's score written with the six decimals of FFmpeg's log is FFmpeg's. A largest |delta| of 0.000000 is the same statement in the delta tool's words: no score further than 5.0e-07 from FFmpeg's.
+
+**Timings.** The machine was shared and not quiet during these runs. The tool's reports carry each process's wall time and each run's start and end as they always do; none of them is a measurement here and none is quoted.
+
+### `defaults-300-a5fd920/`, `defaults-full-a5fd920/`: the record's four pairs with the program of `a5fd920`
+
+The commands of `defaults-300/` and `defaults-full/`, with the head's program:
+
+```
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/plain --frames 300 --jobs 1
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/plain --jobs 4
+```
+
+The first was run from `a5fd920`, the second from `a582b9a`; both working trees were clean at the start and the end (each run's `environment.txt`). From each record's `summary.md` and `checks.txt` (check 3):
+
+| Run | pair | verdict | frame pairs, Mirage / FFmpeg | pairs both scored / only Mirage / only FFmpeg | frames Mirage failed to pair | scores equal at FFmpeg's six decimals | max \|delta\| |
+|---|---|---|---|---|---|---|---|
+| `defaults-300-a5fd920/` | `gear4_vs_gear5` | PASS | 300 / 300 | 300 / 0 / 0 | 0 | 300 of 300 | 0.000000 |
+| `defaults-300-a5fd920/` | `gear3_vs_gear5` | PASS | 300 / 300 | 300 / 0 / 0 | 0 | 300 of 300 | 0.000000 |
+| `defaults-300-a5fd920/` | `gear2_vs_gear5` | PASS | 300 / 300 | 300 / 0 / 0 | 0 | 300 of 300 | 0.000000 |
+| `defaults-300-a5fd920/` | `gear1_vs_gear5` | PASS | 300 / 300 | 300 / 0 / 0 | 0 | 300 of 300 | 0.000000 |
+| `defaults-full-a5fd920/` | `gear4_vs_gear5` | PASS | 53946 / 53946 | 53946 / 0 / 0 | 0 | 53946 of 53946 | 0.000000 |
+| `defaults-full-a5fd920/` | `gear3_vs_gear5` | PASS | 53946 / 53946 | 53946 / 0 / 0 | 0 | 53946 of 53946 | 0.000000 |
+| `defaults-full-a5fd920/` | `gear2_vs_gear5` | PASS | 53946 / 53946 | 53946 / 0 / 0 | 0 | 53946 of 53946 | 0.000000 |
+| `defaults-full-a5fd920/` | `gear1_vs_gear5` | PASS | 53946 / 53946 | 53946 / 0 / 0 | 0 | 53946 of 53946 | 0.000000 |
+
+What they show:
+
+- **At `a5fd920` every frame is still paired and every score is still FFmpeg's.** In both runs all four pairs pass D-019; both sides scored the same pairs at the same timestamps, 300 of each pair in the first run and 53946 in the second; `mirage_vmaf` counts no frame as failed to pair; and written with the six decimals of FFmpeg's log, Mirage's score of every frame is FFmpeg's. Neither run has a warning. In the full-length run two segments of one input of `gear3_vs_gear5` were opened again after a read timed out; the demuxer went on without none, and the pair has all 53946 pairs (`defaults-full-a5fd920/checks.txt`, check 7b).
+- **The scores are those already committed.** Over every frame, each of Mirage's reports has, entry for entry, the `frames` of its report in `defaults-full-3ef0a5d/`, made by the program of `3ef0a5d` on 2026-12-10: the index, both positions, both PTS and the score at full precision of all 53946 pairs; and every metric of every frame of FFmpeg's logs is the one there (`defaults-full-a5fd920/checks.txt`, check 5). The 300-frame run has the scores and PTS of `defaults-300/`, made by the program of `02ebed5` on 2026-10-23, at full precision on all 300 frames of every pair, and FFmpeg's every metric (`defaults-300-a5fd920/checks.txt`, check 4); its frames 0 to 298 are, entry for entry, those of `defaults-3000-3ef0a5d/` (check 5).
+- **So what changed in the scorer's sources between `3ef0a5d` and `a5fd920` moved no score, pair or timestamp of these inputs.** Eight of the scorer's own files differ between the two commits (`defaults-300-a5fd920/checks.txt`, check 7). Each pair's full-length report is, byte for byte, the report that program wrote (`defaults-full-a5fd920/checks.txt`, check 7).
+- **What is kept of the full-length run.** `defaults-full-a5fd920/plain/` has the run's reports and `SHA256SUMS` over every file the run wrote. The four raw outputs of each pair are not kept: `mirage_vmaf`'s report is byte for byte the file committed in `defaults-full-3ef0a5d/`, with the same SHA-256 (check 7); every metric of every frame of FFmpeg's libvmaf log is in the log committed there (check 5); and the two stderr logs hold no score. Their SHA-256 are in `SHA256SUMS`, and check 8 lists them. Checks 3, 5, 6 and 7 were made on the complete run before those files were set aside.
+
+Limits: the same four pairs of one MPEG-TS ladder as before, with the defaults (bicubic, `vmaf_v0.6.1`); the first run and the second were each made once. The scores compare the two tools, not the rungs (D-005, D-011). `eval/run_all.sh` has no step for these runs, as it has none for those of `3ef0a5d`, so the test of `eval/tests` that asks for one fails for them, as it did at `a5fd920` (`eval/test_runs/macos-2026-12-23-a5fd920.txt`).
+
+### `ladder-300-a5fd920/`: the ladder check on bipbop no longer passes as it is written (D-029, D-133 (a))
+
+The command of `ladder-300/`, run twice: from `a5fd920` with `ladder_check.py` as it was (`top-rung/`), and from `a582b9a` after the script got `--ladder-jobs`, without that option (`top-rung-after-p108/`):
+
+```
+python3 -I -B eval/consistency/ladder_check.py build/macos-headless/mirage_vmaf <out>/top-rung --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 1
+```
+
+- **The check's verdict is FAIL, in both runs**, where `ladder-300/` has PASS: each of the four pairs of the ladder report differs from the same pair scored on its own in one of the ten keys the check compares, `alignment` (`checks.txt`, check 3). Every `mirage_vmaf` run exited with status 0.
+- **What differs is the time origin the report states, not a frame or a score.** In each pair, all 300 entries of `frames` are the same in the two reports, value for value: the index, both frames' positions in their inputs, both PTS and the score at full precision. Within `alignment`, three fields differ: `timestamp_origin`, `common` in the ladder report and `input-start` in the pair's own, and each input's `start` and `start_from`, 0 from `zero` against 10 from `container` (checks 5 and 6). That is D-133 (a) as P-099 built it: since `3ef0a5d` a ladder scored against its top rung measures both inputs from timestamp zero, and an explicit pair measures each from its own start. On bipbop both inputs' first PTS is 10 s, so either origin pairs the same frames.
+- **The ladder's scores are FFmpeg's.** Each ladder pair set against FFmpeg's libvmaf log of the same pair in `defaults-300-a5fd920/plain/`: 300 pairs both have, and all 300 scores equal (check 5).
+- **The ladder's frames are those of `ladder-300/`**: all 300 entries of each pair are the entries of the ladder report committed on 2026-10-23, made by the program of `7fbaa8c`. The two ladder reports differ, per pair, in `alignment` (the three fields above), in `pooled` (the newer report has `min_without_context_first_frames`) and in `started_s` and `ended_s` (check 7).
+- **The script's change moved nothing**: the second run has the first one's verdict, problems and differing keys, and every frame of the ladder report and of each pair's own report is the same in both runs (check 8). Its `run.cmd.txt` and the ladder run's command are those of the first run (check 9). In the second run one connection of `gear1_vs_gear5` scored alone timed out and its first segment was opened again; the pair has its 300 frames, the same as in the first run (checks 8 and 9b).
+
+So with a program that has D-133 (a)'s two origins `ladder_check.py`, as it is, cannot pass, whatever the scores: its criterion asks for an `alignment` that the decision made different by design. The criterion is not changed here. Whether the check should leave the origin's three fields out of the comparison, or compare them with what each mode is to state, is the owner's decision. Limits: one ladder, its first 300 frames; `eval/run_all.sh`'s step `ladder-300`, which compares the check's verdict with the committed one (`eval/README.md`), was not run with this program (MEASUREMENT PENDING).
+
+### `breadth-300-a5fd920/`: the first 300 frames of 20 pairs of four other ladders (P-108)
+
+Four runs of `run_delta.sh`, one per ladder, each with `--frames 300 --jobs 2` and the tool's defaults otherwise (bicubic, `vmaf_v0.6.1`, 4 libvmaf threads, threshold 0.01), on the pairs files of `pairs/`:
+
+```
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/apple-adv-fmp4 --frames 300 --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4.txt
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/elephants-dream-ts --frames 300 --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4.txt
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/apple-adv-hevc --frames 300 --jobs 2 --pairs eval/consistency/pairs/apple_adv_hevc.txt
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/tears-of-steel-fmp4 --frames 300 --jobs 2 --pairs eval/consistency/pairs/tears_of_steel_fmp4.txt
+```
+
+The ladders are from the lists the repository's records already use; `multivariant_playlists.txt` has the size and SHA-256 of each multivariant playlist as fetched to write the pairs files. In each, every other video playlist of the set is scored against the one of the entry with the highest BANDWIDTH. What the inputs are is what `ffprobe` and both programs read of them (`checks.txt`, check 3):
+
+| Run | Ladder | Container, codec, pixel format as decoded | Frame rate | Color matrix and range tags | Pairs |
+|---|---|---|---|---|---|
+| `apple-adv-fmp4/` | Apple's advanced example, `img_bipbop_adv_example_fmp4` | fragmented MP4, H.264, yuv420p | reference and four rungs 60 fps, three rungs 30 fps | none on any input | 7, against `v9` (1920x1080) |
+| `apple-adv-hevc/` | Apple's advanced example with HEVC, `bipbop_adv_example_hevc` | fragmented MP4, HEVC Main 10, yuv420p10le | 60 fps | bt709, tv | 4, against `v18` (1920x1080) |
+| `elephants-dream-ts/` | Elephants Dream on JW Player's test host, `elephants_dream_v4` | MPEG-TS, H.264, yuv420p | 24 fps | reference and the 768x432 rung bt709, the two smallest rungs smpte170m; tv | 3, against the 1280x720 playlist |
+| `tears-of-steel-fmp4/` | Tears of Steel among Shaka Player's demo assets, `tos` | fragmented MP4, H.264, yuv420p | 24 fps | none on any input | 6, against `stream_6` (2592x1080) |
+
+From `summary.md` and `checks.txt`, check 4:
+
+| Run | Pairs | The delta tool's verdict | Frame pairs per pair, Mirage / FFmpeg | Pairs both scored | Of those, scores equal at FFmpeg's six decimals | Largest \|delta\| |
+|---|---|---|---|---|---|---|
+| `apple-adv-fmp4/`, the four rungs at 60 fps | 4 | PASS, all 4 | 300 / 300 | 300 | 300 of 300 in each | 0.000000 |
+| `apple-adv-fmp4/`, the three rungs at 30 fps | 3 | FAIL, all 3 | 300 / 300 | 150 | 149 of 150 in each | 1.234456 (`v4`), 1.215205 (`v3`), 1.166403 (`v2`) |
+| `apple-adv-hevc/` | 4 | PASS, all 4 | 300 / 300 | 300 | 300 of 300 in each | 0.000000 |
+| `elephants-dream-ts/` | 3 | PASS, all 3 | 300 / 300 | 300 | 300 of 300 in each | 0.000000 |
+| `tears-of-steel-fmp4/` | 6 | PASS, all 6 | 300 / 300 | 300 | 300 of 300 in each | 0.000000 |
+
+What they show:
+
+- **17 of the 20 pairs pass, and in each of them every one of the 300 scores is FFmpeg's.** Both sides scored the same 300 pairs at the same timestamps, `mirage_vmaf` counts no frame as failed to pair, and no pair has a warning (checks 3 and 4). They are all the pairs whose two inputs have one frame rate: fragmented MP4 from Apple and from Shaka Packager (`multivariant_playlists.txt`), MPEG-TS from a third source, H.264 and HEVC, at 24 and 60 fps, at reference sizes of 1280x720, 1920x1080 and 2592x1080.
+- **The three pairs that fail are the three at half the reference's frame rate, and they fail for what P-108 expected of the script before the runs.** `run_delta.sh --frames 300` stops each of FFmpeg's inputs after 300 frames, which is 5 s of the 60 fps reference and 10 s of a 30 fps rung, and `mirage_vmaf --frames 300` stops after 300 pairs, 10 s of both. Up to the reference's 300th frame the two sides score the same 150 pairs, each rung frame with the reference frame of its time. From there FFmpeg's framesync repeats the reference's last frame, number 299, for the rung's frames 150 to 299, where Mirage pairs them with the reference's frames 300 to 598: 150 pairs only FFmpeg scored and 150 only Mirage (`PAIRING MISMATCH`; check 5). Of the 150 pairs both scored, 149 are equal. The one that is not is the last of them, pair 149, by 1.234456, 1.215205 and 1.166403 points, Mirage's score the higher: its successor is another pair on the two sides, and libvmaf's motion2 for a frame also uses the next frame (`mirage_vmaf --help`), as in `a04_half_rate` of `align-cases-d028/`. So these three verdicts are about how the delta tool cuts a pair of mixed frame rates, and what the comparison shows of them is 149 equal scores each. The run of such a pair over every frame was not completed (`breadth-full-a5fd920/` below).
+- **A 10-bit reference in a real stream.** Both inputs of every HEVC pair decode as yuv420p10le, tagged bt709 and tv. FFmpeg inserts a scale filter before the reference's `format=yuv420p` (`auto_scale_0`, with bicubic's flags) and Mirage reports a `ref_conversion` for all 300 pairs, bt709/tv to bt709/tv on both sides; both score at 8-bit yuv420p (check 3; each pair's `ffmpeg_colorspace_lines.txt` and `delta.md`). That is D-022's conversion of a reference that is not yuv420p, which the format cases above measure on synthetic clips of 10 frames and leave MEASUREMENT PENDING for real streams: here it holds on four pairs of one stream.
+- **Color tags as they come.** Elephants Dream's two smallest rungs are tagged smpte170m against a bt709 reference, and both sides convert them, smpte170m to bt709, as on bipbop's gear1 and gear2 (D-016). No input of the two ladders from Apple's advanced example in H.264 and from Shaka's assets has a matrix or range tag, and both sides leave them as they are (unknown to unknown; D-021).
+- **The inputs' starts.** In Apple's fragmented-MP4 ladder the 30 fps rungs start at 10.033333 s and the 60 fps ones at 10.016667 s, one reference frame apart, as in its MPEG-TS form (`eval/streams.md`). An explicit pair measures each input from its own start, as `ffmpeg` does, so both sides pair a rung's frame k with the reference's frame 2k (check 5: the last pair only Mirage scored is reference 598 with distorted 299). Ladder mode pairs them otherwise: `breadth-ladder-300-a5fd920/`.
+
+Limits:
+
+- The first 300 frames of each pair, each run made once, the streams as their hosts served them on 2026-12-23; nothing of the media is kept. A pair that passes its first 300 frames need not pass the rest: the first pair of Elephants Dream does not (`breadth-full-a5fd920/` below).
+- One read was tried again in these runs: FFmpeg's connection for one input of `stream_5_vs_stream_6` failed once and was opened anew, and the pair has its 300 frames on both sides (check 5b). No segment was lost in any of the four runs.
+- 20 pairs of four ladders are not a sample of public streams: the ladders were picked for what differs between them (P-108), from players' lists of test streams. Two are Apple's test pattern and two are films as others encoded them, and these scores do not rate their rungs (D-005).
+- FFmpeg's log names the frames it scored progressive in every pair (check 3b), and no pair has a timestamp discontinuity (check 3). None of these streams is encrypted or live, no reference is 4:2:2 or 4:4:4, each pair has one codec, and every run has the default model and scaler.
+- The terms of the two ladders that are not Apple's were not looked up (P-108).
+
+### `breadth-full-a5fd920/`: every frame of one pair of Elephants Dream, where the two tools do not agree (P-108)
+
+P-108 fixed three pairs for a run over every frame. One was measured:
+
+```
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/elephants-dream-ts --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4_full.txt
+```
+
+**The two pairs of Apple's advanced example in fragmented MP4 were not measured (MEASUREMENT PENDING).** Their run was started and this machine lost its network while it ran: `mirage_vmaf` could not resolve the stream's host and went on without segments. It was stopped, and it was not made again, because the machine had gone on battery power by then (`apple-adv-fmp4-not-run.txt`). Its files are not kept and none of its scores is quoted (P-108). So what a rung at half the reference's frame rate does over every frame, the end of the pair included, is still only `a04_half_rate`'s ten synthetic frames.
+
+Elephants Dream, the 768x432 playlist against the 1280x720 one, 15552 frames of each, from `summary.md` and `checks.txt` (checks 4 to 5c):
+
+| | Mirage | FFmpeg |
+|---|---|---|
+| The delta tool's verdict | FAIL: `PAIRING MISMATCH`, and 456 of the pairs both scored over 0.01 | |
+| Frame pairs scored | 15552 | 15552 |
+| Pairs both scored / only this side | 14960 / 592 | 14960 / 592 |
+| Pairs whose two frames have the same position in their inputs | 15552 | 14960 |
+| Pairs whose reference frame is the one before the distorted frame's position | 0 | 592 |
+| Frames counted as failed to pair | 0 | (FFmpeg counts none) |
+| Pooled mean | 87.091129 | 84.349783 |
+| Pooled minimum | 32.079727 | 0.000000 |
+
+Of the 14960 pairs both scored, 14503 have equal scores at FFmpeg's six decimals and 456 differ by more than 0.01, by up to 29.042203.
+
+What is known, from the two reports and FFmpeg's log:
+
+- **Both sides read the whole of both inputs, with no failed read.** FFmpeg decoded 15552 frames of each input; neither stderr log has a line of a failed or retried read; the working tree was clean (checks 2 and 7). The first 299 frames have the scores of the 300-frame run on both sides (check 6), in which this pair passes: the first frame that differs is number 596.
+- **Which frames differ.** Mirage pairs every distorted frame with the reference frame of its own position, all 15552. FFmpeg pairs 592 distorted frames, between positions 596 and 12815, with the reference frame before, and the other 14960 as Mirage does (check 5b). Those 592 are the pairs only one side scored.
+- **Why FFmpeg takes the frame before.** On exactly those 592 frames the reference frame's timestamp is later than the distorted frame's of the same position, by 0.000333 to 0.000667 s. FFmpeg's framesync scores each distorted frame with the reference frame at or before its time ("Pairing by timestamp" above), and that is then the frame before, 0.040333 to 0.042333 s earlier, a whole frame of this 24 fps stream. Mirage pairs a distorted frame with the nearest reference frame within half a frame (D-028), so a third of a millisecond does not move it. This is the case `a08_ms_vs_90khz` of `align-cases-d028/` shows on a synthetic clip, here in a public stream.
+- **Where the timestamps come from.** Both rungs' PTS are in ticks of 1/90000 s and neither sits on an even 24 fps grid: the intervals between neighbouring frames run from 3630 to 3840 ticks in both. The two rungs' PTS are the same on 14397 pairs and differ by 30 or 60 ticks, in either direction, on 1155 pairs between positions 595 and 12815; none of them is among the first 300 (check 5c).
+- **The scores on the 592 frames.** By the distorted frame, Mirage's score is higher than FFmpeg's on all 592, by 66.557226 on average and by 7.950102 to 100.000000; FFmpeg scores 94 of them 0 (check 5b). That is what scoring a frame against the picture before it would give; the pictures themselves were not looked at.
+- **The pairs both scored that differ are the neighbours.** All 456 pairs over 0.01 are next to one of the 592 frames, and the 14336 pairs both scored that are not next to one are all equal at six decimals, with a largest |delta| of 0.000000 (check 5b). libvmaf's motion features compare each reference frame with its neighbours as they are fed to it, and FFmpeg feeds one reference frame twice at each of these places: 652 of the 848 frames of FFmpeg's log whose `integer_motion2` is 0 are at or next to them. The pair with the largest |delta|, at position 730, scores 100.000000 in Mirage and 70.957797 in FFmpeg, whose next pair repeats reference frame 730.
+- **The pooled values follow.** FFmpeg's mean is 2.741346 below Mirage's and its minimum is 0.
+
+What is not known:
+
+- Which pairing shows the matching pictures. The timestamps, the positions and the scores all point to Mirage's, but no frame of this pair was looked at.
+- Why the two rungs' timestamps differ on those 1155 frames; nothing here says how the stream was packaged.
+- How many frames of the other two pairs of this ladder, and of the other three ladders of `breadth-300-a5fd920/`, differ in this way beyond their first 300. Those runs were not made over every frame (MEASUREMENT PENDING), and this pair passes its own first 300.
+- What FFmpeg scores when it is told to sync its two inputs otherwise. Only the graph of `run_delta.sh` was run, with framesync's defaults.
+
+What it means for this record: the statement that Mirage's scores are FFmpeg's holds for the pairs both tools score, and FFmpeg's graph and Mirage do not always score the same pairs of a real stream. Where two rungs' timestamps differ by less than a millisecond in the wrong direction, FFmpeg's default pairs the frame before and Mirage does not; on this pair that is 592 of 15552 frames scored against another reference frame, and 457 more of the pairs both scored whose score is not FFmpeg's at six decimals, 456 of them by more than 0.01. The threshold, the pair and the scripts are left as they are, and the verdict stays FAIL. Whether the paper's claim is worded for the pairs both score, or the delta tool is given a way to tell this case from a defect, is the owner's decision.
+
+Limits: one pair, one run; FFmpeg 8.1.1's framesync as its log shows it, replayed by the delta tool from the `showinfo` lines and checked against the frames the filter passed on (P-047).
+
+### `breadth-ladder-300-a5fd920/`: ladder mode on two other ladders, against the pairs alone and against FFmpeg (P-108)
+
+`ladder_check.py` on Elephants Dream and on Apple's advanced example in fragmented MP4, first 300 frames, the ladder run scoring two pairs at a time:
+
+```
+python3 -I -B eval/consistency/ladder_check.py build/macos-headless/mirage_vmaf <out>/elephants-dream-ts --ladder https://playertest.longtailvideo.com/adaptive/elephants_dream_v4/index.m3u8 --pairs eval/consistency/pairs/elephants_dream_v4.txt --frames 300 --jobs 1 --ladder-jobs 2
+python3 -I -B eval/consistency/ladder_check.py build/macos-headless/mirage_vmaf <out>/apple-adv-fmp4 --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8 --pairs eval/consistency/pairs/apple_adv_fmp4.txt --frames 300 --jobs 1 --ladder-jobs 2
+```
+
+`ladder_check.py` sets each pair of the ladder report against the same pair scored on its own, without FFmpeg. `checks.txt` (check 5) adds the comparison that the script does not make: each ladder pair against FFmpeg's libvmaf log of the same pair in the 300-frame delta run of `breadth-300-a5fd920/`, over the pairs both have, the same reference and distorted frames by their positions. From `summary.md` and checks 3 to 6:
+
+| Ladder | Pairs | `ladder_check.py` | Keys that differ | Frames the same as the pair alone, of 300 | Pairs the ladder and FFmpeg both scored, of 300 | Of those, scores equal at FFmpeg's six decimals |
+|---|---|---|---|---|---|---|
+| Elephants Dream, MPEG-TS, 24 fps | 3 | FAIL: every pair DIFFERS | `alignment` | 300 in each | 300 in each | 300 of 300 in each |
+| Apple's advanced example, fragmented MP4: the four rungs at 60 fps | 4 | FAIL: every pair DIFFERS | `alignment` | 300 in each | 300 in each | 300 of 300 in each |
+| the same ladder: the three rungs at 30 fps | 3 | FAIL: every pair DIFFERS | `warnings`, `pooled`, `alignment`, `frames` | 0 in each | 0 in each | none to compare |
+
+What they show:
+
+- **What ladder mode read.** Of Elephants Dream's four entries it took the 1280x720 playlist as the reference and scored the other three. Of the fragmented-MP4 ladder's 24 entries, which name eight playlists three times each, it took `v9` as the reference, the playlist of the entry with the highest BANDWIDTH, and scored the other seven once each, every pair listing its three entries (check 4). Each playlist's SHA-256 is that of the copy fetched before P-108 (`breadth-300-a5fd920/multivariant_playlists.txt`).
+- **Where a rung's video starts at the reference's timestamp, ladder mode scores the pair as the pair alone scores, and as FFmpeg does.** That is all three pairs of Elephants Dream and the four 60 fps rungs of the fragmented-MP4 ladder: in each, all 300 entries of `frames` are the same in the two reports, value for value, and set against FFmpeg's log all 300 scores are equal. `ladder_check.py` still fails each of them, for the three fields of `alignment` that D-133 (a) made different (`timestamp_origin`, and each input's `start` and `start_from`; check 5), as on bipbop (`ladder-300-a5fd920/` above). No stderr log of either run has a line of a failed read (check 6b).
+- **Where it does not, ladder mode scores other pairs than FFmpeg, and here it scores them lower.** The three 30 fps rungs start at 10.033333 s and the reference at 10.016667 s, one reference frame apart (check 6). Ladder mode measures both inputs from one origin (D-133 (a)), so it pairs the rung's frame k with the reference's frame 2k + 1, the frame of the same timestamp; a pair scored alone, and FFmpeg's command, measure each input from its own start and pair it with the reference's frame 2k. The ladder report says so itself, with a warning in each of the three pairs that the two videos start at different times. So the ladder and FFmpeg have no pair in common on these rungs, and no score of the ladder can be set against one of FFmpeg's.
+  - By the distorted frame, the ladder's score is lower than the pair's own on all 300 frames of each rung, by up to 27.031088 (`v4`), 24.367793 (`v3`) and 18.857146 points (`v2`); the pooled means are 72.727043 against 83.067515, 65.971674 against 75.321956 and 49.101687 against 56.627027 (check 5).
+  - The pair's own scores are the ones FFmpeg's command gives, as far as the 300-frame delta run can show it: on the 150 pairs both scored there, 149 are equal (`breadth-300-a5fd920/` above). The run over every frame of `v4` was not completed (`breadth-full-a5fd920/` above).
+  - This is the case P-108 named before the runs, and it is not a defect of ladder mode's pairing as D-133 (a) decides it: equal timestamps are what RFC 8216 asks of a ladder, and D-134 keeps them where a stream's pictures match better at another offset. What these runs add is a measurement on a second stream, Apple's own example: on its 30 fps rungs the pictures score higher one reference frame earlier than their timestamps say, as `eval/public-ladders/` found on `x36xhzz`. The scores `eval/public-ladders/` has for the three 30 fps rungs of this example's MPEG-TS form (`h136`) are ladder mode's as well.
+- **What this comparison is and is not.** For the seven pairs whose starts agree it is the §5 comparison made on ladder mode's output, and it finds FFmpeg's scores. For the three that do not, it shows that the comparison cannot be made with FFmpeg's command as `run_delta.sh` runs it: FFmpeg would have to measure both inputs from one origin too, which no script here does (MEASUREMENT PENDING).
+
+Limits: two ladders, the first 300 frames of each pair, each run made once; top-rung mode only; no ladder whose rungs have discontinuities. `ladder_check.py`'s criterion is left as it is, so each of these runs has its verdict FAIL, and what the pairs show is in `checks.txt`, not in `check.md`.
+
+### What these records leave open
+
+- **Not run**: every frame of `v6` and `v4` of Apple's advanced example in fragmented MP4 (cut short by this machine's network, then not made again on battery power); every frame of any pair of the HEVC ladder, of Tears of Steel, and of the other two pairs of Elephants Dream; ladder mode on the HEVC ladder and on Tears of Steel; mezzanine mode; any scaler or model but the defaults; `eval/run_all.sh` with this program. P-108 planned none of these but the first.
+- **For the owner**: `ladder_check.py`'s criterion after D-133 (a); how the consistency claim is worded where FFmpeg's framesync and Mirage pair other frames of a real stream (`breadth-full-a5fd920/`), and whether the other pairs are to be measured over every frame; whether `run_delta.sh --frames` should cut a pair of mixed frame rates by time; `eval/run_all.sh` steps for the runs of `3ef0a5d` and of this section, without which the test of `eval/tests` that asks for them fails; P-108 itself, which is pending.

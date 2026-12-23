@@ -1,0 +1,7 @@
+  Stream #0:0[0x0](eng): Video: hevc (Main 10), 1 reference frame (hvc1 / 0x31637668), yuv420p10le(tv, bt709, progressive, left), 1920x1080 [SAR 1:1 DAR 16:9], 2959 kb/s, 60 fps, 60 tbr, 6k tbn, start 10.016667 (default)
+  Stream #1:0[0x0](eng): Video: hevc (Main 10), 1 reference frame (hvc1 / 0x31637668), yuv420p10le(tv, bt709, progressive, left), 1920x1080 [SAR 1:1 DAR 16:9], 6292 kb/s, 60 fps, 60 tbr, 6k tbn, start 10.016667 (default)
+[graph 0 input from stream 0:0 @ 0x764391bc0] w:1920 h:1080 pixfmt:yuv420p10le tb:1/6000 fr:60/1 sar:1/1 csp:bt709 range:tv alpha:unspecified
+[graph 0 input from stream 1:0 @ 0x764393000] w:1920 h:1080 pixfmt:yuv420p10le tb:1/6000 fr:60/1 sar:1/1 csp:bt709 range:tv alpha:unspecified
+[Parsed_scale_1 @ 0x764393480] w:1920 h:1080 fmt:yuv420p10le csp:bt709 range:tv sar:1/1 -> w:1920 h:1080 fmt:yuv420p csp:bt709 range:tv sar:1/1 flags:0x00000004
+[auto_scale_0 @ 0x764390cc0] w:1920 h:1080 fmt:yuv420p10le csp:bt709 range:tv sar:1/1 -> w:1920 h:1080 fmt:yuv420p csp:bt709 range:tv sar:1/1 flags:0x00000004
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p(tv, bt709, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 200 kb/s, 60 fps, 60 tbn
