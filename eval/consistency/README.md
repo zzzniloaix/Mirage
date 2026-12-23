@@ -162,11 +162,12 @@ python3 -I -B eval/consistency/align_cases.py <clips_dir> [--ffmpeg <ffmpeg>] [-
 
 ```
 python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> [--ladder URL] [--mezzanine URL]
-    [--pairs <file>] [--frames N] [--scaler NAME] [--model NAME | --model-file FILE] [--jobs J] [--timeout S]
+    [--pairs <file>] [--frames N] [--scaler NAME] [--model NAME | --model-file FILE] [--jobs J] [--ladder-jobs N] [--timeout S]
 ```
 
 - It runs `mirage_vmaf --ladder <master> --out mirage.json` in `<out_dir>/ladder/` and, with the same settings, `mirage_vmaf --ref <reference> --dis <distorted> --out mirage.json` for each pair of the pairs file in `<out_dir>/<pair>/`; with `--mezzanine` the ladder run gets it too, and the pairs file's references must be that string. Every run gets `--scaler` and `--model` or `--model-file`, and `--frames` when given.
 - Defaults: bipbop 16x9's master, the pairs of D-018 (`pairs/bipbop16x9.txt`), every frame, bicubic, vmaf_v0.6.1, one process at a time, and a limit of 6 hours per process.
+- `--ladder-jobs N` gives the ladder run `--jobs N`, the pairs `mirage_vmaf` scores at a time inside that one process; without it the ladder run has `mirage_vmaf`'s default, the physical cores minus one, as every run made before 2026-12-23 had (P-108). `--jobs` is the check's own: how many `mirage_vmaf` processes it runs at a time.
 - A run passes when
   - every pair of the ladder report has, value for value, the keys of its own report that are a pair's: `scored_as`, `dis_conversion`, `ref_conversion`, `warnings`, `frames_scored`, `pooled`, `alignment`, `ref`, `dis` and `frames`, so every per-frame score at full precision and every frame's timestamps and positions;
   - the ladder report and each pair's report have the same `tool`, libvmaf and FFmpeg library versions, `config_file`, model, scaler, threads, subsampling and frame limit, and the pair's report is an `explicit-pair` report;

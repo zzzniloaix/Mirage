@@ -30,7 +30,7 @@ standard library only; run it with python3 -I -B.
 usage: python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir>
            [--ladder URL] [--mezzanine URL] [--pairs FILE] [--frames N]
            [--scaler NAME] [--model NAME | --model-file FILE] [--jobs J]
-           [--timeout S]
+           [--ladder-jobs N] [--timeout S]
 
 Exit status: 0 every pair of the ladder has its own report's values; 1 a
 pair differs, is missing or extra, or a run failed (check.md says why); 2
@@ -99,6 +99,9 @@ def make_parser():
                    help="mirage_vmaf's --model-file instead of a built-in model")
     p.add_argument("--jobs", type=rd.positive_int, default=1, metavar="J",
                    help="mirage_vmaf processes run at the same time (default: 1)")
+    p.add_argument("--ladder-jobs", type=rd.positive_int, metavar="N",
+                   help="the --jobs of the --ladder run: the pairs mirage_vmaf scores at a "
+                        "time (default: not given, so mirage_vmaf's own default)")
     p.add_argument("--timeout", type=rd.positive_int, default=rd.DEFAULT_TIMEOUT, metavar="S",
                    help=f"seconds after which a run is stopped (default: {rd.DEFAULT_TIMEOUT})")
     return p
@@ -438,8 +441,12 @@ def main(argv=None):
                "--ladder", check.redact(args.ladder)]
     if args.mezzanine:
         command += ["--mezzanine", check.redact(args.mezzanine)]
-    command += ["--pairs", shown_pairs] + shown_settings + [
-        "--jobs", str(args.jobs), "--timeout", str(args.timeout)]
+    # The ladder run's pool, only when given: a run without it has the
+    # command line it always had.
+    ladder_jobs = ["--jobs", str(args.ladder_jobs)] if args.ladder_jobs else []
+    command += ["--pairs", shown_pairs] + shown_settings + ["--jobs", str(args.jobs)]
+    command += ["--ladder-jobs", str(args.ladder_jobs)] if args.ladder_jobs else []
+    command += ["--timeout", str(args.timeout)]
     check.write_text("run.cmd.txt",
                      "# The command of this eval/consistency/ladder_check.py run, from <repo>; "
                      "<mirage_vmaf> is the program of environment.txt, and <pairs>, if it "
@@ -451,7 +458,7 @@ def main(argv=None):
 
     mezzanine = ["--mezzanine", args.mezzanine] if args.mezzanine else []
     tasks = [("ladder", [check.mirage, "--ladder", args.ladder] + mezzanine
-              + ["--out", "mirage.json"] + settings)]
+              + ["--out", "mirage.json"] + settings + ladder_jobs)]
     tasks += [(p.label, vd.mirage_command(check.mirage, p.ref, p.dis, options=settings))
               for p in check.pairs]
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:

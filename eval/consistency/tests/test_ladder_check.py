@@ -250,6 +250,24 @@ class WholeRun(unittest.TestCase):
         self.assertIn("**PASS**", md)
         self.assertIn("| mid | 1 | 2, 3 | 4 / 4 | SAME | - | 0 |", md)
 
+    def test_ladder_jobs_goes_to_the_ladder_run_alone(self):
+        rc, out, err = self.run_check(LADDER, [("low", TOP, LOW), ("mid", TOP, MID)],
+                                      "--frames", "4", "--ladder-jobs", "3")
+        self.assertEqual(rc, 0, out + err)
+        with open(os.path.join(self.out, "run.cmd.txt"), encoding="utf-8") as f:
+            given, cmd = f.read().splitlines()[-2:]
+        self.assertEqual(given,
+                         "# Given on the command line: --ladder --pairs --frames --ladder-jobs")
+        self.assertTrue(cmd.endswith("--model vmaf_v0.6.1 --jobs 1 --ladder-jobs 3 "
+                                     "--timeout 21600"), cmd)
+        with open(os.path.join(self.out, "ladder", "cmd.txt"), encoding="utf-8") as f:
+            self.assertIn("--frames 4 --scaler bicubic --model vmaf_v0.6.1 --jobs 3 "
+                          "> mirage.stdout.txt", f.read())
+        for name in ("low", "mid"):
+            with open(os.path.join(self.out, name, "cmd.txt"), encoding="utf-8") as f:
+                self.assertNotIn("--jobs", f.read())
+        self.assertEqual(self.report()["status"], "PASS")
+
     def test_mezzanine_mode(self):
         rc, out, err = self.run_check(LADDER, [("low", MID, LOW), ("top", MID, TOP),
                                                ("mid", MID, MID)], "--mezzanine", MID)
