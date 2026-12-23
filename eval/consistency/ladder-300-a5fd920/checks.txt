@@ -1,0 +1,223 @@
+# Checks on the runs in this directory, made after them from <repo>: each command, then its output. top-rung/ is eval/consistency/ladder_check.py as it was at a5fd920, run from that commit with the mirage_vmaf of build.txt; top-rung-after-p108/ is the same command run again from a582b9a, after ladder_check.py got --ladder-jobs (docs/DECISIONS.md P-108), without that option.
+
+# 1. The repository when these checks were made: HEAD and the working tree's state. The untracked entries are the records of 2026-12-23, this one among them, which were not committed yet; nothing else differs from HEAD.
+
+$ git rev-parse HEAD && git status --porcelain && echo '(end of git status)'
+a582b9a00ac564138d6c7c8b97cc4db15e70b672
+?? eval/consistency/breadth-300-a5fd920/
+?? eval/consistency/breadth-full-a5fd920/
+?? eval/consistency/breadth-ladder-300-a5fd920/
+?? eval/consistency/defaults-300-a5fd920/
+?? eval/consistency/defaults-full-a5fd920/
+?? eval/consistency/ladder-300-a5fd920/
+?? eval/test_runs/macos-2026-12-23-a5fd920.txt
+(end of git status)
+
+# 2. The program and the runs' repository: the SHA-256 that build.txt records, and from each run's environment.txt the commit at its start and its end, the working tree's state then, and the program's SHA-256.
+
+$ grep -h -E '^[0-9a-f]{64}  build/macos-headless/mirage_vmaf$' eval/consistency/ladder-300-a5fd920/build.txt
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+$ python3 -I -c 'import re, sys
+for path in sys.argv[1:]:
+    t = open(path).read()
+    heads = re.findall(r"rev-parse HEAD\n([0-9a-f]{40})", t)
+    states = re.findall(r"status --porcelain[^\n]*\((start|end) of the run\)\n([^\n]*)", t)
+    sha = re.search(r"^sha256: ([0-9a-f]{64})", t, re.M).group(1)
+    print(path, "| HEAD at the start and the end", heads, "|", "; ".join(w + ": " + s for w, s in states), "| mirage_vmaf sha256", sha)' eval/consistency/ladder-300-a5fd920/top-rung/environment.txt eval/consistency/ladder-300-a5fd920/top-rung-after-p108/environment.txt
+eval/consistency/ladder-300-a5fd920/top-rung/environment.txt | HEAD at the start and the end ['a5fd92079ce24d879656d8a3cf041ce53a33a48c', 'a5fd92079ce24d879656d8a3cf041ce53a33a48c'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+eval/consistency/ladder-300-a5fd920/top-rung-after-p108/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+
+# 3. The check's own verdict in both runs (check.json): its status and problems, and for each pair of pairs.txt the ladder pair it matched, the frames each report scored, the keys that differ, the frames that differ and the largest difference of their scores; then each mirage_vmaf run's exit status.
+
+$ python3 -I -c 'import json, sys
+for path in sys.argv[1:]:
+    c = json.load(open(path))
+    print(path, "| status", c["status"], "| problems", c["problems"], "| extra pairs", c["extra_pairs"], "| every entry once", c["entries_accounted_once"])
+    for p in c["pairs"]:
+        print(" ", p["pair"], p["status"], "| ladder pair", p["ladder_index"], "| entries", p["entries"], "| frames", p["frames"]["ladder"], "/", p["frames"]["alone"], "| differing", p["differing"], "| frames that differ", p["differing_frames"], "| largest score difference", p["largest_score_difference"])
+    for name, r in c["runs"].items():
+        print("  run", name, "| exit status", r["exit_code"], "| timed out", r["timed_out"])' eval/consistency/ladder-300-a5fd920/top-rung/check.json eval/consistency/ladder-300-a5fd920/top-rung-after-p108/check.json
+eval/consistency/ladder-300-a5fd920/top-rung/check.json | status FAIL | problems ["gear4_vs_gear5: the ladder's pair differs in alignment", "gear3_vs_gear5: the ladder's pair differs in alignment", "gear2_vs_gear5: the ladder's pair differs in alignment", "gear1_vs_gear5: the ladder's pair differs in alignment"] | extra pairs [] | every entry once True
+  gear4_vs_gear5 DIFFERS | ladder pair 3 | entries [3] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear3_vs_gear5 DIFFERS | ladder pair 2 | entries [2] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear2_vs_gear5 DIFFERS | ladder pair 1 | entries [1] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear1_vs_gear5 DIFFERS | ladder pair 0 | entries [0] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  run ladder | exit status 0 | timed out False
+  run gear4_vs_gear5 | exit status 0 | timed out False
+  run gear3_vs_gear5 | exit status 0 | timed out False
+  run gear2_vs_gear5 | exit status 0 | timed out False
+  run gear1_vs_gear5 | exit status 0 | timed out False
+eval/consistency/ladder-300-a5fd920/top-rung-after-p108/check.json | status FAIL | problems ["gear4_vs_gear5: the ladder's pair differs in alignment", "gear3_vs_gear5: the ladder's pair differs in alignment", "gear2_vs_gear5: the ladder's pair differs in alignment", "gear1_vs_gear5: the ladder's pair differs in alignment"] | extra pairs [] | every entry once True
+  gear4_vs_gear5 DIFFERS | ladder pair 3 | entries [3] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear3_vs_gear5 DIFFERS | ladder pair 2 | entries [2] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear2_vs_gear5 DIFFERS | ladder pair 1 | entries [1] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  gear1_vs_gear5 DIFFERS | ladder pair 0 | entries [0] | frames 300 / 300 | differing ['alignment'] | frames that differ 0 | largest score difference 0.0
+  run ladder | exit status 0 | timed out False
+  run gear4_vs_gear5 | exit status 0 | timed out False
+  run gear3_vs_gear5 | exit status 0 | timed out False
+  run gear2_vs_gear5 | exit status 0 | timed out False
+  run gear1_vs_gear5 | exit status 0 | timed out False
+
+# 4. What mirage_vmaf --ladder read and planned (the ladder report of top-rung/): the multivariant playlist and its SHA-256, the reference, each pair with its time origin, its grid, the first PTS of both inputs, its failures and its first pair, the skipped entries and the warnings. The SHA-256 is that of eval/streams/fetched-2026-10-23/bipbop_16x9__bipbop_16x9_variant.m3u8, which the second command prints.
+
+$ python3 -I -c 'import json, lzma, os, sys
+for path in sys.argv[1:]:
+    r = json.load(open(path)) if os.path.exists(path) else json.loads(lzma.open(path + ".xz").read())
+    lad = r["ladder"]
+    print(path, "| multivariant playlist", lad["url"], "| sha256", lad["sha256"], "| entries", len(lad["entries"]), "| reference_mode", r["reference_mode"])
+    print("  reference", r["reference"]["url"], "| entries", r["reference"]["entries"])
+    for p in r["pairs"]:
+        a = p["alignment"]
+        print("  pair", p["index"], "| entries", p["entries"], "|", p["dis"]["url"], "| frames scored", p["frames_scored"], "| origin", a["timestamp_origin"], "| grid", a["grid"], "| first PTS, reference / distorted", a["reference"]["sequences"][0]["first_pts"], "/", a["distorted"]["sequences"][0]["first_pts"], "| failed", a["failed"], "| first pair: reference", p["frames"][0]["ref_index"], "with distorted", p["frames"][0]["dis_index"], "| warnings", p["warnings"])
+    for s in r["skipped"]:
+        print("  skipped: entry", s["entry"], "|", s["reason"])
+    print("  warnings", r["warnings"])' eval/consistency/ladder-300-a5fd920/top-rung/ladder/mirage.json
+eval/consistency/ladder-300-a5fd920/top-rung/ladder/mirage.json | multivariant playlist https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 | sha256 abccb34314f7228107ed03077c5150424a3aecff0275767a6b7f64c0fd99ff36 | entries 6 | reference_mode top-rung
+  reference https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear5/prog_index.m3u8 | entries [4]
+  pair 0 | entries [0] | https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear1/prog_index.m3u8 | frames scored 300 | origin common | grid reference | first PTS, reference / distorted 10 / 10 | failed 0 | first pair: reference 0 with distorted 0 | warnings []
+  pair 1 | entries [1] | https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear2/prog_index.m3u8 | frames scored 300 | origin common | grid reference | first PTS, reference / distorted 10 / 10 | failed 0 | first pair: reference 0 with distorted 0 | warnings []
+  pair 2 | entries [2] | https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear3/prog_index.m3u8 | frames scored 300 | origin common | grid reference | first PTS, reference / distorted 10 / 10 | failed 0 | first pair: reference 0 with distorted 0 | warnings []
+  pair 3 | entries [3] | https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/gear4/prog_index.m3u8 | frames scored 300 | origin common | grid reference | first PTS, reference / distorted 10 / 10 | failed 0 | first pair: reference 0 with distorted 0 | warnings []
+  skipped: entry 5 | no video
+  warnings []
+
+$ shasum -a 256 eval/streams/fetched-2026-10-23/bipbop_16x9__bipbop_16x9_variant.m3u8
+abccb34314f7228107ed03077c5150424a3aecff0275767a6b7f64c0fd99ff36  eval/streams/fetched-2026-10-23/bipbop_16x9__bipbop_16x9_variant.m3u8
+
+# 5. What differs, without ladder_check.py: for each pair of pairs.txt, the ladder pair against the pair's own report: the frames that are the same value for value (index, positions in the inputs, PTS and score at full precision), and the keys of alignment whose values differ, with those inside its reference and distorted entries. Then the ladder pair against FFmpeg's libvmaf log of the same pair in defaults-300-a5fd920/plain, the delta run made with the same program: the pairs both have (the same reference and distorted frames by their positions, FFmpeg's from vmafdelta.ffmpeg_pairing), those whose scores are equal when the ladder's is written with FFmpeg's 6 decimals, and the largest |delta|.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+check, delta = sys.argv[1:3]
+lad = load(check + "/ladder", "mirage.json")
+for line in open(check + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label, ref, dis = line.split()
+    (p,) = [x for x in lad["pairs"] if x["ref"]["url"] == ref and x["dis"]["url"] == dis]
+    own = load(check + "/" + label, "mirage.json")
+    pa, oa = p["alignment"], own["alignment"]
+    keys = sorted(k for k in set(pa) | set(oa) if pa.get(k) != oa.get(k))
+    inner = sorted(n + "." + k for n in ("reference", "distorted") for k in set(pa[n]) | set(oa[n]) if pa[n].get(k) != oa[n].get(k))
+    same = sum(a == b for a, b in zip(p["frames"], own["frames"]))
+    print(label, "| ladder pair", p["index"], "entries", p["entries"], "| frames, ladder / alone", len(p["frames"]), "/", len(own["frames"]), "the same, value for value:", same, "| alignment keys that differ:", keys, inner, "| failed to pair, ladder / alone", pa["failed"], "/", oa["failed"])
+    alone = {x["dis_index"]: x for x in own["frames"]}
+    diff = [x["vmaf"] - alone[x["dis_index"]]["vmaf"] for x in p["frames"] if x["dis_index"] in alone]
+    other = sum(x["ref_index"] != alone[x["dis_index"]]["ref_index"] for x in p["frames"] if x["dis_index"] in alone)
+    print("   by the distorted frame, ladder against alone:", len(diff), "distorted frames in both | paired with another reference frame:", other, "| ladder score higher / lower / the same:", sum(v > 0 for v in diff), "/", sum(v < 0 for v in diff), "/", sum(v == 0 for v in diff), "| largest difference", format(max((abs(v) for v in diff), default=0), ".6f"), "| pooled mean, ladder / alone", format(p["pooled"]["mean"], ".6f"), "/", format(own["pooled"]["mean"], ".6f"), "| first pair, ladder: reference", p["frames"][0]["ref_index"], "with distorted", p["frames"][0]["dis_index"], "; alone: reference", own["frames"][0]["ref_index"], "with distorted", own["frames"][0]["dis_index"])
+    d = delta + "/" + label
+    log = load(d, "ffmpeg.json")
+    err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+    f = vd.ffmpeg_scores(log)
+    theirs, why = vd.ffmpeg_pairing(err, len(f))
+    by = {(q["ref"], q["dis"]): q["frame"] for q in theirs["pairs"]}
+    both = [(x["vmaf"], f[by[(x["ref_index"], x["dis_index"])]]) for x in p["frames"] if (x["ref_index"], x["dis_index"]) in by]
+    size = [abs(a - b) for a, b in both]
+    print("   against the FFmpeg log of the delta run: ladder pairs", len(p["frames"]), "FFmpeg", len(f), "both", len(both), "| equal at 6 decimals", sum(format(a, ".6f") == format(b, ".6f") for a, b in both), "of", len(both), "| max |delta|", format(max(size), ".6f") if size else "-", "| over 0.01:", sum(x > 0.01 for x in size))' eval/consistency/ladder-300-a5fd920/top-rung eval/consistency/defaults-300-a5fd920/plain
+gear4_vs_gear5 | ladder pair 3 entries [3] | frames, ladder / alone 300 / 300 the same, value for value: 300 | alignment keys that differ: ['distorted', 'reference', 'timestamp_origin'] ['distorted.start', 'distorted.start_from', 'reference.start', 'reference.start_from'] | failed to pair, ladder / alone 0 / 0
+   by the distorted frame, ladder against alone: 300 distorted frames in both | paired with another reference frame: 0 | ladder score higher / lower / the same: 0 / 0 / 300 | largest difference 0.000000 | pooled mean, ladder / alone 84.258060 / 84.258060 | first pair, ladder: reference 0 with distorted 0 ; alone: reference 0 with distorted 0
+   against the FFmpeg log of the delta run: ladder pairs 300 FFmpeg 300 both 300 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+gear3_vs_gear5 | ladder pair 2 entries [2] | frames, ladder / alone 300 / 300 the same, value for value: 300 | alignment keys that differ: ['distorted', 'reference', 'timestamp_origin'] ['distorted.start', 'distorted.start_from', 'reference.start', 'reference.start_from'] | failed to pair, ladder / alone 0 / 0
+   by the distorted frame, ladder against alone: 300 distorted frames in both | paired with another reference frame: 0 | ladder score higher / lower / the same: 0 / 0 / 300 | largest difference 0.000000 | pooled mean, ladder / alone 64.843002 / 64.843002 | first pair, ladder: reference 0 with distorted 0 ; alone: reference 0 with distorted 0
+   against the FFmpeg log of the delta run: ladder pairs 300 FFmpeg 300 both 300 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+gear2_vs_gear5 | ladder pair 1 entries [1] | frames, ladder / alone 300 / 300 the same, value for value: 300 | alignment keys that differ: ['distorted', 'reference', 'timestamp_origin'] ['distorted.start', 'distorted.start_from', 'reference.start', 'reference.start_from'] | failed to pair, ladder / alone 0 / 0
+   by the distorted frame, ladder against alone: 300 distorted frames in both | paired with another reference frame: 0 | ladder score higher / lower / the same: 0 / 0 / 300 | largest difference 0.000000 | pooled mean, ladder / alone 36.817663 / 36.817663 | first pair, ladder: reference 0 with distorted 0 ; alone: reference 0 with distorted 0
+   against the FFmpeg log of the delta run: ladder pairs 300 FFmpeg 300 both 300 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+gear1_vs_gear5 | ladder pair 0 entries [0] | frames, ladder / alone 300 / 300 the same, value for value: 300 | alignment keys that differ: ['distorted', 'reference', 'timestamp_origin'] ['distorted.start', 'distorted.start_from', 'reference.start', 'reference.start_from'] | failed to pair, ladder / alone 0 / 0
+   by the distorted frame, ladder against alone: 300 distorted frames in both | paired with another reference frame: 0 | ladder score higher / lower / the same: 0 / 0 / 300 | largest difference 0.000000 | pooled mean, ladder / alone 6.781918 / 6.781918 | first pair, ladder: reference 0 with distorted 0 ; alone: reference 0 with distorted 0
+   against the FFmpeg log of the delta run: ladder pairs 300 FFmpeg 300 both 300 | equal at 6 decimals 300 of 300 | max |delta| 0.000000 | over 0.01: 0
+
+# 6. The values behind check 5 for one pair, gear4_vs_gear5: the three fields of alignment that differ, in the ladder report and in the pair's own.
+
+$ python3 -I -c 'import json, sys
+check, label = sys.argv[1:3]
+lad = json.load(open(check + "/ladder/mirage.json"))
+own = json.load(open(check + "/" + label + "/mirage.json"))
+(p,) = [x for x in lad["pairs"] if x["dis"]["url"] == own["dis"]["url"]]
+for name, a in (("ladder", p["alignment"]), ("alone", own["alignment"])):
+    print(name, "| timestamp_origin", a["timestamp_origin"], "| reference: start", a["reference"]["start"], "start_from", a["reference"]["start_from"], "first_pts", a["reference"]["sequences"][0]["first_pts"], "| distorted: start", a["distorted"]["start"], "start_from", a["distorted"]["start_from"], "first_pts", a["distorted"]["sequences"][0]["first_pts"], "| paired", a["paired"], "failed", a["failed"])' eval/consistency/ladder-300-a5fd920/top-rung gear4_vs_gear5
+ladder | timestamp_origin common | reference: start 0 start_from zero first_pts 10 | distorted: start 0 start_from zero first_pts 10 | paired 300 failed 0
+alone | timestamp_origin input-start | reference: start 10 start_from container first_pts 10 | distorted: start 10 start_from container first_pts 10 | paired 300 failed 0
+
+# 7. Against the committed ladder-300/top-rung, made by the mirage_vmaf of 7fbaa8c on 2026-10-23: for each pair, the frames of this run's ladder report that have the index, positions, PTS and score of that run's ladder report at full precision, and the keys of the pair in which the two ladder reports differ.
+
+$ python3 -I -c 'import json, sys
+new, old = (json.load(open(p)) for p in sys.argv[1:3])
+for p in new["pairs"]:
+    (q,) = [x for x in old["pairs"] if x["dis"]["url"] == p["dis"]["url"]]
+    same = sum(a == b for a, b in zip(p["frames"], q["frames"]))
+    print("pair", p["index"], p["dis"]["url"].split("/")[-2], "| frames", len(p["frames"]), "/", len(q["frames"]), "the same:", same, "| keys that differ:", sorted(k for k in set(p) | set(q) if p.get(k) != q.get(k)), "| within alignment:", sorted(k for k in set(p["alignment"]) | set(q["alignment"]) if p["alignment"].get(k) != q["alignment"].get(k)), "| within pooled:", sorted(k for k in set(p["pooled"]) | set(q["pooled"]) if p["pooled"].get(k) != q["pooled"].get(k)))' eval/consistency/ladder-300-a5fd920/top-rung/ladder/mirage.json eval/consistency/ladder-300/top-rung/ladder/mirage.json
+pair 0 gear1 | frames 300 / 300 the same: 300 | keys that differ: ['alignment', 'ended_s', 'pooled', 'started_s'] | within alignment: ['distorted', 'reference', 'timestamp_origin'] | within pooled: ['min_without_context_first_frames']
+pair 1 gear2 | frames 300 / 300 the same: 300 | keys that differ: ['alignment', 'ended_s', 'pooled', 'started_s'] | within alignment: ['distorted', 'reference', 'timestamp_origin'] | within pooled: ['min_without_context_first_frames']
+pair 2 gear3 | frames 300 / 300 the same: 300 | keys that differ: ['alignment', 'ended_s', 'pooled', 'started_s'] | within alignment: ['distorted', 'reference', 'timestamp_origin'] | within pooled: ['min_without_context_first_frames']
+pair 3 gear4 | frames 300 / 300 the same: 300 | keys that differ: ['alignment', 'ended_s', 'pooled', 'started_s'] | within alignment: ['distorted', 'reference', 'timestamp_origin'] | within pooled: ['min_without_context_first_frames']
+
+# 8. The run after the script's change against the run before it: for each pair, the frames of the ladder report and of the pair's own report that are the same in both runs, value for value, and whether the two runs' check.json give the pair the same status and differing keys.
+
+$ python3 -I -c 'import json, sys
+a, b = sys.argv[1:3]
+la, lb = (json.load(open(d + "/ladder/mirage.json")) for d in (a, b))
+ca, cb = (json.load(open(d + "/check.json")) for d in (a, b))
+print("status", ca["status"], "/", cb["status"], "| problems the same:", ca["problems"] == cb["problems"])
+for x, y in zip(ca["pairs"], cb["pairs"]):
+    label = x["pair"]
+    (p,) = [k for k in la["pairs"] if k["index"] == x["ladder_index"]]
+    (q,) = [k for k in lb["pairs"] if k["index"] == y["ladder_index"]]
+    oa, ob = (json.load(open(d + "/" + label + "/mirage.json")) for d in (a, b))
+    print(label, "| ladder frames the same:", sum(m == n for m, n in zip(p["frames"], q["frames"])), "of", len(p["frames"]), "/", len(q["frames"]), "| own frames the same:", sum(m == n for m, n in zip(oa["frames"], ob["frames"])), "of", len(oa["frames"]), "/", len(ob["frames"]), "| status", x["status"], "/", y["status"], "| differing", x["differing"], "/", y["differing"])' eval/consistency/ladder-300-a5fd920/top-rung eval/consistency/ladder-300-a5fd920/top-rung-after-p108
+status FAIL / FAIL | problems the same: True
+gear4_vs_gear5 | ladder frames the same: 300 of 300 / 300 | own frames the same: 300 of 300 / 300 | status DIFFERS / DIFFERS | differing ['alignment'] / ['alignment']
+gear3_vs_gear5 | ladder frames the same: 300 of 300 / 300 | own frames the same: 300 of 300 / 300 | status DIFFERS / DIFFERS | differing ['alignment'] / ['alignment']
+gear2_vs_gear5 | ladder frames the same: 300 of 300 / 300 | own frames the same: 300 of 300 / 300 | status DIFFERS / DIFFERS | differing ['alignment'] / ['alignment']
+gear1_vs_gear5 | ladder frames the same: 300 of 300 / 300 | own frames the same: 300 of 300 / 300 | status DIFFERS / DIFFERS | differing ['alignment'] / ['alignment']
+
+# 9. The two runs' commands as their run.cmd.txt record them, and the ladder run's own command (ladder/cmd.txt).
+
+$ tail -n 2 eval/consistency/ladder-300-a5fd920/top-rung/run.cmd.txt eval/consistency/ladder-300-a5fd920/top-rung-after-p108/run.cmd.txt; tail -n 1 eval/consistency/ladder-300-a5fd920/top-rung/ladder/cmd.txt eval/consistency/ladder-300-a5fd920/top-rung-after-p108/ladder/cmd.txt
+==> eval/consistency/ladder-300-a5fd920/top-rung/run.cmd.txt <==
+# Given on the command line: --frames --scaler --model --jobs
+$ python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 --pairs eval/consistency/pairs/bipbop16x9.txt --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 1 --timeout 21600
+
+==> eval/consistency/ladder-300-a5fd920/top-rung-after-p108/run.cmd.txt <==
+# Given on the command line: --frames --scaler --model --jobs
+$ python3 -I -B eval/consistency/ladder_check.py <mirage_vmaf> <out_dir> --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 --pairs eval/consistency/pairs/bipbop16x9.txt --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 1 --timeout 21600
+==> eval/consistency/ladder-300-a5fd920/top-rung/ladder/cmd.txt <==
+$ <mirage_vmaf> --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 --out mirage.json --frames 300 --scaler bicubic --model vmaf_v0.6.1 > mirage.stdout.txt 2> mirage.stderr.log
+
+==> eval/consistency/ladder-300-a5fd920/top-rung-after-p108/ladder/cmd.txt <==
+$ <mirage_vmaf> --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 --out mirage.json --frames 300 --scaler bicubic --model vmaf_v0.6.1 > mirage.stdout.txt 2> mirage.stderr.log
+
+# 9b. Lines of failed or retried network reads in the stderr logs of both runs.
+
+$ python3 -I -c 'import glob, lzma, re, sys
+pat = re.compile(r"Failed to (open|resolve)|timed out|failed too many times|Connection .* failed|Error (reading|in the pull)|I/O error|Input/output error|keepalive request failed", re.I)
+logs = sorted(p for d in sys.argv[1:] for p in glob.glob(d + "/**/*.stderr.log.xz", recursive=True))
+hits = 0
+for p in logs:
+    lines = [l for l in lzma.open(p).read().decode("utf-8", "replace").splitlines() if pat.search(l)]
+    skipped = sum("failed too many times" in l for l in lines)
+    if lines:
+        hits += 1
+        print(p, "|", len(lines), "lines | segments the demuxer went on without:", skipped)
+        for l in lines:
+            print("   ", re.sub(r" @ 0x[0-9a-f]+\]", "]", l)[:230])
+print(len(logs), "stderr logs read |", hits, "with a line of a failed or retried read")' eval/consistency/ladder-300-a5fd920/top-rung eval/consistency/ladder-300-a5fd920/top-rung-after-p108
+eval/consistency/ladder-300-a5fd920/top-rung-after-p108/gear1_vs_gear5/mirage.stderr.log.xz | 2 lines | segments the demuxer went on without: 0
+    [tcp] Connection to tcp://devstreaming-cdn.apple.com:443 failed: Operation timed out
+    [hls] Failed to open segment 0 of playlist 0
+10 stderr logs read | 1 with a line of a failed or retried read
+
+# 10. The runs' checksums.
+
+$ (cd eval/consistency/ladder-300-a5fd920/top-rung && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+25 OK
+
+$ (cd eval/consistency/ladder-300-a5fd920/top-rung-after-p108 && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+25 OK
+
