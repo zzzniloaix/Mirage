@@ -1,0 +1,7 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+[exit status 0]
+2139 bytes
+MPD type="dynamic" minimumUpdatePeriod="PT2S" availabilityStartTime="1970-01-01T00:00:00Z": 1 Period(s), 2 Representation(s) in all
+Period 1 id="P0" start="PT0S": BaseURL here: 0
+  AdaptationSet audio: 1 Representation(s); SegmentTemplate with @duration="2" @timescale="1", $Number, @startNumber="0"; BaseURL elements: 0
+  AdaptationSet video: 1 Representation(s); SegmentTemplate with @duration="2" @timescale="1", $Number, @startNumber="0"; BaseURL elements: 0

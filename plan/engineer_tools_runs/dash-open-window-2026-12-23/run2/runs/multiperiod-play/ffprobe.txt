@@ -1,0 +1,65 @@
+$ <ffmpeg>/bin/ffprobe -hide_banner -loglevel verbose https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd   (time limit 60 s)
+[tcp @ 0x7a8c98080] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98080] Successfully connected to 184.30.148.157 port 443
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_1M_video_init.mp4', offset 0
+[tcp @ 0x7a8c98180] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98180] Successfully connected to 184.30.148.157 port 443
+[AVIOContext @ 0x7a92a4140] Statistics: 841 bytes read, 0 seeks
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_1M_video_126.mp4', offset 0
+[tcp @ 0x7a8c98180] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98180] Successfully connected to 184.30.148.157 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x7a8c64c80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_2M_video_init.mp4', offset 0
+[tcp @ 0x7a8c98300] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98300] Successfully connected to 184.30.148.157 port 443
+[AVIOContext @ 0x7a92a4280] Statistics: 841 bytes read, 0 seeks
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_2M_video_126.mp4', offset 0
+[tcp @ 0x7a8c98300] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98300] Successfully connected to 184.30.148.157 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x7a8c65180] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_4M_video_init.mp4', offset 0
+[tcp @ 0x7a8c98480] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98480] Successfully connected to 184.30.148.157 port 443
+[AVIOContext @ 0x7a92a43c0] Statistics: 841 bytes read, 0 seeks
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_720_4M_video_126.mp4', offset 0
+[tcp @ 0x7a8c98480] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98480] Starting connection attempt to 184.30.148.165 port 443
+[tcp @ 0x7a8c98480] Successfully connected to 184.30.148.157 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x7a8c65680] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_32k_init.mp4', offset 0
+[tcp @ 0x7a8c98600] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98600] Successfully connected to 184.30.148.157 port 443
+[AVIOContext @ 0x7a92a4500] Statistics: 776 bytes read, 0 seeks
+[dash @ 0x7a8c64000] DASH request for url 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/BBB_32k_128.mp4', offset 0
+[tcp @ 0x7a8c98600] Starting connection attempt to 184.30.148.157 port 443
+[tcp @ 0x7a8c98600] Successfully connected to 184.30.148.157 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x7a8c65b80] advanced_editlist does not work with fragmented MP4. disabling.
+[h264 @ 0x7a88d8a80] Reinit context to 1280x720, pix_fmt: yuv420p
+[h264 @ 0x7a88d9880] Reinit context to 1280x720, pix_fmt: yuv420p
+[h264 @ 0x7a88da680] Reinit context to 1280x720, pix_fmt: yuv420p
+Input #0, dash, from 'https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd':
+  Duration: 00:09:54.00, start: 249.258667, bitrate: 0 kb/s
+  Program 0 
+  Stream #0:0: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1280x720 [SAR 1:1 DAR 16:9], 724 kb/s, 24 fps, 24 tbr, 12288 tbn, start 250.083333 (default)
+    Metadata:
+      variant_bitrate : 980104
+      id              : 1
+  Stream #0:1: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1280x720 [SAR 1:1 DAR 16:9], 1508 kb/s, 24 fps, 24 tbr, 12288 tbn, start 250.083333 (default)
+    Metadata:
+      variant_bitrate : 1950145
+      id              : 2
+  Stream #0:2: Video: h264 (Main), 1 reference frame (avc1 / 0x31637661), yuv420p(left), 1280x720 [SAR 1:1 DAR 16:9], 2951 kb/s, 24 fps, 24 tbr, 12288 tbn, start 250.083333 (default)
+    Metadata:
+      variant_bitrate : 3893089
+      id              : 3
+  Stream #0:3: Audio: aac (HE-AACv2) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 31 kb/s, start 249.258667 (default)
+    Metadata:
+      variant_bitrate : 33434
+      id              : 4
+[AVIOContext @ 0x7a92a4500] Statistics: 8196 bytes read, 0 seeks
+[AVIOContext @ 0x7a92a4140] Statistics: 131072 bytes read, 0 seeks
+[AVIOContext @ 0x7a92a4280] Statistics: 253671 bytes read, 0 seeks
+[AVIOContext @ 0x7a92a43c0] Statistics: 449356 bytes read, 0 seeks
+[AVIOContext @ 0x7a92a4000] Statistics: 3976 bytes read, 0 seeks
+
+[exit status 0; exited by itself after 8.4 s]

@@ -1,0 +1,45 @@
+[+   0.253s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.267s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd (t=0.197)
+[+   1.260s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+   5.708s] [INFO]  Demuxer: avformat_open_input 5441 ms (4 streams, 1 programs) (t=5.638)
+[+   5.709s] [INFO]  Demuxer: avformat_find_stream_info 1 ms (t=5.639)
+[+   5.709s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   5.709s] [INFO]  Duration:  00:10:54
+[+   5.709s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   5.709s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   5.709s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   5.709s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   5.802s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   5.802s] [INFO]  Decoder opened: aac (0×0)
+[+   5.802s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   5.814s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd in 5548 ms (t=5.744)
+[+   5.815s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   5.816s] [aac @ 0xa31a3d880] Could not update timestamps for skipped samples.
+[+   5.816s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   5.817s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   5.817s] [dash @ 0xa339ee800] No longer receiving stream_index 0
+[+   5.818s] [dash @ 0xa339ee800] No longer receiving stream_index 1
+[+   5.921s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   5.926s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 110 ms after open (t=5.856)
+[+   5.927s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+   9.927s] [INFO]  --speed-seq: t=4.00 event 10 0
+[+  10.262s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=4.083 1280x720
+[+  11.961s] [dash @ 0xa35175680] No longer receiving stream_index 0
+[+  11.963s] [dash @ 0xa35175680] No longer receiving stream_index 1
+[+  11.965s] [dash @ 0xa35175680] No longer receiving stream_index 3
+[+  15.865s] [INFO]  ThumbnailStrip: open 6143 ms, probe 3906 ms (t=15.795)
+[+  15.866s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 13.62 s)
+[+  15.929s] [INFO]  --speed-seq: t=10.00 event 10 0
+[+  16.312s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=10.083 1280x720
+[+  20.833s] [dash @ 0xa35175900] No longer receiving stream_index 0
+[+  20.835s] [dash @ 0xa35175900] No longer receiving stream_index 1
+[+  20.837s] [dash @ 0xa35175900] No longer receiving stream_index 3
+[+  25.210s] [INFO]  ScrubDecoder: ready (open 15016 ms, probe 4378 ms) (t=25.140)
+[+  30.932s] [INFO]  --av-report: wrote av.json (25.0 s, 594 frames)
+[+  30.970s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  31.022s] [INFO]  MediaSession: threads stopped (52 ms)
+[+  31.027s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  31.031s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xa351f1400] root atom offset 0x31e3157: partial file
+[+  31.031s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xa351f1400] root atom offset 0x31e3157: partial file
+[+  31.310s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  31.318s] [INFO]  --net-report: wrote net.json (31.1 s, cut short by quit)

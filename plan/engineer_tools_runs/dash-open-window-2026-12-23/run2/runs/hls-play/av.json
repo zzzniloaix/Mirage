@@ -1,0 +1,22 @@
+{
+  "file": "master.m3u8",
+  "initial_speed": 1,
+  "speed_seq": [{"snap":0,"at_s":4},{"snap":0,"at_s":10}],
+  "started": true,
+  "wall_s": 25.010,
+  "hw_decode": true,
+  "video_decode_errors": 0,
+  "video_decode_last_error": "",
+  "video_corrupt_frames": 0,
+  "video_hw_error_run_max": 0,
+  "has_audio": true,
+  "audio_output_latency_s": 0.0300,
+  "audio_underruns": 399,
+  "audio_silent_frames": 189632,
+  "audio_dropped_frames": 0,
+  "audio_decode_errors": 0,
+  "overall": {"speed":1,"t_start":0.000,"wall_s":25.010,"video_media_s":21.083,"audio_media_s":21.059,"video_rate":0.8430,"audio_rate":0.8420,"frames_presented":1266,"frames_dropped_late":0,"av_diff_media_s":{"mean":0.000216,"p95_abs":0.010000,"max_abs":0.129979,"n":1234},"av_diff_wall_ms":{"mean":0.215677,"p95_abs":10.000000,"max_abs":129.979167,"n":1234},"av_diff_wall_ms_settled":{"n":0},"underruns_settled":-1,"silent_frames_settled":-1,"video_rate_settled":0.0000,"audio_rate_settled":0.0000},
+  "segments": [
+    {"speed":1,"t_start":0.000,"wall_s":25.010,"video_media_s":21.083,"audio_media_s":21.059,"video_rate":0.8430,"audio_rate":0.8420,"frames_presented":1266,"frames_dropped_late":0,"av_diff_media_s":{"mean":0.000043,"p95_abs":0.011333,"max_abs":0.129979,"n":1266},"av_diff_wall_ms":{"mean":0.042819,"p95_abs":11.333333,"max_abs":129.979167,"n":1266},"av_diff_wall_ms_settled":{"mean":0.198053,"p95_abs":9.979167,"max_abs":129.979167,"n":1226},"underruns_settled":235,"silent_frames_settled":111168,"video_rate_settled":0.8974,"audio_rate_settled":0.8982}
+  ]
+}

@@ -1,0 +1,10 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd
+[exit status 0]
+3976 bytes
+MPD type="static" mediaPresentationDuration="PT0H9M54.00S": 2 Period(s), 8 Representation(s) in all
+Period 1 id="0" duration="PT250S": BaseURL here: 0
+  AdaptationSet video/mp4: 3 Representation(s); SegmentTemplate with @duration="24576" @timescale="12288", $Number, @startNumber="1"; BaseURL elements: 0
+  AdaptationSet audio/mp4: 1 Representation(s); SegmentTemplate with @duration="94175" @timescale="48000", $Number, @startNumber="1"; BaseURL elements: 0
+Period 2 id="1" duration="PT344S": BaseURL here: 0
+  AdaptationSet video/mp4: 3 Representation(s); SegmentTemplate with @duration="24576" @timescale="12288", $Number, @startNumber="126"; BaseURL elements: 0
+  AdaptationSet audio/mp4: 1 Representation(s); SegmentTemplate with @duration="94175" @timescale="48000", $Number, @startNumber="128"; BaseURL elements: 0

@@ -1,0 +1,32 @@
+{
+  "window_s": 30.208,
+  "total": {"requests":19,"failed":0,"playlists":4,"media":15,"bytes":1764270260},
+  "by_initiator": {
+    "playback": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2095},
+    "thumbnails": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2095},
+    "scrub": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2095},
+    "manifest": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2095},
+    "other": {"requests":15,"failed":0,"playlists":0,"media":15,"bytes":1764261880}
+  },
+  "requests": [
+    {"t_ms":0.2,"end_ms":908.5,"initiator":"playback","status":200,"bytes":2095,"range":"0-","partial":false,"failed":false,"url":"https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd"},
+    {"t_ms":0.1,"end_ms":949.2,"initiator":"manifest","status":200,"bytes":2095,"range":"0-","partial":false,"failed":false,"url":"https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd"},
+    {"t_ms":1366.0,"end_ms":4967.5,"initiator":"other","status":206,"bytes":49156911,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_512_640K_MPEG2_video_init.mp4"},
+    {"t_ms":2379.1,"end_ms":4968.8,"initiator":"other","status":206,"bytes":109609993,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_768_1440K_MPEG2_video_init.mp4"},
+    {"t_ms":3352.4,"end_ms":11402.1,"initiator":"other","status":206,"bytes":306996647,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_1280_4M_MPEG2_video_init.mp4"},
+    {"t_ms":4324.4,"end_ms":11856.4,"initiator":"other","status":206,"bytes":2714974,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_MPEG2_32k_init.mp4"},
+    {"t_ms":4966.1,"end_ms":6779.5,"initiator":"thumbnails","status":200,"bytes":2095,"range":"0-","partial":false,"failed":false,"url":"https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd"},
+    {"t_ms":7520.8,"end_ms":11471.7,"initiator":"other","status":206,"bytes":49156911,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_512_640K_MPEG2_video_init.mp4"},
+    {"t_ms":8769.9,"end_ms":11472.4,"initiator":"other","status":206,"bytes":109609993,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_768_1440K_MPEG2_video_init.mp4"},
+    {"t_ms":9997.9,"end_ms":14518.1,"initiator":"other","status":206,"bytes":306996647,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_1280_4M_MPEG2_video_init.mp4"},
+    {"t_ms":10854.7,"end_ms":30206.6,"initiator":"other","status":206,"bytes":49156911,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_512_640K_MPEG2_video_init.mp4"},
+    {"t_ms":10964.6,"end_ms":11474.8,"initiator":"other","status":206,"bytes":2714974,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_MPEG2_32k_init.mp4"},
+    {"t_ms":11856.4,"end_ms":30205.4,"initiator":"other","status":206,"bytes":2678068,"range":"36906-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_MPEG2_32k_init.mp4"},
+    {"t_ms":11470.9,"end_ms":12402.2,"initiator":"scrub","status":200,"bytes":2095,"range":"0-","partial":false,"failed":false,"url":"https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd"},
+    {"t_ms":12842.8,"end_ms":17276.8,"initiator":"other","status":206,"bytes":49156911,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_512_640K_MPEG2_video_init.mp4"},
+    {"t_ms":14049.6,"end_ms":17279.0,"initiator":"other","status":206,"bytes":109609993,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_768_1440K_MPEG2_video_init.mp4"},
+    {"t_ms":14518.1,"end_ms":30191.6,"initiator":"other","status":206,"bytes":306991326,"range":"5321-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_1280_4M_MPEG2_video_init.mp4"},
+    {"t_ms":15096.7,"end_ms":30171.7,"initiator":"other","status":206,"bytes":306996647,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_1280_4M_MPEG2_video_init.mp4"},
+    {"t_ms":16280.6,"end_ms":17281.0,"initiator":"other","status":206,"bytes":2714974,"range":"0-","partial":false,"failed":false,"url":"http://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/ED_MPEG2_32k_init.mp4"}
+  ]
+}

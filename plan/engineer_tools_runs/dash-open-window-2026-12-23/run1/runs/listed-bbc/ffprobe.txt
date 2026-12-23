@@ -1,0 +1,235 @@
+$ <ffmpeg>/bin/ffprobe -hide_banner -loglevel verbose https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd   (time limit 60 s)
+[tcp @ 0x8d4c64080] Starting connection attempt to 3.175.34.23 port 443
+[tcp @ 0x8d4c64080] Starting connection attempt to 3.175.34.54 port 443
+[tcp @ 0x8d4c64080] Successfully connected to 3.175.34.23 port 443
+[tcp @ 0x8d4c5c140] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c140] Successfully connected to 184.28.81.176 port 443
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1920x1080p50/IS.mp4', offset 0
+[tcp @ 0x8d4c5c280] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c280] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0140] Statistics: 739 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1920x1080p50/000000.m4s', offset 0
+[tcp @ 0x8d4c5c280] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c280] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5030e40] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1920x1080p50/000001.m4s', offset 0
+[tcp @ 0x8d4c5c280] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c280] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d54f6d00] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1280x720p50/IS.mp4', offset 0
+[tcp @ 0x8d4c5c460] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c460] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0280] Statistics: 739 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1280x720p50/000000.m4s', offset 0
+[tcp @ 0x8d4c5c460] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c460] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031080] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/1280x720p50/000001.m4s', offset 0
+[tcp @ 0x8d4c5c460] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c460] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5c460] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d54f7200] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/896x504p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5c640] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c640] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba03c0] Statistics: 739 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/896x504p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5c640] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c640] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d50312c0] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/896x504p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5c640] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c640] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d54f7700] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p50/IS.mp4', offset 0
+[tcp @ 0x8d4c5c820] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c820] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0500] Statistics: 739 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p50/000000.m4s', offset 0
+[tcp @ 0x8d4c5c820] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c820] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031500] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p50/000001.m4s', offset 0
+[tcp @ 0x8d4c5c820] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5c820] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d54f7c00] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5ca00] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5ca00] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0640] Statistics: 735 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5ca00] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5ca00] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031740] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/704x396p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5ca00] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5ca00] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565c280] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/512x288p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5cbe0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cbe0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0780] Statistics: 735 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/512x288p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5cbe0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cbe0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031980] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/512x288p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5cbe0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cbe0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565c780] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/384x216p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5cdc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cdc0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba08c0] Statistics: 735 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/384x216p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5cdc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cdc0] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5cdc0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031bc0] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/384x216p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5cdc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cdc0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565cc80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/256x144p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5cfa0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cfa0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0a00] Statistics: 735 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/256x144p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5cfa0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cfa0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5031e00] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/256x144p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5cfa0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5cfa0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565d180] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/192x108p25/IS.mp4', offset 0
+[tcp @ 0x8d4c5d180] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d180] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5d180] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0b40] Statistics: 735 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/192x108p25/000000.m4s', offset 0
+[tcp @ 0x8d4c5d180] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d180] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032040] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/avc3-events/192x108p25/000001.m4s', offset 0
+[tcp @ 0x8d4c5d180] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d180] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565d680] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-48kbps/IS.mp4', offset 0
+[tcp @ 0x8d4c5d360] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d360] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0c80] Statistics: 693 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-48kbps/000000.m4s', offset 0
+[tcp @ 0x8d4c5d360] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d360] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032280] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-48kbps/000001.m4s', offset 0
+[tcp @ 0x8d4c5d360] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d360] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565db80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-96kbps/IS.mp4', offset 0
+[tcp @ 0x8d4c5d540] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d540] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0dc0] Statistics: 693 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-96kbps/000000.m4s', offset 0
+[tcp @ 0x8d4c5d540] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d540] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5d540] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d50324c0] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-96kbps/000001.m4s', offset 0
+[tcp @ 0x8d4c5d540] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d540] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565e080] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-2_0/IS.mp4', offset 0
+[tcp @ 0x8d4c5d720] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d720] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba0f00] Statistics: 690 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-2_0/000000.m4s', offset 0
+[tcp @ 0x8d4c5d720] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d720] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032700] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-2_0/000001.m4s', offset 0
+[tcp @ 0x8d4c5d720] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d720] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565e580] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-128kbps/IS.mp4', offset 0
+[tcp @ 0x8d4c5d900] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d900] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba1040] Statistics: 690 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-128kbps/000000.m4s', offset 0
+[tcp @ 0x8d4c5d900] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d900] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032940] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-128kbps/000001.m4s', offset 0
+[tcp @ 0x8d4c5d900] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5d900] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5d900] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565ea80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-5_1/IS.mp4', offset 0
+[tcp @ 0x8d4c5dae0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dae0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba1180] Statistics: 690 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-5_1/000000.m4s', offset 0
+[tcp @ 0x8d4c5dae0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dae0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032b80] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-320kbps-5_1/000001.m4s', offset 0
+[tcp @ 0x8d4c5dae0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dae0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565ef80] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-48kbps/IS.mp4', offset 0
+[tcp @ 0x8d4c5dcc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dcc0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba12c0] Statistics: 700 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-48kbps/000000.m4s', offset 0
+[tcp @ 0x8d4c5dcc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dcc0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5032dc0] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-48kbps/000001.m4s', offset 0
+[tcp @ 0x8d4c5dcc0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dcc0] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5dcc0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565f480] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-96kbps/IS.mp4', offset 0
+[tcp @ 0x8d4c5dea0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dea0] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba1400] Statistics: 700 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-96kbps/000000.m4s', offset 0
+[tcp @ 0x8d4c5dea0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dea0] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5033000] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-96kbps/000001.m4s', offset 0
+[tcp @ 0x8d4c5dea0] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5dea0] Starting connection attempt to 184.28.81.137 port 443
+[tcp @ 0x8d4c5dea0] Successfully connected to 184.28.81.176 port 443
+[mov,mp4,m4a,3gp,3g2,mj2 @ 0x8d565f980] advanced_editlist does not work with fragmented MP4. disabling.
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-320kbps-2_0/IS.mp4', offset 0
+[tcp @ 0x8d4c5e080] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5e080] Successfully connected to 184.28.81.176 port 443
+[AVIOContext @ 0x8d4ba1540] Statistics: 697 bytes read, 0 seeks
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-320kbps-2_0/000000.m4s', offset 0
+[tcp @ 0x8d4c5e080] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5e080] Successfully connected to 184.28.81.176 port 443
+[https @ 0x8d5033240] HTTP error 404 Not Found
+[dash @ 0x8d505c000] Failed to open fragment of playlist
+[dash @ 0x8d505c000] DASH request for url 'https://vod-dash-ww-rd-live.akamaized.net/testcard/2/audio/en-bm-320kbps-2_0/000001.m4s', offset 0
+[tcp @ 0x8d4c5e080] Starting connection attempt to 184.28.81.176 port 443
+[tcp @ 0x8d4c5e080] Successfully connected to 184.28.81.176 port 443
+
+[exit status -9; stopped at its time limit of 60 s after 60.0 s]

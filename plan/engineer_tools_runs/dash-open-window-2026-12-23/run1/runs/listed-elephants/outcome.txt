@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 4.2 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: does not open: FFmpeg asks for a URL the server does not have, in the player and in ffprobe; the player says so on its launch screen [ffmpeg-open-404]
+  open-fails: as expected: avformat_open_input failed at 3.8 s (Invalid data found when processing input); snapshot: launcher, after a failed open; exit status 0
+  http-404: as expected: 1 HTTP 404 line(s)
+  ffprobe-fails: as expected: ffprobe: exit status 1, exited by itself after 2.1 s
+result: as expected

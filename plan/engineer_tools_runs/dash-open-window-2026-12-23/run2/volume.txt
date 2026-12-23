@@ -1,0 +1,4 @@
+before: output volume 69, output muted false
+during the runs: output volume 0, output muted true
+after: output volume 69, output muted false
+put back as it was

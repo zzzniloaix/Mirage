@@ -1,0 +1,6 @@
+date: 2026-12-23 12:07:45 +0800
+attempt: 1
+directory: <out>/runs/segtimeline-play
+system output volume at the start: 0, muted: true
+time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+$ HOME=<out>.home <build>/mirage --qa-no-focus --window 1280x720 --ui-overlays D --ui-snapshot snap.png 30 --net-report net.json 600 --speed-seq snap@4,snap@10 --av-report av.json 25 https://dash.akamaized.net/dash264/TestCases/1c/qualcomm/2/MultiRate.mpd

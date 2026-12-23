@@ -1,0 +1,4 @@
+PASS: every run behaved as listed
+runs in the list: 17; as expected: 17; differs: 0
+player processes started: 17; of them on an MPD that reached a first frame: 13
+crashes (exit by a signal the script did not send): 0; of them the known crash at open: 0

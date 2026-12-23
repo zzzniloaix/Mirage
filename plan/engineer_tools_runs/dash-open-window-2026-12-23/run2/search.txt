@@ -1,0 +1,4 @@
+$ grep -rIlF -e <home> -e <the user's name> -e <the machine's name> <out>
+nothing local left
+$ grep -rIlE <an e-mail address> <out>
+no e-mail address

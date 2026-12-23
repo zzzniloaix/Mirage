@@ -1,0 +1,74 @@
+[+   0.253s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.265s] [INFO]  Opening https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd (t=0.202)
+[+   1.218s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 3 variants from https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+   5.137s] [INFO]  Demuxer: avformat_open_input 4871 ms (4 streams, 1 programs) (t=5.073)
+[+   5.141s] [INFO]  Demuxer: avformat_find_stream_info 4 ms (t=5.077)
+[+   5.141s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   5.141s] [INFO]  Duration:  00:10:54
+[+   5.141s] [INFO]  Video:     h264 1280×720 @ 24.000 fps  pixel_fmt=yuv420p
+[+   5.141s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   5.141s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   5.141s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+   5.229s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   5.229s] [INFO]  Decoder opened: aac (0×0)
+[+   5.229s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   5.230s] [INFO]  Opened https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd in 4964 ms (t=5.166)
+[+   5.231s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+   5.232s] [aac @ 0xa88143480] Could not update timestamps for skipped samples.
+[+   5.232s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+   5.232s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   5.233s] [dash @ 0xa87355900] No longer receiving stream_index 0
+[+   5.234s] [dash @ 0xa87355900] No longer receiving stream_index 1
+[+   5.327s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+   5.331s] [INFO]  first-frame: pts=0.000 1280x720 VideoToolbox, 100 ms after open (t=5.267)
+[+   5.332s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+   8.334s] [INFO]  --speed-seq: t=3.00 event 10 0
+[+   8.483s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.083 1280x720
+[+  10.335s] [INFO]  --qa-switch: t=5.00 v288
+[+  10.336s] [INFO]  switch-trace: request video -> stream 0 at pts 5.042 (t=10.272)
+[+  10.502s] [INFO]  loading-indicator: "Switching to 512×288 · 24 fps" (t=10.439)
+[+  10.656s] [INFO]  Video stream switched to index 0 (seamless, resume at 7.708) (t=10.592)
+[+  10.656s] [INFO]  switch-trace: repositioned to 7.708 (t=10.592)
+[+  11.666s] [dash @ 0xa87355900] Now receiving stream_index 0
+[+  11.667s] [dash @ 0xa87355900] No longer receiving stream_index 2
+[+  11.667s] [INFO]  switch-trace: first video packet pts=0.000 key (t=11.604)
+[+  11.667s] [INFO]  switch-trace: first video keyframe pts=0.000 (t=11.604)
+[+  11.737s] [dash @ 0xa8821e080] No longer receiving stream_index 0
+[+  11.738s] [dash @ 0xa8821e080] No longer receiving stream_index 1
+[+  11.740s] [dash @ 0xa8821e080] No longer receiving stream_index 3
+[+  12.505s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  12.505s] [INFO]  Decoder opened: h264 (512×288)  [HW: VideoToolbox requested]
+[+  12.505s] [INFO]  switch-trace: video decoder reopened, new frames from 7.708 (t=12.441)
+[+  12.629s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  12.629s] [INFO]  switch-trace: skipped 93 packets to the keyframe at 4.000 before 7.708 (t=12.566)
+[+  12.994s] [INFO]  ThumbnailStrip: open 6505 ms, probe 1257 ms (t=12.930)
+[+  12.994s] [INFO]  ThumbnailStrip: 0 keyframes in index for stream 2 — seek-sampling 48 points (stride 13.62 s)
+[+  13.181s] [INFO]  switch-trace: skipped 5 packets to the keyframe at 6.000 before 7.708 (t=13.118)
+[+  14.119s] [INFO]  switch-trace: first decoded frame pts=7.708 512x288 (t=14.055)
+[+  14.127s] [INFO]  switch-trace: first new frame presented pts=7.917 512x288 — video switch took 3791 ms (t=14.063)
+[+  14.127s] [INFO]  switch-trace: fetch took 1012 ms — next seamless lead 2.11 s
+[+  14.127s] [INFO]  switch-trace: scrubbing and keyframe steps follow stream 0 (512x288, 0.042 s frames) (t=14.063)
+[+  14.127s] [INFO]  loading-indicator: hidden (t=14.063)
+[+  16.334s] [INFO]  --speed-seq: t=11.00 event 10 0
+[+  16.655s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=11.083 512x288
+[+  17.542s] [dash @ 0xa8821ea80] No longer receiving stream_index 0
+[+  17.544s] [dash @ 0xa8821ea80] No longer receiving stream_index 1
+[+  17.546s] [dash @ 0xa8821ea80] No longer receiving stream_index 3
+[+  19.335s] [INFO]  --speed-seq: seek to position 60.000 (pts 60.000)
+[+  19.335s] [INFO]  --speed-seq: t=14.00 event 3 60
+[+  19.631s] [INFO]  loading-indicator: "Buffering" (t=19.568)
+[+  22.717s] [INFO]  ScrubDecoder: ready (open 12307 ms, probe 5178 ms) (t=22.653)
+[+  22.717s] [INFO]  ScrubDecoder: following stream 0 (512x288) — same context (t=22.654)
+[+  23.294s] [aac @ 0xa88143480] env_facs_q 255 is invalid
+[+  24.087s] [INFO]  switch-trace: first frame after seek pts=60.000 — took 4710 ms
+[+  24.111s] [INFO]  loading-indicator: hidden (t=24.048)
+[+  27.347s] [INFO]  --speed-seq: t=22.02 event 10 0
+[+  27.723s] [INFO]  ui-snapshot: wrote snap_3.png (2560×1440) — pts=63.208 512x288
+[+  30.350s] [INFO]  --av-report: wrote av.json (25.0 s, 458 frames)
+[+  30.386s] [INFO]  MediaSession: closing https://dash.akamaized.net/dash264/TestCases/2a/qualcomm/1/MultiResMPEG2.mpd
+[+  30.437s] [INFO]  MediaSession: threads stopped (49 ms)
+[+  30.439s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  30.452s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xa88580a00] root atom offset 0x31e3157: partial file
+[+  30.452s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xa88580a00] root atom offset 0x31e3157: partial file
+[+  30.459s] [INFO]  ThumbnailStrip: decode complete (1 thumbnails)
+[+  30.473s] [INFO]  --net-report: wrote net.json (30.2 s, cut short by quit)

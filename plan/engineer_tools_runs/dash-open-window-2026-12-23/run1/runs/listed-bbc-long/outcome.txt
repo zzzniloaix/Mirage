@@ -1,0 +1,11 @@
+exit status: 0
+how it ended: exited by itself
+wall: 179.9 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: opens once FFmpeg has had its 404 for every Representation, and plays [ffmpeg-open-404 slow-open]
+  opens: as expected: first frame at 154.5 s, PTS 0.020; exit status 0
+  advances: as expected: snapshots at PTS 1.620 and 3.700
+  audio: as expected: has_audio True, audio clock moved 12.093 s
+  http-404: as expected: 52 HTTP 404 line(s)
+result: as expected

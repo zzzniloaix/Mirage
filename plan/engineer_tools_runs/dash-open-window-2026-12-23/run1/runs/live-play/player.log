@@ -1,0 +1,49 @@
+[+   0.233s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.246s] [INFO]  Opening https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd (t=0.181)
+[+   1.369s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 1 variants from https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+[+   6.463s] [INFO]  Demuxer: avformat_open_input 6217 ms (2 streams, 1 programs) (t=6.398)
+[+   6.465s] [INFO]  Demuxer: avformat_find_stream_info 3 ms (t=6.401)
+[+   6.465s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+   6.465s] [INFO]  Video:     h264 640×360 @ 30.000 fps  pixel_fmt=yuv420p
+[+   6.465s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+   6.465s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+   6.465s] [INFO]  Decoder opened: h264 (640×360)  [HW: VideoToolbox requested]
+[+   6.553s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+   6.553s] [INFO]  Decoder opened: aac (0×0)
+[+   6.553s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+   6.554s] [INFO]  Opened https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd in 6309 ms (t=6.490)
+[+   6.555s] [INFO]  VideoRenderer: 640×360 SDR (yuv420p → RGB24 sRGB)  matrix=BT.601  limited-range
+[+   6.556s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+   6.808s] [INFO]  loading-indicator: "Loading" (t=6.744)
+[+  13.469s] [dash @ 0xa11248a00] No longer receiving stream_index 1
+[+  16.558s] [WARN]  startup-watchdog: no frame on screen 10 s after open — no video packet read yet — waiting on the input (network / disk)
+[+  16.559s] [WARN]  startup-watchdog: t=10.0s paused=0 scrubbing=0 focused=0 | demux=reading pkts v=0 a=0 s=0 ended=0 | videoq=0/600 audioq=0/640 subq=0 frameq=0/8 | video=wait-packet in=0 out=0 hw=0 errors=0 | audio=wait-packet in=0 device=1 callbacks=1001 buffered=0.00s clock=0.000
+[+  16.796s] [INFO]  ThumbnailStrip: open 6910 ms, probe 3331 ms (t=16.732)
+[+  19.019s] [WARN]  ThumbnailStrip: no keyframe index for stream 0 and unknown duration
+[+  23.387s] [dash @ 0xa11248c80] No longer receiving stream_index 1
+[+  26.259s] [INFO]  ScrubDecoder: ready (open 16829 ms, probe 2874 ms) (t=26.195)
+[+  26.264s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  26.272s] [INFO]  first-frame: pts=1797997930.000 640x360 VideoToolbox, 19716 ms after open (t=26.208)
+[+  26.273s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.601 matrix, limited-range)
+[+  26.273s] [INFO]  loading-indicator: hidden (t=26.209)
+[+  28.163s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  30.274s] [INFO]  --speed-seq: t=4.00 event 10 0
+[+  30.416s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=1797997933.933 640x360
+[+  30.630s] [INFO]  loading-indicator: "Buffering" (t=30.565)
+[+  31.460s] [INFO]  loading-indicator: hidden (t=31.396)
+[+  33.866s] [INFO]  loading-indicator: "Buffering" (t=33.802)
+[+  34.310s] [INFO]  loading-indicator: hidden (t=34.246)
+[+  36.284s] [INFO]  --speed-seq: t=10.01 event 10 0
+[+  36.420s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=1797997937.900 640x360
+[+  36.734s] [INFO]  loading-indicator: "Buffering" (t=36.670)
+[+  38.074s] [INFO]  loading-indicator: hidden (t=38.010)
+[+  40.531s] [INFO]  loading-indicator: "Buffering" (t=40.466)
+[+  40.923s] [INFO]  loading-indicator: hidden (t=40.858)
+[+  43.370s] [INFO]  loading-indicator: "Buffering" (t=43.305)
+[+  43.865s] [INFO]  loading-indicator: hidden (t=43.801)
+[+  46.272s] [INFO]  loading-indicator: "Buffering" (t=46.207)
+[+  46.569s] [INFO]  --av-report: wrote av.json (20.3 s, 418 frames)
+[+  46.580s] [INFO]  MediaSession: closing https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd
+[+  46.703s] [INFO]  MediaSession: threads stopped (122 ms)
+[+  46.711s] [INFO]  ScrubDecoder: stopped (0 requests decoded from a keyframe read, 0 from a seek)
+[+  46.718s] [INFO]  --net-report: wrote net.json (46.5 s, cut short by quit)

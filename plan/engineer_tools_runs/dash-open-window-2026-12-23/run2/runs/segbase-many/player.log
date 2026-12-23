@@ -1,0 +1,51 @@
+[+   0.224s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.236s] [INFO]  Opening https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd (t=0.170)
+[+   1.289s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 10 variants from https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+[+  34.628s] [INFO]  Demuxer: avformat_open_input 34391 ms (24 streams, 1 programs) (t=34.562)
+[+  36.030s] [INFO]  Demuxer: avformat_find_stream_info 1403 ms (t=35.964)
+[+  36.031s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+  36.031s] [INFO]  Duration:  00:01:00
+[+  36.031s] [INFO]  Video:     h264 720×576 @ 25.000 fps  pixel_fmt=yuv420p
+[+  36.031s] [INFO]  Audio:     aac 48000 Hz  2 ch  fmt=fltp
+[+  36.031s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+  36.031s] [INFO]  Decoder opened: h264 (720×576)  [HW: VideoToolbox requested]
+[+  36.177s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+  36.178s] [INFO]  Decoder opened: aac (0×0)
+[+  36.178s] [INFO]  AudioDecoder: 48000 Hz 2ch → 48000 Hz stereo f32
+[+  36.178s] [INFO]  Opened https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd in 35942 ms (t=36.112)
+[+  36.179s] [INFO]  VideoRenderer: 720×576 SDR (yuv420p → RGB24 sRGB)  matrix=BT.601  limited-range
+[+  36.180s] [INFO]  AudioDecoder: resampler 48000 Hz stereo fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+  36.180s] [INFO]  Subtitles: 0 choice(s); initial off (none available)
+[+  36.182s] [dash @ 0xb7755c280] No longer receiving stream_index 0
+[+  36.183s] [dash @ 0xb7755c280] No longer receiving stream_index 1
+[+  36.184s] [dash @ 0xb7755c280] No longer receiving stream_index 2
+[+  36.186s] [dash @ 0xb7755c280] No longer receiving stream_index 3
+[+  36.189s] [dash @ 0xb7755c280] No longer receiving stream_index 5
+[+  36.190s] [dash @ 0xb7755c280] No longer receiving stream_index 6
+[+  36.191s] [dash @ 0xb7755c280] No longer receiving stream_index 7
+[+  36.192s] [dash @ 0xb7755c280] No longer receiving stream_index 8
+[+  36.194s] [dash @ 0xb7755c280] No longer receiving stream_index 9
+[+  36.195s] [dash @ 0xb7755c280] No longer receiving stream_index 10
+[+  36.196s] [dash @ 0xb7755c280] No longer receiving stream_index 11
+[+  36.201s] [dash @ 0xb7755c280] No longer receiving stream_index 12
+[+  36.203s] [dash @ 0xb7755c280] No longer receiving stream_index 13
+[+  36.204s] [dash @ 0xb7755c280] No longer receiving stream_index 14
+[+  36.205s] [dash @ 0xb7755c280] No longer receiving stream_index 15
+[+  36.206s] [dash @ 0xb7755c280] No longer receiving stream_index 16
+[+  36.208s] [dash @ 0xb7755c280] No longer receiving stream_index 17
+[+  36.209s] [dash @ 0xb7755c280] No longer receiving stream_index 18
+[+  36.210s] [dash @ 0xb7755c280] No longer receiving stream_index 20
+[+  36.211s] [dash @ 0xb7755c280] No longer receiving stream_index 21
+[+  36.213s] [dash @ 0xb7755c280] No longer receiving stream_index 22
+[+  36.214s] [dash @ 0xb7755c280] No longer receiving stream_index 23
+[+  36.280s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+  36.291s] [INFO]  first-frame: pts=0.000 720x576 VideoToolbox, 111 ms after open (t=36.225)
+[+  36.292s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.601 matrix, limited-range)
+[+  40.324s] [INFO]  --speed-seq: t=4.03 event 10 0
+[+  40.554s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=3.480 720x576
+[+  46.325s] [INFO]  --speed-seq: t=10.03 event 10 0
+[+  46.554s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=9.480 720x576
+[+  61.328s] [INFO]  --av-report: wrote av.json (25.0 s, 610 frames)
+[+  61.366s] [INFO]  MediaSession: closing https://storage.googleapis.com/shaka-demo-assets/angel-one/dash.mpd
+[+  61.418s] [INFO]  MediaSession: threads stopped (53 ms)
+[+  61.473s] [INFO]  --net-report: wrote net.json (61.2 s, cut short by quit)

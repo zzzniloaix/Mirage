@@ -1,0 +1,194 @@
+[+   0.231s] [INFO]  OpenGL 4.1 Metal - 90.5 — GLSL 4.10
+[+   0.243s] [INFO]  Opening https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd (t=0.171)
+[+   2.174s] [INFO]  ManifestParser: parsed DASH MPD — 0 tags, 9 variants from https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+[+   4.550s] [https @ 0xa4c2f43c0] HTTP error 404 Not Found
+[+   4.553s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+   8.003s] [https @ 0xa4a828180] HTTP error 404 Not Found
+[+   8.005s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  11.416s] [https @ 0xa4a490900] HTTP error 404 Not Found
+[+  11.419s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  14.621s] [https @ 0xa4a114000] HTTP error 404 Not Found
+[+  14.623s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  18.054s] [https @ 0xa49d78600] HTTP error 404 Not Found
+[+  18.057s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  21.199s] [https @ 0xa49d84c00] HTTP error 404 Not Found
+[+  21.201s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  24.269s] [https @ 0xa491f5200] HTTP error 404 Not Found
+[+  24.273s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  27.658s] [https @ 0xa48e79800] HTTP error 404 Not Found
+[+  27.662s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  30.846s] [https @ 0xa48ae00c0] HTTP error 404 Not Found
+[+  30.851s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  34.044s] [https @ 0xa48764780] HTTP error 404 Not Found
+[+  34.047s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  37.447s] [https @ 0xa47c021c0] HTTP error 404 Not Found
+[+  37.451s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  40.650s] [https @ 0xa4789c3c0] HTTP error 404 Not Found
+[+  40.652s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  43.839s] [https @ 0xa474f83c0] HTTP error 404 Not Found
+[+  43.843s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  47.440s] [https @ 0xa47158a80] HTTP error 404 Not Found
+[+  47.444s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  51.010s] [https @ 0xa46de0240] HTTP error 404 Not Found
+[+  51.017s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  54.322s] [https @ 0xa46a5c840] HTTP error 404 Not Found
+[+  54.325s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  57.844s] [https @ 0xa466dce40] HTTP error 404 Not Found
+[+  57.849s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  61.001s] [https @ 0xa46361440] HTTP error 404 Not Found
+[+  61.005s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  64.445s] [https @ 0xa45fc8300] HTTP error 404 Not Found
+[+  64.449s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  67.903s] [https @ 0xa454640c0] HTTP error 404 Not Found
+[+  67.907s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  71.312s] [https @ 0xa450f4780] HTTP error 404 Not Found
+[+  71.316s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  74.756s] [https @ 0xa44d8c480] HTTP error 404 Not Found
+[+  74.757s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  78.252s] [https @ 0xa44a0c0c0] HTTP error 404 Not Found
+[+  78.255s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  81.792s] [https @ 0xa446686c0] HTTP error 404 Not Found
+[+  81.798s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  85.343s] [https @ 0xa442f0cc0] HTTP error 404 Not Found
+[+  85.345s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  88.536s] [https @ 0xa43f58480] HTTP error 404 Not Found
+[+  88.538s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  92.182s] [https @ 0xa43bc0a80] HTTP error 404 Not Found
+[+  92.186s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  95.624s] [https @ 0xa43061080] HTTP error 404 Not Found
+[+  95.627s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+  99.083s] [https @ 0xa42d01680] HTTP error 404 Not Found
+[+  99.088s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 102.665s] [https @ 0xa429640c0] HTTP error 404 Not Found
+[+ 102.670s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 106.102s] [https @ 0xa425e0780] HTTP error 404 Not Found
+[+ 106.107s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 109.537s] [https @ 0xa42244180] HTTP error 404 Not Found
+[+ 109.542s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 112.706s] [https @ 0xa41eac3c0] HTTP error 404 Not Found
+[+ 112.709s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 116.247s] [https @ 0xa41b38240] HTTP error 404 Not Found
+[+ 116.251s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 119.922s] [https @ 0xa417e09c0] HTTP error 404 Not Found
+[+ 119.927s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 123.027s] [https @ 0xa40c400c0] HTTP error 404 Not Found
+[+ 123.029s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 126.658s] [https @ 0xa408a86c0] HTTP error 404 Not Found
+[+ 126.661s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 129.961s] [https @ 0xa4052ccc0] HTTP error 404 Not Found
+[+ 129.965s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 133.476s] [https @ 0xa401a52c0] HTTP error 404 Not Found
+[+ 133.481s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 137.024s] [https @ 0xa3fe10300] HTTP error 404 Not Found
+[+ 137.026s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 140.233s] [https @ 0xa3fad0000] HTTP error 404 Not Found
+[+ 140.238s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 143.383s] [https @ 0xa3f74c780] HTTP error 404 Not Found
+[+ 143.387s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 144.370s] [INFO]  Demuxer: avformat_open_input 144127 ms (42 streams, 1 programs) (t=144.299)
+[+ 148.405s] [INFO]  Demuxer: avformat_find_stream_info 4035 ms (t=148.333)
+[+ 148.405s] [INFO]  Container: Dynamic Adaptive Streaming over HTTP
+[+ 148.406s] [INFO]  Duration:  01:00:00
+[+ 148.406s] [INFO]  Video:     h264 1280×720 @ 50.000 fps  pixel_fmt=yuv420p
+[+ 148.406s] [INFO]  Audio:     aac 48000 Hz  6 ch  fmt=fltp
+[+ 148.406s] [INFO]  Subtitles: 3 embedded track(s)
+[+ 148.406s] [INFO]  Selected HW-capable decoder: h264 (default was h264)
+[+ 148.406s] [INFO]  Decoder opened: h264 (1280×720)  [HW: VideoToolbox requested]
+[+ 148.590s] [INFO]  AudioPlayer: 48000 Hz stereo float32  device latency 30.0 ms (480 frames × 3 periods)
+[+ 148.590s] [INFO]  Decoder opened: aac (0×0)
+[+ 148.590s] [INFO]  AudioDecoder: 48000 Hz 6ch → 48000 Hz stereo f32
+[+ 148.592s] [INFO]  Opened https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd in 148349 ms (t=148.520)
+[+ 148.593s] [INFO]  VideoRenderer: 1280×720 SDR (yuv420p → RGB24 sRGB)  matrix=BT.709  limited-range
+[+ 148.594s] [ERROR] SubtitleDecoder: no decoder for codec id 94232
+[+ 148.594s] [INFO]  AudioDecoder: resampler 48000 Hz 5.1 fltp → 48000 Hz stereo flt, FFmpeg's default downmix levels
+[+ 148.594s] [INFO]  Subtitles: 3 choice(s); initial 39 · eng · ttml (default)
+[+ 148.597s] [dash @ 0xa4cfd1900] No longer receiving stream_index 0
+[+ 148.597s] [dash @ 0xa4cfd1900] No longer receiving stream_index 2
+[+ 148.599s] [dash @ 0xa4cfd1900] No longer receiving stream_index 3
+[+ 148.604s] [dash @ 0xa4cfd1900] No longer receiving stream_index 4
+[+ 148.606s] [dash @ 0xa4cfd1900] No longer receiving stream_index 5
+[+ 148.608s] [dash @ 0xa4cfd1900] No longer receiving stream_index 6
+[+ 148.610s] [dash @ 0xa4cfd1900] No longer receiving stream_index 7
+[+ 148.611s] [dash @ 0xa4cfd1900] No longer receiving stream_index 8
+[+ 148.613s] [dash @ 0xa4cfd1900] No longer receiving stream_index 9
+[+ 148.615s] [dash @ 0xa4cfd1900] No longer receiving stream_index 10
+[+ 148.623s] [dash @ 0xa4cfd1900] No longer receiving stream_index 11
+[+ 148.625s] [dash @ 0xa4cfd1900] No longer receiving stream_index 12
+[+ 148.627s] [dash @ 0xa4cfd1900] No longer receiving stream_index 14
+[+ 148.629s] [dash @ 0xa4cfd1900] No longer receiving stream_index 15
+[+ 148.630s] [dash @ 0xa4cfd1900] No longer receiving stream_index 16
+[+ 148.631s] [dash @ 0xa4cfd1900] No longer receiving stream_index 17
+[+ 148.633s] [dash @ 0xa4cfd1900] No longer receiving stream_index 18
+[+ 148.634s] [dash @ 0xa4cfd1900] No longer receiving stream_index 19
+[+ 148.635s] [dash @ 0xa4cfd1900] No longer receiving stream_index 20
+[+ 148.636s] [dash @ 0xa4cfd1900] No longer receiving stream_index 21
+[+ 148.637s] [dash @ 0xa4cfd1900] No longer receiving stream_index 22
+[+ 148.638s] [dash @ 0xa4cfd1900] No longer receiving stream_index 23
+[+ 148.639s] [dash @ 0xa4cfd1900] No longer receiving stream_index 24
+[+ 148.640s] [dash @ 0xa4cfd1900] No longer receiving stream_index 25
+[+ 148.655s] [dash @ 0xa4cfd1900] No longer receiving stream_index 26
+[+ 148.655s] [dash @ 0xa4cfd1900] No longer receiving stream_index 27
+[+ 148.658s] [dash @ 0xa4cfd1900] No longer receiving stream_index 28
+[+ 148.659s] [dash @ 0xa4cfd1900] No longer receiving stream_index 29
+[+ 148.661s] [dash @ 0xa4cfd1900] No longer receiving stream_index 30
+[+ 148.662s] [dash @ 0xa4cfd1900] No longer receiving stream_index 31
+[+ 148.663s] [dash @ 0xa4cfd1900] No longer receiving stream_index 32
+[+ 148.664s] [dash @ 0xa4cfd1900] No longer receiving stream_index 33
+[+ 148.665s] [dash @ 0xa4cfd1900] No longer receiving stream_index 34
+[+ 148.666s] [dash @ 0xa4cfd1900] No longer receiving stream_index 35
+[+ 148.667s] [dash @ 0xa4cfd1900] No longer receiving stream_index 36
+[+ 148.668s] [dash @ 0xa4cfd1900] No longer receiving stream_index 37
+[+ 148.670s] [dash @ 0xa4cfd1900] No longer receiving stream_index 38
+[+ 148.670s] [dash @ 0xa4cfd1900] No longer receiving stream_index 39
+[+ 148.671s] [dash @ 0xa4cfd1900] No longer receiving stream_index 40
+[+ 148.672s] [dash @ 0xa4cfd1900] No longer receiving stream_index 41
+[+ 148.672s] [INFO]  Subtitle stream switched to index 39
+[+ 148.672s] [ERROR] SubtitleDecoder: no decoder for codec id 94232
+[+ 148.716s] [INFO]  Decoder: VideoToolbox HW decode active (zero-copy IOSurface path)
+[+ 148.721s] [INFO]  first-frame: pts=0.020 1280x720 VideoToolbox, 127 ms after open (t=148.649)
+[+ 148.721s] [INFO]  VideoRenderer: HW zero-copy path ready: '420v' bound as R8 / RG8, 8-bit samples (BT.709 matrix, limited-range)
+[+ 148.848s] [INFO]  loading-indicator: "Loading subtitles" (t=148.776)
+[+ 150.164s] [https @ 0xa3f740b40] HTTP error 404 Not Found
+[+ 150.169s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 150.740s] [INFO]  loading-indicator: "Buffering" (t=150.669)
+[+ 152.405s] [https @ 0xa3f4b2700] HTTP error 404 Not Found
+[+ 152.410s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 152.730s] [INFO]  --speed-seq: t=4.01 event 10 0
+[+ 152.949s] [INFO]  ui-snapshot: wrote snap_1.png (2560×1440) — pts=1.620 1280x720
+[+ 153.308s] [https @ 0xa47681680] HTTP error 404 Not Found
+[+ 153.309s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 153.450s] [INFO]  switch-trace: repositioned to 0.000 (t=153.379)
+[+ 154.610s] [https @ 0xa471580c0] HTTP error 404 Not Found
+[+ 154.613s] [dash @ 0xa4cfd1900] Failed to open fragment of playlist
+[+ 155.542s] [dash @ 0xa4cfd1900] Now receiving stream_index 39
+[+ 155.552s] [INFO]  switch-trace: subtitle data arrived — subtitle switch took 6958 ms
+[+ 156.515s] [INFO]  loading-indicator: hidden (t=156.443)
+[+ 156.700s] [https @ 0xa4715aac0] HTTP error 404 Not Found
+[+ 156.704s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 158.730s] [INFO]  --speed-seq: t=10.01 event 10 0
+[+ 158.943s] [INFO]  ui-snapshot: wrote snap_2.png (2560×1440) — pts=3.700 1280x720
+[+ 159.021s] [INFO]  loading-indicator: "Buffering" (t=158.950)
+[+ 159.386s] [INFO]  loading-indicator: hidden (t=159.315)
+[+ 159.923s] [INFO]  loading-indicator: "Buffering" (t=159.852)
+[+ 160.043s] [https @ 0xa491bc000] HTTP error 404 Not Found
+[+ 160.044s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 160.628s] [INFO]  loading-indicator: hidden (t=160.556)
+[+ 164.474s] [https @ 0xa48cc0d80] HTTP error 404 Not Found
+[+ 164.479s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 168.304s] [https @ 0xa49c4b9c0] HTTP error 404 Not Found
+[+ 168.307s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 168.796s] [INFO]  loading-indicator: "Buffering" (t=168.724)
+[+ 168.969s] [INFO]  loading-indicator: hidden (t=168.897)
+[+ 173.116s] [https @ 0xa48480c00] HTTP error 404 Not Found
+[+ 173.116s] [dash @ 0xa3edd5e00] Failed to open fragment of playlist
+[+ 173.319s] [INFO]  loading-indicator: "Buffering" (t=173.247)
+[+ 173.722s] [INFO]  --av-report: wrote av.json (25.0 s, 767 frames)
+[+ 173.732s] [INFO]  MediaSession: closing https://rdmedia.bbc.co.uk/testcard/vod/manifests/avc-full.mpd
+[+ 173.796s] [mov,mp4,m4a,3gp,3g2,mj2 @ 0xa3c1e1680] Packet corrupt (stream = 0, dts = 3072).
+[+ 173.796s] [NULL @ 0xa44660380] Invalid NAL unit size (51966 > 48696).
+[+ 173.796s] [NULL @ 0xa44660380] missing picture in access unit with size 48780
+[+ 173.796s] [dash @ 0xa4cfd1900] Packet corrupt (stream = 1, dts = 3072).
+[+ 173.839s] [INFO]  MediaSession: threads stopped (107 ms)
+[+ 173.876s] [https @ 0xa488e4d80] Error reading HTTP response: Input/output error
+[+ 173.876s] [dash @ 0xa3edd5e00] Error when loading first fragment of playlist
+[+ 173.900s] [INFO]  --net-report: wrote net.json (173.7 s, cut short by quit)

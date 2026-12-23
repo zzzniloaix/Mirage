@@ -1,0 +1,6 @@
+date: 2026-12-23 12:13:38 +0800
+attempt: 1
+directory: <out>/runs/multiperiod-seek
+system output volume at the start: 0, muted: true
+time limit: 120 s (SIGTERM to the process id, SIGKILL 3 s later)
+$ HOME=<out>.home <build>/mirage --qa-no-focus --window 1280x720 --ui-overlays D --ui-snapshot snap.png 30 --net-report net.json 600 --speed-seq snap@3,seek:60@5,snap@11,snap@16 --av-report av.json 18 https://dash.akamaized.net/dash264/TestCases/5a/nomor/1.mpd

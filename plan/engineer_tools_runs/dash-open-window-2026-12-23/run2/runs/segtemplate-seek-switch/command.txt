@@ -1,0 +1,6 @@
+date: 2026-12-23 12:06:57 +0800
+attempt: 1
+directory: <out>/runs/segtemplate-seek-switch
+system output volume at the start: 0, muted: true
+time limit: 150 s (SIGTERM to the process id, SIGKILL 3 s later)
+$ HOME=<out>.home <build>/mirage --qa-no-focus --window 1280x720 --ui-overlays D --ui-snapshot snap.png 30 --net-report net.json 600 --speed-seq snap@3,seek:60@5,snap@11,snap@22 --qa-switch 'v#2@14' --av-report av.json 25 https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd

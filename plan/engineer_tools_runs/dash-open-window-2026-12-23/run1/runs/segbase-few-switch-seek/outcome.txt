@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 31.4 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays; the switch at 5 s ends, after reading the new Representation again from its start; the seek to 60 s lands [switch-reread]
+  opens: as expected: first frame at 5.8 s, PTS 0.000; exit status 0
+  switch-rereads:0: as expected: switch asked at PTS 5.083: first packet PTS 0.000, new frame PTS 7.833 after 3167 ms
+  seek-lands: as expected: seek to 60 s: first frame PTS 60.000 after 27 ms
+result: as expected

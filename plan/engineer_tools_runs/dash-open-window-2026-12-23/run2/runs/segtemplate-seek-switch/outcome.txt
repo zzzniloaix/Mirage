@@ -1,0 +1,10 @@
+exit status: 0
+how it ended: exited by itself
+wall: 46.0 s
+process gone after the wait: yes
+attempts: 1; crashes: 0, of them the known crash at open: 0
+expected: plays; the seek to 60 s lands; the switch to another Representation resumes at the playhead
+  opens: as expected: first frame at 20.8 s, PTS 0.080; exit status 0
+  seek-lands: as expected: seek to 60 s: first frame PTS 60.080 after 2554 ms
+  switch-near:3: as expected: switch asked at PTS 64.000: first packet PTS 66.080, new frame PTS 66.480 after 3793 ms
+result: as expected

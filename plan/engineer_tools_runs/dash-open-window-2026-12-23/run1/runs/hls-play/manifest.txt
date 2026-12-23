@@ -1,0 +1,4 @@
+$ curl -sS -L --max-time 30 --max-filesize 4000000 -o <scratch copy> https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+[exit status 0]
+6291 bytes
+HLS playlist: 24 EXT-X-STREAM-INF, 6 EXT-X-I-FRAME-STREAM-INF, 5 EXT-X-MEDIA

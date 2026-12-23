@@ -1,0 +1,35 @@
+{
+  "window_s": 31.141,
+  "total": {"requests":24,"failed":0,"playlists":2,"media":22,"bytes":538299},
+  "by_initiator": {
+    "playback": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2139},
+    "manifest": {"requests":1,"failed":0,"playlists":1,"media":0,"bytes":2139},
+    "other": {"requests":22,"failed":0,"playlists":0,"media":22,"bytes":534021}
+  },
+  "requests": [
+    {"t_ms":0.2,"end_ms":1091.3,"initiator":"playback","status":200,"bytes":2139,"range":"0-","partial":false,"failed":false,"url":"https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd"},
+    {"t_ms":0.1,"end_ms":1081.0,"initiator":"manifest","status":200,"bytes":2139,"range":"0-","partial":false,"failed":false,"url":"https://livesim2.dashif.org/livesim2/testpic_2s/Manifest.mpd"},
+    {"t_ms":1813.8,"end_ms":2172.9,"initiator":"other","status":200,"bytes":751,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/init.mp4"},
+    {"t_ms":2906.0,"end_ms":5909.4,"initiator":"other","status":200,"bytes":37734,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999624.m4s"},
+    {"t_ms":4351.5,"end_ms":4708.7,"initiator":"other","status":200,"bytes":687,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/init.mp4"},
+    {"t_ms":5434.5,"end_ms":10202.8,"initiator":"other","status":200,"bytes":13278,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999626.m4s"},
+    {"t_ms":6628.8,"end_ms":7336.9,"initiator":"other","status":200,"bytes":38942,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999625.m4s"},
+    {"t_ms":8061.9,"end_ms":8773.3,"initiator":"other","status":200,"bytes":38327,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999626.m4s"},
+    {"t_ms":9499.1,"end_ms":13057.4,"initiator":"other","status":200,"bytes":37590,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999627.m4s"},
+    {"t_ms":10926.3,"end_ms":11630.0,"initiator":"other","status":200,"bytes":13139,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999627.m4s"},
+    {"t_ms":12352.0,"end_ms":14503.3,"initiator":"other","status":200,"bytes":13288,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999628.m4s"},
+    {"t_ms":13791.8,"end_ms":15943.7,"initiator":"other","status":200,"bytes":37426,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999628.m4s"},
+    {"t_ms":15227.1,"end_ms":18821.1,"initiator":"other","status":200,"bytes":13249,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999629.m4s"},
+    {"t_ms":16660.3,"end_ms":17372.3,"initiator":"other","status":200,"bytes":37464,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999629.m4s"},
+    {"t_ms":18107.0,"end_ms":20237.7,"initiator":"other","status":200,"bytes":37157,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999630.m4s"},
+    {"t_ms":19531.2,"end_ms":21685.4,"initiator":"other","status":200,"bytes":13340,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999630.m4s"},
+    {"t_ms":20966.3,"end_ms":23852.3,"initiator":"other","status":200,"bytes":37428,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999631.m4s"},
+    {"t_ms":22408.8,"end_ms":22767.7,"initiator":"other","status":200,"bytes":13106,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999631.m4s"},
+    {"t_ms":23491.4,"end_ms":25302.2,"initiator":"other","status":200,"bytes":13318,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999632.m4s"},
+    {"t_ms":24585.6,"end_ms":26807.6,"initiator":"other","status":200,"bytes":37397,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999632.m4s"},
+    {"t_ms":26099.1,"end_ms":29695.7,"initiator":"other","status":200,"bytes":13236,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999633.m4s"},
+    {"t_ms":27530.2,"end_ms":28245.5,"initiator":"other","status":200,"bytes":38215,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999633.m4s"},
+    {"t_ms":28980.8,"end_ms":31138.8,"initiator":"other","status":200,"bytes":35660,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/V300/898999634.m4s"},
+    {"t_ms":30419.3,"end_ms":31135.8,"initiator":"other","status":200,"bytes":13289,"range":"","partial":false,"failed":false,"url":"http://livesim2.dashif.org/livesim2/testpic_2s/A48/898999634.m4s"}
+  ]
+}
