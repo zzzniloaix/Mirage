@@ -261,6 +261,18 @@ endif()
 # (src/VMAFPool.cpp). The player, mirage_vmaf and mirage_tests all compile it.
 set_source_files_properties(src/VMAFPool.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 
+# On Linux, GCC and Clang predefine the macro `unix` as 1 in the GNU dialects
+# (-std=gnu++20, what CMAKE_CXX_STANDARD 20 gives here), and two files name a
+# parameter and a variable `unix`: src/Scte35Events.cpp (micros(), in_micros)
+# and src/PlaylistEvents.cpp (a tag's time), so neither compiles there. The
+# macro is undefined for those two files alone and on Linux alone, which
+# leaves the sources and the macOS build as they are; renaming the three
+# names would make this unnecessary (DECISIONS.md D-143; not built on Linux).
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    set_source_files_properties(src/Scte35Events.cpp src/PlaylistEvents.cpp
+        PROPERTIES COMPILE_OPTIONS "-Uunix")
+endif()
+
 # mirage_vmaf: the player's VMAF analyzer without a window, GL or ImGui
 # (DECISIONS.md D-017). Links FFmpeg and libvmaf only. Its ladder scoring
 # (D-029) reads master playlists itself, with HlsMaster's URI resolution,
