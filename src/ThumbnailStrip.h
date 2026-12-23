@@ -69,6 +69,12 @@ public:
                             const VariantSource& variant = {},
                             const std::string& master = {});
 
+    // The strip without a decode thread: nothing is opened, no thumbnail ever
+    // comes, and ready() is true at once. For a source the caller knows can
+    // give none and whose opening costs playback something (a live MPD,
+    // MediaSession). Same GL requirement and return value as init().
+    [[nodiscard]] bool init_empty(double duration);
+
     // HLS context `fc`: the video stream to take thumbnails from instead of
     // the playing `video_stream_idx` — the cheapest one of the same codec
     // that is at least kDecodeH tall (thumbs::pick_thumb_stream). Any other

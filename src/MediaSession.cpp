@@ -1,4 +1,5 @@
 #include "MediaSession.h"
+#include "DashGate.h"
 #include "FfOpen.h"
 #include "HlsMaster.h"
 #include "HlsVariants.h"
@@ -637,24 +638,39 @@ bool MediaSession::start(const MediaSessionOptions& opt, std::string& err)
                      scrub_src.url.empty() ? "<multivariant playlist>" : scrub_src.url,
                      thumb_src.input.url.empty() ? "<multivariant playlist>" : thumb_src.input.url, thumb_idx);
 
+    // A live MPD gets neither helper. FFmpeg's dash demuxer cannot seek one
+    // (dash_read_seek: ENOSYS when live), so the thumbnail strip has no index
+    // or duration to sample by and the scrub decoder nothing to seek to; and
+    // each context that reads a live MPD parses it again at every refresh, so
+    // the helpers' opens and reads would keep playback's reads waiting for
+    // their turn (DashGate.h; DECISIONS.md D-142). The scrub decoder never
+    // opened is the state of one whose open failed: silent, probes fail.
+    const bool live_mpd = dashgate::is_live_mpd(fc);
+    if (live_mpd)
+        logger::info("MediaSession: a live MPD — no thumbnail strip and no scrub decoder are opened");
+
     // Non-fatal: live streams or formats without a keyframe index won't have thumbnails.
-    (void)thumb_strip.init(open_path.c_str(),
-                     vidx,
-                     demuxer.video_time_base(),
-                     duration,
-                     thumb_src,
-                     hls_master_);
+    if (live_mpd)
+        (void)thumb_strip.init_empty(duration);
+    else
+        (void)thumb_strip.init(open_path.c_str(),
+                         vidx,
+                         demuxer.video_time_base(),
+                         duration,
+                         thumb_src,
+                         hls_master_);
 
     // Dedicated single-frame decoder for smooth scrubbing.
     // Opened once; receives request() calls during mouse drags. It follows
     // video switches (follow_video_stream) and starts decoding at keyframes
     // the demuxer has read where that is closer than its own seek lands.
     scrub_decoder.set_keyframes(&keyframes);
-    scrub_decoder.open(open_path.c_str(),
-                       vidx,
-                       demuxer.video_time_base(),
-                       scrub_src,
-                       hls_master_);
+    if (!live_mpd)
+        scrub_decoder.open(open_path.c_str(),
+                           vidx,
+                           demuxer.video_time_base(),
+                           scrub_src,
+                           hls_master_);
 
     build_info();
 

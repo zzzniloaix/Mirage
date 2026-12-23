@@ -141,6 +141,17 @@ bool ThumbnailStrip::init(const std::string& url,
     return true;
 }
 
+bool ThumbnailStrip::init_empty(double duration)
+{
+    duration_ = duration;
+    sample_stride_s_.store(thumbs::sample_stride(duration, kMaxThumbs));
+    done_.store(true);
+    if (!compile_shaders()) return false;
+    glGenVertexArrays(1, &bg_vao_);
+    glGenVertexArrays(1, &thumb_vao_);
+    return true;
+}
+
 void ThumbnailStrip::upload_pending()
 {
     // Take up to kUploadPerFrame decoded thumbnails; the rest wait a frame.
