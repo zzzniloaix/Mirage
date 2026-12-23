@@ -1,0 +1,91 @@
+# eval/linux_ci/: the Linux build on GitHub's hosted runners
+
+The Linux build of `docs/BUILD.md` steps 6 and 7, made on GitHub's hosted runners instead of the machine of the measurements, which has no container runtime (`docs/DECISIONS.md` D-143).
+
+**No run exists yet.** The workflow and the two scripts here were written on that machine and have not run: this file says what they ask for, not what a run did. Whether the image builds, whether the unit tests pass on Linux and whether the rerun reproduces the committed scores are MEASUREMENT PENDING, as `docs/BUILD.md` and `docker/README.md` say, until a run's record is committed here. A first run may fail.
+
+| File | What it is |
+|---|---|
+| `../../.github/workflows/linux-build.yml` | the workflow: one job per runner, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64) |
+| `run.sh` | the job's phases, which also run by hand on a Linux machine with Docker |
+| `collect.sh` | makes a record directory here from a downloaded artifact |
+| `<date>-<runner>/` | a record. There is none |
+
+## What a run does
+
+Each job, on its runner:
+
+1. **Checks out** the repository with its whole history and without credentials in `.git`, which is the image's build context (`docker/README.md`).
+2. **Builds the image**, `docker build -f docker/Dockerfile -t mirage-eval <clone>`, as `docker/README.md` gives it. The Dockerfile is used as it is: it builds x264, libvmaf 3.1.0 and FFmpeg 8.1.1 from their pinned sources, and configures and builds the `linux-release` preset (`mirage_vmaf`, `mirage_hlscheck`, `mirage_dashcheck`, `mirage_crosscheck` and `mirage_tests`) from the checked-out commit. Output: `build.log`.
+3. **Runs the unit tests** in the image, `perl -e 'alarm 900; exec @ARGV' build/linux-release/mirage_tests '~[audio]'`, the form and the limit of `docs/BUILD.md` step 4. The container is started with `--init`: as the container's first process the tests would not get the alarm's signal. Exit status 142 means the limit stopped them. Output: `tests.txt`.
+4. **Reruns committed measurements** with the image's command, `eval/run_all.sh`, into `rerun/`. By default the three 300-frame steps that read Apple's CDN, the command of `eval/run_all/2026-10-29-d055/`:
+
+   ```
+   eval/run_all.sh <out_dir> --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4
+   ```
+
+   It scores the first 300 frames of the four pairs of bipbop 16x9 with Mirage and with FFmpeg's libvmaf filter, checks `mirage_vmaf --ladder` against them, pools them, and compares every per-frame score with the committed ones of `eval/consistency/defaults-300/`, `eval/consistency/ladder-300/` and `eval/pooling/defaults-300/` (`eval/README.md`, "What 'as committed' means"). Its exit status is 0 when everything compared is as committed and 1 when a step failed or something differs; `rerun/rerun_check.md` says what. Output: `rerun.log` and `rerun/`.
+5. **Writes the environment**: the runner's kernel, distribution, CPU and Docker, and from inside the image its distribution, compilers, CMake, FFmpeg with its configuration line, libvmaf, x264, the Dockerfile's configure lines, the commit, the FetchContent commits and the built programs' SHA-256. Output: `environment.txt`, and `packages.txt`, the image's Debian packages.
+6. **Uploads** the directory as one artifact, `linux-ci-<runner>`, whether the phases before it passed or not. `run.txt` in it has the date, the runner, the commit and each phase's exit status.
+
+A job is red when a phase's exit status is not 0, the rerun's 1 included: scores that differ on Linux are a result to read in the artifact, not a broken workflow.
+
+**Two comparisons are in a rerun**, and they answer different questions. `rerun/consistency/defaults-300/plain/delta.md` sets Mirage against FFmpeg's libvmaf filter on the runner itself, which is what the consistency record claims. `rerun/rerun_check.md` sets both sides against the scores committed from macOS on Apple Silicon, at full precision; whether another compiler or another architecture gives those is the image's first measurement (`docker/README.md`), and a difference there is not a failure of the first.
+
+**Left out of the default rerun**: the 24 other steps of `eval/run_all.sh`. Of the four over every frame, `acceptance-full` and `defaults-full` each took between 2557 s and 3090 s on the machine of the measurements (`eval/README.md`). Of the 20 others, five need the programs of three older commits, which `run_all.sh` builds with their `macos-release` preset; those commits configure the player too (`docs/BUILD.md` step 6), and that has not been tried on Linux either. Started by hand, the workflow offers the 23 steps that are not over every frame as `skip-full` (`eval/run_all.sh <out_dir> --skip-full --jobs 4`). Every step reads public streams only, or clips it encodes itself.
+
+## Starting a run
+
+- **By a push to the branch `ci/linux-build`**: the workflow runs for no other branch. This is the only way while the workflow file is not on the default branch.
+- **By hand**, once the file is on the default branch: the repository's Actions page, "Linux build", "Run workflow", or `gh workflow run linux-build.yml -f rerun=300-frame`. GitHub's documentation says a `workflow_dispatch` event starts a run only if the workflow file exists on the default branch.
+- **On a Linux machine with Docker**, without GitHub, from a full clone:
+
+  ```
+  eval/linux_ci/run.sh image <dir>
+  eval/linux_ci/run.sh tests <dir>
+  eval/linux_ci/run.sh rerun <dir>
+  eval/linux_ci/run.sh environment <dir>
+  ```
+
+The workflow needs no secret. Its token can only read the repository (`permissions: contents: read`), and nothing in it writes to the repository: a record is committed by a person, below.
+
+## From an artifact to a record
+
+```
+gh run download <run id> -n linux-ci-ubuntu-24.04 -D <artifact_dir>
+eval/linux_ci/collect.sh <artifact_dir>
+```
+
+or download the artifact's zip from the run's page and unpack it. `collect.sh` writes `eval/linux_ci/<date>-<runner>/`, the date and the runner of the artifact's `run.txt`, for example `2026-12-24-ubuntu-24.04-arm/`; a second argument gives another name, as two runs of one day on one runner need. Before anything reaches the repository it works on a copy in a temporary directory:
+
+- it leaves out the files that are not text, the logs that `eval/consistency/` compresses (`*.xz`) aside. With the default rerun there is none; with `skip-full` they are the programs `run_all.sh` keeps under `builds/` and the clips it encodes;
+- it replaces the runner's directories (`/home/runner/...`) and the collecting machine's home directory and paths with placeholders;
+- it searches every text file, and every `*.xz` log where `xz` is installed, for what is left of a home directory's path or an e-mail address, and writes nothing if it finds one. `--reviewed` writes the record anyway, after the listed strings were read: the unit tests, for one, use made-up paths under a home directory as their fixtures, which a failing test prints;
+- it writes `collect.txt`, what it left out and replaced, and `SHA256SUMS`.
+
+It never overwrites a record, commits nothing and changes no other file. The record is then read and committed by hand.
+
+A record's layout:
+
+| Path | What it is |
+|---|---|
+| `run.txt` | the date, the runner, the commit, the workflow run and each phase's command and exit status |
+| `environment.txt`, `packages.txt` | the runner and the image, as above |
+| `build.log` | the output of `docker build --progress=plain` |
+| `tests.txt` | the output of `mirage_tests '~[audio]'` |
+| `rerun.log`, `rerun/` | `eval/run_all.sh`'s console output, and its output directory as `eval/README.md` describes it: `run_all.md`, `rerun_check.md`, `logs/` and the rerun outputs |
+| `collect.txt`, `SHA256SUMS` | what `collect.sh` did, and the checksums of the record's files |
+
+## After a run
+
+The statements "not yet built on Linux" and MEASUREMENT PENDING in `docs/BUILD.md`, `docker/README.md`, `eval/README.md` and this file stay until a record is committed, and then change only to what that record shows, with its directory named: that the image built, that the tests passed and how many, that the rerun compared as committed or what differed, each for the runner and the commit of that record.
+
+## Limits
+
+- **A hosted runner is a shared virtual machine.** Its wall times are not measurements and are not to be cited as such; a record shows that something built, passed or compared, on the CPU model its `environment.txt` names.
+- **One build option is for Linux alone.** `CMakeLists.txt` undefines the macro `unix` for `src/Scte35Events.cpp` and `src/PlaylistEvents.cpp` there: GCC and Clang predefine it on Linux in the GNU dialects, and the two files name a parameter and a variable `unix`. The sources and the macOS build are unchanged (D-143).
+- **The image is not the build of `docs/BUILD.md` step 6 alone.** It is Debian with GCC, and FFmpeg configured with fewer external libraries than Homebrew's ffmpeg-full (`docker/README.md`): the unit tests that need libx265, a VP9 or an AV1 encoder skip themselves there.
+- **Debian's packages are not pinned** (`docker/README.md`), so two runs of one commit can differ in them; `packages.txt` lists them.
+- **The actions are named by major version tag**, `actions/checkout@v4` and `actions/upload-artifact@v4`, both GitHub's own. Pinning them by commit SHA is left open: the SHAs could not be known with certainty where the workflow was written. Newer major versions of both exist.
+- **The arm64 runner.** GitHub's documentation lists `ubuntu-24.04-arm` among the standard runners for public repositories. If the repository is not offered it, that job waits for a runner that does not come and the other job is unaffected; the label is one line of the workflow's matrix.
+- **An artifact is kept by GitHub for a limited time** (its default retention), so a run that is to count is collected and committed.
