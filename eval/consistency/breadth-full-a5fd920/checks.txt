@@ -1,0 +1,244 @@
+# Checks on the run in this directory, made after it from <repo>: each command, then its output. elephants-dream-ts/ is one run of eval/consistency/run_delta.sh over every frame on eval/consistency/pairs/elephants_dream_v4_full.txt, made with the mirage_vmaf of build.txt, built from a5fd920 (docs/DECISIONS.md P-108). The run on eval/consistency/pairs/apple_adv_fmp4_full.txt, which P-108 also fixed, is not here: apple-adv-fmp4-not-run.txt.
+
+# 1. The repository when these checks were made: HEAD and the working tree's state. The untracked entries are the records of 2026-12-23, this one among them, which were not committed yet; nothing else differs from HEAD.
+
+$ git rev-parse HEAD && git status --porcelain && echo '(end of git status)'
+a582b9a00ac564138d6c7c8b97cc4db15e70b672
+?? eval/consistency/breadth-300-a5fd920/
+?? eval/consistency/breadth-full-a5fd920/
+?? eval/consistency/breadth-ladder-300-a5fd920/
+?? eval/consistency/defaults-300-a5fd920/
+?? eval/consistency/defaults-full-a5fd920/
+?? eval/consistency/ladder-300-a5fd920/
+?? eval/test_runs/macos-2026-12-23-a5fd920.txt
+(end of git status)
+
+# 2. The program and the run's repository: the SHA-256 that build.txt records, and from the run's environment.txt the commit at its start and its end, the working tree's state then, and the program's SHA-256; then the run's command (run.cmd.txt).
+
+$ grep -h -E '^[0-9a-f]{64}  build/macos-headless/mirage_vmaf$' eval/consistency/breadth-full-a5fd920/build.txt
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+$ python3 -I -c 'import re, sys
+for path in sys.argv[1:]:
+    t = open(path).read()
+    heads = re.findall(r"rev-parse HEAD\n([0-9a-f]{40})", t)
+    states = re.findall(r"status --porcelain[^\n]*\((start|end) of the run\)\n([^\n]*)", t)
+    sha = re.search(r"^sha256: ([0-9a-f]{64})", t, re.M).group(1)
+    print(path, "| HEAD at the start and the end", heads, "|", "; ".join(w + ": " + s for w, s in states), "| mirage_vmaf sha256", sha)' eval/consistency/breadth-full-a5fd920/elephants-dream-ts/environment.txt
+eval/consistency/breadth-full-a5fd920/elephants-dream-ts/environment.txt | HEAD at the start and the end ['a582b9a00ac564138d6c7c8b97cc4db15e70b672', 'a582b9a00ac564138d6c7c8b97cc4db15e70b672'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+
+$ tail -n 2 eval/consistency/breadth-full-a5fd920/elephants-dream-ts/run.cmd.txt
+# Given on the command line: --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4_full.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+# 3. The inputs of each pair as both programs read them, the conversions, the time origin and grid of mirage_vmaf's pairing, and every reason for which the delta tool fails the pair and every warning it gives (as check 3 of breadth-300-a5fd920/checks.txt).
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run)
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        r = json.load(open(d + "/delta.json"))
+        rep = load(d, "mirage.json")
+        for side in ("ref", "dis"):
+            p = json.load(open(d + "/ffprobe_" + side + ".json"))["streams"][0]
+            print(" ", s["pair"], side, "| ffprobe:", p.get("codec_name"), str(p.get("width")) + "x" + str(p.get("height")), p.get("pix_fmt"), "range", p.get("color_range"), "matrix", p.get("color_space"), "rate", p.get("r_frame_rate"), "time base", p.get("time_base"), "start", p.get("start_time"), "| alignment start", rep["alignment"]["reference" if side == "ref" else "distorted"]["start"], "from", rep["alignment"]["reference" if side == "ref" else "distorted"]["start_from"])
+        print(" ", s["pair"], "| scored as", rep["scored_as"], "| Mirage: distorted", s["mirage_distorted_csp"], "reference", s["mirage_reference_csp"], "| FFmpeg: distorted", s["ffmpeg_distorted_csp"], "reference", s["ffmpeg_reference_csp"], "| origin", rep["alignment"]["timestamp_origin"], "grid", rep["alignment"]["grid"], "| discontinuities", rep["alignment"]["discontinuities"])
+        for w in r["fail_reasons"]:
+            print("    fails:", w)
+        for w in r["warnings"]:
+            print("    warning:", w)' eval/consistency/breadth-full-a5fd920/elephants-dream-ts
+eval/consistency/breadth-full-a5fd920/elephants-dream-ts
+  b1427000_vs_b2962000 ref | ffprobe: h264 1280x720 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b1427000_vs_b2962000 dis | ffprobe: h264 768x432 yuv420p range tv matrix bt709 rate 24/1 time base 1/90000 start 0.042000 | alignment start 0.042 from container
+  b1427000_vs_b2962000 | scored as {'width': 1280, 'height': 720, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted bt709 -> bt709 reference - | FFmpeg: distorted bt709 -> bt709 reference - | origin input-start grid reference | discontinuities 0
+    fails: PAIRING MISMATCH: 592 of Mirage's 15552 pairs are not among FFmpeg's, and 592 of FFmpeg's 15552 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared
+    fails: 456 of 14960 frames have |delta| > 0.01
+    warning: the two sides' pairing treats 1510 frames differently, Mirage's failures included (the pair's delta.md, "Pairing by timestamp")
+
+# 4. Each pair: the delta tool's verdict; the frame pairs each side scored, those both scored, those only one side scored and those at other timestamps; the frames mirage_vmaf failed to pair; of the pairs both scored, those whose two scores are equal when Mirage's is written with the 6 decimals of FFmpeg's log; the largest |delta| and the pairs over D-019's 0.01 (as check 4 of breadth-300-a5fd920/checks.txt).
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run, "|", o["status"], "|", o["pairs_total"], "pairs,", o["pairs_failed"], "failed | frame limit", o["parameters"]["frames"], "| run warnings", o["warnings"])
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+        err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+        m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+        theirs, why = vd.ffmpeg_pairing(err, len(f))
+        st = vd.input_starts(err)
+        mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+        c = vd.compare_pairings(mine, theirs)
+        both = c["matched"]
+        size = [abs(m[i] - f[k]) for i, k in both]
+        same = sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in both)
+        a = rep["alignment"]
+        print(" ", s["pair"], s["status"], "| pairs: Mirage", len(m), "FFmpeg", len(f), "both", len(both), "only Mirage", len(c["only_mirage"]), "only FFmpeg", len(c["only_ffmpeg"]), "at other times", len(c["other_times"]), "| Mirage failed to pair", a["failed"], "| equal at 6 decimals", same, "of", len(both), "| max |delta|", format(max(size), ".6f") if size else "-", "| over 0.01:", sum(x > 0.01 for x in size))' eval/consistency/breadth-full-a5fd920/elephants-dream-ts
+eval/consistency/breadth-full-a5fd920/elephants-dream-ts | FAIL | 1 pairs, ['b1427000_vs_b2962000'] failed | frame limit None | run warnings []
+  b1427000_vs_b2962000 FAIL | pairs: Mirage 15552 FFmpeg 15552 both 14960 only Mirage 592 only FFmpeg 592 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 14503 of 14960 | max |delta| 29.042203 | over 0.01: 456
+
+# 5. The pair that fails, from their delta.json: the pairs both scored that are over the threshold, the three with the largest |delta|, the counts of the two sides' pairing, and the first and the last of the pairs only one side scored.
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-full-a5fd920/elephants-dream-ts
+eval/consistency/breadth-full-a5fd920/elephants-dream-ts | pairs that fail: ['b1427000_vs_b2962000']
+b1427000_vs_b2962000 FAIL | compared 14960 | over the threshold 456 at Mirage pair indices [[595, 595], [601, 601], [607, 607], [613, 613], [619, 619], [625, 625], [631, 631], [635, 635], [637, 637], [641, 641], [643, 643], [649, 649], [653, 653], [655, 655], [672, 672], [685, 685], [687, 687], [701, 701], [715, 715], [722, 722], [726, 726], [730, 730], [737, 737], [769, 769], [771, 772], [778, 778], [782, 782], [784, 784], [786, 786], [789, 789], [794, 794], [796, 796], [799, 799], [803, 803], [805, 805], [811, 811], [814, 814], [1396, 1396], [1399, 1399], [1405, 1405], [1411, 1411], [1415, 1415], [1417, 1417], [1423, 1423], [1427, 1427], [1429, 1429], [1433, 1433], [1435, 1435], [1439, 1439], [2359, 2359], [2362, 2362], [2371, 2371], [2374, 2374], [2377, 2377], [2383, 2383], [2389, 2389], [2395, 2395], [2399, 2399], [2680, 2680], [2682, 2683], [2685, 2685], [2689, 2689], [2692, 2692], [2694, 2695], [2698, 2698], [2701, 2701], [2704, 2704], [2706, 2707], [2710, 2710], [2714, 2714], [2716, 2716], [2719, 2719], [2721, 2722], [2725, 2725], [2728, 2728], [2732, 2733], [2737, 2737], [2739, 2740], [2743, 2743], [2745, 2746], [2750, 2751], [2754, 2755], [2758, 2758], [2785, 2785], [2787, 2787], [2791, 2791], [2795, 2795], [2833, 2833], [2836, 2836], [2839, 2839], [2842, 2842], [2860, 2860], [2863, 2863], [2884, 2884], [2886, 2887], [2891, 2891], [2893, 2893], [2897, 2897], [2899, 2899], [2903, 2903], [2905, 2905], [2909, 2909], [2911, 2911], [2915, 2915], [2917, 2917], [2921, 2921], [2923, 2923], [2927, 2927], [3055, 3055], [3057, 3057], [3070, 3070], [3112, 3112], [3114, 3115], [3117, 3117], [3127, 3127], [3129, 3129], [3133, 3133], [3135, 3135], [3182, 3182], [3184, 3184], [3187, 3187], [3193, 3193], [3196, 3196], [3199, 3199], [3201, 3201], [3220, 3220], [3222, 3223], [3226, 3226], [3228, 3228], [3235, 3235], [3237, 3237], [3433, 3433], [3439, 3439], [3443, 3443], [3445, 3445], [3449, 3449], [3451, 3451], [3454, 3454], [3457, 3457], [3459, 3459], [3461, 3461], [3463, 3463], [3466, 3466], [3475, 3475], [3511, 3511], [3514, 3514], [3527, 3527], [3529, 3529], [3532, 3532], [3535, 3535], [3538, 3538], [3540, 3540], [3568, 3568], [3570, 3571], [3574, 3574], [3577, 3577], [3580, 3580], [4273, 4273], [4279, 4279], [4285, 4285], [4291, 4291], [4297, 4297], [4301, 4301], [4303, 4303], [4309, 4309], [4313, 4313], [4315, 4315], [5510, 5510], [5513, 5513], [5518, 5518], [5521, 5521], [5524, 5524], [5953, 5953], [5963, 5963], [5972, 5972], [6178, 6178], [6184, 6184], [6194, 6194], [6196, 6196], [6202, 6202], [6205, 6205], [6208, 6208], [6211, 6211], [6214, 6215], [6217, 6217], [6220, 6220], [6223, 6224], [6227, 6227], [6236, 6236], [6241, 6241], [6246, 6246], [6260, 6260], [6263, 6263], [6265, 6265], [6268, 6268], [6301, 6301], [6303, 6304], [6424, 6424], [6428, 6428], [6430, 6430], [6547, 6547], [6581, 6581], [6584, 6584], [6706, 6706], [6710, 6710], [6713, 6713], [6715, 6715], [6757, 6757], [6763, 6763], [6833, 6833], [6835, 6835], [6848, 6848], [6850, 6850], [7408, 7408], [7411, 7411], [7413, 7413], [7415, 7415], [7417, 7417], [7419, 7420], [7424, 7424], [7426, 7426], [7432, 7432], [7436, 7436], [7438, 7438], [7440, 7440], [7456, 7456], [7458, 7459], [7462, 7462], [7471, 7471], [7474, 7474], [7477, 7477], [7480, 7480], [7486, 7486], [7528, 7528], [7531, 7531], [7533, 7533], [7540, 7540], [7542, 7542], [7561, 7561], [7564, 7564], [7585, 7585], [7596, 7596], [7598, 7599], [7601, 7601], [7612, 7612], [7614, 7614], [7627, 7627], [7640, 7640], [7645, 7645], [7649, 7649], [7651, 7651], [7657, 7657], [7663, 7663], [7669, 7669], [7673, 7673], [7675, 7675], [7679, 7679], [7826, 7826], [7831, 7831], [7835, 7835], [7837, 7837], [7839, 7840], [7843, 7843], [7846, 7846], [7849, 7849], [7865, 7865], [7868, 7868], [7876, 7876], [7879, 7879], [7883, 7883], [7885, 7885], [7891, 7891], [7895, 7895], [7900, 7900], [7904, 7904], [7906, 7906], [7912, 7912], [7916, 7916], [7918, 7918], [7946, 7946], [7982, 7982], [7985, 7985], [7987, 7987], [7990, 7990], [8066, 8066], [8090, 8090], [8095, 8095], [8107, 8107], [8111, 8111], [8129, 8129], [8133, 8133], [8143, 8143], [8194, 8194], [8261, 8261], [8264, 8264], [8271, 8271], [8305, 8305], [8307, 8308], [8327, 8327], [8330, 8330], [8343, 8343], [8348, 8348], [8363, 8363], [8366, 8366], [8371, 8371], [8379, 8379], [8393, 8393], [8416, 8416], [8419, 8419], [8719, 8719], [8725, 8725], [8729, 8729], [8731, 8731], [8858, 8858], [8861, 8861], [8878, 8878], [9059, 9059], [9088, 9088], [9090, 9090], [9109, 9109], [9199, 9199], [9209, 9209], [9217, 9217], [9572, 9572], [9574, 9574], [9578, 9578], [9800, 9800], [9802, 9802], [9805, 9805], [9808, 9808], [9811, 9811], [9813, 9814], [9817, 9817], [9823, 9823], [9829, 9829], [9835, 9835], [9995, 9995], [10037, 10037], [10040, 10040], [10048, 10048], [10051, 10051], [10058, 10058], [10060, 10060], [10067, 10067], [10135, 10135], [10261, 10261], [11053, 11053], [11055, 11056], [11059, 11059], [11062, 11062], [11065, 11065], [11071, 11071], [11075, 11075], [11077, 11077], [11081, 11081], [11083, 11083], [11398, 11398], [11401, 11401], [11407, 11407], [11411, 11411], [11413, 11413], [11419, 11419], [11423, 11423], [11702, 11702], [11705, 11705], [11707, 11707], [11709, 11709], [11711, 11711], [11971, 11971], [11977, 11977], [11981, 11981], [11983, 11983], [11987, 11987], [11989, 11989], [11993, 11993], [11995, 11995], [12137, 12137], [12139, 12139], [12145, 12145], [12148, 12148], [12150, 12150], [12158, 12158], [12160, 12160], [12164, 12164], [12166, 12167], [12169, 12169], [12178, 12178], [12181, 12181], [12184, 12184], [12188, 12188], [12190, 12190], [12260, 12260], [12280, 12280], [12293, 12293], [12296, 12296], [12298, 12298], [12302, 12302], [12304, 12304], [12308, 12308], [12310, 12310], [12314, 12314], [12316, 12316], [12322, 12322], [12326, 12326], [12328, 12328], [12332, 12332], [12334, 12334], [12388, 12388], [12390, 12391], [12397, 12397], [12401, 12401], [12403, 12403], [12409, 12409], [12415, 12415], [12421, 12421], [12425, 12425], [12427, 12427], [12454, 12454], [12457, 12457], [12467, 12467], [12475, 12475], [12532, 12532], [12625, 12625], [12627, 12627], [12792, 12792], [12794, 12794], [12796, 12796], [12802, 12802], [12808, 12808], [12814, 12814]] | mean |delta| 0.232893
+   pair 730 (FFmpeg frame 730): Mirage 100.000000 FFmpeg 70.957797 delta 29.042203
+   pair 726 (FFmpeg frame 726): Mirage 100.000000 FFmpeg 71.664418 delta 28.335582
+   pair 722 (FFmpeg frame 722): Mirage 100.000000 FFmpeg 72.718729 delta 27.281271
+   pairs both / only Mirage / only FFmpeg / at other times: 14960 / 592 / 592 / 0 | FFmpeg: reference frames in more than one pair 326 , pairs made by a reference frame after the distorted input ended 0 , pairs beyond the tolerance 592 | Mirage: reference frames off the grid 0 , failed 0
+   only Mirage: pair 596 reference 596 distorted 596
+   only Mirage: pair 12815 reference 12815 distorted 12815
+   only FFmpeg: frame 596 reference 595 distorted 596 by a reference frame: False
+   only FFmpeg: frame 12815 reference 12814 distorted 12815 by a reference frame: False
+
+# 5b. The pair of Elephants Dream, whose two sides pair other frames: how each side pairs the distorted frames (with the reference frame of the same position, or the one before), how the two inputs' timestamps differ on Mirage's pairs, the distorted frames FFmpeg pairs with the reference frame before and how far that frame is from them, both sides' scores on those distorted frames, and the pairs both scored: those equal at FFmpeg's 6 decimals, those over 0.01 and whether they are next to such a frame, the pairs that are not next to one, FFmpeg's frames whose integer_motion2 is 0, the pair with the largest |delta| with FFmpeg's pairs around it, and both sides' pooled mean and minimum.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+d = sys.argv[1]
+rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+theirs, why = vd.ffmpeg_pairing(err, len(f))
+st = vd.input_starts(err)
+mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+c = vd.compare_pairings(mine, theirs)
+both = c["matched"]
+fp = {p["dis"]: p for p in theirs["pairs"]}
+mp = {p["dis"]: p for p in mine["pairs"]}
+print("pairs: Mirage", len(m), "FFmpeg", len(f), "both", len(both), "only Mirage", len(c["only_mirage"]), "only FFmpeg", len(c["only_ffmpeg"]))
+print("Mirage: pairs whose reference and distorted frames have the same position:", sum(p["ref"] == p["dis"] for p in mine["pairs"]), "of", len(mine["pairs"]))
+print("FFmpeg: pairs whose reference and distorted frames have the same position:", sum(p["ref"] == p["dis"] for p in theirs["pairs"]), "| whose reference frame is the one before:", sum(p["ref"] == p["dis"] - 1 for p in theirs["pairs"]), "| other:", sum(p["ref"] not in (p["dis"], p["dis"] - 1) for p in theirs["pairs"]))
+late = [float(mp[i]["ref_time"] - mp[i]["dis_time"]) for i in mp]
+print("reference frame later than the distorted frame of its position, in Mirage pairs: on", sum(x > 0 for x in late), "pairs, by at most", format(max(late), ".6f"), "s | earlier on", sum(x < 0 for x in late), "by at most", format(-min(late), ".6f"), "s | the same time on", sum(x == 0 for x in late))
+off = sorted(p["dis"] for p in theirs["pairs"] if p["ref"] == p["dis"] - 1)
+print("FFmpeg pairs with the reference frame before: distorted frames", off[0], "to", off[-1], "| of them with the reference frame later than the distorted frame in the Mirage pair:", sum(mp[i]["ref_time"] > mp[i]["dis_time"] for i in off), "of", len(off))
+print("  their lateness: least", format(min(float(mp[i]["ref_time"] - mp[i]["dis_time"]) for i in off), ".6f"), "s, most", format(max(float(mp[i]["ref_time"] - mp[i]["dis_time"]) for i in off), ".6f"), "s | distance to the reference frame FFmpeg takes: least", format(min(float(fp[i]["dis_time"] - fp[i]["ref_time"]) for i in off), ".6f"), "s, most", format(max(float(fp[i]["dis_time"] - fp[i]["ref_time"]) for i in off), ".6f"), "s")
+mi = {p["dis"]: m[k] for k, p in enumerate(mine["pairs"])}
+fi = {p["dis"]: f[p["frame"]] for p in theirs["pairs"]}
+dd = [mi[i] - fi[i] for i in off]
+print("on those distorted frames, Mirage score minus FFmpeg score: higher on", sum(x > 0 for x in dd), "lower on", sum(x < 0 for x in dd), "| mean", format(sum(dd) / len(dd), ".6f"), "| largest", format(max(dd), ".6f"), "| smallest", format(min(dd), ".6f"), "| FFmpeg scores of 0 among them:", sum(fi[i] == 0 for i in off))
+offset = set(off)
+size = {mine["pairs"][i]["dis"]: abs(m[i] - f[k]) for i, k in both}
+over = sorted(i for i, v in size.items() if v > 0.01)
+near = [i for i in over if (i - 1) in offset or (i + 1) in offset]
+print("pairs both scored:", len(both), "| equal at 6 decimals:", sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in both), "| over 0.01:", len(over), "of which next to a distorted frame FFmpeg pairs with the reference frame before:", len(near), "| largest |delta|", format(max(size.values()), ".6f"), "at distorted frame", max(size, key=size.get))
+far = [i for i in size if not ((i - 1) in offset or (i + 1) in offset)]
+print("pairs both scored that are not next to such a frame:", len(far), "| equal at 6 decimals:", sum(format(mi[i], ".6f") == format(fi[i], ".6f") for i in far), "| largest |delta|", format(max(size[i] for i in far), ".6f"))
+fr = {x["frameNum"]: x["metrics"] for x in log["frames"]}
+zero = [p["dis"] for p in theirs["pairs"] if fr[p["frame"]].get("integer_motion2") == 0]
+print("FFmpeg frames with integer_motion2 0:", len(zero), "| of them at or next to a distorted frame paired with the reference frame before:", sum(1 for i in zero if i in offset or (i - 1) in offset or (i + 1) in offset), "| Mirage has no per-feature values in its report")
+w = max(size, key=size.get)
+k = fp[w]["frame"]
+print("the pair with the largest |delta|: distorted frame", w, "| Mirage", format(mi[w], ".6f"), "FFmpeg", format(fi[w], ".6f"), "| FFmpeg motion2 there", fr[k].get("integer_motion2"), "| FFmpeg pairs of the distorted frames around it:", [(i, fp[i]["ref"]) for i in range(w - 2, w + 3) if i in fp])
+print("pooled mean: Mirage", format(rep["pooled"]["mean"], ".6f"), "FFmpeg", format(log["pooled_metrics"]["vmaf"]["mean"], ".6f"), "| min: Mirage", format(rep["pooled"]["min"], ".6f"), "FFmpeg", format(log["pooled_metrics"]["vmaf"]["min"], ".6f"))
+print("the first 600 distorted frames: FFmpeg pairs with the reference frame before:", sum(i < 600 for i in off), "| first such frame", off[0])' eval/consistency/breadth-full-a5fd920/elephants-dream-ts/b1427000_vs_b2962000
+pairs: Mirage 15552 FFmpeg 15552 both 14960 only Mirage 592 only FFmpeg 592
+Mirage: pairs whose reference and distorted frames have the same position: 15552 of 15552
+FFmpeg: pairs whose reference and distorted frames have the same position: 14960 | whose reference frame is the one before: 592 | other: 0
+reference frame later than the distorted frame of its position, in Mirage pairs: on 592 pairs, by at most 0.000667 s | earlier on 563 by at most 0.000667 s | the same time on 14397
+FFmpeg pairs with the reference frame before: distorted frames 596 to 12815 | of them with the reference frame later than the distorted frame in the Mirage pair: 592 of 592
+  their lateness: least 0.000333 s, most 0.000667 s | distance to the reference frame FFmpeg takes: least 0.040333 s, most 0.042333 s
+on those distorted frames, Mirage score minus FFmpeg score: higher on 592 lower on 0 | mean 66.557226 | largest 100.000000 | smallest 7.950102 | FFmpeg scores of 0 among them: 94
+pairs both scored: 14960 | equal at 6 decimals: 14503 | over 0.01: 456 of which next to a distorted frame FFmpeg pairs with the reference frame before: 456 | largest |delta| 29.042203 at distorted frame 730
+pairs both scored that are not next to such a frame: 14336 | equal at 6 decimals: 14336 | largest |delta| 0.000000
+FFmpeg frames with integer_motion2 0: 848 | of them at or next to a distorted frame paired with the reference frame before: 652 | Mirage has no per-feature values in its report
+the pair with the largest |delta|: distorted frame 730 | Mirage 100.000000 FFmpeg 70.957797 | FFmpeg motion2 there 0.0 | FFmpeg pairs of the distorted frames around it: [(728, 728), (729, 729), (730, 730), (731, 730), (732, 731)]
+pooled mean: Mirage 87.091129 FFmpeg 84.349783 | min: Mirage 32.079727 FFmpeg 0.000000
+the first 600 distorted frames: FFmpeg pairs with the reference frame before: 3 | first such frame 596
+
+# 5c. The timestamps behind check 5b, from mirage_vmaf's report alone: both inputs' time base, the intervals between neighbouring frames of each input, the difference between the two PTS of each pair, and where the pairs are whose two PTS differ.
+
+$ python3 -I -c 'import collections, json, lzma, os, sys
+p = sys.argv[1] + "/mirage.json"
+r = json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+fr = r["frames"]
+t = [round(f["ref_pts"] * 90000) for f in fr]
+u = [round(f["dis_pts"] * 90000) for f in fr]
+print("time base, reference / distorted:", r["ref"]["time_base"], "/", r["dis"]["time_base"], "| reference frame rate", r["alignment"]["reference"]["frame_rate"], "| tolerance", r["alignment"]["tolerance"], "s | pairs", len(fr))
+print("intervals between neighbouring frames, in ticks of 1/90000 s, with their counts: reference", sorted(collections.Counter(b - a for a, b in zip(t, t[1:])).items()))
+print("the same for the distorted input:", sorted(collections.Counter(b - a for a, b in zip(u, u[1:])).items()))
+print("reference PTS minus distorted PTS of each pair, in ticks, with their counts:", sorted(collections.Counter(a - b for a, b in zip(t, u)).items()))
+differ = [i for i in range(len(fr)) if t[i] != u[i]]
+print("pairs whose two PTS differ:", len(differ), "| the first", differ[0], "| the last", differ[-1], "| among pairs 0 to 299:", sum(i < 300 for i in differ))' eval/consistency/breadth-full-a5fd920/elephants-dream-ts/b1427000_vs_b2962000
+time base, reference / distorted: 1/90000 / 1/90000 | reference frame rate 24/1 | tolerance 0.020833333333333332 s | pairs 15552
+intervals between neighbouring frames, in ticks of 1/90000 s, with their counts: reference [(3630, 73), (3660, 438), (3690, 2003), (3720, 5083), (3750, 694), (3780, 4262), (3810, 2561), (3840, 437)]
+the same for the distorted input: [(3630, 65), (3660, 322), (3690, 2054), (3720, 5214), (3750, 593), (3780, 4381), (3810, 2599), (3840, 323)]
+reference PTS minus distorted PTS of each pair, in ticks, with their counts: [(-60, 214), (-30, 349), (0, 14397), (30, 407), (60, 185)]
+pairs whose two PTS differ: 1155 | the first 595 | the last 12815 | among pairs 0 to 299: 0
+
+# 6. Against the 300-frame runs of the same pairs (breadth-300-a5fd920), over frames 0 to 298: mirage_vmaf's frames that have the same index, positions in the inputs, PTS and score at full precision, and the frames of FFmpeg's libvmaf log that have every metric the same. Frame 299 is the last of those runs and not of these, and libvmaf's motion2 for a frame also uses the next frame, so it is left out.
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+new, old, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for line in open(new + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label = line.split()[0]
+    a, b = load(new + "/" + label, "mirage.json")["frames"], load(old + "/" + label, "mirage.json")["frames"]
+    c, d = load(new + "/" + label, "ffmpeg.json")["frames"], load(old + "/" + label, "ffmpeg.json")["frames"]
+    n_m = min(n, len(a), len(b)) if n else min(len(a), len(b))
+    n_f = min(n, len(c), len(d)) if n else min(len(c), len(d))
+    print(label, "| Mirage frames", len(a), "/", len(b), "compared", n_m, "| the same score at full precision:", sum(a[i]["vmaf"] == b[i]["vmaf"] for i in range(n_m)), "| the same PTS of both frames:", sum((a[i]["ref_pts"], a[i]["dis_pts"]) == (b[i].get("ref_pts"), b[i].get("dis_pts")) for i in range(n_m)), "| the whole entry the same (index, positions in the inputs, PTS, score):", sum(a[i] == b[i] for i in range(n_m)), "| FFmpeg frames", len(c), "/", len(d), "compared", n_f, "with every metric the same:", sum(c[i] == d[i] for i in range(n_f)))' eval/consistency/breadth-full-a5fd920/elephants-dream-ts eval/consistency/breadth-300-a5fd920/elephants-dream-ts 299
+b1427000_vs_b2962000 | Mirage frames 15552 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 15552 / 300 compared 299 with every metric the same: 299
+
+# 7. Lines of failed or retried network reads in the run's stderr logs, both sides', and the frames FFmpeg's log says it decoded of each input.
+
+$ python3 -I -c 'import glob, lzma, re, sys
+pat = re.compile(r"Failed to (open|resolve)|timed out|failed too many times|Connection .* failed|Error (reading|in the pull)|I/O error|Input/output error|keepalive request failed", re.I)
+logs = sorted(p for d in sys.argv[1:] for p in glob.glob(d + "/**/*.stderr.log.xz", recursive=True))
+hits = 0
+for p in logs:
+    lines = [l for l in lzma.open(p).read().decode("utf-8", "replace").splitlines() if pat.search(l)]
+    skipped = sum("failed too many times" in l for l in lines)
+    if lines:
+        hits += 1
+        print(p, "|", len(lines), "lines | segments the demuxer went on without:", skipped)
+        for l in lines:
+            print("   ", re.sub(r" @ 0x[0-9a-f]+\]", "]", l)[:230])
+print(len(logs), "stderr logs read |", hits, "with a line of a failed or retried read")' eval/consistency/breadth-full-a5fd920/elephants-dream-ts
+2 stderr logs read | 0 with a line of a failed or retried read
+
+$ xz -dc eval/consistency/breadth-full-a5fd920/elephants-dream-ts/b1427000_vs_b2962000/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:1 (video): 15552 packets read (115169140 bytes); 15552 frames decoded; 0 decode errors; 
+[in#1/hls]   Input stream #1:1 (video): 15552 packets read (239430698 bytes); 15552 frames decoded; 0 decode errors; 
+
+# 8. The run's checksums.
+
+$ (cd eval/consistency/breadth-full-a5fd920/elephants-dream-ts && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+16 OK
+

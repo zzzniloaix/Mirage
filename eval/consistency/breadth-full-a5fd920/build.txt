@@ -1,0 +1,34 @@
+# The mirage_vmaf of the run in this directory (breadth-full-a5fd920): built once on 2026-12-23 from
+# a5fd92079ce24d879656d8a3cf041ce53a33a48c with the macos-headless preset (docs/BUILD.md, step 3), in the worktree
+# the runs were made from (docs/DECISIONS.md P-108): each command, then its output or exit status. <deps> is a
+# directory with the sources of the three FetchContent dependencies of the headless configuration (Catch2, whose
+# header says 3.7.1; miniaudio, 0.11.25; pugixml, 1.14), as fetched earlier on this machine and not compared
+# with the pinned commits; the configure was given them so that it fetched nothing. mirage_vmaf links none of
+# them: FFmpeg's libraries and libvmaf alone (CMakeLists.txt, target_link_libraries(mirage_vmaf ...)).
+
+$ git rev-parse HEAD
+a5fd92079ce24d879656d8a3cf041ce53a33a48c
+
+$ git status --porcelain
+(no output)
+
+$ cmake --preset macos-headless -DFETCHCONTENT_SOURCE_DIR_CATCH2=<deps>/catch2-src -DFETCHCONTENT_SOURCE_DIR_MINIAUDIO=<deps>/miniaudio-src -DFETCHCONTENT_SOURCE_DIR_PUGIXML=<deps>/pugixml-src
+exit status 0; its line on libvmaf: -- libvmaf package version: 3.1.0
+
+$ cmake --build --preset macos-headless -j 6
+exit status 0; 317 steps, the last: [317/317] Linking CXX executable mirage_tests
+
+$ cmake --build --preset macos-headless
+ninja: no work to do.
+exit status 0
+
+$ shasum -a 256 build/macos-headless/mirage_vmaf
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+# The unit tests of this build, run once: 780 of 781 test cases passed and 1 was skipped, the optional vectors
+# case, with 695904 assertions (eval/test_runs/macos-2026-12-23-a5fd920.txt).
+
+# The runs were started from the worktree at a582b9a00ac564138d6c7c8b97cc4db15e70b672, clean at their start and at their end (each run's
+# environment.txt, which has the same SHA-256 for the program). Between the two commits nothing the program is
+# built from differs: the command below prints nothing.
+#   git diff a5fd92079ce24d879656d8a3cf041ce53a33a48c a582b9a00ac564138d6c7c8b97cc4db15e70b672 -- src tools tests third_party CMakeLists.txt CMakePresets.json
