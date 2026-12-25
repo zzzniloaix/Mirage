@@ -99,6 +99,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             self.close_connection = True       # the reader closed first: its choice
 
+    def handle(self):
+        try:
+            super().handle()
+        except (BrokenPipeError, ConnectionResetError):
+            pass                               # a reader that drops a kept-alive connection
+
     def do_GET(self):
         self.answer(True)
 

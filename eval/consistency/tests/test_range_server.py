@@ -89,6 +89,22 @@ class Served(unittest.TestCase):
         r, _ = self.get("/../main.mp4")
         self.assertEqual(r.status, 404)
 
+    def test_a_reader_that_resets_its_connection_leaves_no_traceback(self):
+        import contextlib
+        import io
+        import socket
+        import struct
+        import time
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            s = socket.create_connection(("127.0.0.1", self.server.server_address[1]))
+            s.sendall(b"GET /main.mp4 HTTP/1.1\r\nHost: x\r\nRange: bytes=0-9\r\n\r\n")
+            s.recv(4096)
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+            s.close()                              # a reset, with the connection kept alive
+            time.sleep(0.3)
+        self.assertNotIn("Traceback", err.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()
