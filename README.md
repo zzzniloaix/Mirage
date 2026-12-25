@@ -227,7 +227,7 @@ Mirage/
 ├── docs/                  — the build, the decision log, the Phase 1 status; the timeline
 │                            document's layout (TIMELINE_FORMAT.md) and JSON Schema (schema/)
 ├── eval/                  — the evaluation's scripts and committed measurements
-├── docker/                — a Linux image for eval/run_all.sh (not built yet)
+├── docker/                — a Linux image for eval/run_all.sh (built on GitHub's runners only)
 ├── plan/                  — original implementation plan (reference only)
 ├── CMakeLists.txt
 ├── CMakePresets.json      — macos-debug / macos-release / macos-headless / linux-release
