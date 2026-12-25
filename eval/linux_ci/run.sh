@@ -21,7 +21,10 @@
 #   rerun        eval/run_all.sh in the image, into <dir>/rerun/, its console
 #                output in <dir>/rerun.log. Without options: the three
 #                300-frame steps that read Apple's CDN, the command of
-#                eval/run_all/2026-10-29-d055/.
+#                eval/run_all/2026-10-29-d055/. For that default rerun the
+#                phase's exit status is eval/linux_ci/rerun_verdict.py's
+#                (<dir>/rerun_verdict.txt; D-145), and run.txt keeps
+#                eval/run_all.sh's own as rerun_exit.
 #   environment  <dir>/environment.txt: the host, then the image's system,
 #                compilers, FFmpeg, libvmaf, x264 and the built programs;
 #                <dir>/packages.txt: the image's Debian packages
@@ -187,6 +190,25 @@ rerun)
     tail -n 30 "$dir/rerun.log"
     [ ! -f "$out/rerun_check.md" ] || sed -n '1,40p' "$out/rerun_check.md"
     echo "eval/run_all.sh: exit status $status (0: everything compared is as committed; 1: a step failed or something differs)"
+    # The default rerun has a verdict of its own (D-145): the committed outputs
+    # are macOS's, so "something differs" is what another machine gives and is
+    # not by itself a failure. Other reruns keep eval/run_all.sh's status.
+    if [ "$*" = "$DEFAULT_RERUN" ] && [ "$status" -le 1 ]; then
+        docker run --rm -v "$out:/out:ro" --entrypoint python3 "$IMAGE" \
+            -I -B eval/linux_ci/rerun_verdict.py /out > "$dir/rerun_verdict.txt" 2>&1
+        verdict=$?
+        cat "$dir/rerun_verdict.txt"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            { echo '```'; cat "$dir/rerun_verdict.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        fi
+        case $verdict in
+            0) note rerun_verdict "PASS (eval/linux_ci/rerun_verdict.py; rerun_verdict.txt)" ;;
+            1) note rerun_verdict "FAIL (eval/linux_ci/rerun_verdict.py; rerun_verdict.txt)" ;;
+            *) note rerun_verdict "none: rerun_verdict.py exited $verdict (rerun_verdict.txt)" ;;
+        esac
+        echo "rerun: the phase's exit status is the verdict's, $verdict"
+        exit "$verdict"
+    fi
     exit "$status"
     ;;
 environment)

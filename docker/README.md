@@ -2,7 +2,7 @@
 
 A Docker image that reruns the committed measurements on Linux with `eval/run_all.sh`, with FFmpeg and libvmaf at the versions the measurements were made with (`docs/DECISIONS.md` D-031).
 
-**Built once, on GitHub's hosted runners.** The machine the image was written on, the machine of every committed measurement, has no container runtime (D-031's known limit), so the image is built by the workflow of `eval/linux_ci/` (D-143). Its one run, of 2026-12-25 at `ac7876f`, built the image on x86-64 and on arm64 and ran the three 300-frame steps of `eval/run_all.sh` in it: Mirage's scores equalled FFmpeg's on each runner and did not reproduce the scores committed from macOS, by at most 0.000006 on arm64 and 0.336439 on x86-64 (`eval/linux_ci/README.md`, "The run of 2026-12-25"). Apart from that run this file says what the Dockerfile asks for, not what a build or a run did; a run of every step of `eval/run_all.sh` in the image is MEASUREMENT PENDING.
+**Built on GitHub's hosted runners only.** The machine the image was written on, the machine of every committed measurement, has no container runtime (D-031's known limit), so the image is built by the workflow of `eval/linux_ci/` (D-143). Its two runs, of 2026-12-25 at `ac7876f` and `a224d06`, each built the image on x86-64 and on arm64 and ran the three 300-frame steps of `eval/run_all.sh` in it: Mirage's scores equalled FFmpeg's on each runner and did not reproduce the scores committed from macOS, by at most 0.000006 on arm64 and 0.336439 on x86-64 (`eval/linux_ci/README.md`). Apart from those runs this file says what the Dockerfile asks for, not what a build or a run did; a run of every step of `eval/run_all.sh` in the image is MEASUREMENT PENDING.
 
 | File | What it is |
 |---|---|

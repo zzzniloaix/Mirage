@@ -1415,6 +1415,22 @@ D-141 and D-142 are on branches not yet merged; whoever merges later puts the en
 - **Known limits**: not run on Linux: whether the two cases pass there is MEASUREMENT PENDING until a run after this commit is recorded in `eval/linux_ci/`. Why the kernel's two figures differed is not examined, nor why libswscale's threads matter on arm64 and not on x86-64; "arm64" in (b) is the two machines it was seen on. With (a) the peak can exceed `ru_maxrss` by what the two figures differ.
 - **Who**: agent, under the owner's words of 2026-12-23 ("put your best effort on it and make decisions by yourself"); to be confirmed by the owner
 - **Date**: 2026-12-25
+- **Addition** (2026-12-25): the Known limits' "not run on Linux" no longer holds. The workflow's second run, 51781948250 at `a224d06`, is recorded in `eval/linux_ci/2026-12-25-ubuntu-24.04-a224d06/` and `eval/linux_ci/2026-12-25-ubuntu-24.04-arm-a224d06/`: 781 test cases on each runner, 774 passed, 7 skipped, none failed. On x86-64 the case of (b) printed its warning for NV12 and for NV21.
+
+### D-145 The hosted Linux build's default rerun passes or fails by a verdict of its own
+
+- **Decision**
+  - (a) For the default rerun of the hosted Linux build, the three 300-frame steps, the rerun phase's exit status is that of `eval/linux_ci/rerun_verdict.py`, not `eval/run_all.sh`'s. The verdict is PASS when every step ran, no command timed out or failed to start, and every comparison of Mirage with FFmpeg made in the rerun has the status PASS.
+  - (b) What is not as committed, the per-frame scores on Linux against those committed from macOS among it, is listed in the verdict and in `rerun_check.md` and does not make the job red. `ladder_check.py`'s own verdict is listed the same way.
+  - (c) `run.txt` keeps `eval/run_all.sh`'s status as `rerun_exit` and gets the verdict as `rerun_verdict`; `rerun_verdict.txt` has the reasons. `eval/run_all.sh` and `eval/run_all.py` are unchanged, and so is what a rerun on macOS compares.
+  - (d) A rerun with other options keeps `eval/run_all.sh`'s status.
+  - This replaces D-143's (c) for the default rerun, which had the job red whenever something differed.
+- **Owner's words**: on 2026-12-25 the agent proposed, in Chinese, that the rerun step should pass when every step ran and Mirage equals FFmpeg on the same machine, with the difference from macOS recorded and not counted as a failure, and said that this changes what the check means; the owner answered, in Chinese, to change it as proposed.
+- **Alternatives**: leave D-143's (c), with every run red while Linux's scores differ from macOS's; commit Linux's own outputs and compare a rerun with those, which needs a decision on which runner's scores are the reference and was not proposed; a tolerance on the difference from macOS, which needs a number that two runs do not give.
+- **Rationale**: the two recorded runs (`eval/linux_ci/README.md`). On both runners and in both runs Mirage's scores equalled FFmpeg's, which is what the consistency record claims, and differed from macOS's, by at most 0.000006 on arm64 and 0.336439 on x86-64, with FFmpeg's own metrics differing as well; a job that is red for that says nothing about whether the build or the rerun broke.
+- **Known limits**: (b) leaves `ladder_check.py`'s FAIL, on the key `alignment` alone with no frame differing, uncounted: what that check should ask is not decided here. The verdict's rule 2 holds for the default rerun's steps only. The verdict has been run on the four records' `rerun/` directories on the machine of the measurements, PASS for each, and by its own tests (`eval/linux_ci/tests/`); no run on a runner has used it (MEASUREMENT PENDING). Why x86-64's scores differ from arm64's by up to 0.336439 is not examined.
+- **Who**: owner, on the agent's proposal
+- **Date**: 2026-12-25
 
 ---
 

@@ -1,0 +1,15 @@
+# How eval/linux_ci/collect.sh made this record from the artifact of the run that run.txt
+# names. The other files are the artifact's, with the replacements below.
+
+Files of the artifact left out (not text, and not a compressed log):
+  none
+
+Files in which a local directory was replaced by <runner_temp>, <workspace>,
+<runner_home>, <artifact>, <repo> or <home>:
+  none
+
+Search for what is left of a home directory's path or an e-mail address: every text file;
+the compressed logs (*.xz): searched too.
+It listed these strings, which the person who ran it read and kept (--reviewed):
+  build.log:956:getty@tty1.service
+  tests.txt:1563:ffmpeg-devel@ffmpeg.org

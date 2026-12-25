@@ -3,7 +3,7 @@
 This is the build as it works today (D-031):
 
 - **macOS on Apple Silicon**: the player, `mirage_vmaf` and the unit tests, with the presets `macos-debug` and `macos-release`, and `mirage_vmaf` and the unit tests alone with `macos-headless` (steps 1 to 5).
-- **Linux**: `mirage_vmaf` and the unit tests, without the player, with the preset `linux-release`. Built on GitHub's hosted runners, x86-64 and arm64, in the Docker image of step 7; one unit test case failed on each (step 8).
+- **Linux**: `mirage_vmaf` and the unit tests, without the player, with the preset `linux-release`. Built on GitHub's hosted runners, x86-64 and arm64, in the Docker image of step 7; the unit tests pass there at `a224d06` (step 8).
 - **A Docker image** for rerunning the measurements on Linux: `docker/README.md`. Written, **not yet built** (step 7).
 - **GitHub's hosted runners**, where the Linux build, its unit tests and one rerun are to be made, since the machine of the records has no container runtime: `eval/linux_ci/README.md`. Written, **not yet run** (step 8).
 
@@ -110,7 +110,7 @@ perl -e 'alarm 900; exec @ARGV' build/linux-release/mirage_tests '~[audio]'
 
 ## 8. The hosted Linux build
 
-A workflow makes steps 6 and 7 on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64), since the machine of the records has no container runtime (D-143). **It has run once**, on 2026-12-25 at `ac7876f`; the records are `eval/linux_ci/2026-12-25-ubuntu-24.04/` and `eval/linux_ci/2026-12-25-ubuntu-24.04-arm/`, and `eval/linux_ci/README.md`, "The run of 2026-12-25", has what they show. In short: the image built on both runners; of 781 unit test cases 773 passed, 1 failed and 7 were skipped on each, the failed case a different one on each; in the rerun Mirage's scores equalled FFmpeg's on each runner (4 pairs, 300 frames, max |delta| 0.000000) and differed from the scores committed from macOS, by at most 0.000006 on arm64 and 0.336439 on x86-64.
+A workflow makes steps 6 and 7 on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64), since the machine of the records has no container runtime (D-143). **It has run twice**, on 2026-12-25, at `ac7876f` and at `a224d06`; the four records are in `eval/linux_ci/`, and `eval/linux_ci/README.md` has what each run shows. In short: the image built on both runners in both runs. Of 781 unit test cases, at `ac7876f` 773 passed, 1 failed and 7 were skipped on each runner, the failed case a different one on each; at `a224d06`, after D-144, 774 passed and 7 were skipped on each. In both runs' reruns Mirage's scores equalled FFmpeg's on each runner (4 pairs, 300 frames, max |delta| 0.000000) and differed from the scores committed from macOS, by at most 0.000006 on arm64 and 0.336439 on x86-64. Both runs are red on GitHub for that difference; since D-145 the default rerun's status is a verdict that does not count it, which no run has used yet.
 
 - **What it does.** `.github/workflows/linux-build.yml` builds the image of step 7 from the checked-out commit, which configures and builds `linux-release` in it; runs `mirage_tests '~[audio]'` in the image with the 900 s limit of step 4; reruns the three 300-frame steps of `eval/run_all.sh` that read Apple's CDN (`--only defaults-300,pooling-defaults-300,ladder-300 --jobs 4`, the command of `eval/run_all/2026-10-29-d055/`) and compares them with the committed outputs; writes the environment; and uploads all of it as one artifact per runner. `eval/linux_ci/run.sh` has the phases, and runs them by hand on a Linux machine with Docker as well.
 - **One build option for it.** On Linux `CMakeLists.txt` undefines the macro `unix` for `src/Scte35Events.cpp` and `src/PlaylistEvents.cpp`, which name a parameter and a variable `unix`: GCC and Clang predefine that macro there in the GNU dialects, so the two files would not compile. The option is not given on macOS.
@@ -159,5 +159,5 @@ The FetchContent dependencies: how `CMakeLists.txt` pins each one, and the commi
 ## Not covered yet
 
 - Linux outside the Docker image: the commands of step 6 on a Linux host are not run (MEASUREMENT PENDING).
-- The hosted Linux build has one run, with one failed unit test case on each runner and scores that differ from macOS's (step 8). No measurement over every frame is made on Linux (MEASUREMENT PENDING).
+- The hosted Linux build has two runs, with scores that differ from macOS's (step 8). No measurement over every frame is made on Linux, and no run has used D-145's verdict (MEASUREMENT PENDING).
 - Pinned versions of the Homebrew packages: Homebrew can't pin them (step 1). The Docker image pins FFmpeg, libvmaf and x264, not Debian's packages (`docker/README.md`).
