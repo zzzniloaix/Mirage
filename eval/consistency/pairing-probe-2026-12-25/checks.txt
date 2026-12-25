@@ -13,7 +13,7 @@ default sync: 1000 frames in FFmpeg's log; compared with Mirage's report by posi
   scores equal at FFmpeg's six decimals: 899 of 999; not equal: 100, of them over 0.01: 100
   largest |Mirage - FFmpeg|: 100.000000
   of the 62 positions whose reference PTS is later: equal 0
-  mean over those positions: Mirage 89.149492, FFmpeg 85.207731
+  mean over the 999 positions compared: Mirage 89.149492, FFmpeg 85.207731
   position 999, the last frame before the cut, left out above: Mirage 78.670732 (its report is of the whole stream), FFmpeg 78.860606
   the positions not equal: 595 to 814
 
@@ -22,7 +22,7 @@ nearest sync: 1000 frames in FFmpeg's log; compared with Mirage's report by posi
   scores equal at FFmpeg's six decimals: 999 of 999; not equal: 0, of them over 0.01: 0
   largest |Mirage - FFmpeg|: 0.000000
   of the 62 positions whose reference PTS is later: equal 62
-  mean over those positions: Mirage 89.149492, FFmpeg 89.149492
+  mean over the 999 positions compared: Mirage 89.149492, FFmpeg 89.149492
   position 999, the last frame before the cut, left out above: Mirage 78.670732 (its report is of the whole stream), FFmpeg 78.860606
 
 ## 4. FFmpeg, every frame, the same graph with ts_sync_mode=nearest (ed_full_nearest/)
@@ -30,7 +30,7 @@ nearest sync, every frame: 15552 frames in FFmpeg's log; compared with Mirage's 
   scores equal at FFmpeg's six decimals: 15552 of 15552; not equal: 0, of them over 0.01: 0
   largest |Mirage - FFmpeg|: 0.000000
   of the 592 positions whose reference PTS is later: equal 592
-  mean over those positions: Mirage 87.091129, FFmpeg 87.091129
+  mean over the 15552 positions compared: Mirage 87.091129, FFmpeg 87.091129
   FFmpeg's pooled vmaf: mean 87.091129, min 32.079727
 
 ## 5. The pictures: luma MSE of each distorted frame against three reference frames (ed_psnr/)
