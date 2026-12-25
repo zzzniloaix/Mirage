@@ -62,7 +62,7 @@ def against_mirage(name, frames, last_is_cut):
           f"{len(unequal)}, of them over 0.01: {len(over)}")
     print(f"  largest |Mirage - FFmpeg|: {largest:.6f}")
     print(f"  of the {len(lat)} positions whose reference PTS is later: equal {sum(1 for i in lat if i in eq)}")
-    print(f"  mean over those positions: Mirage {sum(mirage[i]['vmaf'] for i in range(upto)) / upto:.6f}, "
+    print(f"  mean over the {upto} positions compared: Mirage {sum(mirage[i]['vmaf'] for i in range(upto)) / upto:.6f}, "
           f"FFmpeg {sum(frames[i]['metrics']['vmaf'] for i in range(upto)) / upto:.6f}")
     if last_is_cut:
         i = n - 1
