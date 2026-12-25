@@ -1,0 +1,320 @@
+{
+  "report_version": 1,
+  "pair": "v6_vs_v9",
+  "reference": "http://127.0.0.1:8717/v9/prog_index.m3u8",
+  "distorted": "http://127.0.0.1:8717/v6/prog_index.m3u8",
+  "variant": "plain",
+  "status": "PASS",
+  "fail_reasons": [],
+  "warnings": [],
+  "threshold": 0.01,
+  "frame_limit": null,
+  "frames": {
+    "mirage": 36000,
+    "ffmpeg": 36000,
+    "compared": 36000,
+    "counts_match": true
+  },
+  "delta": {
+    "compared": 36000,
+    "max_abs": 4.999918132853054e-07,
+    "max_abs_index": 4731,
+    "mean_abs": 2.493569612960458e-07,
+    "mean_signed": 4.2868361028859506e-10,
+    "over_threshold": 0,
+    "over_threshold_ranges": [],
+    "worst": [
+      {
+        "index": 4731,
+        "ffmpeg_index": 4731,
+        "mirage": 91.12078150000819,
+        "ffmpeg": 91.120782,
+        "delta": -4.999918132853054e-07
+      },
+      {
+        "index": 25958,
+        "ffmpeg_index": 25958,
+        "mirage": 94.53885550000825,
+        "ffmpeg": 94.538856,
+        "delta": -4.999917422310318e-07
+      },
+      {
+        "index": 30511,
+        "ffmpeg_index": 30511,
+        "mirage": 94.9069635000129,
+        "ffmpeg": 94.906964,
+        "delta": -4.9998709528154e-07
+      },
+      {
+        "index": 19050,
+        "ffmpeg_index": 19050,
+        "mirage": 95.16742049998001,
+        "ffmpeg": 95.16742,
+        "delta": 4.999800040650371e-07
+      },
+      {
+        "index": 24460,
+        "ffmpeg_index": 24460,
+        "mirage": 92.1039055000452,
+        "ffmpeg": 92.103906,
+        "delta": -4.999547940087723e-07
+      }
+    ],
+    "mean_mirage": 92.67018842887313,
+    "mean_ffmpeg": 92.67018842844443
+  },
+  "alignment": {
+    "compared_by": "the same reference and distorted frames (their positions in the inputs), at the same timestamps (seconds from each input's start)",
+    "tolerance": 0.008333333333333333,
+    "tolerance_from": "the reference's frame rate in mirage_vmaf's alignment",
+    "mirage": {
+      "pairs": 36000,
+      "reference_in_several_pairs": 0,
+      "distorted_in_several_pairs": 0,
+      "pairs_beyond_tolerance": 0,
+      "rule": "reference-timeline",
+      "grid": "reference",
+      "failed": 0,
+      "failure_rate": 0,
+      "threshold": 0.01,
+      "exceeded": false,
+      "unmatched_reference": 0,
+      "extra_distorted": 0,
+      "duplicate_distorted": 0,
+      "no_timestamp": 0,
+      "after_discontinuity": 0,
+      "discontinuities": 0,
+      "off_grid_reference": 0,
+      "off_grid_distorted": 0,
+      "vmaf_contexts": 1,
+      "reference_in_no_pair": 0,
+      "distorted_in_no_pair": 0,
+      "start": {
+        "reference": 10.016666666666667,
+        "distorted": 10.016666666666667
+      },
+      "start_from": {
+        "reference": "the report's alignment, start_from container",
+        "distorted": "the report's alignment, start_from container"
+      }
+    },
+    "ffmpeg": {
+      "pairs": 36000,
+      "reference_in_several_pairs": 0,
+      "distorted_in_several_pairs": 0,
+      "pairs_beyond_tolerance": 0,
+      "reference_in_no_pair": 0,
+      "distorted_in_no_pair": 0,
+      "unscored": 0,
+      "by_reference": 0,
+      "rule": "framesync: each distorted frame with the reference frame at or before its time; the last frame of an input that has ended repeated",
+      "start": {
+        "reference": 10.016667,
+        "distorted": 10.016667
+      },
+      "time_base": {
+        "reference": "1/60000",
+        "distorted": "1/60000",
+        "framesync": "1/60000"
+      },
+      "frames": {
+        "reference": 36000,
+        "distorted": 36000
+      },
+      "corrections": 0
+    },
+    "pairs": {
+      "both": 36000,
+      "only_mirage": 0,
+      "only_ffmpeg": 0,
+      "other_times": 0
+    },
+    "only_mirage": [],
+    "only_ffmpeg": [],
+    "other_times": [],
+    "frames_treated_differently": 0,
+    "frames": []
+  },
+  "pooled": {
+    "mirage": {
+      "mean": 92.67018842887242,
+      "min": 86.41387415192862,
+      "harmonic_mean": 92.61684397766467
+    },
+    "ffmpeg": {
+      "mean": 92.670188,
+      "min": 86.413874,
+      "harmonic_mean": 92.616844
+    },
+    "difference": {
+      "mean": 4.288724255729903e-07,
+      "min": 1.5192861724244722e-07,
+      "harmonic_mean": -2.2335328253575426e-08
+    }
+  },
+  "relabel": null,
+  "ffmpeg_color": {
+    "graph_inputs": [
+      {
+        "input": 0,
+        "stream": 0,
+        "color_space": "unknown",
+        "color_range": "unknown"
+      },
+      {
+        "input": 1,
+        "stream": 0,
+        "color_space": "unknown",
+        "color_range": "unknown"
+      }
+    ],
+    "scale": [
+      {
+        "filter": "Parsed_scale_0",
+        "in": {
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "out": {
+          "width": 1920,
+          "height": 1080,
+          "pix_fmt": "yuv420p",
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "flags": "0x00000004"
+      }
+    ],
+    "conversions": []
+  },
+  "mirage_color": {
+    "dis_conversion": [
+      {
+        "from": {
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "to": {
+          "color_space": "unknown",
+          "color_range": "unknown"
+        },
+        "matrix_changed": false,
+        "range_changed": false,
+        "first_index": 0,
+        "pairs": 36000
+      }
+    ],
+    "ref_conversion": []
+  },
+  "inputs": {
+    "ref": {
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "time_base": "1/60000",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "start_time": "10.016667"
+      },
+      "mirage_vmaf": {
+        "url": "http://127.0.0.1:8717/v9/prog_index.m3u8",
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_space": "unknown",
+        "color_range": "unknown",
+        "color_primaries": "unknown",
+        "color_trc": "unknown",
+        "time_base": "1/60000",
+        "ended": true
+      }
+    },
+    "dis": {
+      "ffprobe": {
+        "codec_name": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "color_space": null,
+        "color_range": null,
+        "color_primaries": null,
+        "color_transfer": null,
+        "time_base": "1/60000",
+        "r_frame_rate": "60/1",
+        "avg_frame_rate": "60/1",
+        "start_time": "10.016667"
+      },
+      "mirage_vmaf": {
+        "url": "http://127.0.0.1:8717/v6/prog_index.m3u8",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuv420p",
+        "color_space": "unknown",
+        "color_range": "unknown",
+        "color_primaries": "unknown",
+        "color_trc": "unknown",
+        "time_base": "1/60000",
+        "ended": true
+      }
+    }
+  },
+  "mirage_vmaf": {
+    "exit_code": 0,
+    "elapsed_s": 472.612,
+    "tool": "mirage_vmaf",
+    "reference_mode": "explicit-pair",
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    },
+    "model": "vmaf_v0.6.1",
+    "model_source": "built-in",
+    "model_sha256": null,
+    "scaler": "bicubic",
+    "n_threads": 4,
+    "n_subsample": 1,
+    "scored_as": {
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuv420p",
+      "bit_depth": 8
+    },
+    "frame_limit": null,
+    "frames_scored": 36000,
+    "ref_ended": true,
+    "dis_ended": true,
+    "first_ref_pts": 10.016666666666667,
+    "last_ref_pts": 610.0,
+    "pairs_with_different_pts": 0,
+    "warnings": []
+  },
+  "ffmpeg": {
+    "exit_code": 0,
+    "elapsed_s": 470.644,
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    }
+  }
+}

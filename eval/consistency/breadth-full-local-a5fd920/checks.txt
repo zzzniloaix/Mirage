@@ -1,0 +1,240 @@
+# Checks on the run in this directory, made after it from <repo>: each command, then its output. apple-adv-fmp4-local/ is one run of eval/consistency/run_delta.sh over every frame on eval/consistency/pairs/apple_adv_fmp4_full_local.txt, made with the mirage_vmaf of eval/consistency/breadth-full-a5fd920/build.txt, built from a5fd920 (docs/DECISIONS.md P-110, P-108). The checks numbered as in eval/consistency/breadth-full-a5fd920/checks.txt are that record's commands with this run's directory; <copies> is the directory of the copies and <server log> the stderr of eval/consistency/range_server.py during the run, both outside the repository and not kept.
+
+# 1. The repository when these checks were made: HEAD and the working tree's state. The untracked entry is this record, which was not committed yet; nothing else differs from HEAD.
+
+$ git rev-parse HEAD && git status --porcelain && echo '(end of git status)'
+fb36cea0624baea447b1998cb3f66cf594a61c41
+?? eval/consistency/breadth-full-local-a5fd920/
+(end of git status)
+
+# 2. The program and the run's repository: the SHA-256 that the build's record has, the program's as it is now, and from the run's environment.txt the commit at its start and its end, the working tree's state then, and the program's SHA-256; then the run's command (run.cmd.txt); then that nothing the program is built from differs between a5fd920 and the run's commit (the command prints nothing).
+
+$ grep -h -E '^[0-9a-f]{64}  build/macos-headless/mirage_vmaf$' eval/consistency/breadth-full-a5fd920/build.txt && shasum -a 256 build/macos-headless/mirage_vmaf
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea  build/macos-headless/mirage_vmaf
+
+$ python3 -I -c 'import re, sys
+for path in sys.argv[1:]:
+    t = open(path).read()
+    heads = re.findall(r"rev-parse HEAD\n([0-9a-f]{40})", t)
+    states = re.findall(r"status --porcelain[^\n]*\((start|end) of the run\)\n([^\n]*)", t)
+    sha = re.search(r"^sha256: ([0-9a-f]{64})", t, re.M).group(1)
+    print(path, "| HEAD at the start and the end", heads, "|", "; ".join(w + ": " + s for w, s in states), "| mirage_vmaf sha256", sha)' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/environment.txt
+eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/environment.txt | HEAD at the start and the end ['fb36cea0624baea447b1998cb3f66cf594a61c41', 'fb36cea0624baea447b1998cb3f66cf594a61c41'] | start: (no output: the working tree is clean); end: (no output: the working tree is clean) | mirage_vmaf sha256 09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea
+
+$ tail -n 2 eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/run.cmd.txt
+# Given on the command line: --jobs --pairs
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4_full_local.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+$ git diff a5fd92079ce24d879656d8a3cf041ce53a33a48c fb36cea0624baea447b1998cb3f66cf594a61c41 -- src tools tests third_party CMakeLists.txt CMakePresets.json | wc -c
+       0
+
+# 3. The inputs of each pair as both programs read them, the conversions, the time origin and grid of mirage_vmaf's pairing, and every reason for which the delta tool fails the pair and every warning it gives.
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run)
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        r = json.load(open(d + "/delta.json"))
+        rep = load(d, "mirage.json")
+        for side in ("ref", "dis"):
+            p = json.load(open(d + "/ffprobe_" + side + ".json"))["streams"][0]
+            print(" ", s["pair"], side, "| ffprobe:", p.get("codec_name"), str(p.get("width")) + "x" + str(p.get("height")), p.get("pix_fmt"), "range", p.get("color_range"), "matrix", p.get("color_space"), "rate", p.get("r_frame_rate"), "time base", p.get("time_base"), "start", p.get("start_time"), "| alignment start", rep["alignment"]["reference" if side == "ref" else "distorted"]["start"], "from", rep["alignment"]["reference" if side == "ref" else "distorted"]["start_from"])
+        print(" ", s["pair"], "| scored as", rep["scored_as"], "| Mirage: distorted", s["mirage_distorted_csp"], "reference", s["mirage_reference_csp"], "| FFmpeg: distorted", s["ffmpeg_distorted_csp"], "reference", s["ffmpeg_reference_csp"], "| origin", rep["alignment"]["timestamp_origin"], "grid", rep["alignment"]["grid"], "| discontinuities", rep["alignment"]["discontinuities"])
+        for w in r["fail_reasons"]:
+            print("    fails:", w)
+        for w in r["warnings"]:
+            print("    warning:", w)' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local
+eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local
+  v6_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v6_vs_v9 dis | ffprobe: h264 1280x720 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v6_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid reference | discontinuities 0
+  v4_vs_v9 ref | ffprobe: h264 1920x1080 yuv420p range None matrix None rate 60/1 time base 1/60000 start 10.016667 | alignment start 10.016666666666667 from container
+  v4_vs_v9 dis | ffprobe: h264 768x432 yuv420p range None matrix None rate 30/1 time base 1/30000 start 10.033333 | alignment start 10.033333333333333 from container
+  v4_vs_v9 | scored as {'width': 1920, 'height': 1080, 'pix_fmt': 'yuv420p', 'bit_depth': 8} | Mirage: distorted unknown -> unknown reference - | FFmpeg: distorted unknown -> unknown reference - | origin input-start grid distorted | discontinuities 0
+    fails: FRAME COUNT MISMATCH: Mirage scored 18000 frame pairs, FFmpeg 18001; only the 18000 pairs both scored are compared
+    fails: PAIRING MISMATCH: 0 of Mirage's 18000 pairs are not among FFmpeg's, and 1 of FFmpeg's 18001 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared
+    fails: 1 of 18000 frames have |delta| > 0.01
+    warning: the two sides' pairing treats 2 frames differently, Mirage's failures included (the pair's delta.md, "Pairing by timestamp")
+
+# 4. Each pair: the delta tool's verdict; the frame pairs each side scored, those both scored, those only one side scored and those at other timestamps; the frames mirage_vmaf failed to pair; of the pairs both scored, those whose two scores are equal when Mirage's is written with the 6 decimals of FFmpeg's log; the largest |delta| and the pairs over D-019's 0.01.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+for run in sys.argv[1:]:
+    o = json.load(open(run + "/delta.json"))
+    print(run, "|", o["status"], "|", o["pairs_total"], "pairs,", o["pairs_failed"], "failed | frame limit", o["parameters"]["frames"], "| run warnings", o["warnings"])
+    for s in o["pairs"]:
+        d = run + "/" + s["pair"]
+        rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+        err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+        m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+        theirs, why = vd.ffmpeg_pairing(err, len(f))
+        st = vd.input_starts(err)
+        mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+        c = vd.compare_pairings(mine, theirs)
+        both = c["matched"]
+        size = [abs(m[i] - f[k]) for i, k in both]
+        same = sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in both)
+        a = rep["alignment"]
+        print(" ", s["pair"], s["status"], "| pairs: Mirage", len(m), "FFmpeg", len(f), "both", len(both), "only Mirage", len(c["only_mirage"]), "only FFmpeg", len(c["only_ffmpeg"]), "at other times", len(c["other_times"]), "| Mirage failed to pair", a["failed"], "| equal at 6 decimals", same, "of", len(both), "| max |delta|", format(max(size), ".6f") if size else "-", "| over 0.01:", sum(x > 0.01 for x in size))' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local
+eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local | FAIL | 2 pairs, ['v4_vs_v9'] failed | frame limit None | run warnings []
+  v6_vs_v9 PASS | pairs: Mirage 36000 FFmpeg 36000 both 36000 only Mirage 0 only FFmpeg 0 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 36000 of 36000 | max |delta| 0.000000 | over 0.01: 0
+  v4_vs_v9 FAIL | pairs: Mirage 18000 FFmpeg 18001 both 18000 only Mirage 0 only FFmpeg 1 at other times 0 | Mirage failed to pair 0 | equal at 6 decimals 17999 of 18000 | max |delta| 5.750931 | over 0.01: 1
+
+# 5. The pair that fails, from its delta.json: the pairs both scored that are over the threshold, the three with the largest |delta|, the counts of the two sides' pairing, and the first and the last of the pairs only one side scored.
+
+$ python3 -I -c 'import json, sys
+run = sys.argv[1]
+failed = json.load(open(run + "/delta.json"))["pairs_failed"]
+print(run, "| pairs that fail:", failed)
+for label in failed:
+    r = json.load(open(run + "/" + label + "/delta.json"))
+    d, a = r["delta"], r["alignment"]
+    print(label, r["status"], "| compared", d["compared"], "| over the threshold", d["over_threshold"], "at Mirage pair indices", d["over_threshold_ranges"], "| mean |delta|", format(d["mean_abs"], ".6f"))
+    for w in d["worst"][:3]:
+        print("   pair", w["index"], "(FFmpeg frame", str(w["ffmpeg_index"]) + "): Mirage", format(w["mirage"], ".6f"), "FFmpeg", format(w["ffmpeg"], ".6f"), "delta", format(w["delta"], ".6f"))
+    print("   pairs both / only Mirage / only FFmpeg / at other times:", a["pairs"]["both"], "/", a["pairs"]["only_mirage"], "/", a["pairs"]["only_ffmpeg"], "/", a["pairs"]["other_times"], "| FFmpeg: reference frames in more than one pair", a["ffmpeg"]["reference_in_several_pairs"], ", pairs made by a reference frame after the distorted input ended", a["ffmpeg"]["by_reference"], ", pairs beyond the tolerance", a["ffmpeg"]["pairs_beyond_tolerance"], "| Mirage: reference frames off the grid", a["mirage"].get("off_grid_reference"), ", failed", a["mirage"].get("failed"))
+    for x in (a["only_mirage"][:1] + a["only_mirage"][-1:]):
+        print("   only Mirage: pair", x["index"], "reference", x["ref"], "distorted", x["dis"])
+    for x in (a["only_ffmpeg"][:1] + a["only_ffmpeg"][-1:]):
+        print("   only FFmpeg: frame", x["frame"], "reference", x["ref"], "distorted", x["dis"], "by a reference frame:", x["by_reference"])' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local
+eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local | pairs that fail: ['v4_vs_v9']
+v4_vs_v9 FAIL | compared 18000 | over the threshold 1 at Mirage pair indices [[17999, 17999]] | mean |delta| 0.000320
+   pair 17999 (FFmpeg frame 17999): Mirage 78.735483 FFmpeg 72.984552 delta 5.750931
+   pair 3480 (FFmpeg frame 3480): Mirage 75.279732 FFmpeg 75.279732 delta 0.000000
+   pair 7916 (FFmpeg frame 7916): Mirage 79.210744 FFmpeg 79.210744 delta 0.000000
+   pairs both / only Mirage / only FFmpeg / at other times: 18000 / 0 / 1 / 0 | FFmpeg: reference frames in more than one pair 0 , pairs made by a reference frame after the distorted input ended 1 , pairs beyond the tolerance 1 | Mirage: reference frames off the grid 18000 , failed 0
+   only FFmpeg: frame 18000 reference 35999 distorted 17999 by a reference frame: True
+   only FFmpeg: frame 18000 reference 35999 distorted 17999 by a reference frame: True
+
+# 5b. The end of v4_vs_v9, where the two sides differ: the last three frames of FFmpeg's libvmaf log with their motion features, the last two pairs of mirage_vmaf's report, how each side pairs the rung's frames with the reference's over the whole pair, the pairs both scored without the last one, and both sides' pooled mean and minimum. libvmaf's motion2 of a frame is the lower of its own motion and the next frame's; FFmpeg's log has one frame after pair 17999 and Mirage's report has none.
+
+$ python3 -I -c 'import json, lzma, os, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, "eval/consistency")
+import vmafdelta as vd
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+d = sys.argv[1]
+rep, log = load(d, "mirage.json"), load(d, "ffmpeg.json")
+err = lzma.open(d + "/ffmpeg.stderr.log.xz").read().decode("utf-8", "replace")
+m, f = vd.mirage_scores(rep), vd.ffmpeg_scores(log)
+theirs, why = vd.ffmpeg_pairing(err, len(f))
+st = vd.input_starts(err)
+mine = vd.mirage_pairing(rep, {"reference": st.get(1), "distorted": st.get(0)})
+for x in log["frames"][-3:]:
+    print("FFmpeg frame", x["frameNum"], "| vmaf", format(x["metrics"]["vmaf"], ".6f"), "| integer_motion", x["metrics"].get("integer_motion"), "| integer_motion2", x["metrics"].get("integer_motion2"))
+for p in theirs["pairs"][-3:]:
+    print("FFmpeg pair of frame", p["frame"], ": reference", p["ref"], "distorted", p["dis"])
+for x in rep["frames"][-2:]:
+    print("Mirage pair", x["index"], ": reference", x["ref_index"], "distorted", x["dis_index"], "| vmaf", format(x["vmaf"], ".6f"))
+print("Mirage: pairs whose reference frame is twice the distorted frame's position:", sum(p["ref"] == 2 * p["dis"] for p in mine["pairs"]), "of", len(mine["pairs"]))
+print("FFmpeg: pairs whose reference frame is twice the distorted frame's position:", sum(p["ref"] == 2 * p["dis"] for p in theirs["pairs"]), "of", len(theirs["pairs"]), "| other:", [(p["frame"], p["ref"], p["dis"]) for p in theirs["pairs"] if p["ref"] != 2 * p["dis"]])
+c = vd.compare_pairings(mine, theirs)
+rest = [(i, k) for i, k in c["matched"] if i != len(m) - 1]
+size = [abs(m[i] - f[k]) for i, k in rest]
+print("pairs both scored without Mirage's last:", len(rest), "| equal at 6 decimals:", sum(format(m[i], ".6f") == format(f[k], ".6f") for i, k in rest), "| largest |delta|", format(max(size), ".6f"))
+print("pooled mean: Mirage", format(rep["pooled"]["mean"], ".6f"), "FFmpeg", format(log["pooled_metrics"]["vmaf"]["mean"], ".6f"), "| min: Mirage", format(rep["pooled"]["min"], ".6f"), "FFmpeg", format(log["pooled_metrics"]["vmaf"]["min"], ".6f"))
+head = [x["metrics"]["vmaf"] for x in log["frames"][:len(m)]]
+print("FFmpeg's log without its last frame: mean of the", len(head), "frames", format(sum(head) / len(head), ".6f"), "| min", format(min(head), ".6f"))' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/v4_vs_v9
+FFmpeg frame 17998 | vmaf 78.897468 | integer_motion 4.914258 | integer_motion2 4.910427
+FFmpeg frame 17999 | vmaf 72.984552 | integer_motion 4.910427 | integer_motion2 0.14775
+FFmpeg frame 18000 | vmaf 67.858552 | integer_motion 0.14775 | integer_motion2 0.14775
+FFmpeg pair of frame 17998 : reference 35996 distorted 17998
+FFmpeg pair of frame 17999 : reference 35998 distorted 17999
+FFmpeg pair of frame 18000 : reference 35999 distorted 17999
+Mirage pair 17998 : reference 35996 distorted 17998 | vmaf 78.897468
+Mirage pair 17999 : reference 35998 distorted 17999 | vmaf 78.735483
+Mirage: pairs whose reference frame is twice the distorted frame's position: 18000 of 18000
+FFmpeg: pairs whose reference frame is twice the distorted frame's position: 18000 of 18001 | other: [(18000, 35999, 17999)]
+pairs both scored without Mirage's last: 17999 | equal at 6 decimals: 17999 | largest |delta| 0.000000
+pooled mean: Mirage 83.070011 FFmpeg 83.068846 | min: Mirage 73.822986 FFmpeg 67.858552
+FFmpeg's log without its last frame: mean of the 18000 frames 83.069691 | min 72.984552
+
+# 6. Against the 300-frame runs of the same pairs (breadth-300-a5fd920/apple-adv-fmp4, read from the stream's host), over frames 0 to 298: mirage_vmaf's frames that have the same index, positions in the inputs, PTS and score at full precision, and the frames of FFmpeg's libvmaf log that have every metric the same. For v4_vs_v9 the 300-frame run cut FFmpeg's reference after 300 frames, half of the rung's 300 (P-108), so its FFmpeg frames from 150 on are of a repeated reference frame and are expected to differ; the same count over frames 0 to 148 follows.
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+new, old, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for line in open(new + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label = line.split()[0]
+    a, b = load(new + "/" + label, "mirage.json")["frames"], load(old + "/" + label, "mirage.json")["frames"]
+    c, d = load(new + "/" + label, "ffmpeg.json")["frames"], load(old + "/" + label, "ffmpeg.json")["frames"]
+    n_m = min(n, len(a), len(b)) if n else min(len(a), len(b))
+    n_f = min(n, len(c), len(d)) if n else min(len(c), len(d))
+    print(label, "| Mirage frames", len(a), "/", len(b), "compared", n_m, "| the same score at full precision:", sum(a[i]["vmaf"] == b[i]["vmaf"] for i in range(n_m)), "| the same PTS of both frames:", sum((a[i]["ref_pts"], a[i]["dis_pts"]) == (b[i].get("ref_pts"), b[i].get("dis_pts")) for i in range(n_m)), "| the whole entry the same (index, positions in the inputs, PTS, score):", sum(a[i] == b[i] for i in range(n_m)), "| FFmpeg frames", len(c), "/", len(d), "compared", n_f, "with every metric the same:", sum(c[i] == d[i] for i in range(n_f)))' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 299
+v6_vs_v9 | Mirage frames 36000 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 36000 / 300 compared 299 with every metric the same: 299
+v4_vs_v9 | Mirage frames 18000 / 300 compared 299 | the same score at full precision: 299 | the same PTS of both frames: 299 | the whole entry the same (index, positions in the inputs, PTS, score): 299 | FFmpeg frames 18001 / 300 compared 299 with every metric the same: 149
+
+$ python3 -I -c 'import json, lzma, os, sys
+def load(d, name):
+    p = os.path.join(d, name)
+    return json.load(open(p)) if os.path.exists(p) else json.loads(lzma.open(p + ".xz").read())
+new, old, n = sys.argv[1], sys.argv[2], int(sys.argv[3])
+for line in open(new + "/pairs.txt"):
+    if not line.strip() or line.startswith("#"):
+        continue
+    label = line.split()[0]
+    a, b = load(new + "/" + label, "mirage.json")["frames"], load(old + "/" + label, "mirage.json")["frames"]
+    c, d = load(new + "/" + label, "ffmpeg.json")["frames"], load(old + "/" + label, "ffmpeg.json")["frames"]
+    n_m = min(n, len(a), len(b)) if n else min(len(a), len(b))
+    n_f = min(n, len(c), len(d)) if n else min(len(c), len(d))
+    print(label, "| Mirage frames", len(a), "/", len(b), "compared", n_m, "| the same score at full precision:", sum(a[i]["vmaf"] == b[i]["vmaf"] for i in range(n_m)), "| the same PTS of both frames:", sum((a[i]["ref_pts"], a[i]["dis_pts"]) == (b[i].get("ref_pts"), b[i].get("dis_pts")) for i in range(n_m)), "| the whole entry the same (index, positions in the inputs, PTS, score):", sum(a[i] == b[i] for i in range(n_m)), "| FFmpeg frames", len(c), "/", len(d), "compared", n_f, "with every metric the same:", sum(c[i] == d[i] for i in range(n_f)))' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local eval/consistency/breadth-300-a5fd920/apple-adv-fmp4 149
+v6_vs_v9 | Mirage frames 36000 / 300 compared 149 | the same score at full precision: 149 | the same PTS of both frames: 149 | the whole entry the same (index, positions in the inputs, PTS, score): 149 | FFmpeg frames 36000 / 300 compared 149 with every metric the same: 149
+v4_vs_v9 | Mirage frames 18000 / 300 compared 149 | the same score at full precision: 149 | the same PTS of both frames: 149 | the whole entry the same (index, positions in the inputs, PTS, score): 149 | FFmpeg frames 18001 / 300 compared 149 with every metric the same: 149
+
+# 7. Lines of failed or retried reads in the run's stderr logs, both sides', and the frames FFmpeg's log says it decoded of each input; mirage_vmaf's stderr, whole; and the statuses the server gave during the run.
+
+$ python3 -I -c 'import glob, lzma, re, sys
+pat = re.compile(r"Failed to (open|resolve)|timed out|failed too many times|Connection .* failed|Error (reading|in the pull)|I/O error|Input/output error|keepalive request failed", re.I)
+logs = sorted(p for d in sys.argv[1:] for p in glob.glob(d + "/**/*.stderr.log.xz", recursive=True))
+hits = 0
+for p in logs:
+    lines = [l for l in lzma.open(p).read().decode("utf-8", "replace").splitlines() if pat.search(l)]
+    skipped = sum("failed too many times" in l for l in lines)
+    if lines:
+        hits += 1
+        print(p, "|", len(lines), "lines | segments the demuxer went on without:", skipped)
+        for l in lines:
+            print("   ", re.sub(r" @ 0x[0-9a-f]+\]", "]", l)[:230])
+print(len(logs), "stderr logs read |", hits, "with a line of a failed or retried read")' eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local
+4 stderr logs read | 0 with a line of a failed or retried read
+
+$ xz -dc eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/v6_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 36000 packets read (225050068 bytes); 36000 frames decoded; 0 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 36000 packets read (585028646 bytes); 36000 frames decoded; 0 decode errors; 
+
+$ xz -dc eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/v6_vs_v9/mirage.stderr.log.xz | wc -c
+       0
+
+$ xz -dc eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/v4_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 18000 packets read (82498345 bytes); 18000 frames decoded; 0 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 36000 packets read (585028646 bytes); 36000 frames decoded; 0 decode errors; 
+
+$ xz -dc eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local/v4_vs_v9/mirage.stderr.log.xz | wc -c
+       0
+
+$ awk '{print $9}' <server log> | sort | uniq -c; grep -c Traceback <server log>
+ 833 206
+0
+
+# 8. The run's checksums.
+
+$ (cd eval/consistency/breadth-full-local-a5fd920/apple-adv-fmp4-local && shasum -a 256 -c SHA256SUMS | awk '{n[$NF]++} END {for (k in n) printf "%d %s\n", n[k], k}')
+27 OK

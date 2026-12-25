@@ -1,0 +1,120 @@
+# The two attempts of 2026-12-25 (UTC) at the run over every frame of the two pairs of
+# eval/consistency/pairs/apple_adv_fmp4_full.txt against the stream's host, after the one of 2026-12-23
+# (eval/consistency/breadth-full-a5fd920/apple-adv-fmp4-not-run.txt): NOT MEASUREMENTS.
+#
+# Both were cut short by failed reads of the media files: timeouts, resets and connections the host ended
+# before a file's end. mirage_vmaf exited with status 1 on each pair, saying which input it stopped reading.
+# FFmpeg exited with status 0 on each pair: on three of the four it went on past the parts it could not read
+# and decoded what it had, with decode errors; on v4_vs_v9 of the first attempt it read and decoded every frame.
+# A run that this machine's network cuts short is not an observation of a stream (P-101, P-104, P-108): the
+# files of both attempts are not kept, no score of them is quoted, and nothing here is counted in any table.
+# docs/DECISIONS.md P-110 has the run made instead, from copies on this machine.
+#
+# Below, per attempt: its start, end and exit status, its command (run.cmd.txt), and per pair what mirage_vmaf
+# logged, as counts of its stderr lines with pointer values, segment numbers and byte offsets left out, the
+# frame pairs it had when it stopped, and FFmpeg's count of the frames it decoded of each input. A complete
+# read is 36000 frames of v9 and of v6 and 18000 of v4. Each command, then its output, from the attempt's
+# directory; <attempt 1> was started with --jobs 2, <attempt 2> with --jobs 1.
+
+## <attempt 1>
+
+$ cat started.txt ended.txt exit.txt
+2026-12-25T13:45:13Z
+2026-12-25T14:37:36Z
+exit 1
+
+$ tail -n 1 apple-adv-fmp4/run.cmd.txt
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4_full.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+$ xz -dc apple-adv-fmp4/v6_vs_v9/mirage.stderr.log.xz | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' -e 's/at [0-9]*, should be [0-9]*/at N, should be M/' | cut -c1-170 | sort | uniq -c | sort -rn
+   2 mime type is not rfc8216 compliant
+   2 [tls] IO error: End of file
+   2 [tls] Error in the pull function.
+   2 [https] Stream ends prematurely at N, should be M
+   1 mirage_vmaf: warning: 7.16% of the frames failed to pair by timestamp (73 of 1019: 73 unmatched reference), above the threshold of 1% (DECISIONS.md D-028); the scores are
+   1 mirage_vmaf: reading the reference stopped on an error: the hls demuxer went on without the rest of https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbo
+
+$ grep -c 'frames  mean' apple-adv-fmp4/v6_vs_v9/mirage.stdout.txt; grep -o 'VMAFAnalyzer: [0-9]* frames' apple-adv-fmp4/v6_vs_v9/mirage.stdout.txt
+1
+VMAFAnalyzer: 946 frames
+
+$ xz -dc apple-adv-fmp4/v6_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 360 packets read (2262693 bytes); 248 frames decoded; 112 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 240 packets read (3970936 bytes); 170 frames decoded; 70 decode errors; 
+
+$ grep -E 'exit' apple-adv-fmp4/v6_vs_v9/delta.md | head -3
+- mirage_vmaf exited with status 1
+| exit status | - | 0 | |
+
+$ xz -dc apple-adv-fmp4/v4_vs_v9/mirage.stderr.log.xz | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' -e 's/at [0-9]*, should be [0-9]*/at N, should be M/' | cut -c1-170 | sort | uniq -c | sort -rn
+   2 mime type is not rfc8216 compliant
+   2 [tls] IO error: Operation timed out
+   2 [tls] Error in the pull function.
+   1 mirage_vmaf: warning: 67.63% of the frames failed to pair by timestamp (12173 of 18000: 12173 unmatched reference), above the threshold of 1% (DECISIONS.md D-028); the sc
+   1 mirage_vmaf: reading the distorted input stopped on an error: the hls demuxer went on without the rest of https://devstreaming-cdn.apple.com/videos/streaming/examples/img
+   1 [https] Error reading HTTP response: Operation timed out
+   1 [hls] Failed to open segment N of playlist 0
+
+$ grep -c 'frames  mean' apple-adv-fmp4/v4_vs_v9/mirage.stdout.txt; grep -o 'VMAFAnalyzer: [0-9]* frames' apple-adv-fmp4/v4_vs_v9/mirage.stdout.txt
+1
+VMAFAnalyzer: 5827 frames
+
+$ xz -dc apple-adv-fmp4/v4_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 18000 packets read (82498345 bytes); 18000 frames decoded; 0 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 36000 packets read (585028646 bytes); 36000 frames decoded; 0 decode errors; 
+
+$ grep -E 'exit' apple-adv-fmp4/v4_vs_v9/delta.md | head -3
+- mirage_vmaf exited with status 1
+| exit status | - | 0 | |
+
+## <attempt 2>
+
+$ cat started.txt ended.txt exit.txt
+2026-12-25T14:38:41Z
+2026-12-25T16:37:45Z
+exit 1
+
+$ tail -n 1 apple-adv-fmp4/run.cmd.txt
+$ eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 1 --pairs eval/consistency/pairs/apple_adv_fmp4_full.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600
+
+$ xz -dc apple-adv-fmp4/v6_vs_v9/mirage.stderr.log.xz | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' -e 's/at [0-9]*, should be [0-9]*/at N, should be M/' | cut -c1-170 | sort | uniq -c | sort -rn
+   4 [tls] Error in the pull function.
+   2 mime type is not rfc8216 compliant
+   2 [tls] IO error: Operation timed out
+   2 [hls] Failed to open segment N of playlist 0
+   1 mirage_vmaf: reading the reference stopped on an error: the hls demuxer went on without the rest of https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbo
+   1 [tls] IO error: End of file
+   1 [tls] IO error: Connection reset by peer
+   1 [https] Stream ends prematurely at N, should be M
+   1 [https] Error reading HTTP response: Operation timed out
+
+$ grep -c 'frames  mean' apple-adv-fmp4/v6_vs_v9/mirage.stdout.txt; grep -o 'VMAFAnalyzer: [0-9]* frames' apple-adv-fmp4/v6_vs_v9/mirage.stdout.txt
+1
+VMAFAnalyzer: 31249 frames
+
+$ xz -dc apple-adv-fmp4/v6_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 480 packets read (3014078 bytes); 477 frames decoded; 3 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 600 packets read (9786382 bytes); 492 frames decoded; 108 decode errors; 
+
+$ grep -E 'exit' apple-adv-fmp4/v6_vs_v9/delta.md | head -3
+- mirage_vmaf exited with status 1
+| exit status | - | 0 | |
+
+$ xz -dc apple-adv-fmp4/v4_vs_v9/mirage.stderr.log.xz | sed -e 's/ @ 0x[0-9a-f]*\]/]/' -e 's/[Ss]egment [0-9]* of/segment N of/' -e 's/(from byte [0-9]*)/(from byte N)/' -e 's/at [0-9]*, should be [0-9]*/at N, should be M/' | cut -c1-170 | sort | uniq -c | sort -rn
+   2 mime type is not rfc8216 compliant
+   1 mirage_vmaf: warning: 46.99% of the frames failed to pair by timestamp (8459 of 18000: 8459 extra distorted), above the threshold of 1% (DECISIONS.md D-028); the scores a
+   1 mirage_vmaf: reading the reference stopped on an error: the hls demuxer went on without the rest of https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbo
+   1 [tls] IO error: Operation timed out
+   1 [tls] Error in the pull function.
+
+$ grep -c 'frames  mean' apple-adv-fmp4/v4_vs_v9/mirage.stdout.txt; grep -o 'VMAFAnalyzer: [0-9]* frames' apple-adv-fmp4/v4_vs_v9/mirage.stdout.txt
+1
+VMAFAnalyzer: 9541 frames
+
+$ xz -dc apple-adv-fmp4/v4_vs_v9/ffmpeg.stderr.log.xz | grep 'frames decoded' | sed 's/ @ 0x[0-9a-f]*\]/]/'
+[in#0/hls]   Input stream #0:0 (video): 3720 packets read (17052567 bytes); 3702 frames decoded; 18 decode errors; 
+[in#1/hls]   Input stream #1:0 (video): 7320 packets read (119001935 bytes); 7244 frames decoded; 76 decode errors; 
+
+$ grep -E 'exit' apple-adv-fmp4/v4_vs_v9/delta.md | head -3
+- mirage_vmaf exited with status 1
+| exit status | - | 0 | |

@@ -1,0 +1,115 @@
+# The copies that eval/consistency/range_server.py served for the run in apple-adv-fmp4-local/ (docs/DECISIONS.md
+# P-110): what was fetched, and that the three media files are the host's. Each command, then its output.
+# <copies> is the directory of the copies and <download log> the log of the transfers, both outside the
+# repository; the copies are not kept. Made on 2026-12-25 (UTC), after the run.
+#
+# In short: each media file has the size the host states, and the host's ETag of each, which has the form of
+# a multipart upload's (the MD5 of the parts' MD5s, a dash, the number of parts), is reproduced from the copy
+# with parts of 17179870 bytes. P-110 expected parts of 16 MiB; those give other values (check 3), and the
+# size that does reproduce the ETags was found by trying sizes on the smallest file and then held for the
+# other two (check 4). The playlists fetched again after the run are byte for byte the copies (check 5).
+
+# 1. What the host states of each media file, asked again after the run.
+
+$ curl -s -I -A curl https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/main.mp4 | tr -d '\r' | grep -i -E '^(HTTP|content-length|etag|last-modified|accept-ranges)'
+HTTP/1.1 200 OK
+Content-Length: 585499767
+Accept-Ranges: bytes
+Last-Modified: Mon, 29 Jan 2024 20:36:45 GMT
+ETag: "6cdb717ff5c073b579b0a7c88140941a-35"
+
+$ curl -s -I -A curl https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v6/main.mp4 | tr -d '\r' | grep -i -E '^(HTTP|content-length|etag|last-modified|accept-ranges)'
+HTTP/1.1 200 OK
+Content-Length: 225521188
+Accept-Ranges: bytes
+Last-Modified: Mon, 29 Jan 2024 20:36:45 GMT
+ETag: "40bc2ff3ac68e186cf01419ca7a900c8-14"
+
+$ curl -s -I -A curl https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/main.mp4 | tr -d '\r' | grep -i -E '^(HTTP|content-length|etag|last-modified|accept-ranges)'
+HTTP/1.1 200 OK
+Content-Length: 82753463
+Accept-Ranges: bytes
+Last-Modified: Mon, 29 Jan 2024 20:36:44 GMT
+ETag: "a167ab6788300946ad06c457d79b9c53-5"
+
+# 2. The copies: their sizes, and how they were fetched (the log of the transfers: one line per transfer with the file's size after it and the size the host stated; a transfer that stopped was resumed from where it stopped, curl -C -).
+
+$ cd <copies> && ls -l v9 v6 v4 | awk 'NF > 8 {print $5, $9} NF == 1 {print}'
+v4:
+82753463 main.mp4
+6167 prog_index.m3u8
+v6:
+225521188 main.mp4
+6331 prog_index.m3u8
+v9:
+585499767 main.mp4
+6361 prog_index.m3u8
+
+$ cat <download log>
+v4 try 1 -> 82753463 of 82753463
+v6 try 1 -> 225521188 of 225521188
+curl: (28) Operation timed out after 900003 milliseconds with 284144584 out of 585499767 bytes received
+v9 try 1 -> 284144584 of 585499767
+v9 try 2 -> 585499767 of 585499767
+
+# 3. The ETag of each copy as a multipart upload with parts of 16 MiB would have it: not the host's.
+
+$ cd <copies> && python3 -I -c 'import hashlib, sys
+part = int(sys.argv[1])
+for path in sys.argv[2:]:
+    md5s = []
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(part)
+            if not b:
+                break
+            md5s.append(hashlib.md5(b).digest())
+    print(path, hashlib.md5(b"".join(md5s)).hexdigest() + "-" + str(len(md5s)))' 16777216 v9/main.mp4 v6/main.mp4 v4/main.mp4
+v9/main.mp4 309dd6d9b67ed4d2660e5042aeab5101-35
+v6/main.mp4 20591449178c6b85e40592eea0a5d1b2-14
+v4/main.mp4 5790ebd844aea5c450332bf3f64ab7c9-5
+
+# 4. The same with parts of 17179870 bytes: the host's ETag of each of the three (check 1).
+
+$ cd <copies> && python3 -I -c 'import hashlib, sys
+part = int(sys.argv[1])
+for path in sys.argv[2:]:
+    md5s = []
+    with open(path, "rb") as f:
+        while True:
+            b = f.read(part)
+            if not b:
+                break
+            md5s.append(hashlib.md5(b).digest())
+    print(path, hashlib.md5(b"".join(md5s)).hexdigest() + "-" + str(len(md5s)))' 17179870 v9/main.mp4 v6/main.mp4 v4/main.mp4
+v9/main.mp4 6cdb717ff5c073b579b0a7c88140941a-35
+v6/main.mp4 40bc2ff3ac68e186cf01419ca7a900c8-14
+v4/main.mp4 a167ab6788300946ad06c457d79b9c53-5
+
+# 5. The SHA-256 of the six files served, and of the three playlists as the host gives them now.
+
+$ cd <copies> && shasum -a 256 v9/prog_index.m3u8 v9/main.mp4 v6/prog_index.m3u8 v6/main.mp4 v4/prog_index.m3u8 v4/main.mp4
+05a5e6d2d04ff3b913ea093f6b2475b4dcd694188cd26ef4c48f7d8e8f700bd1  v9/prog_index.m3u8
+11acfbdc83c384d094dd5b4cf9734a9d7f8258d9649cdf51641fe5c3f9bd30b0  v9/main.mp4
+f6030944ad9901111e01f1d3e5882dc18b3dec3bfb6d596f244cc4db63587ff6  v6/prog_index.m3u8
+1bfb78b46c62ae4dfb5cf6f734ec8b4fbfb4ddc8d76a00590aaa70b56e808413  v6/main.mp4
+efc5e99977b3df799ee16a3c91dc6e21ffbb508f4291430edb6908c339e8c228  v4/prog_index.m3u8
+bd2a263c29039f9d5946c4945f09beec1a47140fd141e49576951ea2cfddc890  v4/main.mp4
+
+$ for v in v9 v6 v4; do curl -s -A curl https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/$v/prog_index.m3u8 | shasum -a 256 | sed "s#-#$v/prog_index.m3u8 (the host's)#"; done
+05a5e6d2d04ff3b913ea093f6b2475b4dcd694188cd26ef4c48f7d8e8f700bd1  v9/prog_index.m3u8 (the host's)
+f6030944ad9901111e01f1d3e5882dc18b3dec3bfb6d596f244cc4db63587ff6  v6/prog_index.m3u8 (the host's)
+efc5e99977b3df799ee16a3c91dc6e21ffbb508f4291430edb6908c339e8c228  v4/prog_index.m3u8 (the host's)
+
+# 6. What each playlist names: its media file and the byte ranges of its 100 segments, the last of which ends where the file ends.
+
+$ cd <copies> && python3 -I -c 'import re, sys, os
+for v in sys.argv[1:]:
+    t = open(v + "/prog_index.m3u8").read()
+    uris = sorted(set(l for l in t.splitlines() if l and not l.startswith("#")))
+    ranges = [(int(o), int(n)) for n, o in re.findall(r"#EXT-X-BYTERANGE:(\d+)@(\d+)", t)]
+    dur = sum(float(x) for x in re.findall(r"#EXTINF:([0-9.]+)", t))
+    print(v, "| URIs", uris, "| map", re.search(r"#EXT-X-MAP:(.*)", t).group(1), "| segments", len(ranges), "| duration", dur, "s | the ranges follow one another without a gap:", all(a[0] + a[1] == b[0] for a, b in zip(ranges, ranges[1:])), "| the last ends at", ranges[-1][0] + ranges[-1][1], "of", os.path.getsize(v + "/main.mp4"))' v9 v6 v4
+v9 | URIs ['main.mp4'] | map URI="main.mp4",BYTERANGE="721@0" | segments 100 | duration 600.0 s | the ranges follow one another without a gap: True | the last ends at 585499767 of 585499767
+v6 | URIs ['main.mp4'] | map URI="main.mp4",BYTERANGE="720@0" | segments 100 | duration 600.0 s | the ranges follow one another without a gap: True | the last ends at 225521188 of 225521188
+v4 | URIs ['main.mp4'] | map URI="main.mp4",BYTERANGE="718@0" | segments 100 | duration 600.0 s | the ranges follow one another without a gap: True | the last ends at 82753463 of 82753463

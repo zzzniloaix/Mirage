@@ -3368,6 +3368,12 @@ P-107 is on another local branch, not yet merged; whoever merges later puts the 
 - **Rationale**: what the comparison asks is whether the two programs give the same scores for the same bytes. The host is not part of that question, and the bytes can be shown to be the host's.
 - **Terms**: Apple's public examples, which the repository's records already read (`eval/streams.md`); nothing of the stream is committed but its address, its parameters and its scores.
 - **Result**: MEASUREMENT PENDING until the record is committed.
+- **Addition** (2026-12-25, after the run): the record is committed (`eval/consistency/breadth-full-local-a5fd920/`), and `eval/consistency/README.md`, "The pairing probe and the two full-length pairs of Apple's advanced example", states what it shows; the Result's MEASUREMENT PENDING no longer holds.
+  - **Made as written**, once, from a clean working tree at `fb36cea`: both programs read every frame, 36000 of `v9` and of `v6` and 18000 of `v4`, with no failed read.
+  - **Not as written: the part size.** Parts of 16 MiB do not reproduce the host's ETags. Parts of 17179870 bytes do, for all three files; that size was found by trying sizes on the smallest file and was then applied to the other two (`copies.txt`, checks 3 and 4). The sizes are the host's, and the playlists fetched again after the run are byte for byte the copies.
+  - **One change to the script after this entry and before the run**: `range_server.py` ignores a reader that drops a connection it has kept alive, which a trial with FFmpeg had shown to log a traceback (`fb36cea`).
+  - **The outcome** (`checks.txt`): `v6_vs_v9` passes, 36000 of 36000 scores equal at six decimals. `v4_vs_v9` fails by the tool's verdict: both sides score the same 18000 pairs, frame k of the rung with frame 2k of the reference, as this entry said they would if P-109's finding held; FFmpeg scores one pair more, the reference's last frame with the rung's last frame a second time, which this entry did not foresee; 17999 of the 18000 scores are equal, and the last differs by 5.750931, because in FFmpeg's log the added frame follows it and lowers its motion2.
+  - **Left as they are**: every threshold, the pair list, the delta tool's criteria and every C++ source. The pair that fails is recorded as failing.
 - **Who**: agent (Claude), under the owner's words of 2026-12-25, in Chinese, that the agent should decide itself how to run that night; to be confirmed by the owner
 - **Date**: 2026-12-25
 - **Status**: pending owner confirmation

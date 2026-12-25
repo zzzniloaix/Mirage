@@ -1,0 +1,9 @@
+# Pairs for eval/consistency/run_delta.sh: <label> <reference> <distorted>, one per line.
+# The two pairs of pairs/apple_adv_fmp4_full.txt, read from copies of the three playlists and their
+# media files that eval/consistency/range_server.py serves on this machine (docs/DECISIONS.md P-110):
+# <copies>/v9, <copies>/v6 and <copies>/v4, each with the prog_index.m3u8 and the main.mp4 of
+#   https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/<rung>/
+# served by
+#   python3 -I -B eval/consistency/range_server.py <copies> --port 8717
+v6_vs_v9 http://127.0.0.1:8717/v9/prog_index.m3u8 http://127.0.0.1:8717/v6/prog_index.m3u8
+v4_vs_v9 http://127.0.0.1:8717/v9/prog_index.m3u8 http://127.0.0.1:8717/v4/prog_index.m3u8
