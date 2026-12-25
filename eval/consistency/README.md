@@ -844,7 +844,7 @@ P-108 fixed three pairs for a run over every frame. One was measured:
 eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/elephants-dream-ts --jobs 2 --pairs eval/consistency/pairs/elephants_dream_v4_full.txt
 ```
 
-**The two pairs of Apple's advanced example in fragmented MP4 were not measured (MEASUREMENT PENDING).** Their run was started and this machine lost its network while it ran: `mirage_vmaf` could not resolve the stream's host and went on without segments. It was stopped, and it was not made again, because the machine had gone on battery power by then (`apple-adv-fmp4-not-run.txt`). Its files are not kept and none of its scores is quoted (P-108). So what a rung at half the reference's frame rate does over every frame, the end of the pair included, is still only `a04_half_rate`'s ten synthetic frames.
+**The two pairs of Apple's advanced example in fragmented MP4 were not measured (MEASUREMENT PENDING).** Their run was started and this machine lost its network while it ran: `mirage_vmaf` could not resolve the stream's host and went on without segments. It was stopped, and it was not made again, because the machine had gone on battery power by then (`apple-adv-fmp4-not-run.txt`). Its files are not kept and none of its scores is quoted (P-108). So what a rung at half the reference's frame rate does over every frame, the end of the pair included, is still only `a04_half_rate`'s ten synthetic frames. *Since measured, on 2026-12-25, from copies of the stream on this machine: "The pairing probe and the two full-length pairs of Apple's advanced example", below (P-110).*
 
 Elephants Dream, the 768x432 playlist against the 1280x720 one, 15552 frames of each, from `summary.md` and `checks.txt` (checks 4 to 5c):
 
@@ -873,7 +873,7 @@ What is known, from the two reports and FFmpeg's log:
 
 What is not known:
 
-- Which pairing shows the matching pictures. The timestamps, the positions and the scores all point to Mirage's, but no frame of this pair was looked at.
+- Which pairing shows the matching pictures. The timestamps, the positions and the scores all point to Mirage's, but no frame of this pair was looked at. *Answered since from the pictures, as was the last point of this list: the section named above (P-109).*
 - Why the two rungs' timestamps differ on those 1155 frames; nothing here says how the stream was packaged.
 - How many frames of the other two pairs of this ladder, and of the other three ladders of `breadth-300-a5fd920/`, differ in this way beyond their first 300. Those runs were not made over every frame (MEASUREMENT PENDING), and this pair passes its own first 300.
 - What FFmpeg scores when it is told to sync its two inputs otherwise. Only the graph of `run_delta.sh` was run, with framesync's defaults.
@@ -913,5 +913,46 @@ Limits: two ladders, the first 300 frames of each pair, each run made once; top-
 
 ### What these records leave open
 
-- **Not run**: every frame of `v6` and `v4` of Apple's advanced example in fragmented MP4 (cut short by this machine's network, then not made again on battery power); every frame of any pair of the HEVC ladder, of Tears of Steel, and of the other two pairs of Elephants Dream; ladder mode on the HEVC ladder and on Tears of Steel; mezzanine mode; any scaler or model but the defaults; `eval/run_all.sh` with this program. P-108 planned none of these but the first.
+- **Not run**: every frame of `v6` and `v4` of Apple's advanced example in fragmented MP4 (cut short by this machine's network, then not made again on battery power; *made since from copies on this machine, P-110, below*); every frame of any pair of the HEVC ladder, of Tears of Steel, and of the other two pairs of Elephants Dream; ladder mode on the HEVC ladder and on Tears of Steel; mezzanine mode; any scaler or model but the defaults; `eval/run_all.sh` with this program. P-108 planned none of these but the first.
 - **For the owner**: `ladder_check.py`'s criterion after D-133 (a); how the consistency claim is worded where FFmpeg's framesync and Mirage pair other frames of a real stream (`breadth-full-a5fd920/`), and whether the other pairs are to be measured over every frame; whether `run_delta.sh --frames` should cut a pair of mixed frame rates by time; `eval/run_all.sh` steps for the runs of `3ef0a5d` and of this section, without which the test of `eval/tests` that asks for them fails; P-108 itself, which is pending.
+
+## The pairing probe and the two full-length pairs of Apple's advanced example, 2026-12-25 (P-109, P-110)
+
+Two records made after the section above. Neither changes a C++ source, a threshold, a criterion of a script or the verdict of an earlier record.
+
+### `pairing-probe-2026-12-25/`: which pairing shows the same pictures (P-109)
+
+Its own `README.md` has the method and every number. In short:
+
+- **Elephants Dream, the pair of `breadth-full-a5fd920/`.** On all 240 of the 592 frames in question that the probe could compare by their pictures, the distorted frame is closest to the reference frame of its own position, the one Mirage pairs it with. With `ts_sync_mode=nearest` added to the libvmaf filter's options, FFmpeg's scores are Mirage's on all 15552 frames, with the same pooled mean and minimum. So the disagreement of that record is FFmpeg's default sync mode, which takes the reference frame at or before a distorted frame's time, on a stream whose two rungs' timestamps differ by a third to two thirds of a millisecond. Why they differ is still not known.
+- **Apple's advanced example, the 30 fps rungs of `breadth-ladder-300-a5fd920/`.** The frame counter in the pictures says that a rung's frame k shows the picture of the reference's frame 2k, which is what a pair scored alone and FFmpeg pair; ladder mode pairs it with frame 2k+1 (D-133 (a), D-134).
+
+### `breadth-full-local-a5fd920/`: every frame of `v6` and `v4` of Apple's advanced example against `v9`, from copies on this machine (P-110)
+
+The run P-108 fixed and left pending. Two more attempts against the stream's host on 2026-12-25 were cut short by failed reads and are not measurements (`network-attempts.txt`). P-110, committed before the run, has it read copies:
+
+```
+python3 -I -B eval/consistency/range_server.py <copies> --port 8717
+eval/consistency/run_delta.sh build/macos-headless/mirage_vmaf <out>/apple-adv-fmp4-local --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4_full_local.txt
+```
+
+`<copies>` holds the three playlists and their media files as fetched from the host. `copies.txt` shows that each media file has the size the host states and reproduces the host's ETag, and that the playlists are byte for byte the host's. Both programs read every frame, with no failed read (`checks.txt`, check 7). From `summary.md` and `checks.txt`:
+
+| pair | verdict | frame pairs, Mirage / FFmpeg | pairs both scored | scores equal at FFmpeg's 6 decimals | max \|delta\| | pairs over 0.01 |
+|---|---|---|---|---|---|---|
+| `v6_vs_v9` (1280x720 at 60 fps against 1920x1080 at 60 fps) | PASS | 36000 / 36000 | 36000 | 36000 of 36000 | 0.000000 | 0 |
+| `v4_vs_v9` (768x432 at 30 fps against 1920x1080 at 60 fps) | FAIL | 18000 / 18001 | 18000 | 17999 of 18000 | 5.750931 | 1 |
+
+- **At the reference's frame rate the two tools agree on every frame**, in fragmented MP4 as they do in MPEG-TS on the record's own inputs.
+- **At half the reference's frame rate they pair the same frames and differ at the end of the pair alone.** Both pair the rung's frame k with the reference's frame 2k, 18000 times. FFmpeg then makes one pair more: the reference's last frame, which comes after the rung has ended, with the rung's last frame a second time (framesync repeats the last frame of an input that has ended). Mirage makes no such pair.
+- **That added frame also changes FFmpeg's score of the frame before it.** libvmaf's motion2 of a frame is the lower of its own motion and the next frame's, and the added frame, against a repeated picture, has a motion of 0.14775 where the frame before has 4.910427. So FFmpeg's last real pair scores 72.984552 and Mirage's 78.735483; the other 17999 scores are equal, with a largest |delta| of 0.000000. FFmpeg's pooled minimum, 67.858552, is the added frame's score; Mirage's is 73.822986. The pooled means are 83.068846 and 83.070011.
+- **The copies give the scores the host's stream gave.** Over frames 0 to 298, `mirage_vmaf`'s frames here are those of `breadth-300-a5fd920/apple-adv-fmp4`, read from the host, at full precision (check 6).
+
+What this record does not show:
+
+- It is two pairs of one ladder, each run once. Whether the other rungs at half the frame rate, or another stream of mixed frame rates, end the same way is not measured.
+- Which of the two treatments of the pair's end is the better one is not argued here; the record states what each tool does. No picture of the last frames was looked at.
+- It compares the two programs on the stream's bytes, read from this machine. It says nothing of the host's delivery, and its timings are not measurements.
+- Ladder mode was not run over every frame.
+
+For the owner: P-109 and P-110, both pending; whether `run_delta.sh` gets an option for FFmpeg's sync mode; whether the delta tool should set apart the pair FFmpeg adds after an input has ended, and the frame before it, as it stands the tool fails such a pair; how the consistency statement is worded in view of the two records; an `eval/run_all.sh` step for this run, which needs the copies and the server and which `eval/tests` asks for, as it does for the runs of the section above.

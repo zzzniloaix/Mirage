@@ -1,0 +1,192 @@
+{
+  "report_version": 1,
+  "tool": "eval/consistency/run_delta.py",
+  "variant": "plain",
+  "status": "FAIL",
+  "pairs_total": 2,
+  "pairs_failed": [
+    "v4_vs_v9"
+  ],
+  "parameters": {
+    "variant": "plain",
+    "frames": null,
+    "threshold": 0.01,
+    "model": "vmaf_v0.6.1",
+    "scaler": "bicubic",
+    "threads": 4,
+    "model_file": null
+  },
+  "command": "eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --jobs 2 --pairs eval/consistency/pairs/apple_adv_fmp4_full_local.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600",
+  "started_utc": "2026-12-25T17:24:24Z",
+  "ended_utc": "2026-12-25T17:36:22Z",
+  "git": {
+    "head_start": "fb36cea0624baea447b1998cb3f66cf594a61c41",
+    "head_end": "fb36cea0624baea447b1998cb3f66cf594a61c41",
+    "clean_start": true,
+    "clean_end": true
+  },
+  "environment": {
+    "os": "macOS 26.6.2 (25G83)",
+    "cpu": "Apple M3 Pro",
+    "logical_cpus": "12",
+    "kernel": "Darwin 25.6.0 arm64",
+    "python": "3.14.7",
+    "ffmpeg_version": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    },
+    "ffprobe_version": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "ffmpeg_libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "ffmpeg_libvmaf_package_version": "3.1.0"
+  },
+  "mirage_vmaf": {
+    "path": "build/macos-headless/mirage_vmaf",
+    "sha256": "09193513648ce791cfe4d4d748f05e3c746c19f2ca3174d979c40cce75dd01ea",
+    "libvmaf": "/opt/homebrew/Cellar/libvmaf/3.1.0/lib/libvmaf.3.dylib",
+    "options": [
+      "--config",
+      "--dis",
+      "--frames",
+      "--jobs",
+      "--ladder",
+      "--memory-limit",
+      "--mezzanine",
+      "--model",
+      "--model-file",
+      "--out",
+      "--ref",
+      "--scaler"
+    ],
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    }
+  },
+  "ffmpeg_libvmaf": {
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0"
+  },
+  "pairs_file": {
+    "path": "eval/consistency/pairs/apple_adv_fmp4_full_local.txt",
+    "sha256": "a90e3d094b1ba3f85146541fdcc74ea269f7298367b17f79e5e8a81f469082c2"
+  },
+  "warnings": [],
+  "pairs": [
+    {
+      "pair": "v6_vs_v9",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 36000,
+        "ffmpeg": 36000,
+        "compared": 36000,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 36000,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.999918132853054e-07,
+      "max_abs_index": 4731,
+      "mean_abs": 2.493569612960458e-07,
+      "mean_signed": 4.2868361028859506e-10,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 92.67018842887242,
+          "min": 86.41387415192862,
+          "harmonic_mean": 92.61684397766467
+        },
+        "ffmpeg": {
+          "mean": 92.670188,
+          "min": 86.413874,
+          "harmonic_mean": 92.616844
+        },
+        "difference": {
+          "mean": 4.288724255729903e-07,
+          "min": 1.5192861724244722e-07,
+          "harmonic_mean": -2.2335328253575426e-08
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "unknown -> unknown",
+      "mirage_distorted_csp": "unknown -> unknown",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "v4_vs_v9",
+      "status": "FAIL",
+      "fail_reasons": [
+        "FRAME COUNT MISMATCH: Mirage scored 18000 frame pairs, FFmpeg 18001; only the 18000 pairs both scored are compared",
+        "PAIRING MISMATCH: 0 of Mirage's 18000 pairs are not among FFmpeg's, and 1 of FFmpeg's 18001 not among Mirage's (the same pair: the same reference and distorted frames); only the pairs both scored are compared",
+        "1 of 18000 frames have |delta| > 0.01"
+      ],
+      "warnings": [
+        "the two sides' pairing treats 2 frames differently, Mirage's failures included (the pair's delta.md, \"Pairing by timestamp\")"
+      ],
+      "frames": {
+        "mirage": 18000,
+        "ffmpeg": 18001,
+        "compared": 18000,
+        "counts_match": false
+      },
+      "pairing": {
+        "both": 18000,
+        "only_mirage": 0,
+        "only_ffmpeg": 1,
+        "other_times": 0,
+        "frames_treated_differently": 2,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 5.750931232862484,
+      "max_abs_index": 17999,
+      "mean_abs": 0.0003197449842142643,
+      "mean_signed": 0.00031949922079579256,
+      "over_threshold": 1,
+      "pooled": {
+        "mirage": {
+          "mean": 83.07001050977664,
+          "min": 73.82298584739075,
+          "harmonic_mean": 82.92126470914451
+        },
+        "ffmpeg": {
+          "mean": 83.068846,
+          "min": 67.858552,
+          "harmonic_mean": 82.919864
+        },
+        "difference": {
+          "mean": 0.0011645097766432855,
+          "min": 5.964433847390751,
+          "harmonic_mean": 0.0014007091445051856
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "unknown -> unknown",
+      "mirage_distorted_csp": "unknown -> unknown",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    }
+  ],
+  "redactions": {}
+}

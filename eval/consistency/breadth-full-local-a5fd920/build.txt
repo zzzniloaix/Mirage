@@ -1,0 +1,7 @@
+# The mirage_vmaf of the run in this directory (breadth-full-local-a5fd920): the program of
+# eval/consistency/breadth-full-a5fd920/build.txt, built once on 2026-12-23 from
+# a5fd92079ce24d879656d8a3cf041ce53a33a48c with the macos-headless preset (docs/BUILD.md, step 3), in the worktree
+# this run was made from. It was not built again. That file has the build's commands and the program's SHA-256;
+# checks.txt of this directory, check 2, shows that the program had that SHA-256 when the run was made, and
+# that nothing it is built from differs between a5fd920 and the commit the run was started from
+# (fb36cea0624baea447b1998cb3f66cf594a61c41, the working tree clean at the run's start and at its end).

@@ -1,0 +1,31 @@
+# The frame counter and the timecode burnt into the pictures of Apple's advanced example in
+# fragmented MP4, read by eye from the first frames of two of its playlists
+# (docs/DECISIONS.md P-109). The frames were written as PNG files, looked at, and not kept.
+#
+# Commands (2026-12-25; <ffmpeg>, <ffprobe>: FFmpeg 8.1.1, Homebrew's ffmpeg-full):
+#   <ffmpeg> -hide_banner -nostdin -v error -y -i https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v9/prog_index.m3u8 -an -frames:v 8 -vf scale=960:-2 -start_number 0 ref_%02d.png
+#   <ffmpeg> -hide_banner -nostdin -v error -y -i https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/v4/prog_index.m3u8 -an -frames:v 4 -vf scale=960:-2 -start_number 0 dis_%02d.png
+#   <ffprobe> -v error -select_streams v:0 -show_entries frame=pts_time -read_intervals '%+#4' -of csv=p=0 <playlist>
+#
+# position: the frame's position in its input, from 0, in the order ffmpeg writes them.
+# pts: of the first frames as ffprobe gives them; "-" where it was not read.
+# counter, timecode: what the picture shows.
+
+input  position  pts        counter  timecode
+v9     0         10.016667  000000   00:00:00.00
+v9     1         10.033333  000001   00:00:00.01
+v9     2         10.050000  000002   00:00:00.02
+v9     3         10.066667  000003   00:00:00.03
+v9     4         -          000004   00:00:00.04
+v9     5         -          000005   00:00:00.05
+v9     6         -          000006   00:00:00.06
+v9     7         -          000007   00:00:00.07
+v4     0         10.033333  000000   00:00:00.00
+v4     1         10.066667  000002   00:00:00.02
+v4     2         -          000004   00:00:00.04
+v4     3         -          000006   00:00:00.06
+
+# v9 is the 60 fps reference of eval/consistency/pairs/apple_adv_fmp4.txt, v4 one of its three
+# 30 fps rungs. The rung's frame k shows the counter 2k, the picture of the reference's frame 2k.
+# The reference's frame of the rung's timestamp is 2k + 1 (10.033333 s is v9's position 1),
+# which shows the counter 2k + 1.
