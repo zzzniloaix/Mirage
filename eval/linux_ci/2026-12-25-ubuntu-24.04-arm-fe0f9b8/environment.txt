@@ -1,0 +1,290 @@
+# Environment of a hosted Linux build (eval/linux_ci/run.sh environment): the host,
+# then the image. Each command, then its output.
+
+$ date -u +%Y-%m-%dT%H:%M:%SZ
+2026-12-25T12:46:05Z
+
+$ uname -srvm
+Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64
+
+$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+$ printf "ImageOS=%s\nImageVersion=%s\nRUNNER_OS=%s\nRUNNER_ARCH=%s\nRUNNER_ENVIRONMENT=%s\n" "${ImageOS:-}" "${ImageVersion:-}" "${RUNNER_OS:-}" "${RUNNER_ARCH:-}" "${RUNNER_ENVIRONMENT:-}"
+ImageOS=ubuntu24-arm64
+ImageVersion=20261213.212.1
+RUNNER_OS=Linux
+RUNNER_ARCH=ARM64
+RUNNER_ENVIRONMENT=github-hosted
+
+$ lscpu
+Architecture:                            aarch64
+CPU op-mode(s):                          32-bit, 64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  4
+On-line CPU(s) list:                     0-3
+Vendor ID:                               ARM
+Model name:                              Neoverse-N2
+Model:                                   0
+Thread(s) per core:                      1
+Core(s) per socket:                      4
+Socket(s):                               1
+Stepping:                                r0p0
+BogoMIPS:                                2000.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16
+L1d cache:                               256 KiB (4 instances)
+L1i cache:                               256 KiB (4 instances)
+L2 cache:                                4 MiB (4 instances)
+L3 cache:                                128 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-3
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; CSV2, BHB
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+
+$ nproc
+4
+
+$ grep MemTotal /proc/meminfo
+MemTotal:       16324080 kB
+
+$ docker version
+Client: Docker Engine - Community
+ Version:           28.0.4
+ API version:       1.48
+ Go version:        go1.23.7
+ Git commit:        b8034c0
+ Built:             Tue Mar 25 15:07:55 2025
+ OS/Arch:           linux/arm64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          28.0.4
+  API version:      1.48 (minimum version 1.24)
+  Go version:       go1.23.7
+  Git commit:       6430e49
+  Built:            Tue Mar 25 15:07:55 2025
+  OS/Arch:          linux/arm64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.3
+  GitCommit:        4c315d1b6e22360ebab31214e9e4302f503988df
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+$ docker image inspect --format '{{.Id}} {{.Os}}/{{.Architecture}} {{.Created}}' mirage-eval
+sha256:115c5b5a8cbf213300535e8e110b9a9a8b5b2d5b9f853d1ce824a85975ec6fce linux/arm64 2026-12-25T12:42:38.499222909Z
+
+# The image, from inside it: docker run --rm --entrypoint sh mirage-eval eval/linux_ci/run.sh inside
+
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ uname -srvm
+Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 aarch64
+
+$ grep -m 1 "model name" /proc/cpuinfo; nproc
+4
+
+$ ldd --version | head -n 1
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
+
+$ cc --version | head -n 1
+cc (Debian 14.2.0-19) 14.2.0
+
+$ c++ --version | head -n 1
+c++ (Debian 14.2.0-19) 14.2.0
+
+$ ld --version | head -n 1
+GNU ld (GNU Binutils for Debian) 2.44
+
+$ cmake --version | head -n 1
+cmake version 3.31.6
+
+$ ninja --version
+1.12.1
+
+$ meson --version
+1.7.0
+
+$ pkg-config --version
+1.8.1
+
+$ nasm --version
+NASM version 2.16.03
+
+$ python3 --version
+Python 3.13.5
+
+$ git --version
+git version 2.47.3
+
+$ for p in ffmpeg ffprobe vmaf x264; do command -v "$p"; done
+/usr/local/bin/ffmpeg
+/usr/local/bin/ffprobe
+/usr/local/bin/vmaf
+/usr/local/bin/x264
+
+$ ffmpeg -hide_banner -version
+ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+configuration: --prefix=/usr/local --enable-shared --enable-pthreads --enable-version3 --enable-gpl --enable-gnutls --enable-libvmaf --enable-libx264 --disable-doc
+libavutil      60. 26.101 / 60. 26.101
+libavcodec     62. 28.101 / 62. 28.101
+libavformat    62. 12.101 / 62. 12.101
+libavdevice    62.  3.101 / 62.  3.101
+libavfilter    11. 14.101 / 11. 14.101
+libswscale      9.  5.101 /  9.  5.101
+libswresample   6.  3.101 /  6.  3.101
+
+Exiting with exit code 0
+
+$ ffmpeg -hide_banner -filters | grep -w libvmaf
+ .. libvmaf           VV->V      Calculate the VMAF between two video streams.
+
+$ ffmpeg -hide_banner -encoders | grep -E "libx264|libx265|libvpx|libaom|libsvtav1|librav1e"
+ V....D libx264              libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 (codec h264)
+ V....D libx264rgb           libx264 H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10 RGB (codec h264)
+
+$ pkg-config --modversion libavformat libavcodec libavutil libswresample libswscale libavfilter libvmaf x264
+62.12.101
+62.28.101
+60.26.101
+6.3.101
+9.5.101
+11.14.101
+3.0.0
+0.165.3222
+
+$ pkg-config --variable=prefix libvmaf
+/usr/local
+
+$ vmaf --version
+3.0.0
+
+$ ls /usr/local/share/libvmaf/model | wc -l
+18
+
+$ x264 --version
+x264 0.165.3222 b35605a
+built on Dec 25 2026, gcc: 14.2.0
+x264 configuration: --chroma-format=all
+libx264 configuration: --chroma-format=all
+x264 license: GPL version 2 or later
+
+# How docker/Dockerfile at this commit configures x264, libvmaf and FFmpeg; <dir>/build.log
+# has the commands as they ran.
+
+$ grep -n -A 2 -E "^ && (\./configure|meson setup)" docker/Dockerfile
+65: && ./configure --prefix=/usr/local --disable-lsmash --disable-swscale --disable-ffms \
+66-      --enable-shared --enable-static --enable-strip \
+67- && make -j"$(nproc)" \
+--
+82: && meson setup build libvmaf --prefix=/usr/local --libdir=lib --buildtype=release \
+83-      --wrap-mode=nofallback \
+84- && grep -q '^#define VMAF_BUILT_IN_MODELS 1' build/src/config.h \
+--
+101: && ./configure --prefix=/usr/local --enable-shared --enable-pthreads --enable-version3 \
+102-      --enable-gpl --enable-gnutls --enable-libvmaf --enable-libx264 --disable-doc \
+103- && make -j"$(nproc)" \
+
+$ git rev-parse HEAD
+fe0f9b83173291b069cbc737336dada3fe7ceacd
+
+$ git status --porcelain
+
+$ grep -E "^(CMAKE_GENERATOR|CMAKE_BUILD_TYPE|CMAKE_C_COMPILER|CMAKE_CXX_COMPILER|CMAKE_CXX_FLAGS|CMAKE_CXX_FLAGS_RELEASE|MIRAGE_HEADLESS|MIRAGE_LIBVMAF_PACKAGE)[:=]" build/linux-release/CMakeCache.txt
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_FLAGS:STRING=
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/cc
+MIRAGE_HEADLESS:BOOL=ON
+MIRAGE_LIBVMAF_PACKAGE:STRING=3.1.0
+CMAKE_GENERATOR:INTERNAL=Ninja
+
+$ for d in build/linux-release/_deps/*-src; do printf "%s %s\n" "$(git -C "$d" rev-parse HEAD)" "$d"; done
+fa43b77429ba76c462b1898d6cd2f2d7a9416b14 build/linux-release/_deps/catch2-src
+9634bedb5b5a2ca38c1ee7108a9358a4e233f14d build/linux-release/_deps/miniaudio-src
+db78afc2b7d8f043b4bc6b185635d949ea2ed2a8 build/linux-release/_deps/pugixml-src
+
+$ sha256sum build/linux-release/mirage_vmaf build/linux-release/mirage_hlscheck build/linux-release/mirage_dashcheck build/linux-release/mirage_crosscheck build/linux-release/mirage_tests
+747a36cfdf36adf93cdcdcdcd76bffa3cf0bc2398e15c5d7863f973c80e253d1  build/linux-release/mirage_vmaf
+10ba21a31730a7bde40610ea83493e18ec67a7ba0199df60d78d835669613874  build/linux-release/mirage_hlscheck
+367ff524535cdd68e2b16f431eef35b05833bc806f6805fd283759bdfbac9e73  build/linux-release/mirage_dashcheck
+75dd1a58ca818e948b49f1749c735926252a345ee1cb9488e68eb56a925e6c3a  build/linux-release/mirage_crosscheck
+9cca19b5c6e929d4b4917ab1fd7b76bd1b9259bc41a0c03566b114a21a05de95  build/linux-release/mirage_tests
+
+$ ldd build/linux-release/mirage_vmaf
+	linux-vdso.so.1 (0x0000ffb545596000)
+	libavformat.so.62 => /usr/local/lib/libavformat.so.62 (0x0000ffb5450e0000)
+	libavcodec.so.62 => /usr/local/lib/libavcodec.so.62 (0x0000ffb543bd0000)
+	libavutil.so.60 => /usr/local/lib/libavutil.so.60 (0x0000ffb543800000)
+	libswscale.so.9 => /usr/local/lib/libswscale.so.9 (0x0000ffb543a40000)
+	libavfilter.so.11 => /usr/local/lib/libavfilter.so.11 (0x0000ffb543350000)
+	libvmaf.so.3 => /usr/local/lib/libvmaf.so.3 (0x0000ffb543230000)
+	libstdc++.so.6 => /lib/aarch64-linux-gnu/libstdc++.so.6 (0x0000ffb542fc0000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffb542f10000)
+	libgcc_s.so.1 => /lib/aarch64-linux-gnu/libgcc_s.so.1 (0x0000ffb543a00000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffb542d50000)
+	libbz2.so.1.0 => /lib/aarch64-linux-gnu/libbz2.so.1.0 (0x0000ffb542d20000)
+	libz.so.1 => /lib/aarch64-linux-gnu/libz.so.1 (0x0000ffb542ce0000)
+	libgnutls.so.30 => /lib/aarch64-linux-gnu/libgnutls.so.30 (0x0000ffb542a80000)
+	libswresample.so.6 => /usr/local/lib/libswresample.so.6 (0x0000ffb542a40000)
+	liblzma.so.5 => /lib/aarch64-linux-gnu/liblzma.so.5 (0x0000ffb5429f0000)
+	libx264.so.165 => /usr/local/lib/libx264.so.165 (0x0000ffb542740000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffb545550000)
+	libp11-kit.so.0 => /lib/aarch64-linux-gnu/libp11-kit.so.0 (0x0000ffb542570000)
+	libidn2.so.0 => /lib/aarch64-linux-gnu/libidn2.so.0 (0x0000ffb542520000)
+	libunistring.so.5 => /lib/aarch64-linux-gnu/libunistring.so.5 (0x0000ffb542320000)
+	libtasn1.so.6 => /lib/aarch64-linux-gnu/libtasn1.so.6 (0x0000ffb5422e0000)
+	libhogweed.so.6 => /lib/aarch64-linux-gnu/libhogweed.so.6 (0x0000ffb542270000)
+	libnettle.so.8 => /lib/aarch64-linux-gnu/libnettle.so.8 (0x0000ffb542200000)
+	libgmp.so.10 => /lib/aarch64-linux-gnu/libgmp.so.10 (0x0000ffb542160000)
+	libffi.so.8 => /lib/aarch64-linux-gnu/libffi.so.8 (0x0000ffb542130000)
+
+$ build/linux-release/mirage_vmaf --help | head -n 1
+Usage: mirage_vmaf --ref <url|path> --dis <url|path> --out <report.json> [--frames N] [--scaler NAME] [--model NAME] [--model-file <model.json>] [--config <file>]
+

@@ -1,0 +1,285 @@
+{
+  "report_version": 1,
+  "tool": "eval/consistency/run_delta.py",
+  "variant": "plain",
+  "status": "PASS",
+  "pairs_total": 4,
+  "pairs_failed": [],
+  "parameters": {
+    "variant": "plain",
+    "frames": 300,
+    "threshold": 0.01,
+    "model": "vmaf_v0.6.1",
+    "scaler": "bicubic",
+    "threads": 4,
+    "model_file": null
+  },
+  "command": "eval/consistency/run_delta.sh <mirage_vmaf> <out_dir> --frames 300 --jobs 4 --pairs eval/consistency/pairs/bipbop16x9.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --ffmpeg <ffmpeg> --ffprobe <ffprobe> --timeout 21600 --ffmpeg-libvmaf-package 3.1.0",
+  "started_utc": "2026-12-25T12:46:10Z",
+  "ended_utc": "2026-12-25T12:46:58Z",
+  "git": {
+    "head_start": "fe0f9b83173291b069cbc737336dada3fe7ceacd",
+    "head_end": "fe0f9b83173291b069cbc737336dada3fe7ceacd",
+    "clean_start": true,
+    "clean_end": true
+  },
+  "environment": {
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "cpu": "model name\t: AMD EPYC 9V74 80-Core Processor, 4",
+    "kernel": "Linux 7.0.0-1020-azure x86_64",
+    "python": "3.13.5",
+    "ffmpeg_version": "ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libavdevice": "62.3.101",
+      "libavfilter": "11.14.101",
+      "libswscale": "9.5.101",
+      "libswresample": "6.3.101"
+    },
+    "ffprobe_version": "ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers",
+    "ffmpeg_libvmaf": "/usr/local/lib/libvmaf.so.3.0.0",
+    "ffmpeg_libvmaf_package_version": "3.1.0"
+  },
+  "mirage_vmaf": {
+    "path": "build/linux-release/mirage_vmaf",
+    "sha256": "7dd5563846bf9c980c11418943e3d6ae75c40633a595335f50ba2e009745204a",
+    "libvmaf": "/usr/local/lib/libvmaf.so.3.0.0",
+    "options": [
+      "--config",
+      "--dis",
+      "--frames",
+      "--jobs",
+      "--ladder",
+      "--memory-limit",
+      "--mezzanine",
+      "--model",
+      "--model-file",
+      "--out",
+      "--ref",
+      "--scaler"
+    ],
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0",
+    "ffmpeg_libraries": {
+      "libavutil": "60.26.101",
+      "libavcodec": "62.28.101",
+      "libavformat": "62.12.101",
+      "libswscale": "9.5.101",
+      "libavfilter": "11.14.101"
+    }
+  },
+  "ffmpeg_libvmaf": {
+    "libvmaf_version": "3.0.0",
+    "libvmaf_package_version": "3.1.0"
+  },
+  "pairs_file": {
+    "path": "eval/consistency/pairs/bipbop16x9.txt",
+    "sha256": "7f772689e4e111d1c82d8dcc83aa2b5ac953a68a2d088c9a4a5ab3cf20f18b77"
+  },
+  "warnings": [],
+  "pairs": [
+    {
+      "pair": "gear4_vs_gear5",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.965814071056229e-07,
+      "max_abs_index": 221,
+      "mean_abs": 2.5361421483201716e-07,
+      "mean_signed": -4.3718278656494175e-09,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 84.2145539389615,
+          "min": 79.55950157457958,
+          "harmonic_mean": 84.21124856795703
+        },
+        "ffmpeg": {
+          "mean": 84.214554,
+          "min": 79.559502,
+          "harmonic_mean": 84.211249
+        },
+        "difference": {
+          "mean": -6.103850580529979e-08,
+          "min": -4.2542041001070174e-07,
+          "harmonic_mean": -4.320429667359349e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "bt709 -> bt709",
+      "mirage_distorted_csp": "bt709 -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "gear3_vs_gear5",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.993525095642326e-07,
+      "max_abs_index": 102,
+      "mean_abs": 2.4171739224717235e-07,
+      "mean_signed": 6.794524883465176e-10,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 64.83127821734607,
+          "min": 56.81871847082484,
+          "harmonic_mean": 64.81936449852337
+        },
+        "ffmpeg": {
+          "mean": 64.831278,
+          "min": 56.818718,
+          "harmonic_mean": 64.819364
+        },
+        "difference": {
+          "mean": 2.1734607003054407e-07,
+          "min": 4.7082484400107205e-07,
+          "harmonic_mean": 4.985233772458741e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [],
+      "ffmpeg_distorted_csp": "bt709 -> bt709",
+      "mirage_distorted_csp": "bt709 -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "gear2_vs_gear5",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.984558330534128e-07,
+      "max_abs_index": 74,
+      "mean_abs": 2.480962967155165e-07,
+      "mean_signed": 2.2240055888763283e-08,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 36.75320167890673,
+          "min": 23.39181721225397,
+          "harmonic_mean": 36.64985684730681
+        },
+        "ffmpeg": {
+          "mean": 36.753202,
+          "min": 23.391817,
+          "harmonic_mean": 36.649857
+        },
+        "difference": {
+          "mean": -3.2109327463558657e-07,
+          "min": 2.12253969067433e-07,
+          "harmonic_mean": -1.5269318964783452e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [
+        "Parsed_scale_1: color_space smpte170m -> bt709"
+      ],
+      "ffmpeg_distorted_csp": "smpte170m -> bt709",
+      "mirage_distorted_csp": "smpte170m -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    },
+    {
+      "pair": "gear1_vs_gear5",
+      "status": "PASS",
+      "fail_reasons": [],
+      "warnings": [],
+      "frames": {
+        "mirage": 300,
+        "ffmpeg": 300,
+        "compared": 300,
+        "counts_match": true
+      },
+      "pairing": {
+        "both": 300,
+        "only_mirage": 0,
+        "only_ffmpeg": 0,
+        "other_times": 0,
+        "frames_treated_differently": 0,
+        "mirage_failed": 0,
+        "mirage_failure_rate": 0
+      },
+      "max_abs": 4.988195509980642e-07,
+      "max_abs_index": 104,
+      "mean_abs": 2.501198953641648e-07,
+      "mean_signed": -1.679181827363152e-08,
+      "over_threshold": 0,
+      "pooled": {
+        "mirage": {
+          "mean": 6.816293409874848,
+          "min": 0,
+          "harmonic_mean": 5.464178678390727
+        },
+        "ffmpeg": {
+          "mean": 6.816293,
+          "min": 0.0,
+          "harmonic_mean": 5.464179
+        },
+        "difference": {
+          "mean": 4.0987484783983064e-07,
+          "min": 0.0,
+          "harmonic_mean": -3.216092725466524e-07
+        }
+      },
+      "relabel": null,
+      "ffmpeg_conversions": [
+        "Parsed_scale_1: color_space smpte170m -> bt709"
+      ],
+      "ffmpeg_distorted_csp": "smpte170m -> bt709",
+      "mirage_distorted_csp": "smpte170m -> bt709",
+      "ffmpeg_reference_csp": "-",
+      "mirage_reference_csp": "-"
+    }
+  ],
+  "redactions": {}
+}
