@@ -1,0 +1,17 @@
+# The hosted Linux build (eval/linux_ci/README.md): what ran, and each phase's exit status.
+date_utc: 2026-12-25T06:43:28Z
+runner: ubuntu-24.04-arm
+machine: aarch64
+commit: ac7876fae6166a160cfe8a0b3898fb0c62f9832c
+working_tree: clean
+repository: zzzniloaix/Mirage
+ref: refs/heads/ci/linux-build
+event: push
+workflow_run: 51741631516 attempt 1
+image_command: docker build --progress=plain -f docker/Dockerfile -t mirage-eval <clone>
+image_exit: 0
+tests_command: docker run --rm --init --entrypoint perl mirage-eval -e 'alarm 900; exec @ARGV' build/linux-release/mirage_tests '~[audio]'
+tests_exit: 42
+rerun_command: docker run --rm -v <dir>/rerun:/out mirage-eval /out --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4
+rerun_exit: 1
+environment_exit: 0

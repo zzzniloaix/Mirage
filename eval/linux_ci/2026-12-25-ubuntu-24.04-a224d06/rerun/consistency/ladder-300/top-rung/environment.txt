@@ -1,0 +1,44 @@
+# Environment of an eval/consistency/ladder_check.py run. <mirage_vmaf> is the program below; <out_dir>, <repo>, <home> and <tmp> stand for local paths.
+<mirage_vmaf> = build/linux-release/mirage_vmaf
+
+$ git -C <repo> rev-parse HEAD
+a224d06d67a1e61144524b50e9f5d7b60132ec7b
+
+$ git -C <repo> status --porcelain   (start of the run)
+(no output: the working tree is clean)
+
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ sh -c 'grep -m 1 '"'"'model name'"'"' /proc/cpuinfo'
+model name	: Intel(R) Xeon(R) 6975P-C
+
+$ uname -srm
+Linux 7.0.0-1018-aws x86_64
+
+$ python3 -I (the interpreter running ladder_check.py)
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+
+$ <mirage_vmaf>
+path: build/linux-release/mirage_vmaf
+sha256: 7dd5563846bf9c980c11418943e3d6ae75c40633a595335f50ba2e009745204a
+size: 2202984 bytes
+libvmaf: /usr/local/lib/libvmaf.so.3
+real path: /usr/local/lib/libvmaf.so.3.0.0
+--help, first line: Usage: mirage_vmaf --ref <url|path> --dis <url|path> --out <report.json> [--frames N] [--scaler NAME] [--model NAME] [--model-file <model.json>] [--config <file>]
+
+$ git -C <repo> rev-parse HEAD
+a224d06d67a1e61144524b50e9f5d7b60132ec7b
+
+$ git -C <repo> status --porcelain   (end of the run)
+(no output: the working tree is clean)
+

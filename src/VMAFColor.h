@@ -106,9 +106,11 @@ bool supported(AVColorSpace space);
 // to give the bytes FFmpeg's graph gives libvmaf: tests/test_vmaf_color.cpp
 // compares every format of verified_formats(), as the reference and as the
 // distorted input, with the graph run through libavfilter on its default
-// threads. NV12 and NV21 aren't among them: libswscale converts them
-// differently with more than one thread when the matrix changes (the same
-// test), and the analyzer converts on one.
+// threads. NV12 and NV21 aren't among them: on arm64 libswscale converts
+// them differently with more than one thread when the matrix changes (the
+// same test; on x86-64 Linux it did not,
+// eval/linux_ci/2026-12-25-ubuntu-24.04/tests.txt), and the analyzer
+// converts on one.
 bool verified(AVPixelFormat format);
 std::span<const AVPixelFormat> verified_formats();
 

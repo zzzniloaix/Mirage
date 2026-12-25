@@ -3,7 +3,7 @@
 This is the build as it works today (D-031):
 
 - **macOS on Apple Silicon**: the player, `mirage_vmaf` and the unit tests, with the presets `macos-debug` and `macos-release`, and `mirage_vmaf` and the unit tests alone with `macos-headless` (steps 1 to 5).
-- **Linux**: `mirage_vmaf` and the unit tests, without the player, with the preset `linux-release`. Written, **not yet built on Linux** (step 6).
+- **Linux**: `mirage_vmaf` and the unit tests, without the player, with the preset `linux-release`. Built on GitHub's hosted runners, x86-64 and arm64, in the Docker image of step 7; the unit tests pass there at `a224d06` (step 8).
 - **A Docker image** for rerunning the measurements on Linux: `docker/README.md`. Written, **not yet built** (step 7).
 - **GitHub's hosted runners**, where the Linux build, its unit tests and one rerun are to be made, since the machine of the records has no container runtime: `eval/linux_ci/README.md`. Written, **not yet run** (step 8).
 
@@ -75,9 +75,9 @@ eval/run_all.sh <out_dir>
 - Its runs and their records are listed in `eval/README.md`.
 - With the steps over every frame it runs for hours and reads Apple's CDN all the while, so the machine has to stay awake and online: `caffeinate -i` keeps a Mac from sleeping when idle, not when its lid is closed, and with FFmpeg 8.1.1's defaults a read on a connection that stays open without data has no time limit (read from FFmpeg's sources: "A network read without a time limit" in `docs/PHASE1_DECISIONS_PENDING.md`).
 
-## 6. Linux: mirage_vmaf and the unit tests, not yet built on Linux
+## 6. Linux: mirage_vmaf and the unit tests
 
-**Nothing of this step has been built or run on Linux** (MEASUREMENT PENDING): the machine of the records has no Linux host and no container runtime (D-031). It follows from `CMakeLists.txt` and `CMakePresets.json`, and the Docker image of step 7 configures and builds the same way.
+**Built and run only in the Docker image of step 7, on GitHub's hosted runners** (step 8): the `linux-release` preset built there on x86-64 and on arm64 at `ac7876f`. The commands below, on a Linux host with its own packages, have not been run (MEASUREMENT PENDING): the machine of the records has no Linux host and no container runtime (D-031). They follow from `CMakeLists.txt` and `CMakePresets.json`, and the image configures and builds the same way.
 
 What the headless build needs, from `CMakeLists.txt` and the sources:
 
@@ -104,13 +104,13 @@ perl -e 'alarm 900; exec @ARGV' build/linux-release/mirage_tests '~[audio]'
   Its FFmpeg needs the libvmaf filter, libx264 (the reference format clips, `eval/consistency/color_cases.py`) and HTTPS (Apple's CDN). It builds the `mirage_vmaf` of the runs made before D-016, D-022 and D-028 from their commits with their `macos-release` preset, and, without `--mirage-vmaf`, HEAD's too. Those commits' `CMakeLists.txt` configure the player as well, so they need the development files of OpenGL, GLFW and GTK 3 (nativefiledialog-extended's Linux backend) and a Python 3 interpreter (glad's configure step) to configure, though none of it goes into `mirage_vmaf`: read from those `CMakeLists.txt` and their dependencies' CMake files, not run on Linux.
 - `mirage_vmaf`'s reports give the libvmaf package version as `unknown` outside Homebrew unless the configure gives it (`-DMIRAGE_LIBVMAF_PACKAGE=`, step 2); for FFmpeg's side, `eval/run_all.sh` and `run_delta.sh` take `--ffmpeg-libvmaf-package` (D-038).
 
-## 7. The Docker image: not yet built
+## 7. The Docker image
 
-`docker/Dockerfile` builds a Debian image with FFmpeg 8.1.1 and libvmaf 3.1.0 from their release sources, checked by SHA-256, and `mirage_vmaf` from the repository with the `linux-release` preset, and runs `eval/run_all.sh` as its command. **It has not been built** (MEASUREMENT PENDING): the machine of the records has no container runtime (D-031). `docker/README.md` has the commands, the pins and where each comes from, and what differs from the macOS measurements.
+`docker/Dockerfile` builds a Debian image with FFmpeg 8.1.1 and libvmaf 3.1.0 from their release sources, checked by SHA-256, and `mirage_vmaf` from the repository with the `linux-release` preset, and runs `eval/run_all.sh` as its command. **It was built once, on GitHub's hosted runners**, x86-64 and arm64, at `ac7876f` (step 8); the machine of the records has no container runtime (D-031). `docker/README.md` has the commands, the pins and where each comes from, and what differs from the macOS measurements.
 
-## 8. The hosted Linux build: not yet run
+## 8. The hosted Linux build
 
-A workflow makes steps 6 and 7 on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64), since the machine of the records has no container runtime (D-143). **It has not run** (MEASUREMENT PENDING): steps 6 and 7 stay as they are until a run's record is committed, and a first run may fail.
+A workflow makes steps 6 and 7 on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64), since the machine of the records has no container runtime (D-143). **It has run twice**, on 2026-12-25, at `ac7876f` and at `a224d06`; the four records are in `eval/linux_ci/`, and `eval/linux_ci/README.md` has what each run shows. In short: the image built on both runners in both runs. Of 781 unit test cases, at `ac7876f` 773 passed, 1 failed and 7 were skipped on each runner, the failed case a different one on each; at `a224d06`, after D-144, 774 passed and 7 were skipped on each. In both runs' reruns Mirage's scores equalled FFmpeg's on each runner (4 pairs, 300 frames, max |delta| 0.000000) and differed from the scores committed from macOS, by at most 0.000006 on arm64 and 0.336439 on x86-64. Both runs are red on GitHub for that difference; since D-145 the default rerun's status is a verdict that does not count it, which no run has used yet.
 
 - **What it does.** `.github/workflows/linux-build.yml` builds the image of step 7 from the checked-out commit, which configures and builds `linux-release` in it; runs `mirage_tests '~[audio]'` in the image with the 900 s limit of step 4; reruns the three 300-frame steps of `eval/run_all.sh` that read Apple's CDN (`--only defaults-300,pooling-defaults-300,ladder-300 --jobs 4`, the command of `eval/run_all/2026-10-29-d055/`) and compares them with the committed outputs; writes the environment; and uploads all of it as one artifact per runner. `eval/linux_ci/run.sh` has the phases, and runs them by hand on a Linux machine with Docker as well.
 - **One build option for it.** On Linux `CMakeLists.txt` undefines the macro `unix` for `src/Scte35Events.cpp` and `src/PlaylistEvents.cpp`, which name a parameter and a variable `unix`: GCC and Clang predefine that macro there in the GNU dialects, so the two files would not compile. The option is not given on macOS.
@@ -158,6 +158,6 @@ The FetchContent dependencies: how `CMakeLists.txt` pins each one, and the commi
 
 ## Not covered yet
 
-- Linux and the Docker image are written, not built or run (steps 6 and 7; MEASUREMENT PENDING).
-- The hosted Linux build is written, not run (step 8; MEASUREMENT PENDING).
+- Linux outside the Docker image: the commands of step 6 on a Linux host are not run (MEASUREMENT PENDING).
+- The hosted Linux build has two runs, with scores that differ from macOS's (step 8). No measurement over every frame is made on Linux, and no run has used D-145's verdict (MEASUREMENT PENDING).
 - Pinned versions of the Homebrew packages: Homebrew can't pin them (step 1). The Docker image pins FFmpeg, libvmaf and x264, not Debian's packages (`docker/README.md`).

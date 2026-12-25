@@ -1,8 +1,8 @@
 #!/bin/sh
 # Turns one downloaded artifact of the hosted Linux build into a record
 # directory, eval/linux_ci/<date>-<runner>/, ready to be read and committed
-# (eval/linux_ci/README.md; docs/DECISIONS.md D-143). NOT USED YET: no run
-# exists.
+# (eval/linux_ci/README.md; docs/DECISIONS.md D-143). First used for the two
+# records of the run of 2026-12-25.
 #
 # usage: eval/linux_ci/collect.sh [--reviewed] <artifact_dir> [<name>]
 #

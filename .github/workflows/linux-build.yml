@@ -5,9 +5,11 @@
 # environment. Each job uploads its outputs as one artifact, which
 # eval/linux_ci/collect.sh turns into a record (eval/linux_ci/README.md).
 #
-# NOT RUN YET: written on a machine without a container runtime. A first run
-# may fail, and nothing about Linux is measured until a run's record is
-# committed.
+# Written on a machine without a container runtime. Its runs are recorded in
+# eval/linux_ci/ (README.md there); nothing about Linux is measured beyond
+# what a committed record shows. The default rerun's step passes or fails by
+# eval/linux_ci/rerun_verdict.py (D-145): scores that differ from the ones
+# committed from macOS are listed, not counted.
 #
 # It starts by hand (workflow_dispatch, once this file is on the default
 # branch) or by a push to the branch ci/linux-build, not on other pushes: the

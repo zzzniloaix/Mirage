@@ -1,0 +1,349 @@
+{
+ "report_version": 1,
+ "tool": "eval/run_all.py",
+ "command": "eval/run_all.sh <out_dir> build/linux-release/mirage_vmaf --ffmpeg /usr/local/bin/ffmpeg --model-dir /usr/local/share/libvmaf/model --ffmpeg-libvmaf-package 3.1.0 <out_dir> --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4",
+ "started_utc": "2026-12-25T06:56:26Z",
+ "ended_utc": "2026-12-25T06:58:23Z",
+ "elapsed_s": 117.0,
+ "git": {
+  "head_start": "ac7876fae6166a160cfe8a0b3898fb0c62f9832c",
+  "clean_start": true,
+  "head_end": "ac7876fae6166a160cfe8a0b3898fb0c62f9832c",
+  "clean_end": true
+ },
+ "ffmpeg": "/usr/local/bin/ffmpeg",
+ "ffprobe": "/usr/local/bin/ffprobe",
+ "binaries": [
+  {
+   "name": "head",
+   "purpose": "every run made after D-016 but format-cases-after and align-cases-before",
+   "commit": null,
+   "path": "build/linux-release/mirage_vmaf",
+   "sha256": "86436f89d4ff192ad17484e42522fb605ab35fc6f61aa78862119f304296f909"
+  }
+ ],
+ "steps": [
+  {
+   "name": "defaults-300",
+   "ran": true,
+   "elapsed_s": 59.5,
+   "out": "consistency/defaults-300",
+   "committed": "eval/consistency/defaults-300",
+   "binary_sha256": "86436f89d4ff192ad17484e42522fb605ab35fc6f61aa78862119f304296f909",
+   "committed_binary_sha256": "85535c5c0ea56865816a71ea9aef837753e0a995d4892be51b863943f6854c5f",
+   "comparison": {
+    "what": "each run's verdict, and every pair's verdict and per-frame scores on both sides",
+    "runs": {
+     "plain": {
+      "status": {
+       "rerun": "PASS",
+       "committed": "PASS"
+      },
+      "pairs": [
+       {
+        "pair": "gear4_vs_gear5",
+        "status": {
+         "rerun": "PASS",
+         "committed": "PASS"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 103,
+         "largest_difference": 6.043576519232374e-06
+        },
+        "ffmpeg": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 12,
+         "largest_difference": 5.999999999062311e-06
+        },
+        "identical": false
+       },
+       {
+        "pair": "gear3_vs_gear5",
+        "status": {
+         "rerun": "PASS",
+         "committed": "PASS"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 75,
+         "largest_difference": 5.729110569063778e-06
+        },
+        "ffmpeg": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 9,
+         "largest_difference": 5.999999999062311e-06
+        },
+        "identical": false
+       },
+       {
+        "pair": "gear2_vs_gear5",
+        "status": {
+         "rerun": "PASS",
+         "committed": "PASS"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 88,
+         "largest_difference": 5.227583137923375e-06
+        },
+        "ffmpeg": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 11,
+         "largest_difference": 5.999999999062311e-06
+        },
+        "identical": false
+       },
+       {
+        "pair": "gear1_vs_gear5",
+        "status": {
+         "rerun": "PASS",
+         "committed": "PASS"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 104,
+         "largest_difference": 4.340671827307574e-06
+        },
+        "ffmpeg": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 6,
+         "largest_difference": 3.9999999996709334e-06
+        },
+        "identical": false
+       }
+      ],
+      "extra_pairs": [],
+      "identical": false
+     }
+    },
+    "identical": false
+   }
+  },
+  {
+   "name": "ladder-300",
+   "ran": true,
+   "elapsed_s": 56.8,
+   "out": "consistency/ladder-300",
+   "committed": "eval/consistency/ladder-300",
+   "binary_sha256": "86436f89d4ff192ad17484e42522fb605ab35fc6f61aa78862119f304296f909",
+   "committed_binary_sha256": "eab1651cc09237fce5451fd1de0c236c2d589b2d3b2d2848065b675e8e35a4c7",
+   "comparison": {
+    "what": "the check's verdict, the ladder report's master and plan, and every per-frame score of the ladder's pairs and of the pairs scored one by one",
+    "runs": {
+     "top-rung": {
+      "status": {
+       "rerun": "FAIL",
+       "committed": "PASS"
+      },
+      "plan_differs": [],
+      "pairs": [
+       {
+        "pair": "ladder pair 0 (entries 0)",
+        "status": {
+         "rerun": "scored",
+         "committed": "scored"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "differing": 104,
+         "largest_difference": 4.340671827307574e-06,
+         "identical": false
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "ladder pair 1 (entries 1)",
+        "status": {
+         "rerun": "scored",
+         "committed": "scored"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "differing": 88,
+         "largest_difference": 5.227583137923375e-06,
+         "identical": false
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "ladder pair 2 (entries 2)",
+        "status": {
+         "rerun": "scored",
+         "committed": "scored"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "differing": 75,
+         "largest_difference": 5.729110569063778e-06,
+         "identical": false
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "ladder pair 3 (entries 3)",
+        "status": {
+         "rerun": "scored",
+         "committed": "scored"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "differing": 103,
+         "largest_difference": 6.043576519232374e-06,
+         "identical": false
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "gear4_vs_gear5",
+        "status": {
+         "rerun": "DIFFERS",
+         "committed": "SAME"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 103,
+         "largest_difference": 6.043576519232374e-06
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "gear3_vs_gear5",
+        "status": {
+         "rerun": "DIFFERS",
+         "committed": "SAME"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 75,
+         "largest_difference": 5.729110569063778e-06
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "gear2_vs_gear5",
+        "status": {
+         "rerun": "DIFFERS",
+         "committed": "SAME"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 88,
+         "largest_difference": 5.227583137923375e-06
+        },
+        "ffmpeg": null,
+        "identical": false
+       },
+       {
+        "pair": "gear1_vs_gear5",
+        "status": {
+         "rerun": "DIFFERS",
+         "committed": "SAME"
+        },
+        "mirage": {
+         "rerun": 300,
+         "committed": 300,
+         "identical": false,
+         "differing": 104,
+         "largest_difference": 4.340671827307574e-06
+        },
+        "ffmpeg": null,
+        "identical": false
+       }
+      ],
+      "identical": false
+     }
+    },
+    "identical": false
+   }
+  },
+  {
+   "name": "pooling-defaults-300",
+   "ran": true,
+   "elapsed_s": 0.1,
+   "out": "pooling/defaults-300",
+   "committed": "eval/pooling/defaults-300",
+   "comparison": {
+    "what": "every series and skipped entry of pooling.json",
+    "sources": {
+     "rerun": 1,
+     "committed": 1
+    },
+    "differing_sources": [
+     0
+    ],
+    "identical": false
+   }
+  }
+ ],
+ "commands": [
+  {
+   "step": "defaults-300",
+   "command": "eval/consistency/run_delta.sh <repo>/build/linux-release/mirage_vmaf <out_dir>/consistency/defaults-300/plain --frames 300 --pairs eval/consistency/pairs/bipbop16x9.txt --scaler bicubic --model vmaf_v0.6.1 --threads 4 --threshold 0.01 --jobs 4 --ffmpeg /usr/local/bin/ffmpeg --ffprobe /usr/local/bin/ffprobe --ffmpeg-libvmaf-package 3.1.0",
+   "cwd": ".",
+   "log": "logs/defaults-300_plain.log",
+   "started_utc": "2026-12-25T06:56:27Z",
+   "exit_code": 0,
+   "timed_out": false,
+   "error": null,
+   "elapsed_s": 59.5,
+   "ended_utc": "2026-12-25T06:57:26Z"
+  },
+  {
+   "step": "ladder-300",
+   "command": "/usr/bin/python3 -I -B eval/consistency/ladder_check.py <repo>/build/linux-release/mirage_vmaf <out_dir>/consistency/ladder-300/top-rung --ladder https://devstreaming-cdn.apple.com/videos/streaming/examples/bipbop_16x9/bipbop_16x9_variant.m3u8 --pairs eval/consistency/pairs/bipbop16x9.txt --frames 300 --scaler bicubic --model vmaf_v0.6.1 --jobs 4",
+   "cwd": ".",
+   "log": "logs/ladder-300_top-rung.log",
+   "started_utc": "2026-12-25T06:57:26Z",
+   "exit_code": 1,
+   "timed_out": false,
+   "error": null,
+   "elapsed_s": 56.8,
+   "ended_utc": "2026-12-25T06:58:23Z"
+  },
+  {
+   "step": "pooling-defaults-300",
+   "command": "/usr/bin/python3 -I -B eval/pooling/pooling.py --delta-run <out_dir>/consistency/defaults-300/plain --check-pooled --out <out_dir>/pooling/defaults-300/pooling",
+   "cwd": ".",
+   "log": "logs/pooling-defaults-300.log",
+   "started_utc": "2026-12-25T06:58:23Z",
+   "exit_code": 0,
+   "timed_out": false,
+   "error": null,
+   "elapsed_s": 0.1,
+   "ended_utc": "2026-12-25T06:58:23Z"
+  }
+ ]
+}

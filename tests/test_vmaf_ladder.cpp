@@ -1365,9 +1365,12 @@ TEST_CASE("vmafproc: the machine's cores and the process's memory", "[ladder]")
     const unsigned cores = vmafproc::physical_cores();
     CHECK(cores >= 1);
     CHECK(vmafproc::default_jobs() == std::max(1u, cores - 1));
+    // The peak is not below a figure read before it, although the kernel's
+    // own two figures can be (VMAFProcess.cpp).
     const std::uint64_t now  = vmafproc::resident_bytes();
     const std::uint64_t peak = vmafproc::peak_resident_bytes();
     CHECK(now > 0);
     CHECK(peak >= now);
+    CHECK(vmafproc::peak_resident_bytes() >= peak);
 }
 
