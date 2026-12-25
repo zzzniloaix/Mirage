@@ -1474,6 +1474,7 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Known limits**: (b) leaves `ladder_check.py`'s FAIL, on the key `alignment` alone with no frame differing, uncounted: what that check should ask is not decided here. The verdict's rule 2 holds for the default rerun's steps only. The verdict has been run on the four records' `rerun/` directories on the machine of the measurements, PASS for each, and by its own tests (`eval/linux_ci/tests/`); no run on a runner has used it (MEASUREMENT PENDING). Why x86-64's scores differ from arm64's by up to 0.336439 is not examined.
 - **Who**: owner, on the agent's proposal
 - **Date**: 2026-12-25
+- **Addition** (2026-12-25): the Known limits' "no run on a runner has used it" no longer holds. The workflow's third run, 51785459251 at `fe0f9b8`, is recorded in `eval/linux_ci/2026-12-25-ubuntu-24.04-fe0f9b8/` and `eval/linux_ci/2026-12-25-ubuntu-24.04-arm-fe0f9b8/`: on both runners `rerun_exit: 1`, `rerun_verdict: PASS`, and the job green. A verdict of FAIL has been seen in the script's tests only.
 
 ---
 

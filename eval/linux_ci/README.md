@@ -2,7 +2,7 @@
 
 The Linux build of `docs/BUILD.md` steps 6 and 7, made on GitHub's hosted runners instead of the machine of the measurements, which has no container runtime (`docs/DECISIONS.md` D-143).
 
-**Two runs are recorded**, both of 2026-12-25 on both runners. The first, at `ac7876f`: the image built on each runner; one unit test case failed on each, a different one. The second, at `a224d06`, after D-144: every unit test case that is not skipped passed on each. In both, the rerun ran, with Mirage's scores equal to FFmpeg's on each runner and not equal to the scores committed from macOS. "The run of 2026-12-25 at `ac7876f`" and "The run of 2026-12-25 at `a224d06`" below have what they show. Nothing else about Linux is measured.
+**Three runs are recorded**, all of 2026-12-25 on both runners. The first, at `ac7876f`: the image built on each runner; one unit test case failed on each, a different one. The second, at `a224d06`, after D-144: every unit test case that is not skipped passed on each. The third, at `fe0f9b8`, after D-145: as the second, and the rerun's own verdict is PASS, so both jobs are green. In all three the rerun ran, with Mirage's scores equal to FFmpeg's on each runner and not equal to the scores committed from macOS. The three sections "The run of 2026-12-25 at ..." below have what they show. Nothing else about Linux is measured.
 
 | File | What it is |
 |---|---|
@@ -10,7 +10,7 @@ The Linux build of `docs/BUILD.md` steps 6 and 7, made on GitHub's hosted runner
 | `run.sh` | the job's phases, which also run by hand on a Linux machine with Docker |
 | `collect.sh` | makes a record directory here from a downloaded artifact |
 | `rerun_verdict.py`, `tests/` | the default rerun's verdict, which is the rerun phase's exit status (D-145), and its tests: `python3 -I -B -m unittest discover -s eval/linux_ci/tests` |
-| `<date>-<runner>/`, `<date>-<runner>-<commit>/` | a record: `2026-12-25-ubuntu-24.04/` and `2026-12-25-ubuntu-24.04-arm/`, the two jobs of the run at `ac7876f`; `2026-12-25-ubuntu-24.04-a224d06/` and `2026-12-25-ubuntu-24.04-arm-a224d06/`, those of the run at `a224d06` |
+| `<date>-<runner>/`, `<date>-<runner>-<commit>/` | a record: `2026-12-25-ubuntu-24.04/` and `2026-12-25-ubuntu-24.04-arm/`, the two jobs of the run at `ac7876f`; `2026-12-25-ubuntu-24.04-a224d06/` and `2026-12-25-ubuntu-24.04-arm-a224d06/`, those of the run at `a224d06`; `2026-12-25-ubuntu-24.04-fe0f9b8/` and `2026-12-25-ubuntu-24.04-arm-fe0f9b8/`, those of the run at `fe0f9b8` |
 
 ## What a run does
 
@@ -29,7 +29,7 @@ Each job, on its runner:
 5. **Writes the environment**: the runner's kernel, distribution, CPU and Docker, and from inside the image its distribution, compilers, CMake, FFmpeg with its configuration line, libvmaf, x264, the Dockerfile's configure lines, the commit, the FetchContent commits and the built programs' SHA-256. Output: `environment.txt`, and `packages.txt`, the image's Debian packages.
 6. **Uploads** the directory as one artifact, `linux-ci-<runner>`, whether the phases before it passed or not. `run.txt` in it has the date, the runner, the commit and each phase's exit status.
 
-A job is red when a phase's exit status is not 0. **For the default rerun that status is `rerun_verdict.py`'s, not `eval/run_all.sh`'s** (D-145, since the commit after `a224d06`; both recorded runs were made before it and are red for the rerun's status 1). `eval/run_all.sh` exits 1 when a step failed or when an output is not as committed, and the committed outputs are macOS's, which no Linux run of the records reproduces to every digit. The verdict is PASS when every step ran, no command timed out or failed to start, and every comparison of Mirage with FFmpeg made in the rerun (each run's `delta.json`) has the status PASS; it lists, without counting them, the steps whose outputs are not as committed and `ladder_check.py`'s own verdict. `run.txt` keeps `eval/run_all.sh`'s status as `rerun_exit` and has the verdict as `rerun_verdict`; `rerun_verdict.txt` has its reasons, which the job's summary page shows too. A rerun with other options (`skip-full`) keeps `eval/run_all.sh`'s status: its committed runs have pairs that fail by design, which the verdict's rule would refuse.
+A job is red when a phase's exit status is not 0. **For the default rerun that status is `rerun_verdict.py`'s, not `eval/run_all.sh`'s** (D-145, since `fe0f9b8`; the two runs before it are red for the rerun's status 1, and the run at `fe0f9b8` is green). `eval/run_all.sh` exits 1 when a step failed or when an output is not as committed, and the committed outputs are macOS's, which no Linux run of the records reproduces to every digit. The verdict is PASS when every step ran, no command timed out or failed to start, and every comparison of Mirage with FFmpeg made in the rerun (each run's `delta.json`) has the status PASS; it lists, without counting them, the steps whose outputs are not as committed and `ladder_check.py`'s own verdict. `run.txt` keeps `eval/run_all.sh`'s status as `rerun_exit` and has the verdict as `rerun_verdict`; `rerun_verdict.txt` has its reasons, which the job's summary page shows too. A rerun with other options (`skip-full`) keeps `eval/run_all.sh`'s status: its committed runs have pairs that fail by design, which the verdict's rule would refuse.
 
 **Two comparisons are in a rerun**, and they answer different questions. `rerun/consistency/defaults-300/plain/delta.md` sets Mirage against FFmpeg's libvmaf filter on the runner itself, which is what the consistency record claims. `rerun/rerun_check.md` sets both sides against the scores committed from macOS on Apple Silicon, at full precision; whether another compiler or another architecture gives those is the image's first measurement (`docker/README.md`), and a difference there is not a failure of the first.
 
@@ -107,10 +107,22 @@ Workflow run 51781948250, started by the push of `a224d06` to `ci/linux-build`, 
 - **The image built** on both (`image_exit: 0`).
 - **Unit tests** (`tests.txt`): 781 test cases on each runner, 774 passed, 7 skipped, none failed; exit status 0. The two cases that failed at `ac7876f` pass. On x86-64 the NV12 and NV21 case warns, as D-144 has it, that one swscale thread and four gave the same bytes with a change of matrix. The 7 skipped are those of the first run.
 - **The rerun**: as at `ac7876f`, figure for figure. Mirage against FFmpeg on the same runner: PASS for the 4 pairs on both, max |delta| 0.000000 as `delta.md` prints it. Against the outputs committed from macOS: on arm64 75 to 104 of a pair's 300 Mirage scores differ, by at most 0.000006; on x86-64 290 to 300, by at most 0.336439; the pooled means are those of the first run on each architecture. `ladder_check.py`: FAIL for the key `alignment` alone, 0 frames. `eval/run_all.sh` exited 1, and the job is red for it: the run was made before D-145.
-- `rerun_verdict.py`, run on the two records' `rerun/` afterwards on the machine of the measurements, gives PASS for both, and for the two of the first run. No run on a runner has used it yet (MEASUREMENT PENDING).
+- `rerun_verdict.py`, run on the two records' `rerun/` afterwards on the machine of the measurements, gives PASS for both, and for the two of the first run. The run at `fe0f9b8`, below, is the first in which a runner used it.
 - `collect.sh` listed `getty@tty1.service` in each `build.log` and, on arm64, `ffmpeg-devel@ffmpeg.org` in `tests.txt`, the mailing list's address in a message FFmpeg's H.264 decoder prints; the records were written with `--reviewed`.
 
 Not shown by this run: what the first does not show either.
+
+## The run of 2026-12-25 at `fe0f9b8`
+
+Workflow run 51785459251, started by the push of `fe0f9b8` to `ci/linux-build`, which has D-145's verdict; records `2026-12-25-ubuntu-24.04-fe0f9b8/` (x86-64, AMD EPYC 9V74, 4 CPUs) and `2026-12-25-ubuntu-24.04-arm-fe0f9b8/` (arm64, Neoverse-N2, 4 CPUs).
+
+- **The image built** on both (`image_exit: 0`).
+- **Unit tests**: 781 test cases on each runner, 774 passed, 7 skipped, none failed; exit status 0.
+- **The rerun**: as in the two runs before, figure for figure: Mirage against FFmpeg on the same runner PASS for the 4 pairs, max |delta| 0.000000; against the outputs committed from macOS at most 0.000006 on arm64 and 0.336439 on x86-64; `ladder_check.py` FAIL for the key `alignment` alone, 0 frames. `eval/run_all.sh` exited 1 (`rerun_exit: 1`).
+- **The verdict** (`rerun_verdict.txt`; `run.txt`: `rerun_verdict: PASS`): PASS on both runners, with the three steps listed as not as committed and `ladder_check.py`'s FAIL listed, neither counted. The rerun phase exited 0 and both jobs are green: the first run in which every phase's exit status is 0.
+- `collect.sh` listed the same strings as in the run at `a224d06`; the records were written with `--reviewed`.
+
+Not shown by this run: what the first does not show either. A verdict of FAIL has been seen in the script's tests only, not on a runner.
 
 ## Limits
 

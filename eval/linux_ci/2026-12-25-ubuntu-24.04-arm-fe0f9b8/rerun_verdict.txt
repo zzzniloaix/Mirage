@@ -1,0 +1,7 @@
+rerun verdict (D-145): PASS
+  Mirage against FFmpeg on this machine: consistency/defaults-300/plain/delta.json: PASS, 4 pairs, largest |Mirage - FFmpeg| 0.000000
+  listed, not counted (rerun_check.md has the detail):
+    step defaults-300: not as committed (each run's verdict, and every pair's verdict and per-frame scores on both sides)
+    step ladder-300: not as committed (the check's verdict, the ladder report's master and plan, and every per-frame score of the ladder's pairs and of the pairs scored one by one)
+    step pooling-defaults-300: not as committed (every series and skipped entry of pooling.json)
+    consistency/ladder-300/top-rung/check.json: ladder_check.py FAIL; keys that differ: alignment; frames that differ: 0
