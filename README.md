@@ -155,7 +155,7 @@ Mirage/
 ├── third_party/glad/      — the OpenGL 4.1 core loader glad generated
 ├── docs/                  — the build, the decision log, the Phase 1 status
 ├── eval/                  — the evaluation's scripts and committed measurements
-├── docker/                — a Linux image for eval/run_all.sh (not built yet)
+├── docker/                — a Linux image for eval/run_all.sh (built on GitHub's runners only)
 ├── plan/                  — original implementation plan (reference only)
 ├── CMakeLists.txt
 ├── CMakePresets.json      — macos-debug / macos-release / macos-headless / linux-release

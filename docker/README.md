@@ -29,11 +29,11 @@ docker run --rm -v <out>:/out mirage-eval /out --skip-full --jobs 4
 
 ## On GitHub's hosted runners
 
-The machine the image was written on cannot build it, so a workflow builds it on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64) (`docs/DECISIONS.md` D-143). **It has not run**, so the statements above stand.
+The machine the image was written on cannot build it, so a workflow builds it on GitHub's hosted runners, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64) (`docs/DECISIONS.md` D-143). **It has run three times**, on 2026-12-25 (above, and `eval/linux_ci/README.md`).
 
 - **Started** by a push to the branch `ci/linux-build`, or by hand from the repository's Actions page once `.github/workflows/linux-build.yml` is on the default branch.
 - **What it runs**: the `docker build` above, with the checkout's `.git` as the context (a full clone, without credentials); the unit tests as above, with `--init` and the 900 s limit of `docs/BUILD.md` step 4; and the image's command with `/out --only defaults-300,pooling-defaults-300,ladder-300 --jobs 4`.
-- **Its record**: each job uploads its build log, test output, rerun outputs and environment as one artifact, and `eval/linux_ci/collect.sh` makes `eval/linux_ci/<date>-<runner>/` from a downloaded one. No record exists. `eval/linux_ci/README.md` has the details.
+- **Its record**: each job uploads its build log, test output, rerun outputs and environment as one artifact, and `eval/linux_ci/collect.sh` makes `eval/linux_ci/<date>-<runner>/` from a downloaded one. Six records exist, two per run (`eval/linux_ci/2026-12-25-*`). `eval/linux_ci/README.md` has the details.
 
 ## What is pinned
 
