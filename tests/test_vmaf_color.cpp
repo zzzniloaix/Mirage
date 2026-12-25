@@ -707,8 +707,12 @@ TEST_CASE("vmafcolor::convert: distorted frames of every verified format get the
 TEST_CASE("vmafcolor::verified: not NV12 or NV21, which libswscale converts differently with more threads", "[vmafcolor]")
 {
     // With a change of matrix, one swscale thread, as the analyzer uses, and
-    // four give other bytes; FFmpeg's scale filters use as many threads as
-    // `ffmpeg` finds CPUs. Without one they agree.
+    // four give other bytes on arm64 (macOS and Linux); FFmpeg's scale filters
+    // use as many threads as `ffmpeg` finds CPUs. Without one they agree. On
+    // x86-64 Linux the two gave the same bytes with a change of matrix too
+    // (eval/linux_ci/2026-12-25-ubuntu-24.04/tests.txt), so what is checked
+    // there is only that they agree without one; the formats stay unverified
+    // on every machine.
     for (AVPixelFormat fmt : { AV_PIX_FMT_NV12, AV_PIX_FMT_NV21 }) {
         INFO(av_get_pix_fmt_name(fmt));
         CHECK_FALSE(vmafcolor::verified(fmt));
@@ -717,7 +721,19 @@ TEST_CASE("vmafcolor::verified: not NV12 or NV21, which libswscale converts diff
             INFO(name(to));
             AVFrame* one = mirage_convert(*in, 192, 108, to, SWS_BICUBIC, 1);
             AVFrame* four = mirage_convert(*in, 192, 108, to, SWS_BICUBIC, 4);
-            CHECK((differing_rows_all(*one, *four) > 0) == (to.space != AVCOL_SPC_BT709));
+            const bool differ = differing_rows_all(*one, *four) > 0;
+            if (to.space == AVCOL_SPC_BT709) {
+                CHECK_FALSE(differ);
+            } else {
+#if defined(__aarch64__) || defined(_M_ARM64)
+                CHECK(differ);
+#else
+                if (!differ)
+                    WARN(av_get_pix_fmt_name(fmt)
+                         << " to " << name(to)
+                         << ": one swscale thread and four gave the same bytes on this machine");
+#endif
+            }
             av_frame_free(&four);
             av_frame_free(&one);
         }

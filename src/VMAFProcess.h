@@ -21,9 +21,10 @@ unsigned default_jobs();
 // macOS, /proc/self/statm's resident pages on Linux. 0 when it can't be read.
 std::uint64_t resident_bytes();
 
-// The most resident memory the process has had so far, in bytes
-// (getrusage(RUSAGE_SELF).ru_maxrss: bytes on macOS, KiB on Linux). 0 when
-// it can't be read.
+// The most resident memory the process has had so far, in bytes: the largest
+// of getrusage(RUSAGE_SELF).ru_maxrss (bytes on macOS, KiB on Linux), the
+// resident size now, and every figure resident_bytes() has returned, so it is
+// never below one of those. 0 when none can be read.
 std::uint64_t peak_resident_bytes();
 
 } // namespace vmafproc
