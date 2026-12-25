@@ -1,0 +1,78 @@
+# Environment of an eval/consistency/run_delta.py run. <mirage_vmaf>, <ffmpeg> and <ffprobe> are the programs below; <out_dir>, <repo>, <home> and <tmp> stand for local paths.
+<mirage_vmaf> = build/linux-release/mirage_vmaf
+<ffmpeg> = /usr/local/bin/ffmpeg
+<ffprobe> = /usr/local/bin/ffprobe
+
+$ git -C <repo> rev-parse HEAD
+ac7876fae6166a160cfe8a0b3898fb0c62f9832c
+
+$ git -C <repo> status --porcelain   (start of the run)
+(no output: the working tree is clean)
+
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+NAME="Debian GNU/Linux"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+DEBIAN_VERSION_FULL=13.7
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"
+
+$ sh -c 'grep -m 1 '"'"'model name'"'"' /proc/cpuinfo; nproc'
+model name	: AMD EPYC 9V74 80-Core Processor
+4
+
+$ uname -srm
+Linux 7.0.0-1020-azure x86_64
+
+$ python3 -I (the interpreter running run_delta.py)
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]
+
+$ <ffmpeg> -hide_banner -version
+ffmpeg version 8.1.1 Copyright (c) 2000-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+configuration: --prefix=/usr/local --enable-shared --enable-pthreads --enable-version3 --enable-gpl --enable-gnutls --enable-libvmaf --enable-libx264 --disable-doc
+libavutil      60. 26.101 / 60. 26.101
+libavcodec     62. 28.101 / 62. 28.101
+libavformat    62. 12.101 / 62. 12.101
+libavdevice    62.  3.101 / 62.  3.101
+libavfilter    11. 14.101 / 11. 14.101
+libswscale      9.  5.101 /  9.  5.101
+libswresample   6.  3.101 /  6.  3.101
+
+Exiting with exit code 0
+
+$ <ffprobe> -hide_banner -version
+ffprobe version 8.1.1 Copyright (c) 2007-2026 the FFmpeg developers
+built with gcc 14 (Debian 14.2.0-19)
+configuration: --prefix=/usr/local --enable-shared --enable-pthreads --enable-version3 --enable-gpl --enable-gnutls --enable-libvmaf --enable-libx264 --disable-doc
+libavutil      60. 26.101 / 60. 26.101
+libavcodec     62. 28.101 / 62. 28.101
+libavformat    62. 12.101 / 62. 12.101
+libavdevice    62.  3.101 / 62.  3.101
+libavfilter    11. 14.101 / 11. 14.101
+libswscale      9.  5.101 /  9.  5.101
+libswresample   6.  3.101 /  6.  3.101
+
+$ libvmaf linked by <ffmpeg> (through libavfilter; otool -L / ldd, real path)
+libavfilter: /usr/local/lib/libavfilter.so.11
+libvmaf: /usr/local/lib/libvmaf.so.3
+real path: /usr/local/lib/libvmaf.so.3.0.0
+
+$ <mirage_vmaf>
+path: build/linux-release/mirage_vmaf
+sha256: 02afcbbc2e69fc7f89ba246ca816d81e0e78efd9dc018bd11631159932e746d5
+size: 2202920 bytes
+libvmaf: /usr/local/lib/libvmaf.so.3
+real path: /usr/local/lib/libvmaf.so.3.0.0
+--help, first line: Usage: mirage_vmaf --ref <url|path> --dis <url|path> --out <report.json> [--frames N] [--scaler NAME] [--model NAME] [--model-file <model.json>] [--config <file>]
+
+$ git -C <repo> rev-parse HEAD
+ac7876fae6166a160cfe8a0b3898fb0c62f9832c
+
+$ git -C <repo> status --porcelain   (end of the run)
+(no output: the working tree is clean)
+

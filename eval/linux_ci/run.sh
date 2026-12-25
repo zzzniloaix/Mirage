@@ -4,8 +4,8 @@
 # measurements with eval/run_all.sh, and the environment. Each phase writes
 # its output into <dir>, which .github/workflows/linux-build.yml uploads as
 # one artifact and eval/linux_ci/collect.sh turns into a record
-# (eval/linux_ci/README.md). NOT RUN YET: it was written on a machine without
-# a container runtime.
+# (eval/linux_ci/README.md). It was written on a machine without a container
+# runtime; its first run is that of 2026-12-25 (the same file).
 #
 # usage: eval/linux_ci/run.sh image <dir>
 #        eval/linux_ci/run.sh tests <dir>

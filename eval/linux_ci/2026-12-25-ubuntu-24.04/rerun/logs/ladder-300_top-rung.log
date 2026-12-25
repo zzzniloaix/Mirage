@@ -1,0 +1,10 @@
+gear2_vs_gear5: mirage_vmaf exit 0 after 21.4 s
+gear3_vs_gear5: mirage_vmaf exit 0 after 21.5 s
+gear4_vs_gear5: mirage_vmaf exit 0 after 21.6 s
+gear1_vs_gear5: mirage_vmaf exit 0 after 11.1 s
+ladder: mirage_vmaf exit 0 after 44.6 s
+gear4_vs_gear5: DIFFERS  frames 300 / 300
+gear3_vs_gear5: DIFFERS  frames 300 / 300
+gear2_vs_gear5: DIFFERS  frames 300 / 300
+gear1_vs_gear5: DIFFERS  frames 300 / 300
+overall: FAIL; report in <out_dir>/consistency/ladder-300/top-rung/check.md

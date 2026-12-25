@@ -2,14 +2,14 @@
 
 The Linux build of `docs/BUILD.md` steps 6 and 7, made on GitHub's hosted runners instead of the machine of the measurements, which has no container runtime (`docs/DECISIONS.md` D-143).
 
-**No run exists yet.** The workflow and the two scripts here were written on that machine and have not run: this file says what they ask for, not what a run did. Whether the image builds, whether the unit tests pass on Linux and whether the rerun reproduces the committed scores are MEASUREMENT PENDING, as `docs/BUILD.md` and `docker/README.md` say, until a run's record is committed here. A first run may fail.
+**One run is recorded**, the first, of 2026-12-25 at `ac7876f`, on both runners: the image built on each; of the unit tests one case failed on each, a different one; the rerun ran, with Mirage's scores equal to FFmpeg's on each runner and not equal to the scores committed from macOS. "The run of 2026-12-25" below has what it shows. Nothing else about Linux is measured.
 
 | File | What it is |
 |---|---|
 | `../../.github/workflows/linux-build.yml` | the workflow: one job per runner, `ubuntu-24.04` (x86-64) and `ubuntu-24.04-arm` (arm64) |
 | `run.sh` | the job's phases, which also run by hand on a Linux machine with Docker |
 | `collect.sh` | makes a record directory here from a downloaded artifact |
-| `<date>-<runner>/` | a record. There is none |
+| `<date>-<runner>/` | a record: `2026-12-25-ubuntu-24.04/` and `2026-12-25-ubuntu-24.04-arm/`, the two jobs of one run |
 
 ## What a run does
 
@@ -79,6 +79,24 @@ A record's layout:
 ## After a run
 
 The statements "not yet built on Linux" and MEASUREMENT PENDING in `docs/BUILD.md`, `docker/README.md`, `eval/README.md` and this file stay until a record is committed, and then change only to what that record shows, with its directory named: that the image built, that the tests passed and how many, that the rerun compared as committed or what differed, each for the runner and the commit of that record.
+
+## The run of 2026-12-25
+
+Workflow run 51741631516, started by the push of `ac7876f` to `ci/linux-build`; records `2026-12-25-ubuntu-24.04/` (x86-64, AMD EPYC 9V74, 4 CPUs) and `2026-12-25-ubuntu-24.04-arm/` (arm64, Neoverse-N2, 4 CPUs). Each statement is of that commit and those two runners.
+
+- **The image built** on both (`run.txt`: `image_exit: 0`; `build.log`): x264, libvmaf 3.1.0, FFmpeg 8.1.1 and the `linux-release` preset in Debian 13.
+- **Unit tests** (`tests.txt`), `mirage_tests '~[audio]'`, 781 test cases on each runner: 773 passed, 1 failed, 7 skipped; the program's exit status was 42.
+  - x86-64: "vmafcolor::verified: not NV12 or NV21, which libswscale converts differently with more threads" failed, 2 of 694,890 assertions. One swscale thread and four gave the same bytes for NV12 and for NV21 with a change of matrix, where the test asked for other bytes. On arm64 the case passed.
+  - arm64: "vmafproc: the machine's cores and the process's memory" failed, 1 of 694,890 assertions. `getrusage`'s peak resident size was 138,125,312 bytes, 380,928 under the resident size read from `/proc/self/statm` just before it. On x86-64 the case passed.
+  - The 7 skipped are the same on both: 4 for want of an HEVC encoder, 1 of a VP9 encoder and 1 of an AV1 encoder in the image's FFmpeg, and the SCTE-35 vectors case that is skipped wherever `MIRAGE_SCTE35_VECTORS` names no file (D-107).
+- **The rerun** (`rerun/rerun_check.md`, `rerun/run_all.md`), the three 300-frame steps over Apple's bipbop ladder; all three ran, and `eval/run_all.sh` exited 1 because outputs differ from the committed ones:
+  - **Mirage against FFmpeg on the same runner** (`rerun/consistency/defaults-300/plain/delta.md`): PASS for the 4 pairs on both runners, 300 of 300 frame pairs each, max |delta| 0.000000.
+  - **Against the outputs committed from macOS on Apple Silicon**: no pair's per-frame scores are all the same. On arm64, 75 to 104 of a pair's 300 Mirage scores differ, by at most 0.000006, and 6 to 12 frames of FFmpeg's metrics differ. On x86-64, 290 to 300 of 300 differ, by at most 0.336439, and all 300 frames of FFmpeg's metrics differ. Why is not examined.
+  - **`ladder_check.py`**: FAIL on both runners, for the key `alignment` alone; 0 of each pair's 300 frames differ between the ladder's pair and the pair scored on its own (`rerun/consistency/ladder-300/top-rung/check.md`). The committed run's verdict was SAME.
+  - `pooling.json` differs from the committed one, as the scores it pools do.
+- `collect.sh` listed one string in each `build.log`, `getty@tty1.service`, the name of a systemd unit in the package installation's output; the records were written with `--reviewed` (`collect.txt`).
+
+Not shown by this run: any measurement over every frame (the rerun was of 300-frame steps), the player (the preset does not build it), and wall times that can be cited (a hosted runner).
 
 ## Limits
 

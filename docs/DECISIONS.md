@@ -1400,6 +1400,7 @@ D-141 and D-142 are on branches not yet merged; whoever merges later puts the en
 - **Known limits**: nothing has run. The workflow, `eval/linux_ci/run.sh` and `eval/linux_ci/collect.sh` were written and read on the machine of the measurements, which cannot run them, and a first run may fail. A hosted runner is a shared virtual machine, so its times are not measurements. Debian's packages in the image are not pinned (`docker/README.md`), nor are the two actions by SHA. The cost is a workflow and two scripts to keep, and runs that fetch sources and read public CDNs.
 - **Who**: agent, under the owner's words of 2026-12-23 ("put your best effort on it and make decisions by yourself"); to be confirmed by the owner
 - **Date**: 2026-12-23
+- **Addition** (2026-12-25): the Known limits' "nothing has run" no longer holds. The owner agreed to the push of `ci/linux-build` on 2026-12-25, which started the workflow's first run (51741631516, at `ac7876f`), and downloaded its two artifacts; `eval/linux_ci/collect.sh` made the records `eval/linux_ci/2026-12-25-ubuntu-24.04/` and `eval/linux_ci/2026-12-25-ubuntu-24.04-arm/` from them. The image built on both runners; one unit test case failed on each, a different one, of 781 (773 passed, 7 skipped); in the rerun Mirage's scores equalled FFmpeg's on each runner and differed from those committed from macOS (`eval/linux_ci/README.md`, "The run of 2026-12-25"). The statements about Linux in `docs/BUILD.md`, `docker/README.md` and `eval/README.md` are changed to what the two records show, as (e) asks.
 
 ---
 
