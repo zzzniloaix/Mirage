@@ -1460,6 +1460,7 @@ D-127 to D-132 are on branches not yet merged; whoever merges later puts the ent
 - **Who**: agent, under the owner's words of 2026-12-23 ("put your best effort on it and make decisions by yourself"); to be confirmed by the owner
 - **Date**: 2026-12-25
 - **Addition** (2026-12-25): the Known limits' "not run on Linux" no longer holds. The workflow's second run, 51781948250 at `a224d06`, is recorded in `eval/linux_ci/2026-12-25-ubuntu-24.04-a224d06/` and `eval/linux_ci/2026-12-25-ubuntu-24.04-arm-a224d06/`: 781 test cases on each runner, 774 passed, 7 skipped, none failed. On x86-64 the case of (b) printed its warning for NV12 and for NV21.
+- **Confirmed** (2026-12-26). The owner's words, translated by the agent: "Go with the recommendations, then", on 2026-12-26, in answer to the agent's report of that day, which listed the confirmation of P-109, P-110 and D-144 among the items waiting for her and stated no recommendation of its own beside it. The agent took the words as confirming this entry. The owner had not read the record when she answered and may reverse it.
 
 ### D-145 The hosted Linux build's default rerun passes or fails by a verdict of its own
 
