@@ -12,7 +12,7 @@ A C++20 video player built for video engineers. Supports local files and adaptiv
 
 See `docs/BUILD.md`: the Homebrew packages, the presets and their commands, the unit tests, the versions the evaluation was measured with, and the build checks that verify those steps (`eval/build_check/`). The commands below use the `macos-debug` preset's build directory, `build/macos-debug/`.
 
-The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, the VMAF analyzer without a window, `mirage_hlscheck` and `mirage_dashcheck`, the HLS and DASH conformance checks without one, and the unit tests also build without the player and its dependencies (the `macos-headless` and `linux-release` presets). `docs/BUILD.md` has Linux instructions and `docker/README.md` a Linux image for the evaluation; neither has been built yet.
+The player is built for macOS only (`docs/DECISIONS.md` D-031). `mirage_vmaf`, the VMAF analyzer without a window, `mirage_hlscheck` and `mirage_dashcheck`, the HLS and DASH conformance checks without one, and the unit tests also build without the player and its dependencies (the `macos-headless` and `linux-release` presets). `docs/BUILD.md` has Linux instructions and `docker/README.md` a Linux image for the evaluation. The image has been built on GitHub's hosted runners only (`eval/linux_ci/README.md`); the instructions outside the image have not been run.
 
 ---
 
